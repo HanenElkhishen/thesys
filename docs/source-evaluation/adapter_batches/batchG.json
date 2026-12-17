@@ -1,0 +1,556 @@
+[
+  {
+    "id": "SRC-151",
+    "name": "U.S. Grants.gov",
+    "category": "grants",
+    "adapter_recommended": "json_api (custom Grants.gov adapter; NOT html_listing - search page is JS shell 'Loading...')",
+    "config": {
+      "search_endpoint": "POST https://api.grants.gov/v1/api/search2",
+      "detail_endpoint": "POST https://api.grants.gov/v1/api/fetchOpportunity {opportunityId}",
+      "search_params_egypt": {
+        "keyword": "Egypt",
+        "oppStatuses": "posted",
+        "rows": 100,
+        "sortBy": "openDate|desc",
+        "fundingInstruments": "G|CA|O"
+      },
+      "pagination": "rows + startRecordNum offset until hitCount exhausted; dedupe by opportunity id/number",
+      "fields": "oppHits[].id,number,title,agency,agencyCode,openDate,closeDate,oppStatus; detail synopsis.postingDate,responseDate,applicantTypes,applicantEligibilityDesc,synopsisDesc,awardCeiling/Floor,estimatedFunding",
+      "egypt_eligibility_filter": "MANDATORY two-stage: (1) keyword=Egypt posted search (live hitCount=2 vs 785 all posted); (2) fetchOpportunity per hit and require Egypt named in applicantEligibilityDesc/synopsisDesc eligible-country text OR 'operate legally in Egypt'; flag US-based-only restrictions for manual review. eligibilities=99 (Unrestricted, 73 posted) and =25 (Others, 641) are NOT Egypt filters - sampled 99 hit is US DOE SOLIDD with eligibility 'See Section II.A. of the NOFO'.",
+      "deadline_guard": "closeDate 01/01/2099 is an APS placeholder, not a real deadline - store null + rolling/APS flag, never export 2099",
+      "detail_url_template": "https://www.grants.gov/search-results-detail/{id}"
+    },
+    "live_http_status": 200,
+    "records_found": 2,
+    "samples_verified": [
+      {
+        "title": "Egypt  Annual Program Statement",
+        "published": "2026-09-02",
+        "deadline": null,
+        "org": "Bureau of Near Eastern Affairs",
+        "url": "https://www.grants.gov/search-results-detail/363786",
+        "match": "API search hit DFOP0018819 open 09/02/2026; fetchOpportunity postingDate Sep 02 2026, responseDate Jan 01 2099 (placeholder); applicantEligibilityDesc: 'Applicants must be able to operate legally in Egypt' + not-for-profit/educational/for-profit/public intl orgs eligible - Egypt-applicant eligibility VERIFIED"
+      },
+      {
+        "title": "Cultural Property Agreement Implementation Grants",
+        "published": "2026-12-14",
+        "deadline": "2027-02-25",
+        "org": "Bureau Of Educational and Cultural Affairs",
+        "url": "https://www.grants.gov/search-results-detail/364393",
+        "match": "API hit CPAIG2027 open 12/14/2026 close 02/25/2027; detail applicantTypes=[25 Others], eligibility lists Foreign Institutions of Higher Education/Foreign-Based NGOs/Foreign Public Entities; synopsis eligible-country list explicitly includes Egypt (applicant-route restriction note in synopsis needs manual read before export)"
+      }
+    ],
+    "precision_note": "Egypt keyword filter: 2/2 posted hits Egypt-relevant (1 unambiguous Egypt-applicant APS, 1 Egypt in eligible-country list). Unfiltered posted=785, eligibilities=99 gives 73 mostly-US hits, =25 gives 641 - neither usable alone. Keyword search may miss Egypt-eligible calls that never mention Egypt (recall unknown) - acceptable precision-first trade-off, document it.",
+    "status": "verified",
+    "reason": "Official public API live 200 for search2 + fetchOpportunity; clean structured extraction; Egypt two-stage filter demonstrated live. Registry html_listing on /search-grants extracts nothing (JS shell).",
+    "egypt_filter_note": "keyword=Egypt + per-notice fetchOpportunity eligibility-text gate as in config; never import unfiltered/99/25 result sets.",
+    "promotion_recommendation": "promote",
+    "promotion_reason": "Only source in batch meeting all gates: clean live API extraction, 2/2 verified samples, precision acceptable after Egypt filter, Egypt eligibility demonstrably verified per notice. Promote to P1 ONLY with json_api adapter + mandatory Egypt eligibility gate + 2099-placeholder guard; volume is low (2 posted) but score 92.5 was capped solely on this filter, now solved."
+  },
+  {
+    "id": "SRC-174",
+    "name": "American Research Center in Egypt (ARCE), Antiquities Endowment Fund",
+    "category": "grants",
+    "adapter_recommended": "html_detail (single evergreen programme page + linked guidelines PDF; not listing)",
+    "config": {
+      "url": "https://arce.org/grants/",
+      "selectors": "h1/h2 programme title; a[href] matching /Guidelines|Budget|APPLY/ for cycle documents",
+      "date_regex": "deadline/open dates NOT present in page HTML live - must parse linked AEF Guidelines PDF or detect guideline-year change (2027) as cycle-open signal",
+      "change_detection": "hash page + guideline PDF filename/year; alert on change"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "The Antiquities Endowment Fund (AEF)",
+        "published": null,
+        "deadline": null,
+        "org": "American Research Center in Egypt (ARCE)",
+        "url": "https://arce.org/grants/",
+        "match": "Page 200; AEF 1-/3-year grants for conservation/documentation of Egyptian antiquities >100 years old; 'AEF Guidelines 2027' + '2027 Budget & Participant Salary History Form' + APPLY HERE present; NO publish/deadline date anywhere in page text (evidence: 2027-2028 cycle announced 2026-11-15 via social, deadline 2027-02-15 - not on this page)"
+      }
+    ],
+    "precision_note": "1 programme record, 0 dated calls extractable from page; generic html_listing would return nav/menu links (51 links, mostly chrome).",
+    "status": "needs-review",
+    "reason": "Egypt relevance perfect but extraction yields evergreen description without dates; deadline only in guidelines PDF/social announcement.",
+    "egypt_filter_note": "No filter needed: Egypt heritage only.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 monthly change-detection monitor; no dated call extractable live, annual single cycle."
+  },
+  {
+    "id": "SRC-133",
+    "name": "IKI Small Grants",
+    "category": "grants",
+    "adapter_recommended": "html_detail (funding page carries the single current call; WP posts are project stories)",
+    "config": {
+      "url": "https://iki-small-grants.de/funding/",
+      "regex": "Apply for the (\\d+)(?:st|nd|rd|th) International Call; will open on (date) and .* closed on (date); EUR amounts",
+      "documents": "a[href$=.pdf] Funding Information / Application Guidelines 2027 Call 8",
+      "wp_note": "wp-json categories: only News(7) count 43 - stories, do not use as call feed"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "8th International Call for Proposals (IKI Small Grants)",
+        "published": "2026-11-15",
+        "deadline": "2027-01-08",
+        "org": "IKI Small Grants (German Federal Government IKI)",
+        "url": "https://iki-small-grants.de/funding/",
+        "match": "Page 200: 'Apply for the 8th International Call for Proposals'; open 15 November 2026, closed 8 January 2027; EUR 60,000-200,000; local organisations in ODA-eligible countries, avg annual revenue EUR 60k-500k; theme Nature-based Solutions"
+      }
+    ],
+    "precision_note": "1/1 clean dated open call; listing-style extraction would add nav/FAQ noise only.",
+    "status": "verified",
+    "reason": "Clean live extraction of current open call with dates/amounts/eligibility class.",
+    "egypt_filter_note": "Egypt not named on page; eligibility via OECD DAC ODA-recipient list (linked) - adapter must check Egypt remains ODA-eligible each cycle; no Egypt-specific filter in source.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2: global ODA call, Egypt eligibility indirect (external list), single annual call - monthly cadence sufficient despite clean extraction."
+  },
+  {
+    "id": "SRC-146",
+    "name": "Beyond Plastic Med (BeMed)",
+    "category": "grants",
+    "adapter_recommended": "html_detail on call page + wordpress_api (EN News cat 8) as change signal only",
+    "config": {
+      "call_url": "https://www.beyondplasticmed.org/en/call-for-projects/ (redirects to /en/call-for-projects-closed/ when closed - redirect target = status signal)",
+      "wp_endpoint": "https://www.beyondplasticmed.org/wp-json/wp/v2/posts?categories=8&search=call%20for%20micro-initiatives&per_page=20",
+      "wp_categories_verified": {
+        "8": "News EN count 145",
+        "1": "Actualites FR count 146 (duplicate language - exclude)",
+        "3263/3257": "BeMed+",
+        "3265/3259": "Community/Communaute"
+      },
+      "title_filter": "(?i)call for micro-initiatives|appel a micro-initiatives AND NOT selected/laureates/awardees",
+      "cycle": "annual call open October-January per call page; up to EUR 15,000, max 70% financed"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Call for Micro-Initiatives (11th call, closed)",
+        "published": "2026-09-30",
+        "deadline": "2026-12-06",
+        "org": "Beyond Plastic Med (BeMed)",
+        "url": "https://www.beyondplasticmed.org/en/call-for-projects-closed/",
+        "match": "Live call page 200 'No call for projects is currently in progress', annual Oct-Jan, up to EUR 15,000; WP EN search returns selected-projects post 2026-06-23 and 10th call 2025-10-15 but NO 11th-call launch post (evidence dates from tutorial PDF) - WP feed alone would miss the call"
+      }
+    ],
+    "precision_note": "Registry WP posts window: 22 posts, 0 calls, FR/EN duplicates; precision 0% as call feed. Call-page status extraction is clean.",
+    "status": "needs-review",
+    "reason": "No current call; call launch not reliably in WP feed - monitor call page redirect/status Oct-Jan.",
+    "egypt_filter_note": "Mediterranean scope; Egypt not named on live call page - verify eligible-country list in call PDF each cycle before export.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 seasonal monitor; closed now, Egypt eligibility not demonstrated on live page."
+  },
+  {
+    "id": "SRC-150",
+    "name": "Czech Embassy in Cairo Small Scale Projects",
+    "category": "grants",
+    "adapter_recommended": "html_detail (single dated call page; discover new cycle via embassy homepage listing)",
+    "config": {
+      "url_pattern": "https://mzv.gov.cz/cairo/en/.../call_for_proposals_small_scale_*.html (slug changes per cycle - discover from embassy homepage/news, do not hardcode _3)",
+      "date_regex": "(\\d{2}\\.\\d{2}\\.\\d{4}) publish/update stamp in page head; deadline '(\\d{1,2} \\w+ \\d{4})' in specification",
+      "fields": "title h1, publish 20.09.2026, updated 22.09.2026, eligibility + amount in body"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "Call for Proposals - Small Scale Development Projects 2027",
+        "published": "2026-09-20",
+        "deadline": "2026-10-10",
+        "org": "Embassy of the Czech Republic in Cairo",
+        "url": "https://mzv.gov.cz/cairo/en/economic_and_commercial_information/economic_and_commercial_section_of_the/call_for_proposals_small_scale_3.html",
+        "match": "Page 200, h1 matches, publish stamp 20.09.2026/updated 22.09.2026, deadline 10 October 2026, 'Local entity in Egypt, Sudan or Eritrea' with legal personality - Egypt eligibility explicit (evidence amount CZK 250,000-500,000)"
+      }
+    ],
+    "precision_note": "1/1 exact; generic listing adds only nav links.",
+    "status": "verified",
+    "reason": "Clean dated Egypt-explicit call extraction.",
+    "egypt_filter_note": "No filter needed; Cairo embassy, Egypt/Sudan/Eritrea local entities - tag Egypt-eligible.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 despite clean Egypt-explicit extraction: single annual call already closed 2026-10-10; monthly monitor catches next Sep cycle, P1 cadence adds no yield."
+  },
+  {
+    "id": "SRC-192",
+    "name": "Commonwealth Foundation grants",
+    "category": "grants",
+    "adapter_recommended": "html_detail on /grants/annual/ if ever re-enabled (WP posts/opportunity feeds are not the grant call)",
+    "config": {
+      "call_url": "https://commonwealthfoundation.com/grants/annual/",
+      "wp_note": "posts window 13 items 0 calls; categories=189 Grants = 4 stale 2018-2020 posts; opportunity post type total 315 = external prizes/calls, not Foundation open grant",
+      "eligibility_gate": "eligible-countries list on call page - MUST check Egypt presence each cycle"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "2026 Open grants call (closed; reopen 2027)",
+        "published": "2026-09-23",
+        "deadline": "2026-10-26",
+        "org": "Commonwealth Foundation",
+        "url": "https://commonwealthfoundation.com/grants/annual/",
+        "match": "Page 200: applications open 12pm GMT 23 September 2026 close 12pm GMT 26 October 2026, '2026 grants call has closed, will reopen in 2027'; Individual Organisation Grants GBP 15,000+; eligible countries Africa list = Botswana, Gambia, Ghana, Kenya, Eswatini, Lesotho, Mauritius, Mozambique, Namibia, Rwanda, Seychelles, Sierra Leone, South Africa, Uganda, Zambia - EGYPT ABSENT; 'registered in eligible Commonwealth Foundation member countries'"
+      }
+    ],
+    "precision_note": "Call page extraction clean 1/1; registry WP posts precision 0/13 for calls.",
+    "status": "verified",
+    "reason": "Extraction verified - and it proves Egypt ineligibility.",
+    "egypt_filter_note": "Egypt is NOT an eligible country (not Commonwealth member; absent from eligible list). No filter can fix this.",
+    "promotion_recommendation": "disable",
+    "promotion_reason": "DISABLE for Egypt pipeline: Egypt-based applicants ineligible per live eligible-countries list. Re-check only if eligibility list changes."
+  },
+  {
+    "id": "SRC-195",
+    "name": "Illegal Wildlife Trade Challenge Fund",
+    "category": "grants",
+    "adapter_recommended": "html_detail x3 stream pages + /news/ for round launch",
+    "config": {
+      "urls": [
+        "https://iwt.challengefund.org.uk/how-to-apply/",
+        "/how-to-apply/main-applications/",
+        "/how-to-apply/extra-applications/",
+        "/how-to-apply/evidence-applications/",
+        "https://iwt.challengefund.org.uk/news/"
+      ],
+      "regex": "IWT Challenge Fund (Main|Extra|Evidence) .*?(open|closed).*?deadline \\w+ (\\d{1,2}(?:st|nd|rd|th)? \\w+ \\d{4})",
+      "guidance_pdf": "/media/1p3bq5hl/r12-iwt-guidance-final-dec26.pdf - eligible countries must be parsed from guidance, not on stream pages"
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "IWT Challenge Fund Evidence (Round 12)",
+        "published": "2026-09-30",
+        "deadline": "2027-02-15",
+        "org": "Illegal Wildlife Trade Challenge Fund (UK Biodiversity Challenge Funds)",
+        "url": "https://iwt.challengefund.org.uk/how-to-apply/evidence-applications/",
+        "match": "Page 200: opened 30th September 2026, single stage, deadline Monday 15th February 2027, OPEN"
+      },
+      {
+        "title": "IWT Challenge Fund Main (Round 12 Stage 1)",
+        "published": "2026-09-30",
+        "deadline": "2026-11-23",
+        "org": "Illegal Wildlife Trade Challenge Fund",
+        "url": "https://iwt.challengefund.org.uk/how-to-apply/main-applications/",
+        "match": "Page 200: Stage 1 closed deadline 23rd November 2026, Stage 2 invite-only 5th April 2027"
+      },
+      {
+        "title": "Next funding round has launched! IWT Challenge Fund Round 12",
+        "published": "2026-09-30",
+        "deadline": null,
+        "org": "Illegal Wildlife Trade Challenge Fund",
+        "url": "https://iwt.challengefund.org.uk/news/",
+        "match": "News archive dated Wednesday 30 September 2026 launch item matches stream pages"
+      }
+    ],
+    "precision_note": "3/3 streams with exact status/deadlines; news archive mixes expert recruitment/stories - title filter required.",
+    "status": "needs-review",
+    "reason": "Extraction clean but Egypt eligibility not stated on any live stream page; must verify in Round 12 guidance PDF before any export.",
+    "egypt_filter_note": "No Egypt mention live; eligible-country list in guidance PDF unverified in this batch - do not assume Egypt eligible.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2: global fund, Egypt eligibility undemonstrated; promote only after guidance-PDF country check passes."
+  },
+  {
+    "id": "SRC-142",
+    "name": "Women's Peace and Humanitarian Fund (WPHF)",
+    "category": "grants",
+    "adapter_recommended": "wordpress_api pages with slug/title call filter + html_detail deadline parse",
+    "config": {
+      "endpoint": "https://wphfund.org/wp-json/wp/v2/pages?per_page=100&after=<last_seen>&_fields=date,modified,slug,title,link,content",
+      "slug_filter": "^(call-for-proposals|appel-a-propositions)- AND NOT now-closed|steering-committee|global-women",
+      "deadline_regex": "APPLICATION DEADLINE: (\\d{1,2} \\w+ \\d{4}) in page content",
+      "egypt_filter": "title/slug contains egypt|egypte - country-specific calls only; zero Egypt calls in 2026 window"
+    },
+    "live_http_status": 200,
+    "records_found": 11,
+    "samples_verified": [
+      {
+        "title": "Call for Proposals in the Philippines",
+        "published": "2026-11-09",
+        "deadline": "2026-12-31",
+        "org": "Women's Peace and Humanitarian Fund",
+        "url": "https://wphfund.org/call-for-proposals-in-the-philippines-3/",
+        "match": "WP page date 2026-11-09; detail page 200 'APPLICATION DEADLINE: 31 December 2026' - Philippines only, not Egypt"
+      },
+      {
+        "title": "Appel à propositions au Burkina Faso",
+        "published": "2026-10-13",
+        "deadline": null,
+        "org": "Women's Peace and Humanitarian Fund",
+        "url": "https://wphfund.org/appel-a-propositions-au-burkina-faso/",
+        "match": "WP page 2026-10-13, Burkina Faso only"
+      },
+      {
+        "title": "Call for Proposals in Sudan",
+        "published": "2026-10-01",
+        "deadline": null,
+        "org": "Women's Peace and Humanitarian Fund",
+        "url": "https://wphfund.org/call-for-proposals-in-sudan-5/",
+        "match": "WP page 2026-10-01, Sudan only"
+      },
+      {
+        "title": "Call for Proposals in Palestine",
+        "published": "2026-05-12",
+        "deadline": null,
+        "org": "Women's Peace and Humanitarian Fund",
+        "url": "https://wphfund.org/call-for-proposals-in-palestine-2/",
+        "match": "WP page 2026-05-12, Palestine only"
+      }
+    ],
+    "precision_note": "29 pages in window, 11 call-slug, ~8 genuine country CfPs after excluding steering-committee/forum/closed-placeholder; 0 Egypt. Unfiltered WP precision poor.",
+    "status": "needs-review",
+    "reason": "Extraction works with slug filter, but every call is single-country and none is Egypt in window.",
+    "egypt_filter_note": "Hard Egypt title/slug gate; expect long zero-yield periods - that is correct behaviour, not adapter failure.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 monthly with Egypt gate; global country-call source without current Egypt relevance."
+  },
+  {
+    "id": "SRC-144",
+    "name": "British Council Egypt funding calls",
+    "category": "grants",
+    "adapter_recommended": "html_listing (as registered) - UNVERIFIED live this batch",
+    "config": {
+      "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+      "note": "retry with 90s timeout + pacing; if persistent, try Egypt site search/RSS discovery - do not bypass any wall",
+      "evidence_baseline": "2026 calls: Researcher Challenges Grants 2026 (published 2026-07-22, UK lead + Egypt partner), TNE Exploratory Grants 2026 (deadline 2026-07-06, Egypt among 15)"
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "No live extraction possible: read timeout at 90s on both attempts (registry fetch + retry).",
+    "status": "blocked",
+    "reason": "Site did not respond within 90s twice on 2026-12-17; no CAPTCHA/login encountered, just timeout - retry later, do not fabricate current calls.",
+    "egypt_filter_note": "Egypt-specific site section; eligibility per call (usually UK lead + Egypt partner) must be read per detail page once reachable.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 (do not disable: Egypt-specific, evidence shows real 2026 Egypt calls); blocked live, cannot promote unverified."
+  },
+  {
+    "id": "SRC-162",
+    "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "category": "grants",
+    "adapter_recommended": "wordpress_api custom post type grants (as registered) - UNVERIFIED live this batch",
+    "config": {
+      "endpoint": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
+      "evidence_baseline": "4 grant calls in collection (X-WP-Total=4): Research Grants 2026-01-09, Biosecurity 2026-01-21, BiotechNet 2026-01-22, COMSTECH 2026-02-16; deadlines 30 Apr 2026; next call beginning 2027 deadline 30 Apr 2027"
+    },
+    "live_http_status": 520,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Cloudflare 520 origin error on both attempts; zero records extracted live.",
+    "status": "blocked",
+    "reason": "Origin server error 520 twice; adapter design sound per evidence but unverifiable today.",
+    "egypt_filter_note": "ICGEB member-country eligibility (Egypt membership/eligibility per call) must be verified on detail pages once site recovers - not demonstrated live.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2, retry when origin recovers; blocked sources never promote."
+  },
+  {
+    "id": "SRC-170",
+    "name": "Elrha, Humanitarian Research and Innovation Grants",
+    "category": "grants",
+    "adapter_recommended": "html_listing with open/previous section split",
+    "config": {
+      "url": "https://www.elrha.org/funding-opportunities",
+      "selectors": "a[href^=/funding-opportunities/] 'View call details' cards; section heading 'Open funding calls' vs 'Previous funding' determines status - NEVER import Previous cards as open",
+      "empty_state": "'There are no live funding calls right now' = 0 records, correct"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Expression of interest: Humanitarian Health and Climate Collaborative – Ethiopia Anchor Institution",
+        "published": null,
+        "deadline": null,
+        "org": "Elrha",
+        "url": "https://www.elrha.org/funding-opportunities/expression-of-interest-humanitarian-health-and-climate-collaborative-ethiopia-anchor-institution",
+        "match": "Listed under Previous funding live; detail page 200; evidence: invitation 2026-11-02, EOI deadline 2026-11-20, Ethiopia-only - correctly excluded from open records"
+      }
+    ],
+    "precision_note": "Open section empty live (0 false positives if section-aware); naive listing returns 5 previous calls as if current - section split is mandatory.",
+    "status": "needs-review",
+    "reason": "No live calls; adapter must prove open-section parsing when a call appears.",
+    "egypt_filter_note": "Global humanitarian; per-call geography in title/detail (latest Ethiopia-only) - Egypt gate on detail eligibility text.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 monthly monitor; no dated open call live."
+  },
+  {
+    "id": "SRC-179",
+    "name": "Australian Embassy Cairo, Direct Aid Program",
+    "category": "grants",
+    "adapter_recommended": "html_detail (single programme page, date-gated)",
+    "config": {
+      "url": "https://egypt.embassy.gov.au/caro/cooperation.html",
+      "regex": "Applications are now open for the (\\d{4}-\\d{2}) Round and will close on (\\d{1,2} \\w+ \\d{4})",
+      "date_gate": "MANDATORY: page still says 'now open' after 22 Sep 2026 close - status must be computed from parsed close date vs today, never from 'now open' text",
+      "apply_link": "dap.smartygrants.com.au/DAPCairo2627 pattern per round"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "Direct Aid Program 2026-27 Round",
+        "published": null,
+        "deadline": "2026-09-22",
+        "org": "Australian Embassy in Egypt",
+        "url": "https://egypt.embassy.gov.au/caro/cooperation.html",
+        "match": "Page 200: DAP small grants run by Australian Embassy in Egypt each year, projects in Egypt (NGOs registered with Ministry of Social Solidarity)/Sudan/Eritrea, rounds Aug/Sep, 2026-27 close 22 September 2026 4:00 PM Cairo - but text still reads 'Applications are now open' on 2026-12-17 (stale)"
+      }
+    ],
+    "precision_note": "1/1 record but stale open-status text = false-open risk without date gate.",
+    "status": "needs-review",
+    "reason": "Egypt-explicit and clean, but stale status text proves date-gating requirement.",
+    "egypt_filter_note": "No filter needed; Egypt projects explicit.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2: single annual Aug/Sep round, closed, stale status; monthly monitor + date gate sufficient."
+  },
+  {
+    "id": "SRC-180",
+    "name": "PRIMA Mediterranean Research Grants",
+    "category": "grants",
+    "adapter_recommended": "html_detail topic-block parser on /submit-your-project/ (NOT wordpress_api posts)",
+    "config": {
+      "url": "https://prima-med.org/submit-your-project/",
+      "regex": "TOPIC: ([0-9.]+-\\d{4}) \\((\\w+)\\): (.+?) TYPE OF ACTION.*?OPENING DATE:? ([0-9.]+).*?DEADLINE(?: STAGE \\d)? ([0-9.]+)",
+      "exclude": "Young Innovators Award / recognition prizes (competition, not grant)",
+      "wp_note": "registry WP posts window = 8 news/winner posts, 0 calls - posts feed useless for calls",
+      "status_guard": "page header 'Calls for proposals 2026 are closed' overrides stale per-topic 'STATUS: Open'"
+    },
+    "live_http_status": 200,
+    "records_found": 7,
+    "samples_verified": [
+      {
+        "title": "1.1.1-2026 (IA): Decentralised Brackish Water Desalination for Climate-Resilient and Resource-Efficient Mediterranean Agriculture",
+        "published": "2026-03-20",
+        "deadline": "2026-10-07",
+        "org": "PRIMA",
+        "url": "https://prima-med.org/submit-your-project/",
+        "match": "Topic block live: opening 20.03.2026, deadline stage 2 07.10.2026, EUR 10.815m section indicative"
+      },
+      {
+        "title": "1.2.1-2026 (IA): Next Generation of Sustainable and Alternative Animal Feeds for Circular and Resilient Mediterranean Farming Systems",
+        "published": "2026-03-20",
+        "deadline": "2026-10-07",
+        "org": "PRIMA",
+        "url": "https://prima-med.org/submit-your-project/",
+        "match": "Topic block live with same opening/deadline"
+      },
+      {
+        "title": "2.1.1-2026 (RIA) Leveraging Ecosystem Functions and Enhancing Water Allocation for the Protection and Restoration of Non-Perennial Watercourses in the Mediterranean",
+        "published": "2026-03-20",
+        "deadline": "2026-09-29",
+        "org": "PRIMA",
+        "url": "https://prima-med.org/submit-your-project/",
+        "match": "Section 2 block: opening 20.03.2026 deadline stage 2 29.09.2026, EUR 36m section"
+      }
+    ],
+    "precision_note": "7 grant topics + 1 prize correctly separable by regex; stale STATUS:Open per topic vs closed header is the precision trap. WP posts precision 0/8.",
+    "status": "needs-review",
+    "reason": "Structured extraction works and Egypt eligibility explicit, but all 2026 calls closed and status fields stale - needs status-guard proof on next cycle.",
+    "egypt_filter_note": "Egypt is PRIMA Participating State / Horizon Europe Associated Country (agreement Oct 2025, legally effective) per /participating-states/ live: 'legal entities established in Egypt participate in PRIMA' - Egypt eligibility VERIFIED at programme level; per-topic consortium rules still apply.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 until 2027 cycle: closed now, stale status risk; strong P1 candidate next opening if status guard verified."
+  },
+  {
+    "id": "SRC-191",
+    "name": "For9a",
+    "category": "grants",
+    "adapter_recommended": "html_listing open-only category + html_detail eligibility/deadline parse (aggregator - provenance flag mandatory)",
+    "config": {
+      "url": "https://www.for9a.com/opportunity/category/%D9%85%D9%86%D8%AD-%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+      "pagination": "15 cards/page, 81 open live = 6 pages (?page=N pattern to confirm); cards a[href^=/opportunity/] excluding /category/",
+      "detail_regex": "آخر موعد للتقديم : (\\d{4}-\\d{2}-\\d{2}|متاح دائمًا); مقدمة من (.+?); مكان الفرصة (.+?) آخر موعد",
+      "egypt_filter": "detail eligible-countries list contains مصر OR مكان الفرصة=مصر/عبر الإنترنت with Egypt in list; title-only Egypt match insufficient",
+      "exclude": "scholarships/PhD/bachelor (منح دراسية), residencies, incubator/investment - category mixes them",
+      "dedupe": "aggregator duplicates official sources - dedupe title+org against official-source records, prefer official URL"
+    },
+    "live_http_status": 200,
+    "records_found": 81,
+    "samples_verified": [
+      {
+        "title": "منح مالية تصل إلى 40,000 يورو لدعم إنتاج الأفلام الوثائقية لعام 2027",
+        "published": null,
+        "deadline": "2027-01-15",
+        "org": "International Documentary Film Festival Amsterdam (IDFA Bertha Fund)",
+        "url": "https://www.for9a.com/opportunity/%D9%85%D9%86%D8%AD%D8%A9-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%85%D8%B4%D8%AA%D8%B1%D9%83-%D9%88%D8%AB%D8%A7%D8%A6%D9%8A-idfa",
+        "match": "Detail 200: deadline 2027-01-15, online, eligible list includes مصر among Arab countries - Egypt-eligible VERIFIED"
+      },
+      {
+        "title": "منحة القاسمي البحثية لطلاب الدكتوراه في الإمارات دورة 2027",
+        "published": null,
+        "deadline": "2027-03-15",
+        "org": "Sheikh Saud bin Saqr Al Qasimi Foundation for Policy Research",
+        "url": "https://www.for9a.com/opportunity/%D9%85%D9%86%D8%AD%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85%D9%8A-%D8%A8%D8%AD%D8%AB-%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A7%D9%87-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA",
+        "match": "Detail: UAE location, PhD scholarship - correctly excluded by Egypt+category filters"
+      },
+      {
+        "title": "منح تمويل مشاريع تصل إلى 50,000 دولار في مجالات التكنولوجيا والذكاء الاصطناعي",
+        "published": null,
+        "deadline": "2027-01-15",
+        "org": "Village Capital",
+        "url": "https://www.for9a.com/opportunity/%D9%85%D9%86%D8%AD%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D9%85%D8%AC%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+        "match": "Detail: eligible France/Portugal/Spain/UK only - Egypt filter correctly rejects"
+      },
+      {
+        "title": "منحة دعم تصل إلى 50 ألف يورو للشركات الناشئة في مصر ضمن برنامج تدوير 2026",
+        "published": null,
+        "deadline": null,
+        "org": "For9a listing (org on detail)",
+        "url": "https://www.for9a.com/opportunity/%D9%85%D9%86%D8%AD%D8%A9-%D8%AA%D8%AF%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D9%85%D8%B5%D8%B1",
+        "match": "Card live page 1: Egypt startups explicitly - detail verification still required before export"
+      }
+    ],
+    "precision_note": "81 open claimed, 15 cards page 1 extracted cleanly; sampled details: 1 Egypt-eligible grant, 1 PhD scholarship, 1 non-Egypt grant - raw precision low, filters essential. Publish dates not on cards (detail 'آخر تحديث' only).",
+    "status": "needs-review",
+    "reason": "Aggregator open-only listing extracts cleanly but mixes scholarships/non-Egypt; every record needs detail Egypt+category gate and official-source dedupe.",
+    "egypt_filter_note": "Detail country-list gate demonstrated (accept IDFA Egypt-listed, reject UAE/France-etc).",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2 weekly aggregator supplement; duplication + mixed precision bars P1."
+  },
+  {
+    "id": "SRC-196",
+    "name": "Mohamed bin Zayed Species Conservation Fund",
+    "category": "grants",
+    "adapter_recommended": "html_detail window parser on grants page",
+    "config": {
+      "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+      "regex": "(January|May|September) Window Opens (\\d{2}/\\d{2}/\\d{2}) Closes (\\d{2}/\\d{2}/\\d{2})",
+      "status": "'Applications are currently closed' header + window dates; ignore stale response-date text (Sep 2027 window still references 15 Oct 2026 response)",
+      "cycle": "3 windows/year Jan, May, Sep-Oct"
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "MBZ Species Conservation Fund - January Window",
+        "published": "2027-01-04",
+        "deadline": "2027-01-31",
+        "org": "Mohamed bin Zayed Species Conservation Fund",
+        "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+        "match": "Live: Closed January Window Opens 04/01/27 Closes 31/01/27 (label 'Closed' = not yet open); global focus, 'eligibility extends to all plant, animal, and fungi conservation efforts, without discrimination based on region or species'"
+      },
+      {
+        "title": "MBZ Species Conservation Fund - May Window",
+        "published": "2027-05-01",
+        "deadline": "2027-05-31",
+        "org": "Mohamed bin Zayed Species Conservation Fund",
+        "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+        "match": "Live: Opens 01/05/27 Closes 31/05/27"
+      },
+      {
+        "title": "MBZ Species Conservation Fund - September Window",
+        "published": "2027-09-15",
+        "deadline": "2027-10-15",
+        "org": "Mohamed bin Zayed Species Conservation Fund",
+        "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+        "match": "Live: Open 15/09/27 Closes 15/10/27"
+      }
+    ],
+    "precision_note": "3/3 windows exact; stale response text must not become deadline.",
+    "status": "verified",
+    "reason": "Clean dated-window extraction, currently closed between windows.",
+    "egypt_filter_note": "Global, no region discrimination stated live - Egypt species projects eligible in principle; species-status criteria per application-criteria page.",
+    "promotion_recommendation": "stay",
+    "promotion_reason": "Stay P2: clean but closed now, 3 fixed windows/year - monthly monitor opens Jan window in time; no Egypt-specific advantage for P1."
+  }
+]

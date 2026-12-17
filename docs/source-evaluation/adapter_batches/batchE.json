@@ -1,0 +1,80 @@
+[
+ {
+  "id": "SRC-HOT",
+  "name": "Hot Information (hotinformation.news) — ADDED, proven in existing scanner",
+  "category": "tenders",
+  "adapter_recommended": "hot_information (custom; reuse scanner.py posts_published_on + read_article + OCR chain). NOT generic wordpress_api as currently registered: extractors.discover() fetches source.url verbatim (registry URL is homepage, not wp-json), ignores config.wordpress_categories/ocr_detail (no code reads them), and parse_wordpress_posts() only looks for images inside content.rendered — live check: 0/20 posts have wp-content/uploads images in content, notice image is featured_media/og:image only, and short content text makes needs_ocr=False, so generic path would silently produce image-less, deadline-less records.",
+  "config": {
+   "base_url": "https://hotinformation.news",
+   "discovery_endpoint": "https://hotinformation.news/wp-json/wp/v2/posts",
+   "wordpress_categories": [
+    27,
+    28,
+    93
+   ],
+   "category_names_verified": {
+    "27": "مناقصات (count 17438)",
+    "28": "قيد موردين (count 237, latest 2026-12-16T10:01:06)",
+    "93": "طلبات حصرية (count 58, latest 2026-10-20T07:52:14)"
+   },
+   "per_page": 100,
+   "pagination": "page=1..X-WP-TotalPages header (scanner POSTS_PER_REQUEST=100, 0.25s pause between pages)",
+   "date_window_params": "after=<day>T00:00:00&before=<day+1>T00:00:00 in site local time (Africa/Cairo), then re-filter published date == day (scanner posts_published_on); for incremental runs use after=<last_seen> with overlap + dedupe by post id/link",
+   "fields": "_fields=id,date,link,title,excerpt,content,categories,featured_media (scanner day-scan uses date,link,title,excerpt only)",
+   "orderby": "date desc (default)",
+   "image_extraction": "Notice image is NOT in content.rendered (0/20). Resolve featured_media via GET /wp-json/wp/v2/media/{id} -> source_url (verified: media 192506 source_url == article og:image == scanner-selector img, 582x598 jpeg), or _embed=wp:featuredmedia, or scanner.py read_article() HTML selectors img.single-featured-image, img.wp-post-image, .entry-content img, .wp-block-image img, img.alignnone/aligncenter + .entry-content a[href] uploads + og:image fallback; accept only hotinformation.news/wp-content/uploads/ URLs",
+   "ocr_detail": true,
+   "ocr_note": "OCR step UNTESTED in this batch (no API key available). Deadline, tender number, booklet price, session date etc. exist only inside the notice image; API title = organization name only, content = type+subject+newspaper source (e.g. عن جريدة الجمهورية), no deadline field. Proven OCR path exists in repo scanner.py/ocr.py but was not re-run live here.",
+   "scope_classification": "Reuse tender_scope.classify_listing/has_auction on title+excerpt+slug (cat 27 mixes tenders and auctions/مزايدات; sample 192430 is مزايدة علنية عامة) — do not label every cat-27 post a tender",
+   "dedupe_key": "WP post id + canonical link + image URL; title alone repeats per organization (org-name titles recur), so title+org dedupe on main site needs OCR/content-derived tender title"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "حي شرق شبرا الخيمة",
+    "published": "2026-12-17T10:07:59",
+    "deadline": null,
+    "org": "حي شرق شبرا الخيمة",
+    "url": "https://hotinformation.news/%d8%ad%d9%8a-%d8%b4%d8%b1%d9%82-%d8%b4%d8%a8%d8%b1%d8%a7-%d8%a7%d9%84%d8%ae%d9%8a%d9%85%d8%a9-12/",
+    "match": "page HTTP 200; h1 == API title; meta article:published_time 2026-12-17 10:07:59 == API date; exactly 1 wp-content/uploads notice image via scanner selectors == og:image (https://hotinformation.news/wp-content/uploads/2026/12/2026_12_17_R15_09.jpg); deadline/org-detail only in image, OCR untested (no key); content: مناقصة عامة لعملية إصلاح عدد 8 سيارات ومعدات للحملة الميكانيكية أرقام “4739, 4516, 1549, 1623, 8173, 3829, 8174, اللودر 44” عن جريدة الجمهورية"
+   },
+   {
+    "title": "شركة مياه الشرب والصرف الصحي بالمنوفية",
+    "published": "2026-12-17T10:07:36",
+    "deadline": null,
+    "org": "شركة مياه الشرب والصرف الصحي بالمنوفية",
+    "url": "https://hotinformation.news/%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84%d8%b5%d8%ad%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d9%86%d9%88%d9%81%d9%8a-18/",
+    "match": "page HTTP 200; h1 == API title; meta article:published_time 2026-12-17 10:07:36 == API date; exactly 1 wp-content/uploads notice image via scanner selectors == og:image (https://hotinformation.news/wp-content/uploads/2026/12/2026_12_17_R15_08.jpg); deadline/org-detail only in image, OCR untested (no key); content: مناقصة عامة رقم 53/2026/2027 لعملية إحلال وتجديد وإعادة تأهيل محطة ساحل الجوابر لزيادة سعة المحطة التصميمية من 1500م3 إلى 3000م3/يوم بمركز الشهداء – محافظة المن"
+   },
+   {
+    "title": "جهاز شئون البيئة",
+    "published": "2026-12-17T10:06:25",
+    "deadline": null,
+    "org": "جهاز شئون البيئة",
+    "url": "https://hotinformation.news/%d8%ac%d9%87%d8%a7%d8%b2-%d8%b4%d8%a6%d9%88%d9%86-%d8%a7%d9%84%d8%a8%d9%8a%d8%a6%d8%a9-30/",
+    "match": "page HTTP 200; h1 == API title; meta article:published_time 2026-12-17 10:06:25 == API date; exactly 1 wp-content/uploads notice image via scanner selectors == og:image (https://hotinformation.news/wp-content/uploads/2026/12/2026_12_17_R15_05.jpg); deadline/org-detail only in image, OCR untested (no key); content: مناقصة عامة لعملية توريد الأدوات الكتابية والمكتبية وأدوات النظافة لتمويل مخازن الجهاز عن جريدة الجمهورية"
+   },
+   {
+    "title": "مركز شباب قرية واحد بإدكو",
+    "published": "2026-12-17T10:04:35",
+    "deadline": null,
+    "org": "مركز شباب قرية واحد بإدكو",
+    "url": "https://hotinformation.news/%d9%85%d8%b1%d9%83%d8%b2-%d8%b4%d8%a8%d8%a7%d8%a8-%d9%82%d8%b1%d9%8a%d8%a9-%d9%88%d8%a7%d8%ad%d8%af-%d8%a8%d8%a5%d8%af%d9%83%d9%88/",
+    "match": "page HTTP 200; h1 == API title; meta article:published_time 2026-12-17 10:04:35 == API date; exactly 1 wp-content/uploads notice image via scanner selectors == og:image (https://hotinformation.news/wp-content/uploads/2026/12/2026_12_17_R14_02.jpg); deadline/org-detail only in image, OCR untested (no key); content: مزايدة علنية لعملية تأجير الآتي (1) ركن الطفل (2) محلات عن جريدة الجمهورية"
+   },
+   {
+    "title": "شركة الغازات البترولية",
+    "published": "2026-12-17T10:01:03",
+    "deadline": null,
+    "org": "شركة الغازات البترولية",
+    "url": "https://hotinformation.news/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%ba%d8%a7%d8%b2%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%aa%d8%b1%d9%88%d9%84%d9%8a%d8%a9-107/",
+    "match": "page HTTP 200; h1 == API title; meta article:published_time 2026-12-17 10:01:03 == API date; exactly 1 wp-content/uploads notice image via scanner selectors == og:image (https://hotinformation.news/wp-content/uploads/2026/12/2026_12_17_K15_06.jpg); deadline/org-detail only in image, OCR untested (no key); content: منافصة عامة رقم 39/2026/2027 لعملية توريد قفازات جلد كروم عن جريدة الأخبار"
+   }
+  ],
+  "precision_note": "Discovery precision high: combined categories=27,28,93 per_page=20 returned 20/20 dated 2026-12-17 (10:01-10:07, all cat 27; X-WP-Total=17628), all with featured_media, short Arabic notice-summary content, 0 content images. 5/5 sampled article pages matched API title/date/URL exactly and each yielded exactly 1 notice image. Caveats: title is organization name only (not tender title), cat 27 includes auctions (مزايدات) needing scope classification, cats 28/93 are low-volume (237/58 total; 93 stale since 2026-10-20). No deadline verifiable without OCR.",
+  "status": "needs-review",
+  "reason": "Discovery layer verified live (categories endpoint 200 for 27/28/93 with names/counts; posts endpoint 200; 5/5 samples match; featured-media image resolution verified). Needs-review, not verified, because: (1) OCR/detail extraction untested in this batch (no API key) — deadline and full tender fields come only from the notice image; (2) current registry entry (adapter=wordpress_api, url=homepage, config wordpress_categories+ocr_detail) is not honored by generic extractors.discover()/parse_wordpress_posts() and would miss the featured notice image — requires custom hot_information adapter wiring reusing proven scanner.py path, or at minimum endpoint URL + featured_media handling + ocr_detail implementation, before first export.",
+  "egypt_filter_note": "No Egypt filter needed: Egyptian aggregator of newspaper tender notices (عن جريدة الجمهورية etc.), all sampled orgs Egyptian (حي شرق شبرا الخيمة، شركة مياه الشرب بالمنوفية، جهاز شئون البيئة...). Filter instead by scope (tender vs auction vs supplier-registration vs exclusive-request) via categories 27/28/93 + tender_scope classification."
+ }
+]

@@ -1,0 +1,1492 @@
+[
+  {
+    "id": "SRC-106",
+    "name": "Asian Infrastructure Investment Bank project procurement",
+    "category": "tenders",
+    "adapter_recommended": "custom_js_data (new; not generic html_listing)",
+    "config": {
+      "url": "https://www.aiib.org/en/opportunities/business/project-procurement/_common/ppo-data-all.js",
+      "parse": "JS literal var ppoData=[{id:published,cd:deadline,mb:member_country,pj:project,ds:description,st:sector,ct:category,tp:type,dc:document_url}] via regex/JS-literal parser; title=ds or pj",
+      "include": {
+        "ct": "Notices",
+        "tp": [
+          "Specific Procurement Notice",
+          "Invitation for Bids",
+          "Invitation for Tenders",
+          "Request for Expressions of Interest"
+        ]
+      },
+      "exclude_tp": [
+        "Contract Award Notice",
+        "General Procurement Notice",
+        "Addenda*",
+        "Extension*",
+        "Procurement Plan"
+      ],
+      "pagination": "none, single file, cache-bust ?t="
+    },
+    "live_http_status": 200,
+    "records_found": 1248,
+    "samples_verified": [
+      {
+        "title": "Karakalpakstan and Khorezm Local Roads Network Rehabilitation Project [Request for Expressions of Interest]",
+        "published": "Dec 16, 2026",
+        "deadline": "Jan 11, 2027",
+        "org": "AIIB / Uzbekistan",
+        "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_Firm1_Concise_Eng-1412.pdf",
+        "match": true
+      },
+      {
+        "title": "Bukhara Region Water Supply and Sewerage Project - Phase 1 [Specific Procurement Notice]",
+        "published": "Dec 3, 2026",
+        "deadline": "Jan 14, 2027",
+        "org": "AIIB / Uzbekistan",
+        "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/SPN-Plant_1S2E2L_Alat_WwTP_Eng.pdf",
+        "match": true
+      },
+      {
+        "title": "Yunnan Kunming Changshui Airport Expansion and Green Development Project [Specific Procurement Notice]",
+        "published": "Nov 26, 2026",
+        "deadline": "Dec 29,2026",
+        "org": "AIIB / China",
+        "url": "https://www.aiib.org/en/projects/details/2026/_download/China/the-SPNrevision.zip",
+        "match": true
+      },
+      {
+        "title": "Upgradation of Pakistan Railways Main Line-1 (Karachi-Rohri Section) Project [Request for Expressions of Interest]",
+        "published": "Nov 23, 2026",
+        "deadline": "Jan 17, 2026",
+        "org": "AIIB / Pakistan",
+        "url": "https://www.aiib.org/en/opportunities/business/project-procurement/_download/pakistan/REOI.zip",
+        "match": true
+      },
+      {
+        "title": "Rural Infrastructure Development Program Phase 2 (RIDP-2) [Request for Expressions of Interest]",
+        "published": "Nov 20, 2026",
+        "deadline": "Dec 9, 2026",
+        "org": "AIIB / Uzbekistan",
+        "url": "https://www.aiib.org/en/opportunities/business/project-procurement/_download/Uzbekistan/REQUEST-FOR-EXPRESSIONS-OF-INTEREST-RIDP-II-QCBS-01.pdf",
+        "match": true
+      }
+    ],
+    "precision_note": "1248 records parsed live; ct mix Notices 807/Contract Awards 321/Procurement Plan 122, so unfiltered precision low. ds empty for many Notices (title falls back to project pj). Egypt: 0 records with mb=Egypt and 0 'Egypt' anywhere in file.",
+    "status": "needs-review",
+    "reason": "Extraction verified but zero Egypt relevance in entire dataset; keep only as low-frequency monitor with mb=Egypt filter, do not publish global feed.",
+    "egypt_filter_note": "No server filter; client-side mb=='Egypt' (currently 0). Egypt is not represented; egypt_filter_at_import would drop everything today."
+  },
+  {
+    "id": "SRC-107",
+    "name": "EBRD client e-Procurement portal (ECEPP)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (table)",
+    "config": {
+      "url": "https://ecepp.ebrd.com/delta/noticeSearchResults.html",
+      "item_selector": "table tr",
+      "columns": [
+        "Title",
+        "Notice Type",
+        "Procurement Exercise Title",
+        "Published",
+        "Closing Date",
+        "Current State"
+      ],
+      "hidden_col_9": "[project,project_id,country,exercise,ecepp_id,sector,method,client_name,...] parse for org/country",
+      "link_regex": "viewNotice.html\\?displayNoticeId=(\\d+)",
+      "include_types": [
+        "Invitation For Tenders Single",
+        "Invitation For Tenders Two Stage",
+        "Request For Proposals",
+        "Invitation For Expression Interest",
+        "Invitation For Prequalification"
+      ],
+      "exclude_types": [
+        "Contract  Award  Notice",
+        "General Procurement Notice",
+        "Ebrd Contract Notice Addendum",
+        "Shortlist Notice",
+        "Notice of Prequalified Participants"
+      ],
+      "state_filter": "Open for publishable; Closed/Information Only archive only",
+      "pagination": "none - full table server-rendered in one GET (3.97MB), dedupe by displayNoticeId"
+    },
+    "live_http_status": 200,
+    "records_found": 4206,
+    "samples_verified": [
+      {
+        "title": "Egypt: ENTERPRISE RESOURCE PROGRAM (ERP) SYSTEM PHASE 1 AT ECM",
+        "published": "24/11/2026 11:19 UK Time",
+        "deadline": "23/01/2027 10:00 UK Time",
+        "org": "EBRD / Egypt",
+        "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=39962859",
+        "match": true
+      },
+      {
+        "title": "Egypt: Implementation for Cairo Metro Line 2 infrastructure rehabilitation and upgrade",
+        "published": "12/03/2026 10:26 UK Time",
+        "deadline": "19/08/2026 12:00 UK Time",
+        "org": "EBRD / Egypt",
+        "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=42155022",
+        "match": true
+      },
+      {
+        "title": "Egypt: 48177 Implementation Support and Construction Supervision for Tranche B of the Fayoum Wastewater Expansion Programme - retender",
+        "published": "10/02/2026 10:58 UK Time",
+        "deadline": "06/05/2026 11:00 UK Time",
+        "org": "EBRD / Egypt",
+        "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=42289950",
+        "match": true
+      },
+      {
+        "title": "Egypt: Environmental, Health & Safety and Social Capacity Building - retender",
+        "published": "13/01/2026 09:05 UK Time",
+        "deadline": "16/03/2026 11:00 UK Time",
+        "org": "EBRD / Egypt",
+        "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=40895913",
+        "match": true
+      },
+      {
+        "title": "Egypt: TC 1 stage 2 Project Implementation Support and Supervision of Construction Works for the new pumping stations at Samatay and Hamoul",
+        "published": "12/11/2025 17:28 UK Time",
+        "deadline": "15/01/2026 12:00 UK Time",
+        "org": "EBRD / Egypt",
+        "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=39496128",
+        "match": true
+      }
+    ],
+    "precision_note": "4206 rows live. Egypt-title rows 231 but only 1 Open qualifying (ERP/ECM, verified on detail: Client National Authority for Tunnels, Country Egypt); 56 Egypt awards + 36 addenda + 107 duplicate-title excess among Egypt rows, so type/state/dedupe filters mandatory.",
+    "status": "verified",
+    "reason": "Table extraction exact; detail page confirms title/type/project/client.",
+    "egypt_filter_note": "Client-side: Title prefix 'Egypt:' OR hidden col country=='Egypt'. No server country param needed; do not import global 4206."
+  },
+  {
+    "id": "SRC-112",
+    "name": "FSD Africa procurement",
+    "category": "tenders",
+    "adapter_recommended": "json_api",
+    "config": {
+      "url": "https://supplier.fsdafrica.org/api/tenders/public",
+      "items_path": "(root list)",
+      "field_map": {
+        "title": "title",
+        "published_at": "advertStartDateTime",
+        "deadline": "closingDateTime",
+        "reference": "id",
+        "status": "status",
+        "method": "procurementMethod",
+        "document": "ittDocumentLink"
+      },
+      "url_template": "https://supplier.fsdafrica.org/opportunities (no per-tender public URL; use id as reference)",
+      "exclude_title_regex": "(?i)expression of interest",
+      "legacy_table": "https://fsdafrica.org/procurement/ table frozen Aug-2026, do not use as primary"
+    },
+    "live_http_status": 200,
+    "records_found": 20,
+    "samples_verified": [
+      {
+        "title": "Provision Of Staff Group Life Assurance (GLA) , Group Personal Accident (GPA) And The Work Injury Benefits Act (WIBA) Insurance",
+        "published": "2026-12-16T09:15:00+03:00",
+        "deadline": "2027-01-18T12:00:00+03:00",
+        "org": "FSD Africa",
+        "url": "https://supplier.fsdafrica.org/opportunities",
+        "match": true
+      },
+      {
+        "title": "Expression of Interest -The State of Africa’s Small and Growing Businesses: Defining, Sizing and Tracking the Missing Middle",
+        "published": "2026-12-07T15:30:00+03:00",
+        "deadline": "2026-12-23T00:00:00+03:00",
+        "org": "FSD Africa",
+        "url": "https://supplier.fsdafrica.org/opportunities",
+        "match": true
+      },
+      {
+        "title": "Provision of Staff Medical Insurance Cover",
+        "published": "2026-12-03T03:00:00+03:00",
+        "deadline": "2026-12-18T12:00:00+03:00",
+        "org": "FSD Africa",
+        "url": "https://supplier.fsdafrica.org/opportunities",
+        "match": true
+      },
+      {
+        "title": "Development of a Strategic Business Plan for the Proposed Zambia Dev. Finance Institution (DFI) ToR",
+        "published": "2026-11-19T08:00:00+03:00",
+        "deadline": "2026-12-06T12:00:00+03:00",
+        "org": "FSD Africa",
+        "url": "https://supplier.fsdafrica.org/opportunities",
+        "match": true
+      },
+      {
+        "title": "R3Lab Sandbox to Scale Zambia & Morocco -Implementing Partner",
+        "published": "2026-11-16T20:30:00+03:00",
+        "deadline": "2026-11-30T12:00:00+03:00",
+        "org": "FSD Africa",
+        "url": "https://supplier.fsdafrica.org/opportunities",
+        "match": true
+      }
+    ],
+    "precision_note": "20 public tenders live, all genuine procurement (1 EOI RFX00071 to exclude). No Egypt mention in any record; Zambia/Uganda/Morocco/Kenya-staff items. Precision high, Egypt relevance currently 0.",
+    "status": "verified",
+    "reason": "Public JSON API exact dates/status; replaces stale WP table (latest 10-Aug-2026, site says moved to portal 13-Jul-2026).",
+    "egypt_filter_note": "No country field/filter; keyword Egypt/مصر at import, expect near-zero. Monitor only for Egypt."
+  },
+  {
+    "id": "SRC-113",
+    "name": "GIZ global procurement",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (table, session)",
+    "config": {
+      "url": "https://ausschreibungen.giz.de/ (redirects /Satellite/company/welcome.do)",
+      "session": "GET first for cookies, then pagination",
+      "pagination": "/Satellite/company/welcome.do?method=showTable&fromSearch=1&selectedTablePagePROJECT_RESULT={n} n=2..12",
+      "item_selector": "table tr",
+      "columns": [
+        "Veroeffentlicht",
+        "Angebots-/Teilnahmefrist",
+        "Bezeichnung",
+        "Typ",
+        "Ausschreibende Stelle"
+      ],
+      "link_regex": "projectForwarding.do\\?pid=(\\d+)",
+      "include_type_regex": "Ausschreibung|TNW",
+      "exclude_type_regex": "Vergebener Auftrag|Auftragsänderung|Beabsichtigte",
+      "award_row_quirk": "award rows collapse to 2 cells (deadline='nv '+title+type+org) - skip rows with <6 cells",
+      "encoding": "ISO-8859-1, umlauts stripped"
+    },
+    "live_http_status": 200,
+    "records_found": 42,
+    "samples_verified": [
+      {
+        "title": "10060193-Integriertes Datenmanagementsystem, REDD+ Handreichung und Beratung Wald-Finanzierungsopportunitten",
+        "published": "17.12.2026",
+        "deadline": "18.01.2027",
+        "org": "GIZ",
+        "url": "https://ausschreibungen.giz.de/Satellite/public/company/projectForwarding.do?pid=54242",
+        "match": true
+      },
+      {
+        "title": "Starlink Performance Gen 3 Antennensystem mit KFZ Kit",
+        "published": "16.12.2026",
+        "deadline": "07.01.2027",
+        "org": "GIZ",
+        "url": "https://ausschreibungen.giz.de/Satellite/public/company/projectForwarding.do?pid=54249",
+        "match": true
+      },
+      {
+        "title": "10069873-Untersttzung der Auswertung des achten \"Call for Proposals - IKI Small Grants\"",
+        "published": "16.12.2026",
+        "deadline": "13.01.2027",
+        "org": "GIZ",
+        "url": "https://ausschreibungen.giz.de/Satellite/public/company/projectForwarding.do?pid=54245",
+        "match": true
+      },
+      {
+        "title": "Expert Pool for Strategic, Legal and Institutional Support to the Ukrainian Ministry of Economy in the EU Accession Process",
+        "published": "16.12.2026",
+        "deadline": "12.01.2027",
+        "org": "GIZ",
+        "url": "https://ausschreibungen.giz.de/Satellite/public/company/projectForwarding.do?pid=54241",
+        "match": true
+      },
+      {
+        "title": "10073273 - Digital Mapping",
+        "published": "15.12.2026",
+        "deadline": "07.01.2027",
+        "org": "GIZ",
+        "url": "https://ausschreibungen.giz.de/Satellite/public/company/projectForwarding.do?pid=54223",
+        "match": true
+      }
+    ],
+    "precision_note": "Pages 1-2: 42 rows, types {'Vergebener Auftrag (collapsed)': 20, 'VgV TNW': 5, 'UVgO Ausschreibung': 12, 'UVgO TNW': 1, 'VgV Ausschreibung': 1}. Qualifying Ausschreibung/TNW rows parse cleanly (detail pid=54242 verified); ~half are award notices. No Egypt/Aegypten mention on pages 1-2.",
+    "status": "verified",
+    "reason": "Server-rendered table + pagination verified live; type filter essential.",
+    "egypt_filter_note": "No country filter found; keyword Egypt/Aegypten/Kairo/Cairo at import. GIZ Egypt local tenders are not on this platform per evidence, so Egypt yield expected low."
+  },
+  {
+    "id": "SRC-115",
+    "name": "Islamic Development Bank (IsDB)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url_active_egypt": "https://www.isdb.org/project-procurement/tenders?loc=EG&status=active",
+      "url_global": "https://www.isdb.org/project-procurement/tenders?status=active",
+      "item_selector": "article.teaser",
+      "fields_regex": "^(title) (Closed|Ferme|Open) (tender_type) (locality) (deadline_date)$ - teaser date is deadline, no published date in listing; fetch detail for Issue Date",
+      "filters": {
+        "loc": "EG = Egypt (select name=loc)",
+        "tender_type": [
+          "EOI",
+          "SPN",
+          "PQN"
+        ],
+        "status": [
+          "active",
+          "closed"
+        ]
+      },
+      "pagination": "?page={0-based}, sorted deadline ascending (oldest first) - for closed archive go to Last page",
+      "exclude": [
+        "contract-award",
+        "GPN",
+        "TEST records"
+      ]
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Development of the Enterprise Resourcing Planning (ERP) Software Licensed System including the modules of Human Resources/Finance/ Inventory, Procurement, and Electronic Archiving system For Women Development Organization (WDO)",
+        "published": null,
+        "deadline": "14 February 2023",
+        "org": "IsDB (Egypt)",
+        "url": "https://www.isdb.org/project-procurement/tenders/2023/eoi/development-enterprise-resourcing-planning-erp-software-licensed-system-including",
+        "match": true
+      },
+      {
+        "title": "TEST",
+        "published": null,
+        "deadline": "30 November 2023",
+        "org": "IsDB (Egypt)",
+        "url": "https://www.isdb.org/project-procurement/tenders/2023/spn/test",
+        "match": true
+      },
+      {
+        "title": "Individual Consultant Services for Strategy Development Expert - Technical Assistance Project with the IsDB",
+        "published": null,
+        "deadline": "30 September 2026",
+        "org": "IsDB (Egypt)",
+        "url": "https://www.isdb.org/project-procurement/tenders/2026/eoi/individual-consultant-services-strategy-development-expert-technical-assistance",
+        "match": true
+      }
+    ],
+    "precision_note": "loc=EG&status=active returned 0 teasers live; loc=EG&status=closed = 2 pages, newest Egypt item EOI deadline 30-Sep-2026, plus a literal 'TEST' SPN record (30-Nov-2023) - junk filter needed. Global status=active page 1 teasers are labelled Closed with Aug-2025 deadlines, so status/date semantics unreliable without detail check.",
+    "status": "needs-review",
+    "reason": "Egypt filter exists (loc=EG) but currently zero active Egypt tenders and listing lacks published date; verify detail-page Issue Date before import.",
+    "egypt_filter_note": "Server filter loc=EG verified (0 active / 52 closed incl TEST). Use loc=EG&status=active daily; expect sparse yield."
+  },
+  {
+    "id": "SRC-116",
+    "name": "OPEC Fund for International Development",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (table)",
+    "config": {
+      "url": "https://opecfund.org/work-with-us/project-procurement/current-opportunities",
+      "item_selector": "table tr",
+      "columns": [
+        "Date",
+        "Country",
+        "Project / Notice",
+        "Sector",
+        "Closing Date",
+        "Type"
+      ],
+      "exclude_type_regex": "General Procurement Notice",
+      "pagination": "none, single table"
+    },
+    "live_http_status": 200,
+    "records_found": 58,
+    "samples_verified": [
+      {
+        "title": "Jenda Water Supply and Sanitation Project (OPEC Fund loan no. 16759P)",
+        "published": "December 2, 2026",
+        "deadline": "January 6, 2027",
+        "org": "OPEC Fund / Malawi",
+        "url": "https://publications.opecfund.org/view/92341597/",
+        "match": true
+      },
+      {
+        "title": "Sierra Leone Rice Special Agro-Industrial Processing Zone (SLERAZ) Project / General Procurement Notice GPN",
+        "published": "November 30, 2026",
+        "deadline": "December 30, 2026",
+        "org": "OPEC Fund / Sierra Leone",
+        "url": "https://publications.opecfund.org/view/623392027/",
+        "match": true
+      },
+      {
+        "title": "Construction and Equipping Uganda Heart Institute Project - Invitation for Bids (IFB) – Procurement of Equipment and Furniture",
+        "published": "November 3, 2026",
+        "deadline": "January 4, 2027",
+        "org": "OPEC Fund / Uganda",
+        "url": "https://publications.opecfund.org/view/198933287/",
+        "match": true
+      },
+      {
+        "title": "Expansion and Improvement of the San José–San Ramón Road Corridor Project (Project No. 16603, Costa Rica)",
+        "published": "October 21, 2026",
+        "deadline": "April 21, 2027 at 11:59 PM,(Costa Rica time)",
+        "org": "OPEC Fund / Costa Rica",
+        "url": "https://publications.opecfund.org/view/781875507/",
+        "match": true
+      },
+      {
+        "title": "Supervision of the Rehabilitation of the Empalme Télica - Malpaisillo - Empalme San Isidro Road - 2026-013001-000078 / 2026 Request for proposals RFP Supervision Clarifications",
+        "published": "October 16, 2026",
+        "deadline": "November 3, 2026, 09:00 hours (Nicaragua time)",
+        "org": "OPEC Fund / Nicaragua",
+        "url": "https://publications.opecfund.org/view/367623749/",
+        "match": true
+      }
+    ],
+    "precision_note": "58 rows live, clean structured table. Egypt rows: 1 (November 18, 2025 Rehabilitation of Irrigation & Drainage Pumping Stations, Ph). 1 GPN among top rows to exclude; rest SPN/IFB/RFP.",
+    "status": "verified",
+    "reason": "Exact table extraction with country column.",
+    "egypt_filter_note": "Client-side Country=='Egypt' (1/58 currently). Import Egypt rows only, or global with country preserved."
+  },
+  {
+    "id": "SRC-118",
+    "name": "United Nations Development Programme (UNDP)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (POST search)",
+    "config": {
+      "url": "https://procurement-notices.undp.org/search.cfm",
+      "method": "POST form",
+      "params": {
+        "date_from1": "YYYY-MM-DD",
+        "date_to1": "YYYY-MM-DD",
+        "cur_title": "",
+        "cur_notice_id": "",
+        "cur_agency": "Egypt for Egypt office, '' for global",
+        "cur_sm_id": ""
+      },
+      "item_selector": "a.vacanciesTable__row",
+      "cell_selector": ".vacanciesTable__cell (Title/Ref No/UNDP Office/Country/Process/Deadline/Posted, strip label prefix)",
+      "include_process": [
+        "ITB",
+        "RFP",
+        "RFQ"
+      ],
+      "exclude_process": [
+        "IC - Individual contractor",
+        "Other",
+        "RFI",
+        "CP-QB-FBS/grant calls"
+      ],
+      "pagination": "none, all rows in one response (cap ~1000, use <=31-day windows)"
+    },
+    "live_http_status": 200,
+    "records_found": 152,
+    "samples_verified": [
+      {
+        "title": "RFP BGD Green Investment Readiness Rating Framework for Enterprises",
+        "published": "17-Dec-26",
+        "deadline": "01-Jan-27 11:59 PM (New York time)",
+        "org": "UNDP UNCDF/BANGLADESH",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52670",
+        "match": true
+      },
+      {
+        "title": "RfQ26/03422: EDMITE/Provision of Unlimited Live Streaming Services for CEC",
+        "published": "17-Dec-26",
+        "deadline": "28-Dec-26 09:30 AM (New York time)",
+        "org": "UNDP UNDP-MDA/MOLDOVA",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52676",
+        "match": true
+      },
+      {
+        "title": "National Consultancy firm for increasing visibility of Evacuation ShelterProject",
+        "published": "17-Dec-26",
+        "deadline": "04-Jan-27 11:59 AM (New York time)",
+        "org": "UNDP UNDP-LAO/LAO PDR",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52666",
+        "match": true
+      },
+      {
+        "title": "RFP/2026/036- Conducting CBA of heating and electricity solutions",
+        "published": "17-Dec-26",
+        "deadline": "30-Dec-26 03:00 AM (New York time)",
+        "org": "UNDP UNDP-MNG/MONGOLIA",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52668",
+        "match": true
+      },
+      {
+        "title": "Subscription of Economic & Labour Market Database",
+        "published": "17-Dec-26",
+        "deadline": "28-Dec-26 12:00 AM (New York time)",
+        "org": "UNDP UNDP-BRC/THAILAND",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52672",
+        "match": true
+      }
+    ],
+    "precision_note": "POST 2026-12-10..17 returned 152 rows, process mix {'RFP': 25, 'RFQ': 60, 'ITB': 16, 'IC': 47, 'Process': 2, 'Other': 2} - IC exclusion removes ~1/3. Egypt: cur_agency=Egypt 2026-11-01..12-17 returned 3 rows, all IC Individual contractor (UNDP-EGY-00918/00912/00908), so 0 qualifying Egypt tenders in window. UNDP notices also mirror on UNGM - dedupe by Ref No/title+org.",
+    "status": "verified",
+    "reason": "POST search + row selector exact; Egypt agency filter works.",
+    "egypt_filter_note": "cur_agency=Egypt verified server-side. Prefer Egypt-only config; global config duplicates UNGM SRC-117."
+  },
+  {
+    "id": "SRC-121",
+    "name": "MangoFetch",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (Next.js RSC embedded JSON) - aggregator",
+    "config": {
+      "url": "https://www.mangofetch.com/",
+      "parse": "unescape \\\" in RSC payload, regex JSON objects {id,title,source,status,deadline,posted,location,sector,authority,notice_type,reference,url(official)}; ~41 records/page SSR",
+      "params_tested": "postedAfter/postedBefore/location/country all ignored server-side (identical 240356-byte response, Dec-17 records despite postedBefore=2026-12-16)",
+      "exclude_notice_type": [
+        "Individual",
+        "N/A",
+        "Justification",
+        "Grant support-call for proposal",
+        "award/amendment/cancellation titles"
+      ],
+      "dedupe": "by official url field + title+authority vs UNGM/UNDP/EBRD/GIZ"
+    },
+    "live_http_status": 200,
+    "records_found": 41,
+    "samples_verified": [
+      {
+        "title": "PPP Specialist (Legal)",
+        "published": "2026-12-17",
+        "deadline": "2026-12-23",
+        "org": "Asian Development Bank (Mongolia)",
+        "url": "https://www.mangofetch.com/tenders/0092b27b-8152-4efc-bd1c-85312288284c",
+        "match": true
+      },
+      {
+        "title": "Acquisition Of Steps For Electric Stairs",
+        "published": "2026-12-17",
+        "deadline": "2026-12-22",
+        "org": "Agence Française de Développement (Dominican Republic)",
+        "url": "https://www.mangofetch.com/tenders/02181105-952e-49c1-9a54-bc8711ed6711",
+        "match": true
+      },
+      {
+        "title": "Plataforma tecnológica para seguimiento, monitoreo y reporte de la ENDB al 2050",
+        "published": "2026-12-17",
+        "deadline": "2027-01-07",
+        "org": "UNDP (Peru)",
+        "url": "https://www.mangofetch.com/tenders/07800dcd-7234-466e-b219-0345a3cd7699",
+        "match": true
+      },
+      {
+        "title": "National Fiscal Data, Debt, Consolidation, and Roadmap Specialist",
+        "published": "2026-12-17",
+        "deadline": "2026-12-23",
+        "org": "Asian Development Bank (Mongolia)",
+        "url": "https://www.mangofetch.com/tenders/20e3f3e9-e5f6-4b36-a759-7bd8d3f47443",
+        "match": true
+      },
+      {
+        "title": "Long-Term Agreement for the provision of evaluation services for the WHO Evaluation Office [WHO-SHQ-RFP-26-3045-P-LTA]",
+        "published": "2026-12-17",
+        "deadline": "2027-01-15",
+        "org": "WHO (Switzerland)",
+        "url": "https://www.mangofetch.com/tenders/2236b44e-8273-4e60-b793-b49100808d2f",
+        "match": true
+      }
+    ],
+    "precision_note": "41 embedded records live; sources UNGM agencies/UNDP/EBRD/GIZ/ADB/AfDB etc. Egypt 1/41 (WHO travel RFP = UNGM 325966, duplicate of SRC-117 Egypt search). Same titles observed as UNGM/UNDP/GIZ originals, so downstream title+organization duplicates guaranteed if run alongside primaries.",
+    "status": "needs-review",
+    "reason": "Extraction works but aggregator duplicates primary sources and URL filters are ignored; recommend disable as enabled source, use only as discovery cross-check, or Egypt-location-only with official-url dedupe.",
+    "egypt_filter_note": "No working server Egypt filter; client-side location=='Egypt' on embedded JSON."
+  },
+  {
+    "id": "SRC-122",
+    "name": "TendersMap",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (WordPress category)",
+    "config": {
+      "url": "https://tendersmap.com/category/tenders/",
+      "item_selector": "article",
+      "title_selector": "h2 a",
+      "date_selector": "time[datetime]",
+      "org_regex": "(?:الجهة المعلنة|اسم المعلن) in article excerpt",
+      "pagination": "/category/tenders/page/{n}/ (40/page)",
+      "wp_api_alternative": "https://tendersmap.com/wp-json/wp/v2/posts?categories=47&per_page=100&orderby=date&order=desc - fresher (15-Dec vs category 10-Dec) but excerpt is member-only paywall text, no org/deadline; use HTML listing for org, WP only for title/date discovery",
+      "deadline": "not in listing; detail page / OCR of notice image needed"
+    },
+    "live_http_status": 200,
+    "records_found": 50,
+    "samples_verified": [
+      {
+        "title": "شراء عدد (15) جهاز داتا شو وعدد (15) كابل وعدد (15) شاشة عرض للداتا شو",
+        "published": "2026-12-10T21:06:49+03:00",
+        "deadline": null,
+        "org": "التفاصيل الملفات الشركة القابضة لمصر للطيران (الإدارة العامة للمشتريات والمخازن)",
+        "url": "https://tendersmap.com/tenders/networking-and-communications-devices/%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b9%d8%af%d8%af-15-%d8%ac%d9%87%d8%a7%d8%b2-%d8%af%d8%a7%d8%aa%d8%a7-%d8%b4%d9%88-%d9%88%d8%b9%d8%af%d8%af-15-%d9%83%d8%a7%d8%a8%d9%84-%d9%88%d8%b9%d8%af%d8%af-15/",
+        "match": true
+      },
+      {
+        "title": "شراء عدد (12) جهاز تليفون محمول",
+        "published": "2026-12-10T21:06:46+03:00",
+        "deadline": null,
+        "org": "التفاصيل الملفات الشركة القابضة لمصر للطيران (الإدارة العامة للمشتريات والمخازن)",
+        "url": "https://tendersmap.com/tenders/networking-and-communications-devices/%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b9%d8%af%d8%af-12-%d8%ac%d9%87%d8%a7%d8%b2-%d8%aa%d9%84%d9%8a%d9%81%d9%88%d9%86-%d9%85%d8%ad%d9%85%d9%88%d9%84/",
+        "match": true
+      },
+      {
+        "title": "تجهيزات توجيه التربية الزراعية",
+        "published": "2026-12-10T20:39:23+03:00",
+        "deadline": null,
+        "org": "التفاصيل الملفات محافظة كفر الشيخ – مديرية التربية والتعليم – إدارة التعاقدات",
+        "url": "https://tendersmap.com/tenders/agricultural-machines-and-supplies/%d8%aa%d8%ac%d9%87%d9%8a%d8%b2%d8%a7%d8%aa-%d8%aa%d9%88%d8%ac%d9%8a%d9%87-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9/",
+        "match": true
+      },
+      {
+        "title": "أعمال الحماية المدنية لمصنع البلاستيك",
+        "published": "2026-12-10T18:52:17+03:00",
+        "deadline": null,
+        "org": "التفاصيل الملفات الشركة القابضة لمصر للطيران – شركة مصر للطيران للخدمات الأرضية (قطاع المشروعات وصيانة المنشآت)",
+        "url": "https://tendersmap.com/tenders/firefighting-and-industrial-safety-equipment/%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9-%d9%84%d9%85%d8%b5%d9%86%d8%b9-%d8%a7%d9%84%d8%a8%d9%84%d8%a7%d8%b3%d8%aa%d9%8a/",
+        "match": true
+      },
+      {
+        "title": "توريد مخرطة ‏CNC‏ بمشتملاتها",
+        "published": "2026-11-16T00:32:04+03:00",
+        "deadline": null,
+        "org": "مصلحة الخزانة العامة وسك العملة. ",
+        "url": "https://tendersmap.com/tenders/industrial-equipment-and-machines/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%85%d8%ae%d8%b1%d8%b7%d8%a9-cnc-%d8%a8%d9%85%d8%b4%d8%aa%d9%85%d9%84%d8%a7%d8%aa%d9%87%d8%a7/",
+        "match": true
+      }
+    ],
+    "precision_note": "50 articles live, all Egyptian public tenders (EgyptAir Holding, Kafr El-Sheikh education directorate, Mint etc.), Arabic titles, exact datetime. Precision/Egypt relevance ~100%; deadline/org detail may be member-gated - do not bypass, use listing excerpt org only.",
+    "status": "verified",
+    "reason": "Category listing extraction exact; detail page reachable but full details may require membership (not bypassed).",
+    "egypt_filter_note": "Inherently Egypt-only; no filter needed."
+  },
+  {
+    "id": "SRC-279",
+    "name": "UN Jobs Network, consultancy search",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url": "https://www.unjobnet.org/jobs?apptypes%5B%5D=Consultancy",
+      "item_selector": "div.job",
+      "link_selector": "a[href*='/jobs/detail/']",
+      "fields_regex": "Posted (.+?) Closes (.+)$ - relative posted dates, convert at fetch time",
+      "pagination": "?apptypes[]=Consultancy&page={n} (~19-20/page, 539 claimed)",
+      "egypt_url": "https://www.unjobnet.org/countries/Egypt (46 open, all appointment types; filter cards by Consultant/CON text) - countries[]=Egypt on /jobs is ignored (canonical strips it)"
+    },
+    "live_http_status": 200,
+    "records_found": 19,
+    "samples_verified": [
+      {
+        "title": "People Development Analyst, Leadership Development Support - [Open to internal and external applicants]",
+        "published": "4 minutes ago",
+        "deadline": "3 Jan 2027",
+        "org": " United Nations Development Programme Bonn ( Germany ) IPSA-8 Posted 4 minutes a",
+        "url": "https://www.unjobnet.org/jobs/detail/undp-people-development-analyst-leadership-development-support-open-to-internal-91581921",
+        "match": true
+      },
+      {
+        "title": "Impact Report Development Consultant",
+        "published": "7 minutes ago",
+        "deadline": "30 Dec 2026",
+        "org": " United Nations Environment Programme United Nations Environment Programme Copen",
+        "url": "https://www.unjobnet.org/jobs/detail/unep-impact-report-development-consultant-91581144",
+        "match": true
+      },
+      {
+        "title": "Gulf Partnerships Consultant, Partnerships and Resource Mobilisation section, Dubai or Abu Dhabi, UAE, 4 months, Office based",
+        "published": "7 minutes ago",
+        "deadline": "30 Dec 2026",
+        "org": " United Nations Children's Fund Dubai ( United Arab Emirates ) Abu Dhabi ( Unite",
+        "url": "https://www.unjobnet.org/jobs/detail/unicef-gulf-partnerships-consultant-partnerships-and-resource-mobilisation-secti-91581136",
+        "match": true
+      },
+      {
+        "title": "Financial Reporting Consultant, GPD, PF4C team in Bangkok, Thailand, 17.5 months, remote, no travel, # 597649",
+        "published": "7 minutes ago",
+        "deadline": "17 Jan 2027",
+        "org": " United Nations Children's Fund Bangkok ( Thailand ) Remote Work Consultant Post",
+        "url": "https://www.unjobnet.org/jobs/detail/unicef-financial-reporting-consultant-gpd-pf4c-team-in-bangkok-thailand-175-mont-91581135",
+        "match": true
+      },
+      {
+        "title": "Planning and Monitoring Consultant, PF4C team in Bangkok, Thailand, 18.5 months, remote no travel, # 597643",
+        "published": "7 minutes ago",
+        "deadline": "17 Jan 2027",
+        "org": " United Nations Children's Fund Bangkok ( Thailand ) Remote Work Consultant Post",
+        "url": "https://www.unjobnet.org/jobs/detail/unicef-planning-and-monitoring-consultant-pf4c-team-in-bangkok-thailand-185-mont-91581134",
+        "match": true
+      }
+    ],
+    "precision_note": "19 consultancy cards live, all individual consultancy jobs (UNDP/UNEP/UNICEF), not procurement tenders/practices for companies. Egypt page: 46 open jobs, mostly staff posts (D1/G-6 etc.), few consultants. Category fit is weak for tender schema; org/title duplicate risk vs UNGM Individual Consultant notices.",
+    "status": "needs-review",
+    "reason": "Extraction verified but content is individual jobs, not tenders; recommend exclude from tenders or move to programs/jobs with Egypt+Consultant card filter.",
+    "egypt_filter_note": "Use /countries/Egypt + client-side consultancy filter; /jobs countries param does not work."
+  },
+  {
+    "id": "SRC-361",
+    "name": "IFAD (International Fund for Agricultural Development)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+      "item_selector": "article.ifad-notice",
+      "include_regex": "Specific Procurement Notice",
+      "exclude_regex": "General Procurement Notice|Contract Award",
+      "fields_regex": {
+        "country": "Country: (.+?) Project:",
+        "activity": "Activity title: (.+?) Publication date:",
+        "published": "Publication date: ([\\d.]+ [\\d:]+ \\w+)",
+        "deadline": "Submission deadline: (.+?) (Read More|Show less)",
+        "reference": "Specific Procurement Notice - (\\S+)"
+      },
+      "pagination": "?page_number_64763fa4-cf07-a14a-c1e4-d8fbc9e3fa1e={n} (20 SPN/page, totalItems=200; collectionId may rotate - rediscover from page)",
+      "per_notice_url": "none, inline expand + PDF; use reference as dedupe key with listing URL"
+    },
+    "live_http_status": 200,
+    "records_found": 40,
+    "samples_verified": [
+      {
+        "title": "توريد كباش و اعلاف و ماعز و اعلاف و دواجن و اعلاف و ادوية بيطرية [EGY-2000001280-0093-G-ICB]",
+        "published": "2026.11.15 12:08 CET",
+        "deadline": "2026.10.19 11:00 CEST",
+        "org": "IFAD / Egypt",
+        "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+        "match": true
+      },
+      {
+        "title": "Buying writing and office supplies [EGY-2000001280-0138-G-NCB]",
+        "published": "2026.11.09 10:55 CET",
+        "deadline": "2026.11.30 11:00 CET",
+        "org": "IFAD / Egypt",
+        "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+        "match": true
+      },
+      {
+        "title": "Establish bitumen for Feeder Roads in Matrouh [EGY-2000001280-0156-W-ICB]",
+        "published": "2026.11.09 10:55 CET",
+        "deadline": "2026.12.15 11:00 CET",
+        "org": "IFAD / Egypt",
+        "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+        "match": true
+      },
+      {
+        "title": "Acquisition de matériels et d'équipements de pêche [HTI-2000002247-0310-G-ICB]",
+        "published": "2026.12.16 19:49 CET",
+        "deadline": null,
+        "org": "IFAD / Haiti",
+        "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+        "match": true
+      },
+      {
+        "title": "Construction of Irrigation Mainlines in Şabanözü (Çankırı) [TUR-2000001409-0318-W-NCB]",
+        "published": "2026.12.14 11:29 CET",
+        "deadline": null,
+        "org": "IFAD / Türkiye",
+        "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities",
+        "match": true
+      }
+    ],
+    "precision_note": "Page1+2: 40 SPN (60 articles incl 20 GPN + 20 Awards to exclude). Egypt: 3 SPN on page2 (EGY-2000001280 PRIDE, Nov-2026; one deadline 2026-10-19 before publication 2026-11-15 - backfill, flag). Deadline '-' on newest page1 items.",
+    "status": "verified",
+    "reason": "Structured article fields + pagination verified; Egypt records present.",
+    "egypt_filter_note": "Client-side Country=='Egypt' / reference prefix EGY-; scan pages until publication < window."
+  },
+  {
+    "id": "SRC-357",
+    "name": "Plan International",
+    "category": "tenders",
+    "adapter_recommended": "html_detail/listing (calls-tender page) + wordpress_api media as pack register only",
+    "config": {
+      "correct_url": "https://plan-international.org/calls-tender/",
+      "item_selector": "main h3 (tender title) + following p (deadline 'no later than ...') + a[href*='/uploads/'] pack link",
+      "media_endpoint": "https://plan-international.org/wp-json/wp/v2/media?per_page=100&orderby=date&order=desc - ONLY with filename/title regex (?i)ITT|RFQ|RFP|LTA|tender|licita and source_url extension pdf/zip; unfiltered latest item live was a Paraguay flood photo (2026-12-16)",
+      "wp_types": "no tender post type exists (post/page/news/publication/case-study...)",
+      "published": "not on page; use media pack upload date matched by filename, else first-seen date"
+    },
+    "live_http_status": 200,
+    "records_found": 7,
+    "samples_verified": [
+      {
+        "title": "ITT FY27-0228 Independent Consultant Review of ChildData",
+        "published": null,
+        "deadline": "30th November 2026 (extended deadline) ",
+        "org": "Plan International",
+        "url": "https://plan-international.org/calls-tender/",
+        "match": true
+      },
+      {
+        "title": "N° 006/Plan Int.TCD/CO/FY27 La fourniture, l’emballage et le transport de vivres et non-vivres à Adré par contrat-cadre",
+        "published": null,
+        "deadline": null,
+        "org": "Plan International",
+        "url": "https://plan-international.org/calls-tender/",
+        "match": true
+      },
+      {
+        "title": "Licitación Internacional Nro. FY27-01 Suministros diversos",
+        "published": null,
+        "deadline": "3pm CST 18th December 2026 ",
+        "org": "Plan International",
+        "url": "https://plan-international.org/calls-tender/",
+        "match": true
+      },
+      {
+        "title": "LBR_LTA_FY27_35_VEHICLE MAINTENANCE & REPAIR",
+        "published": null,
+        "deadline": "8th January 202 7 by 12",
+        "org": "Plan International",
+        "url": "https://plan-international.org/calls-tender/",
+        "match": true
+      },
+      {
+        "title": "LBR_LTA_FY27_08_FUEL SUPPLY",
+        "published": null,
+        "deadline": "8th January 202 7 by 12",
+        "org": "Plan International",
+        "url": "https://plan-international.org/calls-tender/",
+        "match": true
+      }
+    ],
+    "precision_note": "Calls page lists 7 active tenders live (Chad/El Salvador/Liberia/global), deadlines in text. Configured media endpoint alone is misconfigured: generic media library, precision near zero unfiltered (photos/reports). No Egypt tender currently.",
+    "status": "needs-review",
+    "reason": "Valid tender source via calls-tender page, but sources.json wordpress_api media config will import junk; reconfigure as above before enabling.",
+    "egypt_filter_note": "No Egypt filter; keyword Egypt in title/pack filename. Expect sparse."
+  },
+  {
+    "id": "SRC-109",
+    "name": "Enabel public procurement",
+    "category": "tenders",
+    "adapter_recommended": "wordpress_api + html_detail for country/deadline",
+    "config": {
+      "url": "https://www.enabel.be/wp-json/wp/v2/tenders?per_page=100&orderby=date&order=desc",
+      "remove_fixed_dates": "sources.json after/before Nov-Dec 2026 window must become rolling (after={last_run})",
+      "field_map": {
+        "title": "title.rendered or strip(content.rendered) - title empty on newest post",
+        "published_at": "date",
+        "url": "link",
+        "type": "type-tenders taxonomy 52=Public services,53=Public supplies,54=Public works"
+      },
+      "detail_regex": {
+        "country": "Country : (.+?) Closing date",
+        "deadline": "Closing date : (.+?) Status",
+        "reference": "Public procurement (\\S+) -",
+        "status": "Status : (\\w+)"
+      },
+      "acf": "empty in REST, country/deadline NOT in JSON"
+    },
+    "live_http_status": 200,
+    "records_found": 5,
+    "samples_verified": [
+      {
+        "title": "Consultancy for CAFRES – Coffee and Agroforestry Systems for Climate Resilience",
+        "published": "2026-12-17T12:57:18",
+        "deadline": null,
+        "org": "Enabel",
+        "url": "https://www.enabel.be/tenders/78379/",
+        "match": true
+      },
+      {
+        "title": "Revision of the National Climate Change Adaptation and Mitigation Strategy (ENAMMC)",
+        "published": "2026-12-17T09:28:16",
+        "deadline": null,
+        "org": "Enabel",
+        "url": "https://www.enabel.be/tenders/revision-of-the-national-climate-change-adaptation-and-mitigation-strategy-enammc/",
+        "match": true
+      },
+      {
+        "title": "Acquisition de mobilier pour les infrastructures Santé et Genre de Zorgho, Pouytenga et Ziniaré",
+        "published": "2026-12-16T19:38:25",
+        "deadline": null,
+        "org": "Enabel",
+        "url": "https://www.enabel.be/tenders/acquisition-de-mobilier-pour-les-infrastructures-sante-et-genre-de-zorgho-pouytenga-et-ziniare/",
+        "match": true
+      },
+      {
+        "title": "Production de l’ensemble des contenus audiovisuels de capitalisation du projet FIERE",
+        "published": "2026-12-16T12:15:32",
+        "deadline": null,
+        "org": "Enabel",
+        "url": "https://www.enabel.be/tenders/production-de-lensemble-des-contenus-audiovisuels-de-capitalisation-du-projet-fiere/",
+        "match": true
+      },
+      {
+        "title": "Marché public de service relatif à l’élaboration d’un guide de procédure de poursuites et de recouvrement au profit du personnel de la Direction du Renseignement douanier, des Enquêtes et de la lutte contre la Fraude (DREF)",
+        "published": "2026-12-16T11:40:07",
+        "deadline": null,
+        "org": "Enabel",
+        "url": "https://www.enabel.be/tenders/marche-public-de-service-relatif-a-lelaboration-dun-guide-de-procedure-de-poursuites-et-de-recouvrement-au-profit-du-personnel-de-la-direction-du-renseignement-douanier-des-enquetes-et-de/",
+        "match": true
+      }
+    ],
+    "precision_note": "WP tenders post type exact, 5 newest Dec-16/17. Detail verified: Mozambique, closing 18-Jan-2027, Open. search=Egypt returned [] and Egypt not in Enabel 'Where we work' list; titles FR/EN, Belgium-partner countries only.",
+    "status": "needs-review",
+    "reason": "Adapter verified but Egypt relevance ~0 and deadline/country require per-record detail fetch; monitor-only with Country==Egypt detail filter.",
+    "egypt_filter_note": "No Egypt taxonomy; detail-page Country field filter only."
+  },
+  {
+    "id": "SRC-119",
+    "name": "World Bank Group project procurement",
+    "category": "tenders",
+    "adapter_recommended": "json_api",
+    "config": {
+      "url": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=100&os={offset}&srt=noticedate%20desc,id%20asc&fl=id,bid_description,notice_type,noticedate,project_ctry_name,project_name,submission_deadline_date,contact_organization,bid_reference_no,procurement_method_name&project_ctry_name=Egypt%2C%20Arab%20Republic%20of&notice_type_exact=Invitation%20for%20Bids",
+      "egypt_param": "project_ctry_name=Egypt, Arab Republic of (exact; 'Egypt'/EG/EGY/Arab Republic of Egypt all return total=0; countrycode/countryshortname/fq params are silently ignored)",
+      "items_path": "procnotices",
+      "field_map": {
+        "title": "bid_description",
+        "published_at": "noticedate",
+        "deadline": "submission_deadline_date",
+        "org": "contact_organization",
+        "reference": "bid_reference_no / id",
+        "country": "project_ctry_name"
+      },
+      "url_template": "https://projects.worldbank.org/en/projects-operations/procurement-detail/{id}",
+      "also_include": "notice_type_exact=Request for Expression of Interest separately if REOI counted; exclude Contract Award/General Procurement Notice",
+      "pagination": "os += rows until noticedate < window; total field returned"
+    },
+    "live_http_status": 200,
+    "records_found": 146,
+    "samples_verified": [
+      {
+        "title": "Construction of the First Landfill Cell – a stand-alone design-build contract using the FIDIC Yellow Book.",
+        "published": "24-Nov-2026",
+        "deadline": "2026-12-24T00:00:00Z",
+        "org": "Egyptian Environmental Affairs Agency",
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477299",
+        "match": true
+      },
+      {
+        "title": "Integrated Security Monitoring and Cloud Licensing Solution",
+        "published": "17-Nov-2026",
+        "deadline": "2026-12-01T00:00:00Z",
+        "org": "Micro Small and Medium Enterprises Development Agency",
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482050",
+        "match": true
+      },
+      {
+        "title": "Network, Wireless and NAC Solution",
+        "published": "17-Nov-2026",
+        "deadline": "2026-12-01T00:00:00Z",
+        "org": "Micro Small and Medium Enterprises Development Agency",
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482048",
+        "match": true
+      },
+      {
+        "title": "HCW treatment units for Ain Shams, French Kaser alainy hospitals, and Eldemerash",
+        "published": "16-Nov-2026",
+        "deadline": "2027-01-04T00:00:00Z",
+        "org": "Egyptian Environmental Affairs Agency",
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479721",
+        "match": true
+      },
+      {
+        "title": "Tablet, PCs and thin client computers",
+        "published": "08-Sep-2026",
+        "deadline": "2026-09-09T00:00:00Z",
+        "org": "Ministry of Social Solidarity",
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00467525",
+        "match": true
+      }
+    ],
+    "precision_note": "Egypt IFB total=146 all-time, Egypt all-types total=1470 (recent mostly Contract Awards). Global unfiltered total=431034 - Egypt param is decisive. Samples exact vs API; org = borrower contact_organization (e.g. Egyptian Environmental Affairs Agency).",
+    "status": "verified",
+    "reason": "Egypt filter param found and live-verified; full field_map incl deadline/org.",
+    "egypt_filter_note": "project_ctry_name='Egypt, Arab Republic of' server-side. Do NOT use countrycode."
+  },
+  {
+    "id": "SRC-117",
+    "name": "UN Global Marketplace (UNGM)",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (html rows)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [
+          2353
+        ],
+        "Agencies": [],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 15,
+    "samples_verified": [
+      {
+        "title": "RFP for Long-Term Agreement for Simultaneous Interpretation Services, Equipment",
+        "published": "17-Dec-2026",
+        "deadline": "16-Jan-2027 11:20",
+        "org": "IOM (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/323106",
+        "match": true
+      },
+      {
+        "title": "Provision of comprehensive Travel Management and Visa Processing Services",
+        "published": "17-Dec-2026",
+        "deadline": "03-Jan-2027 23:59",
+        "org": "WHO (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/325966",
+        "match": true
+      },
+      {
+        "title": "Procurement of Vehicles (Local Bidders Only)",
+        "published": "16-Dec-2026",
+        "deadline": "06-Jan-2027 13:00",
+        "org": "FAO (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/325910",
+        "match": true
+      },
+      {
+        "title": "EXPRESSION OF INTEREST FOR CONSULTANCY ON DEVELOPMENT OF A SUSTAINABLE BUSINESS MODEL",
+        "published": "16-Dec-2026",
+        "deadline": "05-Jan-2027 00:00",
+        "org": "WFP (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/325942",
+        "match": true
+      },
+      {
+        "title": "Seasonal Influenza Virus Vaccine, Northern Hemisphere Influenza Season 2027/28",
+        "published": "15-Dec-2026",
+        "deadline": "22-Jan-2027 23:59",
+        "org": "UNICEF (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/325758",
+        "match": true
+      }
+    ],
+    "precision_note": "Egypt beneficiary search page1 = 15 active qualifying rows (IOM/WHO/FAO/WFP/UNICEF...). Beneficiary includes 'Multiple destinations' (Egypt among beneficiaries, not Egypt-exact) - flag those. Global config in sources.json would import ~2147/month worldwide.",
+    "status": "verified",
+    "reason": "POST search mechanism, token, agency/country ids and row parsing all live-verified; detail 325219 matches.",
+    "egypt_filter_note": "Countries=[2353] (Egypt) server-side - RECONFIGURE from global to Egypt-only. Agencies: ILO=48,IOM=2795,UNDP=1,UNHCR=25,UNICEF=26,UNOPS=30."
+  },
+  {
+    "id": "SRC-091",
+    "name": "IOM Egypt procurement",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (UNGM)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [
+          2353
+        ],
+        "Agencies": [
+          2795
+        ],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "RFP for Long-Term Agreement for Simultaneous Interpretation Services, Equipment",
+        "published": "17-Dec-2026",
+        "deadline": "16-Jan-2027 11:20",
+        "org": "IOM (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/323106",
+        "match": true
+      },
+      {
+        "title": "Provision of a Long-Term Agreement (LTA) for Accommodation & meeting facilities.",
+        "published": "09-Dec-2026",
+        "deadline": "30-Dec-2026 16:05",
+        "org": "IOM (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/325289",
+        "match": true
+      },
+      {
+        "title": "Short Video Production and Social Media Campaign on Climate Change, Public Healt",
+        "published": "07-Dec-2026",
+        "deadline": "21-Dec-2026 10:20",
+        "org": "IOM (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/324940",
+        "match": true
+      },
+      {
+        "title": "Establishment of an Employment Facilitation Unit at Fayoum Advanced Hotel School",
+        "published": "25-Nov-2026",
+        "deadline": "23-Dec-2026 13:56",
+        "org": "IOM (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/323703",
+        "match": true
+      }
+    ],
+    "precision_note": "4 active IOM+Egypt qualifying rows, all beneficiary Egypt-exact, titles/refs clean (one amendment ref 30000033151,1). Exact subset of SRC-117 Egypt search.",
+    "status": "verified",
+    "reason": "MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Adapter itself verified.",
+    "egypt_filter_note": "Agencies=[2795] + Countries=[2353]."
+  },
+  {
+    "id": "SRC-274",
+    "name": "ILO Cairo Office",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (UNGM)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [
+          2353
+        ],
+        "Agencies": [
+          48
+        ],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "0 active ILO+Egypt qualifying rows live (empty 503-byte response). Note sources.json also contains a duplicate SRC-274 programs entry (ILO Digital Opportunity Accelerator, P3 disabled) - id collision to fix in registry.",
+    "status": "needs-review",
+    "reason": "MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Currently zero yield; do not enable separately.",
+    "egypt_filter_note": "Agencies=[48] + Countries=[2353] verified mechanism, zero active records."
+  },
+  {
+    "id": "SRC-352",
+    "name": "UNICEF Egypt",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (UNGM)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [
+          2353
+        ],
+        "Agencies": [
+          26
+        ],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 7,
+    "samples_verified": [
+      {
+        "title": "Seasonal Influenza Virus Vaccine, Northern Hemisphere Influenza Season 2027/28",
+        "published": "15-Dec-2026",
+        "deadline": "22-Jan-2027 23:59",
+        "org": "UNICEF (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/325758",
+        "match": true
+      },
+      {
+        "title": "UNICEF Request for Expressions of Interest (REoI) for Supply of Steam Sterilizers",
+        "published": "11-Dec-2026",
+        "deadline": "28-Dec-2026 23:59",
+        "org": "UNICEF (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/325514",
+        "match": true
+      },
+      {
+        "title": "For Egyptian companies only LRFP-9207609 Establish LTA for transportation",
+        "published": "09-Dec-2026",
+        "deadline": "30-Dec-2026 15:00",
+        "org": "UNICEF (Egypt)",
+        "url": "https://www.ungm.org/Public/Notice/325219",
+        "match": true
+      },
+      {
+        "title": "UNICEF RFP for supply of Monovalent Bundibugyo Virus Vaccines",
+        "published": "03-Dec-2026",
+        "deadline": "04-Jan-2027 23:59",
+        "org": "UNICEF (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/324653",
+        "match": true
+      },
+      {
+        "title": "Long-Term Arrangements for Services (LTASs) for the provision of technical expertise in the area of Child and Adolescent Mental Health and Psychosocial Wellbeing Measurement, Data, and Evidence",
+        "published": "27-Nov-2026",
+        "deadline": "15-Jan-2027 15:00",
+        "org": "UNICEF (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/323998",
+        "match": true
+      }
+    ],
+    "precision_note": "7 active UNICEF+Egypt-beneficiary rows but only 1 Egypt-exact in first 5 (LRFP-9207609 'For Egyptian companies only', detail verified); rest Multiple destinations global LTAs (vaccines etc.) - Egypt-exact precision low, flag Multiple destinations for review.",
+    "status": "verified",
+    "reason": "MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Adapter verified; filter beneficiary=='Egypt' for auto-import.",
+    "egypt_filter_note": "Agencies=[26] + Countries=[2353]."
+  },
+  {
+    "id": "SRC-353",
+    "name": "UNHCR Egypt",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (UNGM)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [
+          2353
+        ],
+        "Agencies": [
+          25
+        ],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "Evaluation Services",
+        "published": "15-Dec-2026",
+        "deadline": "11-Feb-2027 14:00",
+        "org": "UNHCR (Multiple destinations)",
+        "url": "https://www.ungm.org/Public/Notice/325795",
+        "match": true
+      }
+    ],
+    "precision_note": "1 active UNHCR+Egypt-beneficiary row, beneficiary=Multiple destinations (global Evaluation Services RFP), 0 Egypt-exact. Title cell prefixed with sustainable-notice boilerplate - strip regex in config.",
+    "status": "needs-review",
+    "reason": "MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Near-zero Egypt-exact yield.",
+    "egypt_filter_note": "Agencies=[25] + Countries=[2353]."
+  },
+  {
+    "id": "SRC-359",
+    "name": "UNOPS",
+    "category": "tenders",
+    "adapter_recommended": "custom_post_search (UNGM)",
+    "config": {
+      "url": "https://www.ungm.org/Public/Notice/Search",
+      "method": "POST JSON, session cookie + header RequestVerificationToken from GET https://www.ungm.org/Public/Notice input[name=__RequestVerificationToken]",
+      "body": {
+        "PageIndex": 0,
+        "PageSize": 15,
+        "Title": "",
+        "Description": "",
+        "Reference": "",
+        "PublishedFrom": "",
+        "PublishedTo": "",
+        "DeadlineFrom": "",
+        "DeadlineTo": "",
+        "Countries": [],
+        "Agencies": [
+          30
+        ],
+        "UNSPSCs": [],
+        "NoticeTypes": [
+          "RequestForProposal",
+          "RequestForQuotation",
+          "InvitationToBid",
+          "RequestForEoi",
+          "RequestForPreQualification"
+        ],
+        "SortField": "DatePublished",
+        "SortAscending": false,
+        "IsActive": true,
+        "IsSustainable": false
+      },
+      "item_selector": "div.dataRow[data-noticeid]",
+      "cells": [
+        "options",
+        "title (strip 'Open in a new window')",
+        "deadline (strip '(GMT..) countdown-float')",
+        "published",
+        "agency",
+        "type",
+        "reference (strip ,1 amendment suffix for dedupe)",
+        "beneficiary_country"
+      ],
+      "url_template": "https://www.ungm.org/Public/Notice/{data-noticeid}",
+      "pagination": "PageIndex++ until <15 rows; pace >=1-2s, stop on 429 (observed in evaluation)"
+    },
+    "live_http_status": 200,
+    "records_found": 15,
+    "samples_verified": [
+      {
+        "title": "Rehabilitation of urban roads- Sanah Intersection in Aldalea city, Yemen",
+        "published": "17-Dec-2026",
+        "deadline": "30-Dec-2026 09:00",
+        "org": "UNOPS (Yemen)",
+        "url": "https://www.ungm.org/Public/Notice/325973",
+        "match": true
+      },
+      {
+        "title": "Travaux d'installation, raccordement et mise en service de trois (3) générateurs au Burundi (REPUBLICATION)",
+        "published": "17-Dec-2026",
+        "deadline": "22-Dec-2026 15:00",
+        "org": "UNOPS (Burundi)",
+        "url": "https://www.ungm.org/Public/Notice/325967",
+        "match": true
+      },
+      {
+        "title": "Procurement of Consultancy Services for Cybersecurity Vulnerability Assessment, Penetration Testing (VAPT), Firewall Security Review, and Web Application Security Assessment, Ministry of Health & Mass Media, Sri Lanka",
+        "published": "17-Dec-2026",
+        "deadline": "24-Dec-2026 11:30",
+        "org": "UNOPS (Sri Lanka)",
+        "url": "https://www.ungm.org/Public/Notice/325962",
+        "match": true
+      },
+      {
+        "title": "RETENDER - Provision of a Mini-Grid Power Station with Battery Energy Storage for Husswain – Al-Mahrah - YEEAP II",
+        "published": "16-Dec-2026",
+        "deadline": "26-Dec-2026 13:00",
+        "org": "UNOPS (Yemen)",
+        "url": "https://www.ungm.org/Public/Notice/325953",
+        "match": true
+      },
+      {
+        "title": "RFQ Services - RFQ for STCW Basic Safety & Confined Space Training for Operations Team",
+        "published": "16-Dec-2026",
+        "deadline": "23-Dec-2026 09:00",
+        "org": "UNOPS (Djibouti)",
+        "url": "https://www.ungm.org/Public/Notice/325894",
+        "match": true
+      }
+    ],
+    "precision_note": "15 active UNOPS rows page1 (Yemen/Burundi/Sri Lanka...), none Egypt on page1. Global UNOPS feed duplicates SRC-117 global and its Egypt subset duplicates SRC-117 Egypt search; org cell = UNOPS for all, so title+organization duplicates certain.",
+    "status": "verified",
+    "reason": "MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. If UNOPS Egypt wanted: Agencies=[30]+Countries=[2353] inside the single UNGM run, not a separate source.",
+    "egypt_filter_note": "Agencies=[30]; add Countries=[2353] for Egypt. Currently global - reconfigure/merge."
+  }
+]

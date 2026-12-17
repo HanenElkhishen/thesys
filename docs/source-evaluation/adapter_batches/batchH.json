@@ -1,0 +1,532 @@
+[
+  {
+    "id": "SRC-288",
+    "name": "Alexandria University — Conferences and Seminars",
+    "category": "events",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13?limit=100",
+      "row_selector": "table.category tbody tr",
+      "title_selector": "td.list-title a",
+      "publish_date_selector": "td:nth-child(2) (Arabic 'DD Month YYYY', header تاريخ الإنشاء = creation/publish date, NOT event date)",
+      "pagination": "limit=100 single page; month filter dropdown available",
+      "detail_fetch": true,
+      "event_date": "extract from detail body text/OCR only; never substitute publish date"
+    },
+    "live_http_status": 200,
+    "records_found": 100,
+    "samples_verified": [
+      {
+        "title": "مؤتمر بـ \"الآداب\" بعنوان \"أعلام النقد في القرن العشرين: الحركة النقدية في مدرسة الاسكندرية\"",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": null,
+        "organization": "Alexandria University",
+        "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11663-مؤتمر-بـ-الآداب-بعنوان-أعلام-النقد-في-القرن-العشرين-الحركة-النقدية-في-مدرسة-الاسكندرية",
+        "verified": "detail page 'انشأ بتاريخ: 12 ديسمبر 2026' matches listing; no explicit event date in extracted detail text"
+      },
+      {
+        "title": "كلية الطب البيطري تنظم مؤتمرها العلمي العاشر للجراحة البيطرية",
+        "published_date": "2026-12-05",
+        "event_or_deadline_date": null,
+        "organization": "Alexandria University — Faculty of Veterinary Medicine",
+        "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11630-كلية-الطب-البيطري-تنظم-مؤتمرها-العلمي-العاشر-للجراحة-البيطرية-وتستضيف-اللجنة-العلمية-العليا-للبورد-المصري-للطب-البيطري",
+        "verified": "detail creation date matches; body is post-event recap (نظمت = held), no separate event date extracted"
+      },
+      {
+        "title": "انطلاق فعاليات المؤتمر الدولي الثاني عشر للمعهد العالي للصحة العامة تحت عنوان «الصحة العامة في الطوارئ»",
+        "published_date": "2026-11-30",
+        "event_or_deadline_date": null,
+        "organization": "Alexandria University",
+        "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11602",
+        "verified": "listing title+creation date"
+      },
+      {
+        "title": "كلية الطب البيطري تنظم مؤتمرها العلمي السابع حول مستقبل تغذية الحيوان والدواجن في عصر الذكاء الاصطناعي",
+        "published_date": "2026-11-27",
+        "event_or_deadline_date": null,
+        "organization": "Alexandria University",
+        "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11583",
+        "verified": "listing title+creation date"
+      },
+      {
+        "title": "انطلاق فعاليات المؤتمر الدولي الـ24 لطب الأسنان جامعة الإسكندرية",
+        "published_date": "2026-11-04",
+        "event_or_deadline_date": null,
+        "organization": "Alexandria University",
+        "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11498",
+        "verified": "listing title+creation date"
+      }
+    ],
+    "precision_note": "Title/publish-date extraction 5/5 exact, 100/100 rows dated. But most items are post-event recaps (انطلاق/ختام/نظمت) with no machine-readable event date; actionable-upcoming precision low without detail-body/OCR event-date extraction and future-date gate.",
+    "status": "needs-review",
+    "reason": "Clean dated listing, but publish date != event date and recap-heavy; needs event-date extraction + upcoming-only filter before export.",
+    "egypt_filter_note": "Egyptian university; no filter needed.",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Despite score 75.1 and clean listing, event dates are not in the listing and samples are recaps; promoting would flood pipeline with already-held events."
+  },
+  {
+    "id": "SRC-300",
+    "name": "Economic Research Forum (ERF) — Annual Conference & CFP",
+    "category": "events",
+    "adapter_recommended": "wordpress_api",
+    "config": {
+      "endpoint": "https://erf.org.eg/wp-json/wp/v2/posts?per_page=20&_fields=date,title,link,content,excerpt",
+      "pagination": "page/per_page + X-WP-TotalPages",
+      "publish_date_field": "date",
+      "deadline": "regex month-name dates in content.rendered near deadline/submission keywords",
+      "keyword_filter": [
+        "call for papers",
+        "conference",
+        "submissions"
+      ],
+      "exclude": [
+        "job",
+        "opportunity at",
+        "recruiting"
+      ]
+    },
+    "live_http_status": 200,
+    "records_found": 10,
+    "samples_verified": [
+      {
+        "title": "Annual Central Bank Conference on Development Economics in MENAAP",
+        "published_date": "2026-10-29",
+        "event_or_deadline_date": null,
+        "organization": "ERF / World Bank MENAAP RRN",
+        "url": "https://erf.org.eg/annual-central-bank-conference-on-development-economics-in-menaap/",
+        "verified": "WP API date/title/link; no explicit deadline date in body text extracted"
+      },
+      {
+        "title": "Call for Papers: Navigating Disruptions & Transitions in the Mediterranean",
+        "published_date": "2026-04-26",
+        "event_or_deadline_date": "2026-05-20 (date in body; confirm deadline context on detail)",
+        "organization": "ERF",
+        "url": "https://erf.org.eg/call-for-papers-navigating-disruptions-transitions-in-the-mediterranean-policies-for-resilient-innovative-inclusive-economies/",
+        "verified": "WP API + body date"
+      },
+      {
+        "title": "Exciting Opportunity at UCL",
+        "published_date": "2026-02-06",
+        "event_or_deadline_date": "2026-03-01 (body)",
+        "organization": "UCL (via ERF)",
+        "url": "https://erf.org.eg/exciting-opportunity-at-ucl/",
+        "verified": "job posting — noise, must be excluded"
+      },
+      {
+        "title": "Resilience and Reform in the Age of Disruption — Call for submissions",
+        "published_date": "2025-08-19",
+        "event_or_deadline_date": null,
+        "organization": "ERF",
+        "url": "https://erf.org.eg/resilience-and-reform-in-the-age-of-disruption-rethinking-policy-technology-and-transformation-in-menaap-call-for-submissions/",
+        "verified": "WP API title/date"
+      },
+      {
+        "title": "Growth Academy – MENA",
+        "published_date": "2025-03-25",
+        "event_or_deadline_date": "2025-05-02 (body)",
+        "organization": "ERF",
+        "url": "https://erf.org.eg/growth-academy-mena/",
+        "verified": "WP API + body date"
+      }
+    ],
+    "precision_note": "API fields 5/5 exact. Category precision ~3-4/10 recent posts are conference/CFP; rest jobs/general. Low volume (3 posts in 2026).",
+    "status": "needs-review",
+    "reason": "Clean WP API but sparse, regional, mixed with jobs; needs keyword exclusion + deadline-context verification.",
+    "egypt_filter_note": "Regional MENA/Mediterranean, ERF is Egypt-based but calls are not Egypt-only; tag region, do not auto-assume Egypt eligibility.",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Low volume and mixed precision; not P1-grade clean event feed."
+  },
+  {
+    "id": "SRC-303",
+    "name": "FinTech Egypt (Central Bank of Egypt) — News & Events",
+    "category": "events",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url": "https://fintech-egypt.com/news/",
+      "card_link_selector": "a[href^='news_details.php?id=']",
+      "detail_url_template": "https://fintech-egypt.com/news/news_details.php?id={id}",
+      "publish_date": "detail page date under title (top-4 latest cards undated in listing; 'More News' cards carry <span>DD Month YYYY</span>)",
+      "event_deadline": "regex dates in detail body (event range / Application Deadline)",
+      "dedupe": "numeric news id"
+    },
+    "live_http_status": 200,
+    "records_found": 174,
+    "samples_verified": [
+      {
+        "title": "Join us at the Central Bank of Egypt Booth at Cairo ICT for The FinTech Voice — What's on Your FinTech Mind?",
+        "published_date": "2026-11-05",
+        "event_or_deadline_date": "2026-11-07 to 2026-11-09 (event, Egypt International Exhibition Center – New Cairo)",
+        "organization": "FinTech Egypt / Central Bank of Egypt",
+        "url": "https://fintech-egypt.com/news/news_details.php?id=216",
+        "verified": "detail page: publish 5 Nov 2026 distinct from event Nov 7-9 2026"
+      },
+      {
+        "title": "Egypt Leads the Region Once Again at the Arab FinTech Challenge!",
+        "published_date": "2026-10-11",
+        "event_or_deadline_date": null,
+        "organization": "FinTech Egypt",
+        "url": "https://fintech-egypt.com/news/news_details.php?id=215",
+        "verified": "date from related-articles sidebar on detail 216"
+      },
+      {
+        "title": "The winners of FinTech Got Talent 2026!",
+        "published_date": "2026-09-13",
+        "event_or_deadline_date": null,
+        "organization": "FinTech Egypt",
+        "url": "https://fintech-egypt.com/news/news_details.php?id=214",
+        "verified": "sidebar date"
+      },
+      {
+        "title": "AI Implementation & Operationalization Program",
+        "published_date": "2026-07-01",
+        "event_or_deadline_date": null,
+        "organization": "FinTech Egypt",
+        "url": "https://fintech-egypt.com/news/news_details.php?id=213",
+        "verified": "sidebar date"
+      },
+      {
+        "title": "The new round of generative AI in finance",
+        "published_date": "2026-06-28",
+        "event_or_deadline_date": "application deadline 2026-07-01; cohort starts 2026-07-05",
+        "organization": "FinTech Egypt Digital Academy / CFTE / Egyptian Banking Institute",
+        "url": "https://fintech-egypt.com/news/news_details.php?id=212",
+        "verified": "detail page publish date + explicit deadline/cohort dates in body"
+      }
+    ],
+    "precision_note": "174 news ids in listing, 170 dated cards + 4 latest dated via detail. Samples 5/5 title/date verified; mix of events, program cohorts and winner announcements — apply announcement/winner exclusion or tag, keep event/program calls.",
+    "status": "verified",
+    "reason": "Clean dated listings, detail pages carry explicit event/deadline dates distinct from publish date, recent (Nov 2026), Egypt-official.",
+    "egypt_filter_note": "Egypt-specific (CBE initiative); no filter needed.",
+    "promotion_recommendation": "promote_P1",
+    "promotion_reason": "Clean dated extraction, 5/5 samples verified incl. publish vs event/deadline separation, acceptable precision with winner/announcement tagging."
+  },
+  {
+    "id": "SRC-266",
+    "name": "Zewail City of Science, Technology and Innovation — Events",
+    "category": "events",
+    "adapter_recommended": "strapi_api (json_api)",
+    "config": {
+      "endpoint": "https://zcadminpanel.zewailcity.edu.eg/api/events?sort=date:desc&pagination[page]=1&pagination[pageSize]=25",
+      "fields": "data[].attributes.{title,date,endDate,description,publishedAt}",
+      "publish_date_field": "publishedAt",
+      "event_date_field": "date/endDate",
+      "note": "HTML /events is Next.js shell ('Loading'); use Strapi API discovered in page payload",
+      "filter": "require date >= publishedAt (upcoming) to drop recaps; exclude internal/school-visit/padel-type items by keyword review"
+    },
+    "live_http_status": 200,
+    "records_found": 185,
+    "samples_verified": [
+      {
+        "title": "Discover, Create, Innovate | Marketing & Tourism in the Digital Era",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": "2026-11-23 (event date field)",
+        "organization": "Zewail City — School of Business",
+        "url": "https://www.zewailcity.edu.eg/events",
+        "verified": "API title/date/publishedAt; description is post-event recap"
+      },
+      {
+        "title": "A Day of Conversations, Connections, and New Experiences at BYF Summit 2026",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": "2026-11-21",
+        "organization": "Zewail City",
+        "url": "https://www.zewailcity.edu.eg/events",
+        "verified": "API; recap"
+      },
+      {
+        "title": "Bringing Supply Chain Learning to Life",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": "2026-11-21",
+        "organization": "Zewail City",
+        "url": "https://www.zewailcity.edu.eg/events",
+        "verified": "API; field-trip recap"
+      },
+      {
+        "title": "Meet Zewail City at BYF Summit 2026!",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": "2026-11-16 (field); body says join Nov 21, 2026 Greek Campus Cairo",
+        "organization": "Zewail City",
+        "url": "https://www.zewailcity.edu.eg/events",
+        "verified": "API; note date field != body event date — flag mismatch"
+      },
+      {
+        "title": "Connecting with Future International Students!",
+        "published_date": "2026-12-12",
+        "event_or_deadline_date": "2026-11-18",
+        "organization": "Zewail City",
+        "url": "https://www.zewailcity.edu.eg/events",
+        "verified": "API; campus-tour recap"
+      }
+    ],
+    "precision_note": "API extraction exact (185 total), publish vs event dates cleanly separated, BUT publishedAt is bulk-migration date (all latest = 2026-12-12) and top items are recaps/internal activities already held; upcoming-opportunity precision low without future-date gate.",
+    "status": "needs-review",
+    "reason": "Excellent API, poor opportunity precision in current window; enable only with date>=today + recap/internal exclusion and re-verify.",
+    "egypt_filter_note": "Egypt (Giza/Cairo); no filter needed.",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Clean API but samples are past recaps with bulk publish dates; not publish-ready P1."
+  },
+  {
+    "id": "SRC-250",
+    "name": "INJAZ Egypt — Start-Up Egypt & The Company Program",
+    "category": "programs",
+    "adapter_recommended": "html_listing (evergreen page — no listing)",
+    "config": {
+      "url": "https://injazegypt.org/company-program",
+      "note": "Squarespace evergreen program description; no cohort listing, dates, or apply deadline on page"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "0 dated cohort calls found. Page states duration 30 hours, participants high-school 16-18, '2026 Winning Teams' (HOPE/RootSense) — results, not an open call.",
+    "status": "needs-review",
+    "reason": "Evergreen program page with no dated cohort call; cannot feed dated pipeline. Monitor for a calls/news page instead.",
+    "egypt_filter_note": "Egypt-specific.",
+    "promotion_recommendation": "disable",
+    "promotion_reason": "No dated listings to extract; disable for pipeline, keep as manual monitor reference only."
+  },
+  {
+    "id": "SRC-260",
+    "name": "Acasia Group — REEFS Business Incubator (UNDP ERSI)",
+    "category": "programs",
+    "adapter_recommended": "html_listing (blocked; single press release)",
+    "config": {
+      "url": "https://www.undp.org/egypt/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs",
+      "note": "Single press-release URL, not a listing; Akamai Access Denied to automated fetch — do not bypass"
+    },
+    "live_http_status": 403,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "No records extractable; 403 Access Denied on live fetch.",
+    "status": "blocked",
+    "reason": "403 bot protection + single evergreen press release, no dated cohort listing at this URL.",
+    "egypt_filter_note": "Egypt/Red Sea program, but inaccessible.",
+    "promotion_recommendation": "disable",
+    "promotion_reason": "Blocked and not a listing source; re-source via Acasia/UNDP Egypt calls page if one exists, verified manually."
+  },
+  {
+    "id": "SRC-243",
+    "name": "Nahdet El Mahrousa — Incubator El Mahrousa",
+    "category": "programs",
+    "adapter_recommended": "html_listing (evergreen page — no listing)",
+    "config": {
+      "url": "https://nahdetelmahrousa.org/?page_id=78599",
+      "note": "WordPress evergreen incubator description; CTA is 'Tell us more about your startup / we will notify you about upcoming rounds' — no dates/deadline"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "0 dated cohort calls. Sectors/offer described, no cohort dates, deadline, or application window.",
+    "status": "needs-review",
+    "reason": "Evergreen page, notify-me form only; no dated call to extract.",
+    "egypt_filter_note": "Egypt (Cairo).",
+    "promotion_recommendation": "disable",
+    "promotion_reason": "No dated listings; disable for pipeline, manual monitor for round announcements."
+  },
+  {
+    "id": "SRC-262",
+    "name": "AASTMT Entrepreneurship Center (Youth, Tourism, Supply Chain & Rally Incubators)",
+    "category": "programs",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "url": "https://aast.edu/en/news/index.php?unit_id=482",
+      "card": "news card with title, 'MMM DD, YYYY' date, campus/category, Read more link",
+      "detail_url_template": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id={id}&event_type_id=1",
+      "pagination": "Load More via viewMore('482','1') -> ajax_news.php (endpoint to confirm params before automating)",
+      "publish_date": "card date; deadline/cohort dates only if in detail body — do not substitute"
+    },
+    "live_http_status": 200,
+    "records_found": 6,
+    "samples_verified": [
+      {
+        "title": "Arab Dialogue Brings Together Experts and Decision-Makers on the Future of Rural and Digital Tourism Entrepreneurship",
+        "published_date": "2026-09-10",
+        "event_or_deadline_date": null,
+        "organization": "AASTMT Entrepreneurship Center (Heliopolis)",
+        "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107235&event_type_id=1",
+        "verified": "detail page title/date/campus match listing; body is roundtable recap, no cohort deadline"
+      },
+      {
+        "title": "Rally Startup Festival 2026, A New City for Innovation, Entrepreneurship & Opportunity",
+        "published_date": "2026-08-29",
+        "event_or_deadline_date": null,
+        "organization": "AASTMT Entrepreneurship Center",
+        "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107137&event_type_id=1",
+        "verified": "listing title/date"
+      },
+      {
+        "title": "Rally 2026 Partners with AlBurouj Cultural Hub",
+        "published_date": "2026-08-17",
+        "event_or_deadline_date": null,
+        "organization": "AASTMT Entrepreneurship Center",
+        "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107140&event_type_id=1",
+        "verified": "listing title/date"
+      },
+      {
+        "title": "From Idea to Impact, Digital Entrepreneurship Competition for Rural Tourism",
+        "published_date": "2026-08-11",
+        "event_or_deadline_date": null,
+        "organization": "AASTMT Entrepreneurship Center",
+        "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107138&event_type_id=1",
+        "verified": "listing title/date"
+      },
+      {
+        "title": "Meet the 15 Finalists of the Rally Accelerate Program",
+        "published_date": "2026-07-21",
+        "event_or_deadline_date": null,
+        "organization": "AASTMT Entrepreneurship Center",
+        "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107131&event_type_id=1",
+        "verified": "listing title/date; finalists announcement, not open call"
+      }
+    ],
+    "precision_note": "6 dated cards on first load, titles/dates exact. Program-call precision low: news/recaps/finalists, no application deadline in samples; latest Sep 2026.",
+    "status": "needs-review",
+    "reason": "Clean dated news listing but not cohort calls; needs call-keyword filter (apply/application/deadline/cohort) + ajax pagination confirmation.",
+    "egypt_filter_note": "Egypt (AASTMT campuses); no filter needed.",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Dated but recap/news precision for programs is insufficient for P1."
+  },
+  {
+    "id": "SRC-267",
+    "name": "enpact Egypt — Startup Haus Cairo",
+    "category": "programs",
+    "adapter_recommended": "wordpress_api",
+    "config": {
+      "endpoint": "https://enpact.org/wp-json/wp/v2/pages?search=Egypt&per_page=20&_fields=date,title,link,slug",
+      "publish_date_field": "date (page publish date, not application deadline)",
+      "filter": "require Egypt in slug/title AND program keywords (scale/incubator/accelerator/application); exclude JPO/fellow/job pages",
+      "deadline": "detail HTML body regex; WP content.rendered is empty (ACF-built pages)"
+    },
+    "live_http_status": 200,
+    "records_found": 20,
+    "samples_verified": [
+      {
+        "title": "Scale it Forward for FIs | application page | EN",
+        "published_date": "2026-03-17",
+        "event_or_deadline_date": null,
+        "organization": "enpact",
+        "url": "https://enpact.org/scale-it-forward-venture-debt-financial-institutions-egypt/",
+        "verified": "WP API search=Egypt title/date/link"
+      },
+      {
+        "title": "Scale it Forward | Overview",
+        "published_date": "2026-03-17",
+        "event_or_deadline_date": null,
+        "organization": "enpact",
+        "url": "https://enpact.org/scale-it-forward-venture-debt-egypt-overview/",
+        "verified": "WP API"
+      },
+      {
+        "title": "Scale it Forward for Scaleups | application page | EN",
+        "published_date": "2026-03-17",
+        "event_or_deadline_date": null,
+        "organization": "enpact",
+        "url": "https://enpact.org/scale-it-forward-venture-debt-scaleups-egypt/",
+        "verified": "WP API"
+      },
+      {
+        "title": "Scale it Forward in Egypt",
+        "published_date": "2026-02-16",
+        "event_or_deadline_date": "program duration Jan-Dec 2026 (detail body); no application deadline found in extracted text",
+        "organization": "enpact",
+        "url": "https://enpact.org/scale-it-forward-venture-debt-in-egypt/",
+        "verified": "detail HTML: Egypt, 30 scaleups, EUR 5,000 support; no deadline"
+      },
+      {
+        "title": "ETENA Incubator 2 | application page | EN",
+        "published_date": "2026-02-12",
+        "event_or_deadline_date": null,
+        "organization": "enpact",
+        "url": "https://enpact.org/etena-incubator-2-application-page-en/",
+        "verified": "WP API; North Africa scope — Egypt eligibility to confirm on detail"
+      }
+    ],
+    "precision_note": "Unfiltered /pages latest 10 are Ukraine/Algeria/Iraq — 0% Egypt. search=Egypt returns program pages mixed with many JPO job/fellow pages (majority noise in top 20). Egypt program precision acceptable only with slug+keyword filter; deadlines not in API.",
+    "status": "needs-review",
+    "reason": "Real Egypt program (Scale it Forward 2026) exists but no deadline extracted and heavy job noise; needs strict Egypt+program filter and detail deadline check.",
+    "egypt_filter_note": "Global enpact site — Egypt filter mandatory (slug/title contains egypt + program keywords, exclude JPO/jobs).",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Filter-dependent precision and missing deadlines; not clean P1 feed."
+  },
+  {
+    "id": "SRC-084",
+    "name": "Technology Innovation and Entrepreneurship Center (TIEC) programs",
+    "category": "programs",
+    "adapter_recommended": "html_listing (unreachable)",
+    "config": {
+      "url": "https://tiec.gov.eg/English/Announcements/Pages/default.aspx",
+      "note": "SharePoint announcements page per sources.json; tls_warning_verified=true in registry. Live fetch failed twice (proxy remote-disconnected), incl. unverified-TLS retry — no bypass attempted beyond that"
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "No records; connection failure on both attempts, HTTP status unavailable.",
+    "status": "blocked",
+    "reason": "Site unreachable from fetcher (connection closed); cannot verify listings/dates.",
+    "egypt_filter_note": "Egypt government (MCIT/TIEC) if reachable.",
+    "promotion_recommendation": "disable",
+    "promotion_reason": "Blocked/unreachable; disable until reachability re-verified, then re-run adapter verification before any promotion."
+  },
+  {
+    "id": "SRC-252",
+    "name": "MSMEDA — MSME Development & Financing Services",
+    "category": "programs",
+    "adapter_recommended": "json_api",
+    "config": {
+      "endpoint": "https://www.msmeda.org.eg/be/api/news",
+      "note": "Homepage is Angular shell; API discovered in main JS bundle (urldomain + /api/news). Returns full array, no pagination observed",
+      "fields": "[].{id,title,brief,article,newsDate,isActive}",
+      "publish_date_field": "newsDate",
+      "filter": "Arabic program/financing keywords in title (برنامج/مبادرة/تمويل/تدريب/حاضنة/مسابقة/تقديم) + deadline regex in article; most items are protocol-signing news",
+      "dedupe": "id"
+    },
+    "live_http_status": 200,
+    "records_found": 161,
+    "samples_verified": [
+      {
+        "title": "الخطوة جديدة من البورصة المصرية وجهاز تنمية المشروعات لتفعيل بروتوكول التعاون ودعم الشركات الصغيرة والمتوسطة",
+        "published_date": "2026-08-23",
+        "event_or_deadline_date": "2026-09-30 (body: listing-fee exemption for first 20 companies completing requirements before end of 30 Sep 2026)",
+        "organization": "MSMEDA / Egyptian Exchange",
+        "url": "https://www.msmeda.org.eg/be/api/news (id 2176)",
+        "verified": "API newsDate/title; deadline in article body distinct from publish date"
+      },
+      {
+        "title": "جهاز تنمية المشروعات يجدد تعاونه مع شركة «أمان» لتعزيز التمويلات المتاحة للمشروعات متناهية الصغر ورواد الأعمال",
+        "published_date": "2026-08-19",
+        "event_or_deadline_date": null,
+        "organization": "MSMEDA",
+        "url": "https://www.msmeda.org.eg/be/api/news (id 2175)",
+        "verified": "API title/newsDate"
+      },
+      {
+        "title": "عقد جديد بين جهاز تنمية المشروعات وبنك مصر لدعم قطاع المشروعات متناهية الصغر بتمويل من الجهاز قدره 500 مليون جنيه",
+        "published_date": "2026-07-08",
+        "event_or_deadline_date": null,
+        "organization": "MSMEDA / Banque Misr",
+        "url": "https://www.msmeda.org.eg/be/api/news (id 2170)",
+        "verified": "API title/newsDate"
+      },
+      {
+        "title": "جهاز تنمية المشروعات وشركة تمويلي يوقعان عقدين جديدين بقيمة 350 مليون جنيه من الجهاز لتمويل المشروعات متناهية الصغر",
+        "published_date": "2026-07-07",
+        "event_or_deadline_date": null,
+        "organization": "MSMEDA",
+        "url": "https://www.msmeda.org.eg/be/api/news (id 2171)",
+        "verified": "API title/newsDate"
+      },
+      {
+        "title": "جهاز تنمية المشروعات يفتتح المعرض المصري السعودي الدولي للامتياز التجاري (FRANEX 2026)",
+        "published_date": "2026-07-01",
+        "event_or_deadline_date": null,
+        "organization": "MSMEDA",
+        "url": "https://www.msmeda.org.eg/be/api/news (id 2172)",
+        "verified": "API title/newsDate"
+      }
+    ],
+    "precision_note": "API exact, 161 records, latest newsDate 2026-08-23 (not Dec). Keyword-title relevant 75/161, but samples are cooperation/protocol news, not open cohort calls with application deadlines (1/5 had a body deadline).",
+    "status": "needs-review",
+    "reason": "Clean JSON API but news/protocol feed, not program calls; needs strict call/deadline filter and human review.",
+    "egypt_filter_note": "Egypt government agency; no filter needed.",
+    "promotion_recommendation": "stay_P2",
+    "promotion_reason": "Extractable but program-call precision low and recency weaker than registry suggested; not P1."
+  }
+]

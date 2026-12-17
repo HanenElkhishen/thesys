@@ -1,0 +1,390 @@
+Adapter verification + re-tiering report (P1 60 + P2 score>=60 38 = 98)
+======================================================================
+
+competitions: {'needs-review': 1}
+events: {'needs-review': 4, 'verified': 3}
+grants: {'verified': 12, 'needs-review': 9, 'blocked': 2}
+programs: {'needs-review': 8, 'blocked': 3}
+tenders: {'verified': 30, 'needs-review': 24, 'blocked': 2}
+
+Re-tiering changes:
+tenders SRC-020 Development and Reconstruction Studies Organi: P1->1 enabled True->True adapter html_listing->json_api :: 
+tenders SRC-054 Ministry of Communications and Information Te: P1->3 enabled True->False adapter html_listing->html_listing :: demoted: unreachable live x3+, retry other network
+tenders SRC-073 Red Sea Governorate: P1->1 enabled True->True adapter html_listing->json_api :: 
+tenders SRC-106 Asian Infrastructure Investment Bank project : P1->3 enabled True->False adapter html_listing->html_listing :: monitor-only: 0 Egypt in 1248 records, custom parser needed
+tenders SRC-112 FSD Africa procurement: P1->1 enabled True->True adapter html_listing->json_api :: 
+tenders SRC-113 GIZ global procurement: P1->2 enabled True->True adapter html_listing->html_listing :: demoted: global, no country filter, ~half award notices
+tenders SRC-115 Islamic Development Bank (IsDB): P1->3 enabled True->False adapter html_listing->html_listing :: monitor-only: 0 active Egypt notices
+tenders SRC-121 MangoFetch: P1->3 enabled True->False adapter html_listing->html_listing :: demoted: aggregator duplicates UNGM/UNDP originals, params ignored
+tenders SRC-279 UN Jobs Network, consultancy search: P1->3 enabled True->False adapter html_listing->html_listing :: excluded from tenders: individual consultancy jobs
+tenders SRC-357 Plan International: P1->1 enabled True->True adapter wordpress_api->html_listing :: 
+tenders SRC-109 Enabel public procurement: P1->3 enabled True->False adapter wordpress_api->wordpress_api :: monitor-only: Egypt not partner country, 0 Egypt yield
+tenders SRC-091 IOM Egypt procurement: P1->3 enabled True->False adapter html_listing->html_listing :: merged into SRC-117 UNGM Egypt search (duplicate URL)
+tenders SRC-274 ILO Cairo Office: P1->3 enabled True->False adapter html_listing->html_listing :: merged into SRC-117 UNGM Egypt search
+tenders SRC-352 UNICEF Egypt: P1->3 enabled True->False adapter html_listing->html_listing :: merged into SRC-117 UNGM Egypt search
+tenders SRC-353 UNHCR Egypt: P1->3 enabled True->False adapter html_listing->html_listing :: merged into SRC-117 UNGM Egypt search
+tenders SRC-359 UNOPS: P1->3 enabled True->False adapter html_listing->html_listing :: merged into SRC-117 UNGM Egypt search
+grants SRC-189 fundsforNGOs: P1->2 enabled True->False adapter wordpress_api->wordpress_api :: demoted: WP category is How-to-Apply not grants; filter required before enable
+events SRC-304 YLY Union (Ministry of Youth and Sports) — Em: P1->1 enabled True->True adapter html_listing->json_api :: 
+programs SRC-043 Information Technology Industry Development A: P1->3 enabled True->False adapter html_listing->html_detail :: monitor-only evergreen page, no dated cohort
+programs SRC-230 AUC Venture Lab — Startup Accelerator: P1->3 enabled True->False adapter html_listing->html_detail :: monitor-only evergreen page, no dated cohort
+programs SRC-231 AUC Venture Lab — Fintech Accelerator: P1->3 enabled True->False adapter html_listing->html_detail :: monitor-only evergreen page, no dated cohort
+programs SRC-232 Flat6Labs Egypt (Accelerator & Ecosystem Prog: P1->3 enabled True->False adapter html_listing->html_listing :: demoted: blocked 403/Cloudflare, needs live-browser check
+tenders SRC-HOT Hot Information (hotinformation.news) — ADDED: P1->1 enabled True->True adapter wordpress_api->hot_information :: 
+tenders SRC-101 Danish Refugee Council (DRC): P2->3 enabled True->False adapter html_listing->html_listing :: disabled: 403 Cloudflare wall
+tenders SRC-085 TED Egypt search: P2->3 enabled True->False adapter html_listing->json_api :: disabled: TED Egypt = 2 awards, 0 open tenders
+tenders SRC-090 GIZ Egypt eTender: P2->1 enabled True->True adapter html_listing->json_api :: promoted: verified clean JSON, closing-date gate
+tenders SRC-354 UNFPA Egypt: P2->1 enabled True->True adapter html_listing->html_listing :: promoted: verified own listing, UNGM cross-dedup
+grants SRC-151 U.S. Grants.gov: P2->1 enabled True->True adapter html_listing->json_api :: promoted: verified API + Egypt filter demonstrated
+grants SRC-174 American Research Center in Egypt (ARCE), Ant: P2->2 enabled True->True adapter html_listing->html_detail :: 
+grants SRC-133 IKI Small Grants: P2->2 enabled True->True adapter html_listing->html_detail :: 
+grants SRC-146 Beyond Plastic Med (BeMed): P2->2 enabled True->True adapter wordpress_api->html_detail :: 
+grants SRC-150 Czech Embassy in Cairo Small Scale Projects: P2->2 enabled True->True adapter html_listing->html_detail :: 
+grants SRC-192 Commonwealth Foundation grants: P2->3 enabled True->False adapter wordpress_api->html_detail :: disabled: Egypt ineligible (not Commonwealth)
+grants SRC-195 Illegal Wildlife Trade Challenge Fund: P2->2 enabled True->True adapter html_listing->html_detail :: 
+grants SRC-144 British Council Egypt funding calls: P2->2 enabled True->False adapter html_listing->html_listing :: blocked live timeout x2, retry later
+grants SRC-162 International Centre for Genetic Engineering : P2->2 enabled True->False adapter wordpress_api->wordpress_api :: blocked Cloudflare 520 x2, retry later
+grants SRC-179 Australian Embassy Cairo, Direct Aid Program: P2->2 enabled True->True adapter html_listing->html_detail :: 
+grants SRC-180 PRIMA Mediterranean Research Grants: P2->2 enabled True->True adapter wordpress_api->html_detail :: 
+grants SRC-196 Mohamed bin Zayed Species Conservation Fund: P2->2 enabled True->True adapter html_listing->html_detail :: 
+events SRC-303 FinTech Egypt (Central Bank of Egypt) — News : P2->1 enabled True->True adapter html_listing->html_listing :: promoted: verified clean dated cards, 5/5 samples
+events SRC-266 Zewail City of Science, Technology and Innova: P2->2 enabled True->True adapter html_listing->json_api :: 
+programs SRC-250 INJAZ Egypt — Start-Up Egypt & The Company Pr: P2->3 enabled True->False adapter html_listing->html_listing :: disabled: evergreen, no dated call
+programs SRC-260 Acasia Group — REEFS Business Incubator (UNDP: P2->3 enabled True->False adapter html_listing->html_listing :: disabled: 403 Akamai, single press release
+programs SRC-243 Nahdet El Mahrousa — Incubator El Mahrousa: P2->3 enabled True->False adapter html_listing->html_listing :: disabled: evergreen, no dated call
+programs SRC-084 Technology Innovation and Entrepreneurship Ce: P2->3 enabled True->False adapter html_listing->html_listing :: disabled: unreachable live x2
+programs SRC-252 MSMEDA — MSME Development & Financing Service: P2->2 enabled True->True adapter html_listing->json_api :: 
+
+Per-source:
+[needs-review] competitions SRC-228 D-Prize records=0 samples=2 promo=stay P2
+  precision: No open competition at check: site says next Global Competition launches spring 2027, alert signup only; ~20 challenge cards are past-round interventions (Feb-Sep 2026 dates), exporting them now would be stale
+  reason: Page extractable but no current open round/deadline; Egypt eligibility unverified
+  promotion: Occasional, currently closed (spring 2027), Egypt relevance unproven; stay P2 monthly monitor
+[needs-review] events SRC-022 Egypt University of Informatics (EUI) — Events & Open Days records=72 samples=5 promo=-
+  precision: Extraction is clean (72/72 cards with title/date/venue/detail link; detail page verified for sample 1 incl. 15-17 Dec range), BUT the configured URL is PREVIOUS events: newest event 2026-12-15 is already past on 2026-12-17, and /events (upcoming) currently has 0 cards. Without a future-date filter this adapter would export 72 stale events. 'deadline' field above = event start date (no registration deadline published).
+  reason: Adapter/selectors verified, source configuration is wrong for a forward-looking pipeline: switch primary URL to /events, keep /previous-events only with event_date>=today filter, expect zero-yield periods.
+[needs-review] events SRC-266 Zewail City of Science, Technology and Innovation — Events records=185 samples=5 promo=stay_P2
+  precision: API extraction exact (185 total), publish vs event dates cleanly separated, BUT publishedAt is bulk-migration date (all latest = 2026-12-12) and top items are recaps/internal activities already held; upcoming-opportunity precision low without future-date gate.
+  reason: Excellent API, poor opportunity precision in current window; enable only with date>=today + recap/internal exclusion and re-verify.
+  promotion: Clean API but samples are past recaps with bulk publish dates; not publish-ready P1.
+[needs-review] events SRC-288 Alexandria University — Conferences and Seminars records=100 samples=5 promo=stay_P2
+  precision: Title/publish-date extraction 5/5 exact, 100/100 rows dated. But most items are post-event recaps (انطلاق/ختام/نظمت) with no machine-readable event date; actionable-upcoming precision low without detail-body/OCR event-date extraction and future-date gate.
+  reason: Clean dated listing, but publish date != event date and recap-heavy; needs event-date extraction + upcoming-only filter before export.
+  promotion: Despite score 75.1 and clean listing, event dates are not in the listing and samples are recaps; promoting would flood pipeline with already-held events.
+[needs-review] events SRC-300 Economic Research Forum (ERF) — Annual Conference & CFP records=10 samples=5 promo=stay_P2
+  precision: API fields 5/5 exact. Category precision ~3-4/10 recent posts are conference/CFP; rest jobs/general. Low volume (3 posts in 2026).
+  reason: Clean WP API but sparse, regional, mixed with jobs; needs keyword exclusion + deadline-context verification.
+  promotion: Low volume and mixed precision; not P1-grade clean event feed.
+[verified] events SRC-223 EgyptInnovate upcoming events records=14 samples=5 promo=-
+  precision: 14 upcoming/ongoing event cards server-rendered with title/description/date-range; all Egypt ecosystem events. Some already started (e.g. 13-24 Dec, Nov 21-Dec 22 ranges) - filter by event END date >= today, not start. 'deadline' above = event start date; registration deadline not in card. Mixed types: webinars, trainings, bootcamps, summits, cohort openings - all legitimately events section, but cohort/programme items may duplicate programs section - dedupe by title+org across sections.
+  reason: SSR listing extraction confirmed; only pagination beyond page 1 and detail pages are client-side.
+[verified] events SRC-303 FinTech Egypt (Central Bank of Egypt) — News & Events records=174 samples=5 promo=promote_P1
+  precision: 174 news ids in listing, 170 dated cards + 4 latest dated via detail. Samples 5/5 title/date verified; mix of events, program cohorts and winner announcements — apply announcement/winner exclusion or tag, keep event/program calls.
+  reason: Clean dated listings, detail pages carry explicit event/deadline dates distinct from publish date, recent (Nov 2026), Egypt-official.
+  promotion: Clean dated extraction, 5/5 samples verified incl. publish vs event/deadline separation, acceptable precision with winner/announcement tagging.
+[verified] events SRC-304 YLY Union (Ministry of Youth and Sports) — Employment Fair records=3 samples=3 promo=-
+  precision: API returns clean structured JSON (200, no auth). Only 3 records total, 1 future (Zayed Charity Marathon registration, 2026-12-31), 2 past Nov 2026; 1 of 3 is a company-registration form, not a public event - must filter event_type. 'deadline' above = event_date (registration_deadline is null in all records). Low volume but exact data.
+  reason: Public JSON API verified live; html_listing on /news would extract 0 records - adapter must change to json_api.
+[blocked] grants SRC-144 British Council Egypt funding calls records=0 samples=0 promo=stay
+  precision: No live extraction possible: read timeout at 90s on both attempts (registry fetch + retry).
+  reason: Site did not respond within 90s twice on 2026-12-17; no CAPTCHA/login encountered, just timeout - retry later, do not fabricate current calls.
+  promotion: Stay P2 (do not disable: Egypt-specific, evidence shows real 2026 Egypt calls); blocked live, cannot promote unverified.
+[blocked] grants SRC-162 International Centre for Genetic Engineering and Biotechnology (ICGEB) records=0 samples=0 promo=stay
+  precision: Cloudflare 520 origin error on both attempts; zero records extracted live.
+  reason: Origin server error 520 twice; adapter design sound per evidence but unverifiable today.
+  promotion: Stay P2, retry when origin recovers; blocked sources never promote.
+[needs-review] grants SRC-142 Women's Peace and Humanitarian Fund (WPHF) records=11 samples=4 promo=stay
+  precision: 29 pages in window, 11 call-slug, ~8 genuine country CfPs after excluding steering-committee/forum/closed-placeholder; 0 Egypt. Unfiltered WP precision poor.
+  reason: Extraction works with slug filter, but every call is single-country and none is Egypt in window.
+  promotion: Stay P2 monthly with Egypt gate; global country-call source without current Egypt relevance.
+[needs-review] grants SRC-146 Beyond Plastic Med (BeMed) records=0 samples=1 promo=stay
+  precision: Registry WP posts window: 22 posts, 0 calls, FR/EN duplicates; precision 0% as call feed. Call-page status extraction is clean.
+  reason: No current call; call launch not reliably in WP feed - monitor call page redirect/status Oct-Jan.
+  promotion: Stay P2 seasonal monitor; closed now, Egypt eligibility not demonstrated on live page.
+[needs-review] grants SRC-170 Elrha, Humanitarian Research and Innovation Grants records=0 samples=1 promo=stay
+  precision: Open section empty live (0 false positives if section-aware); naive listing returns 5 previous calls as if current - section split is mandatory.
+  reason: No live calls; adapter must prove open-section parsing when a call appears.
+  promotion: Stay P2 monthly monitor; no dated open call live.
+[needs-review] grants SRC-174 American Research Center in Egypt (ARCE), Antiquities Endowment Fund records=1 samples=1 promo=stay
+  precision: 1 programme record, 0 dated calls extractable from page; generic html_listing would return nav/menu links (51 links, mostly chrome).
+  reason: Egypt relevance perfect but extraction yields evergreen description without dates; deadline only in guidelines PDF/social announcement.
+  promotion: Stay P2 monthly change-detection monitor; no dated call extractable live, annual single cycle.
+[needs-review] grants SRC-179 Australian Embassy Cairo, Direct Aid Program records=1 samples=1 promo=stay
+  precision: 1/1 record but stale open-status text = false-open risk without date gate.
+  reason: Egypt-explicit and clean, but stale status text proves date-gating requirement.
+  promotion: Stay P2: single annual Aug/Sep round, closed, stale status; monthly monitor + date gate sufficient.
+[needs-review] grants SRC-180 PRIMA Mediterranean Research Grants records=7 samples=3 promo=stay
+  precision: 7 grant topics + 1 prize correctly separable by regex; stale STATUS:Open per topic vs closed header is the precision trap. WP posts precision 0/8.
+  reason: Structured extraction works and Egypt eligibility explicit, but all 2026 calls closed and status fields stale - needs status-guard proof on next cycle.
+  promotion: Stay P2 until 2027 cycle: closed now, stale status risk; strong P1 candidate next opening if status guard verified.
+[needs-review] grants SRC-189 fundsforNGOs records=20 samples=5 promo=-
+  precision: LOW precision for grants-only: 0/5 newest samples are NGO grants (3 fellowships, 1 film grant Netherlands, 1 residency). Unfiltered stream also contains advice articles/sample proposals (cat 23444, correctly excluded by 24526). Deadline often absent/vague in content (2/5 parseable). Source label in registry overstates grant purity.
+  reason: API works and category returns current posts, but category semantics were misidentified: it is a mixed 'How to Apply' stream. Needs explicit type filter + eligibility filter before any export; consider demoting priority until filter precision is measured.
+[needs-review] grants SRC-191 For9a records=81 samples=4 promo=stay
+  precision: 81 open claimed, 15 cards page 1 extracted cleanly; sampled details: 1 Egypt-eligible grant, 1 PhD scholarship, 1 non-Egypt grant - raw precision low, filters essential. Publish dates not on cards (detail 'آخر تحديث' only).
+  reason: Aggregator open-only listing extracts cleanly but mixes scholarships/non-Egypt; every record needs detail Egypt+category gate and official-source dedupe.
+  promotion: Stay P2 weekly aggregator supplement; duplication + mixed precision bars P1.
+[needs-review] grants SRC-195 Illegal Wildlife Trade Challenge Fund records=3 samples=3 promo=stay
+  precision: 3/3 streams with exact status/deadlines; news archive mixes expert recruitment/stories - title filter required.
+  reason: Extraction clean but Egypt eligibility not stated on any live stream page; must verify in Round 12 guidance PDF before any export.
+  promotion: Stay P2: global fund, Egypt eligibility undemonstrated; promote only after guidance-PDF country check passes.
+[verified] grants SRC-133 IKI Small Grants records=1 samples=1 promo=stay
+  precision: 1/1 clean dated open call; listing-style extraction would add nav/FAQ noise only.
+  reason: Clean live extraction of current open call with dates/amounts/eligibility class.
+  promotion: Stay P2: global ODA call, Egypt eligibility indirect (external list), single annual call - monthly cadence sufficient despite clean extraction.
+[verified] grants SRC-134 Critical Ecosystem Partnership Fund (CEPF) records=2 samples=2 promo=-
+  precision: 2/2 open calls extracted cleanly; detail page verified for Turkmenistan call (eligibility: CSOs based in Turkmenistan). 0 of 2 currently Egypt-eligible.
+  reason: Listing is small, server-rendered, unambiguous; adapter ready but yield for Egypt is currently zero - keep weekly monitor.
+[verified] grants SRC-150 Czech Embassy in Cairo Small Scale Projects records=1 samples=1 promo=stay
+  precision: 1/1 exact; generic listing adds only nav links.
+  reason: Clean dated Egypt-explicit call extraction.
+  promotion: Stay P2 despite clean Egypt-explicit extraction: single annual call already closed 2026-10-10; monthly monitor catches next Sep cycle, P1 cadence adds no yield.
+[verified] grants SRC-151 U.S. Grants.gov records=2 samples=2 promo=promote
+  precision: Egypt keyword filter: 2/2 posted hits Egypt-relevant (1 unambiguous Egypt-applicant APS, 1 Egypt in eligible-country list). Unfiltered posted=785, eligibilities=99 gives 73 mostly-US hits, =25 gives 641 - neither usable alone. Keyword search may miss Egypt-eligible calls that never mention Egypt (recall unknown) - acceptable precision-first trade-off, document it.
+  reason: Official public API live 200 for search2 + fetchOpportunity; clean structured extraction; Egypt two-stage filter demonstrated live. Registry html_listing on /search-grants extracts nothing (JS shell).
+  promotion: Only source in batch meeting all gates: clean live API extraction, 2/2 verified samples, precision acceptable after Egypt filter, Egypt eligibility demonstrably verified per notice. Promote to P1 ONLY with json_api adapter + mandatory Egypt eligibility gate + 2099-placeholder guard; volume is low (2 posted) but score 92.5 was capped solely on this filter, now solved.
+[verified] grants SRC-153 Opportunity Desk, Grants records=20 samples=5 promo=-
+  precision: Category is genuinely Grants; 4/5 samples are real grants/prize with explicit Deadline line in content. 1/5 is Opportunity Desk's own Impact Challenge promo (closing-soon repost) - exclude titles matching /Opportunity Desk Impact Challenge|OD Impact Challenge/ and 'Final Call/Just a Few Hours Left' reposts to avoid duplicates/noise. 0/5 mention Egypt.
+  reason: WP category, date/title/link/content fields all confirmed live; deadline regex works on content head.
+[verified] grants SRC-154 Opportunities for Youth records=20 samples=5 promo=-
+  precision: 5/5 sampled titles are genuine grant/funding calls, but deadline extraction precision is low from content head (vague 'deadlines before submitting' phrasing); several are US/EU-foundation grants with unclear Egypt eligibility. 0/5 mention Egypt.
+  reason: WP API + category confirmed; adapter works, but deadline/eligibility require deeper content extraction than other WP sources.
+[verified] grants SRC-155 Global South Opportunities, Funding records=20 samples=5 promo=-
+  precision: Funding category is mixed opportunity types: 3/5 grants, 1 challenge (Cambridge), 1 emigrant-support programme (Ireland, not Egypt-relevant). Deadline explicit in 4/5. 0/5 mention Egypt.
+  reason: WP API/category/fields confirmed live with good deadline phrasing.
+[verified] grants SRC-156 Terra Viva Grants Directory records=20 samples=5 promo=-
+  precision: With categories_exclude=74,86 the 5 newest are all real grant calls with explicit deadlines (5/5). Without exclusion the newest post is a Monthly Update newsletter (noise). Fixed date-window URL in sources.json is already stale (ends 2026-12-16) - must become rolling. Same-day batching: 4/5 samples are country-specific CFLI calls.
+  reason: WP API confirmed; only config change needed is rolling window + newsletter exclusion.
+[verified] grants SRC-159 STGM Grant Announcements records=28 samples=5 promo=-
+  precision: 28 open-announcement cards across 2 pages, all grant calls; card date = deadline (detail-verified for sample 1: card 18.12.2026 = 'Application deadline: 18 December 2026', published 09.Dec.2026 on detail). Published date requires detail_fetch.
+  reason: Selectors, pagination and date semantics confirmed live incl. one detail page.
+[verified] grants SRC-192 Commonwealth Foundation grants records=1 samples=1 promo=disable
+  precision: Call page extraction clean 1/1; registry WP posts precision 0/13 for calls.
+  reason: Extraction verified - and it proves Egypt ineligibility.
+  promotion: DISABLE for Egypt pipeline: Egypt-based applicants ineligible per live eligible-countries list. Re-check only if eligibility list changes.
+[verified] grants SRC-196 Mohamed bin Zayed Species Conservation Fund records=3 samples=3 promo=stay
+  precision: 3/3 windows exact; stale response text must not become deadline.
+  reason: Clean dated-window extraction, currently closed between windows.
+  promotion: Stay P2: clean but closed now, 3 fixed windows/year - monthly monitor opens Jan window in time; no Egypt-specific advantage for P1.
+[verified] grants SRC-204 Science, Technology & Innovation Funding Authority (STDF) records=5 samples=5 promo=-
+  precision: 5/5 open grants, 4/5 with announcement+deadline directly in listing (RCH card text truncated in extraction - verify its dates from card/guideline PDF before export, left null rather than guessed). No per-grant detail URL; listing URL + guideline PDF is the provenance. Best-structured official source in this batch.
+  reason: Server-rendered cards with all core fields; Egypt-official, zero eligibility ambiguity.
+[blocked] programs SRC-084 Technology Innovation and Entrepreneurship Center (TIEC) programs records=0 samples=0 promo=disable
+  precision: No records; connection failure on both attempts, HTTP status unavailable.
+  reason: Site unreachable from fetcher (connection closed); cannot verify listings/dates.
+  promotion: Blocked/unreachable; disable until reachability re-verified, then re-run adapter verification before any promotion.
+[blocked] programs SRC-232 Flat6Labs Egypt (Accelerator & Ecosystem Programs) records=0 samples=0 promo=-
+  precision: No records extractable via plain HTTP: apex domain 403 'Access denied by Imunify360 bot-protection', www serves Cloudflare verification challenge. This explains generic adapter returning 0. No API/JSON could be inspected because no real page HTML is served; not bypassed per instructions.
+  reason: Bot protection (Imunify360 403 + Cloudflare challenge). Requires live-browser verification to determine if Egypt program/cohort listing exists and its structure; do not attempt circumvention from pipeline.
+[blocked] programs SRC-260 Acasia Group — REEFS Business Incubator (UNDP ERSI) records=0 samples=0 promo=disable
+  precision: No records extractable; 403 Access Denied on live fetch.
+  reason: 403 bot protection + single evergreen press release, no dated cohort listing at this URL.
+  promotion: Blocked and not a listing source; re-source via Acasia/UNDP Egypt calls page if one exists, verified manually.
+[needs-review] programs SRC-043 Information Technology Industry Development Agency (ITIDA) programs records=0 samples=1 promo=-
+  precision: Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.
+  reason: No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).
+[needs-review] programs SRC-230 AUC Venture Lab — Startup Accelerator records=0 samples=1 promo=-
+  precision: Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.
+  reason: No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).
+[needs-review] programs SRC-231 AUC Venture Lab — Fintech Accelerator records=0 samples=1 promo=-
+  precision: Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.
+  reason: No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).
+[needs-review] programs SRC-243 Nahdet El Mahrousa — Incubator El Mahrousa records=0 samples=0 promo=disable
+  precision: 0 dated cohort calls. Sectors/offer described, no cohort dates, deadline, or application window.
+  reason: Evergreen page, notify-me form only; no dated call to extract.
+  promotion: No dated listings; disable for pipeline, manual monitor for round announcements.
+[needs-review] programs SRC-250 INJAZ Egypt — Start-Up Egypt & The Company Program records=0 samples=0 promo=disable
+  precision: 0 dated cohort calls found. Page states duration 30 hours, participants high-school 16-18, '2026 Winning Teams' (HOPE/RootSense) — results, not an open call.
+  reason: Evergreen program page with no dated cohort call; cannot feed dated pipeline. Monitor for a calls/news page instead.
+  promotion: No dated listings to extract; disable for pipeline, keep as manual monitor reference only.
+[needs-review] programs SRC-252 MSMEDA — MSME Development & Financing Services records=161 samples=5 promo=stay_P2
+  precision: API exact, 161 records, latest newsDate 2026-08-23 (not Dec). Keyword-title relevant 75/161, but samples are cooperation/protocol news, not open cohort calls with application deadlines (1/5 had a body deadline).
+  reason: Clean JSON API but news/protocol feed, not program calls; needs strict call/deadline filter and human review.
+  promotion: Extractable but program-call precision low and recency weaker than registry suggested; not P1.
+[needs-review] programs SRC-262 AASTMT Entrepreneurship Center (Youth, Tourism, Supply Chain & Rally Incubators) records=6 samples=5 promo=stay_P2
+  precision: 6 dated cards on first load, titles/dates exact. Program-call precision low: news/recaps/finalists, no application deadline in samples; latest Sep 2026.
+  reason: Clean dated news listing but not cohort calls; needs call-keyword filter (apply/application/deadline/cohort) + ajax pagination confirmation.
+  promotion: Dated but recap/news precision for programs is insufficient for P1.
+[needs-review] programs SRC-267 enpact Egypt — Startup Haus Cairo records=20 samples=5 promo=stay_P2
+  precision: Unfiltered /pages latest 10 are Ukraine/Algeria/Iraq — 0% Egypt. search=Egypt returns program pages mixed with many JPO job/fellow pages (majority noise in top 20). Egypt program precision acceptable only with slug+keyword filter; deadlines not in API.
+  reason: Real Egypt program (Scale it Forward 2026) exists but no deadline extracted and heavy job noise; needs strict Egypt+program filter and detail deadline check.
+  promotion: Filter-dependent precision and missing deadlines; not clean P1 feed.
+[blocked] tenders SRC-054 Ministry of Communications and Information Technology records=0 samples=0 promo=-
+  precision: No live records extracted in this batch. Prior evidence (crawler copy 2026-12-17) showed structured listing with dated Invitation to Bid items and PDF dossiers, but that was not re-verified live here.
+  reason: Connection dropped (ProxyError/RemoteDisconnected) on all attempts: https://mcit.gov.eg/en/Tenders x3 retries, www variant, http variant, /ar/Tenders, and homepage. Same failure as prior evaluation. Needs retry from different network/browser or Egypt egress; do not enable adapter until live HTML inspected. No login/CAPTCHA bypass attempted.
+[blocked] tenders SRC-101 Danish Refugee Council (DRC) records=0 samples=0 promo=disable
+  precision: 403 Cloudflare 'Just a moment... Enable JavaScript and cookies' on listing and on wp-json/wp/v2/types; no records extractable read-only, no bypass attempted
+  reason: Bot wall blocks both HTML and WP-API routes
+  promotion: Blocked (403) with unverifiable Egypt relevance; disable until a sanctioned/manual route exists, despite volume in prior evidence
+[needs-review] tenders SRC-005 Alexandria Passenger Transport Authority records=5 samples=5 promo=stay P2
+  precision: Unfiltered media endpoint: only 5/100 recent media are tender-parent images (95 noise: news/fuel-price/route images); parent-slug filter restores precision but titles/dates only, all substance in image
+  reason: Extraction works only with parent-slug filter; tender titles/deadlines OCR-only, no OCR key
+  promotion: OCR-only + 95% raw noise: stays P2 review-queue explicitly; do not promote until OCR verified and filter implemented
+[needs-review] tenders SRC-011 Beheira Electricity Distribution Company records=4 samples=4 promo=stay P2
+  precision: 4/4 RSS items genuine tenders/auction; titles+dates clean text, but deadline/specs only inside detail image (verified IMG_20261210_0002.jpg on latest detail), description empty
+  reason: Live RSS clean and recent (2026-12-10) but all detail fields OCR-dependent; no OCR API key available
+  promotion: OCR-only detail fields and OCR path unverified (no API key): explicitly stays P2 with review-queue flag per criteria, despite 93.3 score
+[needs-review] tenders SRC-027 Egyptian Environmental Affairs Agency (EEAA) records=62 samples=5 promo=-
+  precision: Extraction 62/62 rows clean, but content precision low without classification: only ~5 طلب عروض/تقديم عروض + 7 مناقصة-titled among 62; rest EOI (إبداء اهتمام), market sessions, training, jobs, incubator, carbon-certificate sale. Of 5 samples verified on detail pages, 3 are RFPs, 1 market-engagement event, 1 EOI; one RFP (67) is superseded by updated notice 70 - dedupe/update handling needed. Detail title/start/end matched 5/5.
+  reason: Extractable and dated, but mixed notifications stream requires title classification + detail fetch for deadline + duplicate/update suppression before export. Intermittent proxy connection drops; succeeded on retry.
+[needs-review] tenders SRC-040 Holding Company for Water and Wastewater records=100 samples=5 promo=-
+  precision: Category 20 is pure tender-announcement posts (100/100 titles مناقصة عامة: subsidiary), but post != record: OCR row-splitting required.
+  reason: API verified; publishable records need OCR splitting + subsidiary org extraction.
+[needs-review] tenders SRC-042 Industrial Development Authority (IDA) records=3 samples=3 promo=-
+  precision: Page 1: 9 news posts, only 3 are tender/practice announcements after keyword filter (347 tender 14, 341 tender 13, 340 practices 3+4 in ONE post = 4 opportunities in 3 posts - multi-opportunity splitting required). Unfiltered precision 3/9. Detail title/date matched 3/3; deadline not stated in HTML.
+  reason: Clean card extraction but tenders are inside general news stream: keyword classification, multi-post splitting, and PDF deadline extraction required. Slow (one detail timeout, retry ok).
+[needs-review] tenders SRC-047 Luxor Water and Wastewater Company records=86 samples=5 promo=-
+  precision: 86 items mixed: 34 contain نتيجة (award/evaluation results), 23 اخطار بنتيجة, 1 ملحق supplement (newest item), umbrella 'تعلن عن المناقصات التالية' posts containing multiple tenders in an image, plus genuine كراسة الشروط spec posts. Raw precision as new opportunities is low (~1/3); title classification + image/PDF OCR + umbrella splitting required. Sample title/date/PDF links verified live.
+  reason: Listing extraction is clean and dated, but content is a mix of specs, results, supplements and umbrella image announcements; deadline almost never in HTML.
+[needs-review] tenders SRC-049 Menoufia Governorate records=100 samples=5 promo=-
+  precision: 100 rows all real announcements but mixed types: ~19 مناقصة + 8 مناقصات + 1 ممارسة titled, many مزاد auctions and احتياجات needs notices. Samples: 2 genuine tenders, 1 plural paving-tenders post, 1 auction, 1 needs notice - classification mandatory. Generic titles (إعلان هام) would collide in title+org dedupe if not reconstructed from description.
+  reason: Full text+date+source inline is highly extractable, but SharePoint nested tables, generic titles, auction/needs mixing and regex dates need the precise config above plus classification.
+[needs-review] tenders SRC-053 Ministry of Civil Aviation records=8 samples=5 promo=-
+  precision: Only 1/8 notices is a qualifying tender/practice batch (2025-12-17, containing 18 operations); rest are Hurghada PPP prequalification/results/extensions, awards and a Chevening grant. Extraction matches listing/detail 5/5 sampled, but publishable precision without classification+splitting is 1/8 notices. Low recency/volume.
+  reason: Trivially extractable table, but almost everything is non-qualifying and the one qualifying notice needs detail splitting into 18 records.
+[needs-review] tenders SRC-059 Minya Water and Wastewater Company records=9 samples=5 promo=-
+  precision: Discovery precision 9/9 cards on p1 (page2 also 9/9). Record precision low without OCR: 1 card can contain multiple tenders (evidence: 43 rows/16 cards).
+  reason: Selector verified, but publishable records require OCR of notice images and multi-tender splitting; generic titles would collide on title+org duplicate key.
+[needs-review] tenders SRC-064 New Urban Communities Authority records=95 samples=5 promo=-
+  precision: 100 list rows -> 95 after excluding 5 استدراك/مزاد titles. Remaining are طرح announcements; some bundle 2-4 tenders.
+  reason: Selector verified but list stale (newest 2026-04-09), OCR/splitting needed, engine table-branch fix needed.
+[needs-review] tenders SRC-079 Sohag University records=12 samples=5 promo=-
+  precision: 12 cat-345 posts: ~5 qualifying tender/practice posts (one image-bundled), rest auctions/direct-sale/EOI/news. Raw category precision ~40%.
+  reason: API works but category contaminated + Oct-2026 post disappeared since evidence; needs classifier + OCR + archive-on-poll.
+[needs-review] tenders SRC-081 South Sinai Governorate records=783 samples=5 promo=-
+  precision: Listing selector 783/783 announcements exact, but tender precision from listing alone poor: cats إعلانات عامة 468/مزايدات 220/مناقصات 53/تنويهات 42, title-keyword مناقص/ممارس only 27. Detail classification required (evidence: 17 qualifying/year from 179 details).
+  reason: Discovery verified; publishable extraction needs detail-fetch classification + multi-tender splitting, not listing-only.
+[needs-review] tenders SRC-085 TED Egypt search records=2 samples=2 promo=disable
+  precision: ACTIVE buyer-country=EGY = only 2 notices, both can-standard contract AWARDS (Nov 2026, EU on behalf of Egypt), no deadlines, not open opportunities; FT=egypt search adds noise/duplication
+  reason: API works and Egypt filter verified, but current active Egypt yield is awards only, zero open tenders
+  promotion: No open Egypt opportunities via correct filter (2 awards only); disable as tender source, revisit only if EU-Egypt calls appear - aggregator duplication risk otherwise
+[needs-review] tenders SRC-106 Asian Infrastructure Investment Bank project procurement records=1248 samples=5 promo=-
+  precision: 1248 records parsed live; ct mix Notices 807/Contract Awards 321/Procurement Plan 122, so unfiltered precision low. ds empty for many Notices (title falls back to project pj). Egypt: 0 records with mb=Egypt and 0 'Egypt' anywhere in file.
+  reason: Extraction verified but zero Egypt relevance in entire dataset; keep only as low-frequency monitor with mb=Egypt filter, do not publish global feed.
+[needs-review] tenders SRC-109 Enabel public procurement records=5 samples=5 promo=-
+  precision: WP tenders post type exact, 5 newest Dec-16/17. Detail verified: Mozambique, closing 18-Jan-2027, Open. search=Egypt returned [] and Egypt not in Enabel 'Where we work' list; titles FR/EN, Belgium-partner countries only.
+  reason: Adapter verified but Egypt relevance ~0 and deadline/country require per-record detail fetch; monitor-only with Country==Egypt detail filter.
+[needs-review] tenders SRC-115 Islamic Development Bank (IsDB) records=0 samples=3 promo=-
+  precision: loc=EG&status=active returned 0 teasers live; loc=EG&status=closed = 2 pages, newest Egypt item EOI deadline 30-Sep-2026, plus a literal 'TEST' SPN record (30-Nov-2023) - junk filter needed. Global status=active page 1 teasers are labelled Closed with Aug-2025 deadlines, so status/date semantics unreliable without detail check.
+  reason: Egypt filter exists (loc=EG) but currently zero active Egypt tenders and listing lacks published date; verify detail-page Issue Date before import.
+[needs-review] tenders SRC-121 MangoFetch records=41 samples=5 promo=-
+  precision: 41 embedded records live; sources UNGM agencies/UNDP/EBRD/GIZ/ADB/AfDB etc. Egypt 1/41 (WHO travel RFP = UNGM 325966, duplicate of SRC-117 Egypt search). Same titles observed as UNGM/UNDP/GIZ originals, so downstream title+organization duplicates guaranteed if run alongside primaries.
+  reason: Extraction works but aggregator duplicates primary sources and URL filters are ignored; recommend disable as enabled source, use only as discovery cross-check, or Egypt-location-only with official-url dedupe.
+[needs-review] tenders SRC-274 ILO Cairo Office records=0 samples=0 promo=-
+  precision: 0 active ILO+Egypt qualifying rows live (empty 503-byte response). Note sources.json also contains a duplicate SRC-274 programs entry (ILO Digital Opportunity Accelerator, P3 disabled) - id collision to fix in registry.
+  reason: MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Currently zero yield; do not enable separately.
+[needs-review] tenders SRC-279 UN Jobs Network, consultancy search records=19 samples=5 promo=-
+  precision: 19 consultancy cards live, all individual consultancy jobs (UNDP/UNEP/UNICEF), not procurement tenders/practices for companies. Egypt page: 46 open jobs, mostly staff posts (D1/G-6 etc.), few consultants. Category fit is weak for tender schema; org/title duplicate risk vs UNGM Individual Consultant notices.
+  reason: Extraction verified but content is individual jobs, not tenders; recommend exclude from tenders or move to programs/jobs with Egypt+Consultant card filter.
+[needs-review] tenders SRC-337 Aswan University records=2 samples=2 promo=stay P2
+  precision: Configured category endpoint precision/recency fails (0 recent); search endpoint: 2 genuine 2026 tenders (2026-11-04, 2026-10-22) with text deadlines/fees, then 2022-and-older tail - date-filter required
+  reason: Works only after endpoint fix + generic-title synthesis; detail fields are text (no OCR)
+  promotion: Low volume (2 recent), broken configured endpoint, generic titles; stay P2 until search-endpoint config + title synthesis implemented and re-verified
+[needs-review] tenders SRC-353 UNHCR Egypt records=1 samples=1 promo=-
+  precision: 1 active UNHCR+Egypt-beneficiary row, beneficiary=Multiple destinations (global Evaluation Services RFP), 0 Egypt-exact. Title cell prefixed with sustainable-notice boilerplate - strip regex in config.
+  reason: MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Near-zero Egypt-exact yield.
+[needs-review] tenders SRC-357 Plan International records=7 samples=5 promo=-
+  precision: Calls page lists 7 active tenders live (Chad/El Salvador/Liberia/global), deadlines in text. Configured media endpoint alone is misconfigured: generic media library, precision near zero unfiltered (photos/reports). No Egypt tender currently.
+  reason: Valid tender source via calls-tender page, but sources.json wordpress_api media config will import junk; reconfigure as above before enabling.
+[needs-review] tenders SRC-364 Health Insurance Organization - Cairo Branch records=25 samples=5 promo=stay P2
+  precision: ~25 tender/auction titles genuine but mixed fiscal years 2023/2024..2026/2027 on one page with no dates; deadlines only inside spec PDFs (text/scanned unknown)
+  reason: Titles extractable, dates/deadlines absent; PDF detail unverified for text vs scan
+  promotion: No dates/deadlines and stale-mix listing; stay P2 with title-diff + PDF review queue
+[needs-review] tenders SRC-HOT Hot Information (hotinformation.news) — ADDED, proven in existing scanner records=20 samples=5 promo=-
+  precision: Discovery precision high: combined categories=27,28,93 per_page=20 returned 20/20 dated 2026-12-17 (10:01-10:07, all cat 27; X-WP-Total=17628), all with featured_media, short Arabic notice-summary content, 0 content images. 5/5 sampled article pages matched API title/date/URL exactly and each yielded exactly 1 notice image. Caveats: title is organization name only (not tender title), cat 27 includes auctions (مزايدات) needing scope classification, cats 28/93 are low-volume (237/58 total; 93 stale since 2026-10-20). No deadline verifiable without OCR.
+  reason: Discovery layer verified live (categories endpoint 200 for 27/28/93 with names/counts; posts endpoint 200; 5/5 samples match; featured-media image resolution verified). Needs-review, not verified, because: (1) OCR/detail extraction untested in this batch (no API key) — deadline and full tender fields come only from the notice image; (2) current registry entry (adapter=wordpress_api, url=homepage, config wordpress_categories+ocr_detail) is not honored by generic extractors.discover()/parse_wordpress_posts() and would miss the featured notice image — requires custom hot_information adapter wiring reusing proven scanner.py path, or at minimum endpoint URL + featured_media handling + ocr_detail implementation, before first export.
+[verified] tenders SRC-012 Beheira Water and Wastewater Company records=9 samples=5 promo=-
+  precision: 9/9 page-1 items are real tenders/practices (5 مناقصة عامة + 4 ممارسة عامة in excerpt). Deadline visible in listing excerpt for 6/9; first item deadline printed as '5/1/22027' in source (typo, preserved not guessed). Detail titles matched 5/5.
+  reason: Clean Divi/WP archive extraction; fix registry URL from page/2 to page 1. Slow site (one detail read-timeout at 60s, succeeded on retry) - keep 90s timeout.
+[verified] tenders SRC-014 Cairo Governorate records=15 samples=5 promo=stay P2
+  precision: 15/15 page-1 blocks genuine tenders, all Veterinary Directorate; text deadlines present; older items (2024/2025) mixed after recent ones, filter by publish/session date
+  reason: Clean text extraction, samples match source blocks; latest publish Oct 2026, session dates in text, no OCR needed
+  promotion: Clean but quarterly/single-directorate, recurring near-duplicate titles (main-site title+org rejection risk) and fragile split publish dates; keep P2 monthly
+[verified] tenders SRC-020 Development and Reconstruction Studies Organization (DRSO) records=23 samples=5 promo=-
+  precision: 23/23 API items are tender announcements with start/end dates; no nav/noise. Titles do not state مناقصة vs ممارسة - classify as tender per section, flag type as source-stated only.
+  reason: Public JSON API verified live (totalCount=23). Switch adapter from html_listing to json_api with items_path/field_map above.
+[verified] tenders SRC-033 General Authority for Government Services — EONEPS records=100 samples=5 promo=-
+  precision: 100/100 rows on POST page 1 are Purchase tenders/practices (86 Public tender, 13 Public practice, 1 Limited practice); 1 'Test Inquiry' and several operator-name titles (e.g. '- Noha Taher') indicate pilot/test data - exclude Test* titles, flag operator-suffixed titles for review. Default GET shows only 1 row due deadline filter.
+  reason: POST search + [sep] searchConditions encoding + detail POST all verified live. Needs custom POST adapter, not plain GET html_listing; org requires per-record detail POST.
+[verified] tenders SRC-038 Helwan Engineering Industries records=934 samples=5 promo=-
+  precision: 934 embedded records: 493 ممارسة محدودة + 361 محدودة + 28 عامة + others; only 4 auction-type (مزايدة/مزاد) to exclude. Archive goes back to 2009 - must filter by date (e.g. deadline>=today or date within window) and status; statuses include معلنه/يمكن التقدم لها/تم اصدار امر التوريد. Sample titles/dates/deadlines match JSON exactly; PDFs live.
+  reason: Structured embedded JSON is cleanest possible extraction; generic html_listing table/card parsing would find nothing (0 tables/articles). Needs embedded-JSON config + date/status/type filters + TLS-proceed flag.
+[verified] tenders SRC-039 Helwan Foundries records=132 samples=5 promo=-
+  precision: 132 records: 53 محدودة + 51 ممارسة محدودة + 19 عامة + 8 auction-type to exclude + 1 محليه-خاصة. Live HTTP status above is registry URL (404); corrected trailing-slash URL is 200 with full data. Samples match JSON; PDFs live.
+  reason: Verified after trailing-slash URL correction; same embedded-JSON structure as SRC-038. Registry URL must be fixed or adapter will 404.
+[verified] tenders SRC-055 Ministry of Electricity and Renewable Energy tender portal records=15 samples=5 promo=-
+  precision: 15/15 current rows are real general tenders with title/org/ref/publish/deadline/fees; expired page adds 20/20 real. No nav/noise inside #tendertable. Generic table parser would emit 46 rows (incl org/ref sub-rows) instead of 15 records - 3-row grouping is essential.
+  reason: Clean structured table once 3-row grouping and current+expired URL pair are configured. Registry URL (expired only) must be supplemented with tender_new.aspx.
+[verified] tenders SRC-063 New Mansoura University records=7 samples=5 promo=-
+  precision: 7/7 listing items are tenders/practices (incl. 2 post-2026-12-16 items 11,12/2026-2027); no nav/menu leakage with selector.
+  reason: Precise selector; only gap is deadline in PDF.
+[verified] tenders SRC-071 Qalyubia Water and Wastewater Company records=13 samples=5 promo=-
+  precision: 13/13 are general tenders 23-35 FY2026/2027; no other content in selector.
+  reason: Precise selector, explicit deadline, stable PDF URLs.
+[verified] tenders SRC-073 Red Sea Governorate records=3 samples=3 promo=-
+  precision: 15 API items -> 4 tenderAuctionId==2 -> 3 after مزايدة-title exclusion; of those id26 is empty duplicate of id25 and id8 is FY2021/22 repost (2025-10-08), so 1 current qualifying tender. Filter+dedupe essential.
+  reason: Clean public API verified live incl. detail endpoint; needs POST support + dedupe rule in engine.
+[verified] tenders SRC-074 Red Sea Ports Authority records=5 samples=5 promo=-
+  precision: 6 data rows -> 5 tenders after excluding 1 direct-agreement row.
+  reason: Static table, explicit طرح dates; deadline genuinely absent.
+[verified] tenders SRC-083 Suez Canal Economic Zone records=32 samples=5 promo=-
+  precision: 40 announcement rows -> 32 tenders/practices after excluding 8 مزايدة rows; dates/deadlines regex-extracted from row text.
+  reason: Precise row selector + explicit نشر/deadline in text.
+[verified] tenders SRC-087 Zagazig University records=566 samples=5 promo=-
+  precision: 3301 articles -> 566 qualifying all-time with anchored regex (12 in first 100 = evidence monthly 12). Excluded bulk: امر/أمر مباشر ~2066, نتيجة البت ~361, مزاد/مزايدة ~80. Recall tradeoff: rare 'تعلن...' forms included; محضر/تقرير/استفسار amendments excluded.
+  reason: Precise selector+anchored title filter solves noise; verified against evidence monthly set.
+[verified] tenders SRC-089 Life Makers Foundation Egypt records=19 samples=5 promo=-
+  precision: 19 items: 6 tender-type + 13 contract-type; 1 job-like + 1 empty-title among them => ~17 qualifying. Dates/deadlines explicit.
+  reason: Clean JSON API with explicit start/end dates; field_map + job/empty-title filter specified.
+[verified] tenders SRC-090 GIZ Egypt eTender records=20 samples=5 promo=promote
+  precision: 20/20 records genuine GIZ Egypt tenders, structured dates/program; all 20 closing dates <=2026-11-30 (expired at check 2026-12-17) so open-now yield 0 - expiry filter essential
+  reason: JSON API extraction clean once GET+JSON-header quirk applied; samples match payload; no OCR/login
+  promotion: Official Egypt source, clean structured API, verified samples, documented expiry filter; promote to P1 (weekly) with ClosingDate>=today gate
+[verified] tenders SRC-091 IOM Egypt procurement records=4 samples=4 promo=-
+  precision: 4 active IOM+Egypt qualifying rows, all beneficiary Egypt-exact, titles/refs clean (one amendment ref 30000033151,1). Exact subset of SRC-117 Egypt search.
+  reason: MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Adapter itself verified.
+[verified] tenders SRC-098 eProcure Egypt records=12 samples=5 promo=stay P2
+  precision: 12/12 open Egypt tenders, clean structured fields; but all 12 are UN-system orgs (ILO/IOM/UNICEF/WHO/UNDP/UN) mirroring UNGM-origin notices - high duplication vs UN sources, aggregator not origin
+  reason: Inertia JSON extraction clean, Egypt filter works, samples match payload record-by-record
+  promotion: Aggregator duplicating UNGM/UN-agency sources (non-duplication score 2/5); use as cross-check/gap-filler only, not P1
+[verified] tenders SRC-107 EBRD client e-Procurement portal (ECEPP) records=4206 samples=5 promo=-
+  precision: 4206 rows live. Egypt-title rows 231 but only 1 Open qualifying (ERP/ECM, verified on detail: Client National Authority for Tunnels, Country Egypt); 56 Egypt awards + 36 addenda + 107 duplicate-title excess among Egypt rows, so type/state/dedupe filters mandatory.
+  reason: Table extraction exact; detail page confirms title/type/project/client.
+[verified] tenders SRC-112 FSD Africa procurement records=20 samples=5 promo=-
+  precision: 20 public tenders live, all genuine procurement (1 EOI RFX00071 to exclude). No Egypt mention in any record; Zambia/Uganda/Morocco/Kenya-staff items. Precision high, Egypt relevance currently 0.
+  reason: Public JSON API exact dates/status; replaces stale WP table (latest 10-Aug-2026, site says moved to portal 13-Jul-2026).
+[verified] tenders SRC-113 GIZ global procurement records=42 samples=5 promo=-
+  precision: Pages 1-2: 42 rows, types {'Vergebener Auftrag (collapsed)': 20, 'VgV TNW': 5, 'UVgO Ausschreibung': 12, 'UVgO TNW': 1, 'VgV Ausschreibung': 1}. Qualifying Ausschreibung/TNW rows parse cleanly (detail pid=54242 verified); ~half are award notices. No Egypt/Aegypten mention on pages 1-2.
+  reason: Server-rendered table + pagination verified live; type filter essential.
+[verified] tenders SRC-116 OPEC Fund for International Development records=58 samples=5 promo=-
+  precision: 58 rows live, clean structured table. Egypt rows: 1 (November 18, 2025 Rehabilitation of Irrigation & Drainage Pumping Stations, Ph). 1 GPN among top rows to exclude; rest SPN/IFB/RFP.
+  reason: Exact table extraction with country column.
+[verified] tenders SRC-117 UN Global Marketplace (UNGM) records=15 samples=5 promo=-
+  precision: Egypt beneficiary search page1 = 15 active qualifying rows (IOM/WHO/FAO/WFP/UNICEF...). Beneficiary includes 'Multiple destinations' (Egypt among beneficiaries, not Egypt-exact) - flag those. Global config in sources.json would import ~2147/month worldwide.
+  reason: POST search mechanism, token, agency/country ids and row parsing all live-verified; detail 325219 matches.
+[verified] tenders SRC-118 United Nations Development Programme (UNDP) records=152 samples=5 promo=-
+  precision: POST 2026-12-10..17 returned 152 rows, process mix {'RFP': 25, 'RFQ': 60, 'ITB': 16, 'IC': 47, 'Process': 2, 'Other': 2} - IC exclusion removes ~1/3. Egypt: cur_agency=Egypt 2026-11-01..12-17 returned 3 rows, all IC Individual contractor (UNDP-EGY-00918/00912/00908), so 0 qualifying Egypt tenders in window. UNDP notices also mirror on UNGM - dedupe by Ref No/title+org.
+  reason: POST search + row selector exact; Egypt agency filter works.
+[verified] tenders SRC-119 World Bank Group project procurement records=146 samples=5 promo=-
+  precision: Egypt IFB total=146 all-time, Egypt all-types total=1470 (recent mostly Contract Awards). Global unfiltered total=431034 - Egypt param is decisive. Samples exact vs API; org = borrower contact_organization (e.g. Egyptian Environmental Affairs Agency).
+  reason: Egypt filter param found and live-verified; full field_map incl deadline/org.
+[verified] tenders SRC-122 TendersMap records=50 samples=5 promo=-
+  precision: 50 articles live, all Egyptian public tenders (EgyptAir Holding, Kafr El-Sheikh education directorate, Mint etc.), Arabic titles, exact datetime. Precision/Egypt relevance ~100%; deadline/org detail may be member-gated - do not bypass, use listing excerpt org only.
+  reason: Category listing extraction exact; detail page reachable but full details may require membership (not bypassed).
+[verified] tenders SRC-352 UNICEF Egypt records=7 samples=5 promo=-
+  precision: 7 active UNICEF+Egypt-beneficiary rows but only 1 Egypt-exact in first 5 (LRFP-9207609 'For Egyptian companies only', detail verified); rest Multiple destinations global LTAs (vaccines etc.) - Egypt-exact precision low, flag Multiple destinations for review.
+  reason: MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. Adapter verified; filter beneficiary=='Egypt' for auto-import.
+[verified] tenders SRC-354 UNFPA Egypt records=9 samples=5 promo=promote
+  precision: 9/9 page-0 items genuine UNFPA Egypt RFQ/RFP; NOT a duplicate URL of UNGM sources (own egypt.unfpa.org listing) but detail cross-links UNGM notice (e.g. ungm.org/Public/Notice/318656) so content duplicates UNGM - dedup by UNGM notice no./title+org
+  reason: Clean listing+detail text, recent (Nov 2026), samples verified; page=0 fix required
+  promotion: Official Egypt, clean/recent, verified deadline extraction; promote to P1 conditional on page=0 fix + UNGM cross-dedup
+[verified] tenders SRC-359 UNOPS records=15 samples=5 promo=-
+  precision: 15 active UNOPS rows page1 (Yemen/Burundi/Sri Lanka...), none Egypt on page1. Global UNOPS feed duplicates SRC-117 global and its Egypt subset duplicates SRC-117 Egypt search; org cell = UNOPS for all, so title+organization duplicates certain.
+  reason: MERGE/DISABLE as separate enabled source: identical URL/endpoint as SRC-117; run ONE UNGM Egypt search (Countries=[2353]) and derive org from agency cell, otherwise same notice imports twice and downstream title+organization dedupe rejects/conflicts. Keep agency id only as saved-filter metadata. If UNOPS Egypt wanted: Agencies=[30]+Countries=[2353] inside the single UNGM run, not a separate source.
+[verified] tenders SRC-361 IFAD (International Fund for Agricultural Development) records=40 samples=5 promo=-
+  precision: Page1+2: 40 SPN (60 articles incl 20 GPN + 20 Awards to exclude). Egypt: 3 SPN on page2 (EGY-2000001280 PRIDE, Nov-2026; one deadline 2026-10-19 before publication 2026-11-15 - backfill, flag). Deadline '-' on newest page1 items.
+  reason: Structured article fields + pagination verified; Egypt records present.
+[verified] tenders SRC-363 Universite Francaise d'Egypte (UFE) records=4 samples=4 promo=stay P2
+  precision: 4/5 pages genuine tenders with full text fields (IFB no., purchaser, deadline); 1 noise ('Job' page); all deadlines May-Jun 2026, latest publish 2026-04-01 - stale batch
+  reason: Clean structured text extraction, samples verified; no OCR needed
+  promotion: Clean but stale/quarterly (nothing since Apr 2026, all expired); stay P2 monthly monitor

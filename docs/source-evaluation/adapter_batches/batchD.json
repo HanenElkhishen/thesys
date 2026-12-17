@@ -1,0 +1,753 @@
+[
+ {
+  "id": "SRC-134",
+  "name": "Critical Ecosystem Partnership Fund (CEPF)",
+  "category": "grants",
+  "adapter_recommended": "html_listing (custom selectors)",
+  "config": {
+   "url": "https://www.cepf.net/grants/open-calls-for-proposals",
+   "item_selector": "h2.text-lg.font-bold (region) + following sibling block",
+   "title_selector": "a[href*='/grants/open-calls-for-proposals/']",
+   "deadline_regex": "Closes (?:\\w+,? )?(.+?)\\.",
+   "detail_fetch": true,
+   "pagination": null,
+   "published_date": "not on listing; detail page has no explicit publish date either - use first-seen date, do not fabricate"
+  },
+  "live_http_status": 200,
+  "records_found": 2,
+  "samples_verified": [
+   {
+    "title": "Call for Letters of Inquiry for the GEF Small Grants Program",
+    "published": null,
+    "deadline": "2026-12-21",
+    "org": "CEPF / GEF Small Grants Program (Turkmenistan)",
+    "url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-turkmenistan-call-for-lois-gef-sgp",
+    "match": true
+   },
+   {
+    "title": "Call for Letters of Inquiry for Large Grants",
+    "published": null,
+    "deadline": "2026-12-31",
+    "org": "CEPF (Mountains of Central Asia)",
+    "url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-mountains-of-central-asia-call-for-letters-of-inquiry-for-large-grants",
+    "match": true
+   }
+  ],
+  "precision_note": "2/2 open calls extracted cleanly; detail page verified for Turkmenistan call (eligibility: CSOs based in Turkmenistan). 0 of 2 currently Egypt-eligible.",
+  "status": "verified",
+  "reason": "Listing is small, server-rendered, unambiguous; adapter ready but yield for Egypt is currently zero - keep weekly monitor.",
+  "egypt_filter_note": "MANDATORY region filter: keep only calls whose region/country includes Egypt or Mediterranean Basin hotspot; drop country-specific calls for other countries (both current calls would be dropped)."
+ },
+ {
+  "id": "SRC-153",
+  "name": "Opportunity Desk, Grants",
+  "category": "grants",
+  "adapter_recommended": "wordpress_api",
+  "config": {
+   "url": "https://opportunitydesk.org/wp-json/wp/v2/posts?categories=30&per_page=100",
+   "category_verified": "30 = 'Grants' (count 2641)",
+   "fields": "date,title.rendered,link,content.rendered,excerpt",
+   "deadline_regex": "Deadline:\\s*([A-Za-z]+ \\d{1,2}, \\d{4})",
+   "detail_fetch": false,
+   "note": "content.rendered carries deadline in first lines; org not a WP field - parse from title/content"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "ETH for Development (ETH4D) Faculty Exchange Visiting Scientist Grant 2027 (up to 10,000 CHF)",
+    "published": "2026-12-15",
+    "deadline": "2027-01-17",
+    "org": "ETH for Development (ETH4D)",
+    "url": "https://opportunitydesk.org/2026/12/15/eth4d-faculty-exchange-visiting-scientist-grant-2027/",
+    "match": true
+   },
+   {
+    "title": "Canada Fund for Local Initiatives – Sri Lanka and Maldives 2027",
+    "published": "2026-12-15",
+    "deadline": "2026-12-24",
+    "org": "Canada Fund for Local Initiatives (CFLI)",
+    "url": "https://opportunitydesk.org/2026/12/15/canada-fund-for-local-initiatives-sri-lanka-and-maldives-2027/",
+    "match": true
+   },
+   {
+    "title": "ETH4D Faculty Exchange Teaching Stay Grants 2027 (up to 5,000 CHF)",
+    "published": "2026-12-14",
+    "deadline": "2027-01-17",
+    "org": "ETH for Development (ETH4D)",
+    "url": "https://opportunitydesk.org/2026/12/14/eth4d-faculty-exchange-teaching-stay-grants-2027/",
+    "match": true
+   },
+   {
+    "title": "Just a Few Hours Left to Apply for the OD Impact Challenge 2026 for Young Changemakers!",
+    "published": "2026-12-10",
+    "deadline": "2026-12-10",
+    "org": "Opportunity Desk",
+    "url": "https://opportunitydesk.org/2026/12/10/just-a-few-hours-left-to-apply-for-the-od-impact-challenge-2026-for-young-changemakers/",
+    "match": true
+   },
+   {
+    "title": "4th Rebecca H. Rhodes African Inclusive Literacy Research Prize 2027 ($5,000 prize)",
+    "published": "2026-12-07",
+    "deadline": "2027-02-14",
+    "org": "ADEA / CIES",
+    "url": "https://opportunitydesk.org/2026/12/07/4th-rebecca-h-rhodes-african-inclusive-literacy-research-prize-2027/",
+    "match": true
+   }
+  ],
+  "precision_note": "Category is genuinely Grants; 4/5 samples are real grants/prize with explicit Deadline line in content. 1/5 is Opportunity Desk's own Impact Challenge promo (closing-soon repost) - exclude titles matching /Opportunity Desk Impact Challenge|OD Impact Challenge/ and 'Final Call/Just a Few Hours Left' reposts to avoid duplicates/noise. 0/5 mention Egypt.",
+  "status": "verified",
+  "reason": "WP category, date/title/link/content fields all confirmed live; deadline regex works on content head.",
+  "egypt_filter_note": "High-volume global aggregator: eligibility filter at import is essential - keep only Egypt/Africa/MENA/global/low-and-lower-middle-income eligible (ETH4D-type) and drop country-specific others (e.g. Sri Lanka/Maldives CFLI). Keyword 'Egypt' alone is insufficient (0/5 samples mention it, yet ETH4D LMIC eligibility may include Egypt)."
+ },
+ {
+  "id": "SRC-154",
+  "name": "Opportunities for Youth",
+  "category": "grants",
+  "adapter_recommended": "wordpress_api",
+  "config": {
+   "url": "https://opportunitiesforyouth.org/wp-json/wp/v2/posts?categories=5&per_page=100",
+   "category_verified": "5 = grants/fellowships/internships/competitions/funding for youth in Africa and beyond (count 1013)",
+   "fields": "date,title.rendered,link,content.rendered",
+   "detail_fetch": false,
+   "deadline": "often NOT explicit in content head (1/5 samples had a parseable 'Application deadline:'); needs full-content scan + LLM/manual extraction, Unknown if absent"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "W.K. Kellogg Foundation Grants 2027: Open Grant Opportunities for Nonprofit Organizations Advancing Children, Families and Community Development",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "W.K. Kellogg Foundation",
+    "url": "https://opportunitiesforyouth.org/2026/12/16/w-k-kellogg-foundation-grants-2027-open-grant-opportunities-for-nonprofit-organizations-advancing-children-families-and-community-development/",
+    "match": true
+   },
+   {
+    "title": "EU STREAMING Innovation Transfer Grant 2027: Apply for Up to €50,000 in Funding for Sustainable Food Innovation and EU-Africa Cooperation",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "EU STREAMING Project",
+    "url": "https://opportunitiesforyouth.org/2026/12/16/eu-streaming-innovation-transfer-grant-2027-apply-for-up-to-e50000-in-funding-for-sustainable-food-innovation-and-eu-africa-cooperation/",
+    "match": true
+   },
+   {
+    "title": "Tinker Foundation 2027 Institutional Grants: Apply for Funding to Support Education and Democratic Governance Projects in Latin America",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "Tinker Foundation",
+    "url": "https://opportunitiesforyouth.org/2026/12/16/tinker-foundation-2027-institutional-grants-apply-for-funding-to-support-education-and-democratic-governance-projects-in-latin-america/",
+    "match": true
+   },
+   {
+    "title": "Vilcek Foundation Grants 2027: Apply for Funding to Support Arts, Sciences and Humanities Nonprofit Organisations",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "Vilcek Foundation",
+    "url": "https://opportunitiesforyouth.org/2026/12/16/vilcek-foundation-grants-2027-apply-for-funding-to-support-arts-sciences-and-humanities-nonprofit-organisations/",
+    "match": true
+   },
+   {
+    "title": "OpenAlex Global Health Research Funding Opportunity 2027: Earn $25,000 USD to Conduct a Worldwide Health Research Funding Study",
+    "published": "2026-12-16",
+    "deadline": "2027-01-08",
+    "org": "OpenAlex",
+    "url": "https://opportunitiesforyouth.org/2026/12/16/openalex-global-health-research-funding-opportunity-2027-earn-25000-usd-to-conduct-a-worldwide-health-research-funding-study/",
+    "match": true
+   }
+  ],
+  "precision_note": "5/5 sampled titles are genuine grant/funding calls, but deadline extraction precision is low from content head (vague 'deadlines before submitting' phrasing); several are US/EU-foundation grants with unclear Egypt eligibility. 0/5 mention Egypt.",
+  "status": "verified",
+  "reason": "WP API + category confirmed; adapter works, but deadline/eligibility require deeper content extraction than other WP sources.",
+  "egypt_filter_note": "Strict eligibility filter required: many foundation grants are US/EU-domestic. Keep only explicitly Africa/global/developing-country eligible; verify eligibility section in content before export, never assume from category."
+ },
+ {
+  "id": "SRC-155",
+  "name": "Global South Opportunities, Funding",
+  "category": "grants",
+  "adapter_recommended": "wordpress_api",
+  "config": {
+   "url": "https://www.globalsouthopportunities.com/wp-json/wp/v2/posts?categories=26&per_page=100",
+   "category_verified": "26 = 'Funding' (count 1078)",
+   "fields": "date,title.rendered,link,content.rendered",
+   "deadline_regex": "(?:Applications close on|deadline(?: scheduled for)?|Application deadline:?|application deadline:)\\s*([0-9]{1,2} [A-Za-z]+ [0-9]{4})",
+   "detail_fetch": false
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "UNCCD Land Heroes 2027–2028: Global Youth Grant Opportunity – 10 Young Changemakers to Receive $1,000 Each",
+    "published": "2026-12-17",
+    "deadline": "2027-01-15",
+    "org": "UNCCD",
+    "url": "https://www.globalsouthopportunities.com/2026/12/17/heroes/",
+    "match": true
+   },
+   {
+    "title": "Cambridge Climate Challenge 2027: Win a Share of £10,000 Through Climate Innovation and Entrepreneurship",
+    "published": "2026-12-16",
+    "deadline": "2027-02-21",
+    "org": "Cambridge Climate Challenge",
+    "url": "https://www.globalsouthopportunities.com/2026/12/16/challenge-13/",
+    "match": true
+   },
+   {
+    "title": "Spiral Grant Programme 2026: Get $100,000 to Build Open-Source Artificial Intelligence Remotely",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "Spiral (Block)",
+    "url": "https://www.globalsouthopportunities.com/2026/12/16/spiral/",
+    "match": true
+   },
+   {
+    "title": "Call for Applications: Ireland Emigrant Support Programme 2027/2028",
+    "published": "2026-12-15",
+    "deadline": "2027-01-14",
+    "org": "Government of Ireland",
+    "url": "https://www.globalsouthopportunities.com/2026/12/15/ireland-15/",
+    "match": true
+   },
+   {
+    "title": "Conservation, Food Security and Public Health Grants 2027: Funding of US$25,000–US$50,000 for Projects in Africa and Other Developing Regions",
+    "published": "2026-12-15",
+    "deadline": "2026-12-22",
+    "org": "Conservation, Food & Health Foundation",
+    "url": "https://www.globalsouthopportunities.com/2026/12/15/conservation-9/",
+    "match": true
+   }
+  ],
+  "precision_note": "Funding category is mixed opportunity types: 3/5 grants, 1 challenge (Cambridge), 1 emigrant-support programme (Ireland, not Egypt-relevant). Deadline explicit in 4/5. 0/5 mention Egypt.",
+  "status": "verified",
+  "reason": "WP API/category/fields confirmed live with good deadline phrasing.",
+  "egypt_filter_note": "Filter by eligibility geography (Africa/Global South/global) and drop country-specific programmes (Ireland emigrant) and non-grant challenges if grants-only section; Egypt keyword alone insufficient."
+ },
+ {
+  "id": "SRC-156",
+  "name": "Terra Viva Grants Directory",
+  "category": "grants",
+  "adapter_recommended": "wordpress_api (rolling date window - replace fixed 2026-11-16..2026-12-16 URL)",
+  "config": {
+   "url_template": "https://www.terravivagrants.org/wp-json/wp/v2/posts?per_page=100&categories_exclude=74,86&after={now-35d}T00:00:00&before={now}T23:59:59",
+   "rolling_window_days": 35,
+   "categories_exclude": "74,86 = Monthly Updates/Monthly Update newsletter posts (verified live: 'Monthly Update: December 2026' is newest post without exclusion)",
+   "thematic_categories": "34 Cross-Cutting, 30 Biodiversity, 37 Energy/Climate, 23 Agriculture, 43 Water - no single grants category exists",
+   "fields": "date,title.rendered,link,content.rendered,categories",
+   "deadline_regex": "(?:deadline is|Applications close on)\\s*([0-9]{1,2} [A-Za-z]+ [0-9]{4})"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "Canada Fund for Local Initiatives — Community Projects in the Solomon Islands",
+    "published": "2026-12-10",
+    "deadline": "2026-12-15",
+    "org": "Canada Fund for Local Initiatives",
+    "url": "https://www.terravivagrants.org/community-projects-in-the-solomon-islands/",
+    "match": true
+   },
+   {
+    "title": "Canada Fund for Local Initiatives — Community Projects in Papua New Guinea",
+    "published": "2026-12-10",
+    "deadline": "2026-12-15",
+    "org": "Canada Fund for Local Initiatives",
+    "url": "https://www.terravivagrants.org/community-projects-in-papua-new-guinea/",
+    "match": true
+   },
+   {
+    "title": "Canada Fund for Local Initiatives — Community Projects in Vanuatu",
+    "published": "2026-12-10",
+    "deadline": "2026-12-15",
+    "org": "Canada Fund for Local Initiatives",
+    "url": "https://www.terravivagrants.org/community-projects-in-vanuatu/",
+    "match": true
+   },
+   {
+    "title": "AI Hub for Sustainable Development — AI Diffusion Pathways for Agriculture Program",
+    "published": "2026-12-10",
+    "deadline": "2026-12-15",
+    "org": "AI Hub for Sustainable Development",
+    "url": "https://www.terravivagrants.org/ai-diffusion-pathways-for-agriculture-program/",
+    "match": true
+   },
+   {
+    "title": "Canada Fund for Local Initiatives — Community Projects in the Maldives and Sri Lanka",
+    "published": "2026-12-10",
+    "deadline": "2026-12-24",
+    "org": "Canada Fund for Local Initiatives",
+    "url": "https://www.terravivagrants.org/cfli-maldives/",
+    "match": true
+   }
+  ],
+  "precision_note": "With categories_exclude=74,86 the 5 newest are all real grant calls with explicit deadlines (5/5). Without exclusion the newest post is a Monthly Update newsletter (noise). Fixed date-window URL in sources.json is already stale (ends 2026-12-16) - must become rolling. Same-day batching: 4/5 samples are country-specific CFLI calls.",
+  "status": "verified",
+  "reason": "WP API confirmed; only config change needed is rolling window + newsletter exclusion.",
+  "egypt_filter_note": "Environment/climate grants directory, mostly country-specific: keep only Egypt/MENA/Africa/global eligible; 0/5 samples mention Egypt and 4/5 are Pacific/Asia country calls that must be dropped."
+ },
+ {
+  "id": "SRC-159",
+  "name": "STGM Grant Announcements",
+  "category": "grants",
+  "adapter_recommended": "html_listing (Drupal views, custom selectors)",
+  "config": {
+   "url": "https://www.stgm.org.tr/en/grant-announcements",
+   "item_selector": ".hibe-duyurulari",
+   "deadline_selector": ".hibe-duyurulari-tarih (dd.mm.yyyy - this card date IS the application deadline, verified against detail page)",
+   "title_selector": ".anasayfa-icerikler-baslik a / first a[href^='/en/']",
+   "pagination": "?page=0 and ?page=1 (18 + 10 cards live)",
+   "detail_fetch": true,
+   "detail_published_regex": "title followed by dd.Mmm.yyyy (e.g. 09.Dec.2026)",
+   "detail_deadline_regex": "Application deadline:\\s*(.+)"
+  },
+  "live_http_status": 200,
+  "records_found": 28,
+  "samples_verified": [
+   {
+    "title": "Ortaklaşa: Culture, Dialogue and Support Program Project Proposal Call",
+    "published": "2026-12-09",
+    "deadline": "2026-12-18",
+    "org": "Joint EU-Turkey Cultural Cooperation (Ortaklaşa)",
+    "url": "https://www.stgm.org.tr/en/ortaklasa-culture-dialogue-and-support-program-project-proposal-call",
+    "match": true
+   },
+   {
+    "title": "Applications for the Grant Assistance for Grassroots Projects Program of the Embassy of Japan are ongoing",
+    "published": null,
+    "deadline": "2026-12-25",
+    "org": "Embassy of Japan",
+    "url": "https://www.stgm.org.tr/en/applications-grant-assistance-grassroots-projects-program-embassy-japan-are-ongoing",
+    "match": true
+   },
+   {
+    "title": "The Third Cycle Applications for the STDV Organizational Empowerment Fund Have Started",
+    "published": null,
+    "deadline": "2026-12-23",
+    "org": "STDV (Support Foundation for Civil Society)",
+    "url": "https://www.stgm.org.tr/en/third-cycle-applications-stdv-organizational-empowerment-fund-have-started",
+    "match": true
+   },
+   {
+    "title": "Grant for Farm Animal Welfare Research from Journalismfund Europe",
+    "published": null,
+    "deadline": "2027-03-18",
+    "org": "Journalismfund Europe",
+    "url": "https://www.stgm.org.tr/en/grant-farm-animal-welfare-research-journalismfund-europe",
+    "match": true
+   },
+   {
+    "title": "Grant Support from Free Rivers Fund to River Defenders",
+    "published": null,
+    "deadline": "2027-01-10",
+    "org": "Free Rivers Fund",
+    "url": "https://www.stgm.org.tr/en/grant-support-free-rivers-fund-river-defenders",
+    "match": true
+   }
+  ],
+  "precision_note": "28 open-announcement cards across 2 pages, all grant calls; card date = deadline (detail-verified for sample 1: card 18.12.2026 = 'Application deadline: 18 December 2026', published 09.Dec.2026 on detail). Published date requires detail_fetch.",
+  "status": "verified",
+  "reason": "Selectors, pagination and date semantics confirmed live incl. one detail page.",
+  "egypt_filter_note": "STGM is a Turkish CSO support centre: most calls are Turkey/EU-eligibility only (sample 1 explicitly Turkey+EU consortium). Egypt yield will be low; keep only global/MENA-eligible calls after detail eligibility check - do not export listing blindly."
+ },
+ {
+  "id": "SRC-189",
+  "name": "fundsforNGOs",
+  "category": "grants",
+  "adapter_recommended": "wordpress_api with corrected expectations + type/eligibility filters (category 24526 is NOT a grants category)",
+  "config": {
+   "url": "https://www.fundsforngos.org/wp-json/wp/v2/posts?categories=24526&per_page=100",
+   "category_verified": "24526 = 'How to Apply' (count 199), the site's current main post stream - NOT grants-specific",
+   "egypt_category_warning": "Category 1028 'Egypt' exists (count 1744) but is STALE: newest post 2016-04-11 - do not use as Egypt filter",
+   "fields": "date,title.rendered,link,content.rendered",
+   "detail_fetch": false,
+   "exclude_title_patterns": "fellowship|residency|prize|award|sample proposal|how to|ways to|sources for (unless grants section accepts fellowships - decide explicitly)"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "Applications Open for KWI International Fellowships",
+    "published": "2026-12-17",
+    "deadline": null,
+    "org": "KWI (Institute for Advanced Study in the Humanities)",
+    "url": "https://www.fundsforngos.org/how-to-apply/applications-open-for-kwi-international-fellowships/",
+    "match": true
+   },
+   {
+    "title": "Open Call for Thyssen KWI Fellowship Program",
+    "published": "2026-12-17",
+    "deadline": "2027-02-19",
+    "org": "Thyssen @KWI / Fritz Thyssen Foundation",
+    "url": "https://www.fundsforngos.org/how-to-apply/open-call-for-thyssen-kwi-fellowship-program/",
+    "match": true
+   },
+   {
+    "title": "Applications Invited for Thriving Girls Fellowship",
+    "published": "2026-12-17",
+    "deadline": null,
+    "org": "AMPLIFY Girls",
+    "url": "https://www.fundsforngos.org/how-to-apply/applications-invited-for-thriving-girls-fellowship/",
+    "match": true
+   },
+   {
+    "title": "Open Call: Realization of Feature Film and Long Animated Film Grant (Netherlands)",
+    "published": "2026-12-16",
+    "deadline": null,
+    "org": "Netherlands Film Fund",
+    "url": "https://www.fundsforngos.org/how-to-apply/open-call-realization-of-feature-film-and-long-animated-film-grant-netherlands/",
+    "match": true
+   },
+   {
+    "title": "Open Call: Rome Residency in Drawing, Painting, and Sculpture (UK)",
+    "published": "2026-12-16",
+    "deadline": "2027-01-15",
+    "org": "British School at Rome",
+    "url": "https://www.fundsforngos.org/how-to-apply/open-call-rome-residency-in-drawing-painting-and-sculpture-uk/",
+    "match": true
+   }
+  ],
+  "precision_note": "LOW precision for grants-only: 0/5 newest samples are NGO grants (3 fellowships, 1 film grant Netherlands, 1 residency). Unfiltered stream also contains advice articles/sample proposals (cat 23444, correctly excluded by 24526). Deadline often absent/vague in content (2/5 parseable). Source label in registry overstates grant purity.",
+  "status": "needs-review",
+  "reason": "API works and category returns current posts, but category semantics were misidentified: it is a mixed 'How to Apply' stream. Needs explicit type filter + eligibility filter before any export; consider demoting priority until filter precision is measured.",
+  "egypt_filter_note": "No usable Egypt category (1028 stale since 2016). Egypt relevance must come from content eligibility parsing (Egypt/Africa/MENA/developing countries) + drop country-tagged titles like (Netherlands)/(UK)/(United States). 0/5 samples Egypt-relevant."
+ },
+ {
+  "id": "SRC-204",
+  "name": "Science, Technology & Innovation Funding Authority (STDF)",
+  "category": "grants",
+  "adapter_recommended": "html_listing (custom selectors)",
+  "config": {
+   "url": "https://stdf.eg/web/grants/open",
+   "item_selector": ".product",
+   "fields_in_listing": "title (Grant : ... , Call-N), Program, Proposal Type, Call, announcement: yyyy-Mon-dd, Deadline: yyyy-Mon-dd hh:mm PM",
+   "announcement_regex": "announcement:\\s*(\\d{4}-[A-Za-z]{3}-\\d{2})",
+   "deadline_regex": "Deadline:\\s*(\\d{4}-[A-Za-z]{3}-\\d{2} [0-9:]+ [AP]M)",
+   "detail_fetch": false,
+   "attachments": "guideline PDF + application DOCX links inside each card (/web/download/<id>) - capture as source documents",
+   "pagination": null
+  },
+  "live_http_status": 200,
+  "records_found": 5,
+  "samples_verified": [
+   {
+    "title": "Basic Sciences Research Grants, Call-5",
+    "published": "2026-11-22",
+    "deadline": "2027-01-04",
+    "org": "STDF",
+    "url": "https://stdf.eg/web/grants/open",
+    "match": true
+   },
+   {
+    "title": "Applied Sciences Research Grants, Call-5",
+    "published": "2026-11-10",
+    "deadline": "2026-12-29",
+    "org": "STDF",
+    "url": "https://stdf.eg/web/grants/open",
+    "match": true
+   },
+   {
+    "title": "Egypt-China Cooperation Program: “Chinese-Egyptian Research Fund” (CERF), Call-9",
+    "published": "2026-11-08",
+    "deadline": "2026-12-23",
+    "org": "STDF",
+    "url": "https://stdf.eg/web/grants/open",
+    "match": true
+   },
+   {
+    "title": "Resilient Cultural Heritage – RCH, Call-1",
+    "published": null,
+    "deadline": null,
+    "org": "STDF / RCH Joint Transnational Call 2027",
+    "url": "https://stdf.eg/web/grants/open",
+    "match": true
+   },
+   {
+    "title": "Egypt-France Cooperation Program (STDF - IFE), Call-13",
+    "published": "2026-10-14",
+    "deadline": "2027-01-14",
+    "org": "STDF / IFE",
+    "url": "https://stdf.eg/web/grants/open",
+    "match": true
+   }
+  ],
+  "precision_note": "5/5 open grants, 4/5 with announcement+deadline directly in listing (RCH card text truncated in extraction - verify its dates from card/guideline PDF before export, left null rather than guessed). No per-grant detail URL; listing URL + guideline PDF is the provenance. Best-structured official source in this batch.",
+  "status": "verified",
+  "reason": "Server-rendered cards with all core fields; Egypt-official, zero eligibility ambiguity.",
+  "egypt_filter_note": "None needed - Egyptian authority, all calls Egypt-relevant by definition."
+ },
+ {
+  "id": "SRC-022",
+  "name": "Egypt University of Informatics (EUI) — Events & Open Days",
+  "category": "events",
+  "adapter_recommended": "html_listing (Drupal, custom selectors) + mandatory future-date filter; poll /events (upcoming) AND /previous-events",
+  "config": {
+   "url_current": "https://eui.edu.eg/previous-events",
+   "url_upcoming": "https://eui.edu.eg/events (0 event cards live on 2026-12-17 - upcoming list currently empty)",
+   "item_selector": ".event-card",
+   "title_selector": "h3.event-card-title",
+   "date": "card text 'D Month YYYY' + month/day badge",
+   "detail_url_pattern": "/events/<slug>",
+   "detail_fetch": true,
+   "detail_fields": "date range '15th December, 2026 - 17th December, 2026', venue, Add-to-Calendar timestamps",
+   "pagination": "none observed - all 72 cards on one page",
+   "mandatory_filter": "event_start_date >= today; previous-events is an archive sorted newest-first"
+  },
+  "live_http_status": 200,
+  "records_found": 72,
+  "samples_verified": [
+   {
+    "title": "Short+Sweet Global Festival is Coming to EUI!",
+    "published": null,
+    "deadline": "2026-12-15",
+    "org": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/events/shortsweet-global-festival-coming-eui",
+    "match": true
+   },
+   {
+    "title": "Digital Horizons : EU–Egypt Research and Innovation Week",
+    "published": null,
+    "deadline": "2026-12-10",
+    "org": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/events/digital-horizons-eu-egypt-research-and-innovation-week",
+    "match": true
+   },
+   {
+    "title": "Traverse Summit - Round 11",
+    "published": null,
+    "deadline": "2026-12-04",
+    "org": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/events/traverse-summit-round-11",
+    "match": true
+   },
+   {
+    "title": "Mapout New Cairo Universities Fair",
+    "published": null,
+    "deadline": "2026-11-28",
+    "org": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/events/mapout-new-cairo-universities-fair",
+    "match": true
+   },
+   {
+    "title": "ZoneED Hurghada Universities Fair",
+    "published": null,
+    "deadline": "2026-11-26",
+    "org": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/events/zoneed-hurghada-universities-fair",
+    "match": true
+   }
+  ],
+  "precision_note": "Extraction is clean (72/72 cards with title/date/venue/detail link; detail page verified for sample 1 incl. 15-17 Dec range), BUT the configured URL is PREVIOUS events: newest event 2026-12-15 is already past on 2026-12-17, and /events (upcoming) currently has 0 cards. Without a future-date filter this adapter would export 72 stale events. 'deadline' field above = event start date (no registration deadline published).",
+  "status": "needs-review",
+  "reason": "Adapter/selectors verified, source configuration is wrong for a forward-looking pipeline: switch primary URL to /events, keep /previous-events only with event_date>=today filter, expect zero-yield periods.",
+  "egypt_filter_note": "None needed - Egyptian university, all events in Egypt."
+ },
+ {
+  "id": "SRC-223",
+  "name": "EgyptInnovate upcoming events",
+  "category": "events",
+  "adapter_recommended": "html_listing (SSR cards, custom selectors)",
+  "config": {
+   "url": "https://egyptinnovate.com/en/events/upcoming-events",
+   "item_selector": "a[href^='/en/events/'] containing h2",
+   "title_selector": "h2 (Desktop_Titles2XS_Bold class - fragile Tailwind class, prefer a[href^='/en/events/'] h2)",
+   "date_regex": "card text tail: '(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \\d{1,2} \\d{4} @|\\d{1,2} - \\d{1,2} [A-Z][a-z]{2} \\d{4} @|[A-Z][a-z]{2} \\d{1,2} - [A-Z][a-z]{2} \\d{1,2} \\d{4} @' - multiple range formats, normalize carefully",
+   "org": "from card description first sentence (no structured org field)",
+   "pagination": "client-side pagination buttons (data-slot=pagination) - page 2 not verified via plain HTTP; first page = 14 cards",
+   "detail_fetch": "detail page is client-rendered (plain HTTP returns title only) - listing card is the reliable record; do not depend on detail_fetch"
+  },
+  "live_http_status": 200,
+  "records_found": 14,
+  "samples_verified": [
+   {
+    "title": "Information Session on Green Entrepreneurship Programme for Young Innovators",
+    "published": null,
+    "deadline": "2026-12-20",
+    "org": "UNDP Egypt",
+    "url": "https://egyptinnovate.com/en/events/information-session-on-green-entrepreneurship-programme-for-young-innovators",
+    "match": true
+   },
+   {
+    "title": "Webinar on Agentic-Ready Data and Maximizing Enterprise ROI from Agentic AI",
+    "published": null,
+    "deadline": "2026-12-23",
+    "org": "ITIDA / SECC",
+    "url": "https://egyptinnovate.com/en/events/webinar-on-agentic-ready-data-and-maximizing-enterprise-roi-from-agentic-ai",
+    "match": true
+   },
+   {
+    "title": "Data Privacy and Fairness: Concepts, Challenges, and Solutions",
+    "published": null,
+    "deadline": "2026-12-23",
+    "org": "TIEC",
+    "url": "https://egyptinnovate.com/en/events/data-privacy-and-fairness-concepts-challenges-and-solutions",
+    "match": true
+   },
+   {
+    "title": "New Cohort of “Digital Egypt Youth - Hire Ready” Initiative Opens to Prepare Digital Talent",
+    "published": null,
+    "deadline": "2027-01-09",
+    "org": "National Telecommunication Institute (NTI)",
+    "url": "https://egyptinnovate.com/en/events/new-cohort-of-digital-egypt-youth-hire-ready-initiative-opens-to-prepare-digital-talent",
+    "match": true
+   },
+   {
+    "title": "Advanced Flutter Training for Mobile App Developers",
+    "published": null,
+    "deadline": "2026-12-19",
+    "org": "Creativa Innovation Hub – Ismailia",
+    "url": "https://egyptinnovate.com/en/events/advanced-flutter-training-for-mobile-app-developers",
+    "match": true
+   }
+  ],
+  "precision_note": "14 upcoming/ongoing event cards server-rendered with title/description/date-range; all Egypt ecosystem events. Some already started (e.g. 13-24 Dec, Nov 21-Dec 22 ranges) - filter by event END date >= today, not start. 'deadline' above = event start date; registration deadline not in card. Mixed types: webinars, trainings, bootcamps, summits, cohort openings - all legitimately events section, but cohort/programme items may duplicate programs section - dedupe by title+org across sections.",
+  "status": "verified",
+  "reason": "SSR listing extraction confirmed; only pagination beyond page 1 and detail pages are client-side.",
+  "egypt_filter_note": "None needed - Egypt innovation ecosystem platform."
+ },
+ {
+  "id": "SRC-304",
+  "name": "YLY Union (Ministry of Youth and Sports) — Employment Fair",
+  "category": "events",
+  "adapter_recommended": "json_api (public backend API discovered in site JS; HTML page is client-rendered shell with 'loading events' placeholder, 0 SSR records)",
+  "config": {
+   "page_url": "https://www.ylyunion.com/news",
+   "api_url": "https://yly-backend-mu.vercel.app/api/events/?limit=20",
+   "discovery": "Next.js chunk fetchAPI base https://yly-backend-mu.vercel.app + '/api' prefix; news page calls GET /events/?limit=20 unauthenticated",
+   "fields": "id,title,description,event_date,location,registration_deadline,event_type,is_active,created_at,governorate,is_central",
+   "detail_url_pattern": "https://www.ylyunion.com/events/{id}",
+   "filters": "event_date >= today AND is_active AND event_type != 'company_registration'"
+  },
+  "live_http_status": 200,
+  "records_found": 3,
+  "samples_verified": [
+   {
+    "title": "تسجيل ماراثون زايد الخيري",
+    "published": "2026-12-01",
+    "deadline": "2026-12-31",
+    "org": "YLY Union (Ministry of Youth and Sports)",
+    "url": "https://www.ylyunion.com/events/10",
+    "match": true
+   },
+   {
+    "title": "استمارة تسجيل الشركات والجهات الشريكة",
+    "published": "2026-11-28",
+    "deadline": "2026-11-28",
+    "org": "YLY Union (Ministry of Youth and Sports)",
+    "url": "https://www.ylyunion.com/events/9",
+    "match": true
+   },
+   {
+    "title": "ملتقى توظيف شباب مصر",
+    "published": "2026-11-21",
+    "deadline": "2026-11-28",
+    "org": "YLY Union (Ministry of Youth and Sports)",
+    "url": "https://www.ylyunion.com/events/8",
+    "match": true
+   }
+  ],
+  "precision_note": "API returns clean structured JSON (200, no auth). Only 3 records total, 1 future (Zayed Charity Marathon registration, 2026-12-31), 2 past Nov 2026; 1 of 3 is a company-registration form, not a public event - must filter event_type. 'deadline' above = event_date (registration_deadline is null in all records). Low volume but exact data.",
+  "status": "verified",
+  "reason": "Public JSON API verified live; html_listing on /news would extract 0 records - adapter must change to json_api.",
+  "egypt_filter_note": "None needed - Egyptian ministry youth union, all governorates."
+ },
+ {
+  "id": "SRC-043",
+  "name": "Information Technology Industry Development Agency (ITIDA) programs",
+  "category": "programs",
+  "adapter_recommended": "monitor-only page watch (change detection on apply link / deadline keywords), NOT a dated-call listing adapter",
+  "config": {
+   "url": "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+   "detail_fetch": false,
+   "watch_for": "new cohort/cycle announcement, application deadline date, apply-link change",
+   "note": "TEA accelerator: 'opens twice a year, every round 3 months', Apply = Google Forms links (EN/AR) with no dates on page; only date-like string on page is 5-7-2023."
+  },
+  "live_http_status": 200,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "Information Technology Industry Development Agency (ITIDA) programs",
+    "published": null,
+    "deadline": null,
+    "org": "ITIDA / TIEC",
+    "url": "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+    "match": true
+   }
+  ],
+  "precision_note": "Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.",
+  "status": "needs-review",
+  "reason": "No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).",
+  "egypt_filter_note": "None needed - Egyptian program."
+ },
+ {
+  "id": "SRC-230",
+  "name": "AUC Venture Lab — Startup Accelerator",
+  "category": "programs",
+  "adapter_recommended": "monitor-only page watch (change detection on apply link / deadline keywords), NOT a dated-call listing adapter",
+  "config": {
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+   "detail_fetch": false,
+   "watch_for": "new cohort/cycle announcement, application deadline date, apply-link change",
+   "note": "Four-month flagship accelerator since 2013; Apply Now -> gust.com/accelerators/auc-venture-lab; no cohort dates/deadline on page."
+  },
+  "live_http_status": 200,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "AUC Venture Lab — Startup Accelerator",
+    "published": null,
+    "deadline": null,
+    "org": "AUC Venture Lab",
+    "url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+    "match": true
+   }
+  ],
+  "precision_note": "Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.",
+  "status": "needs-review",
+  "reason": "No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).",
+  "egypt_filter_note": "None needed - Egyptian program."
+ },
+ {
+  "id": "SRC-231",
+  "name": "AUC Venture Lab — Fintech Accelerator",
+  "category": "programs",
+  "adapter_recommended": "monitor-only page watch (change detection on apply link / deadline keywords), NOT a dated-call listing adapter",
+  "config": {
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+   "detail_fetch": false,
+   "watch_for": "new cohort/cycle announcement, application deadline date, apply-link change",
+   "note": "Four-month fintech accelerator; Apply Now -> gust.com/accelerators/auc-venture-lab (same Gust page as startup accelerator); no cohort dates/deadline on page."
+  },
+  "live_http_status": 200,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "AUC Venture Lab — Fintech Accelerator",
+    "published": null,
+    "deadline": null,
+    "org": "AUC Venture Lab",
+    "url": "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+    "match": true
+   }
+  ],
+  "precision_note": "Evergreen program description page: no dated call, cohort, cycle dates or application deadline published on the page (verified live). Extracting it as a dated program record would fabricate dates. Sample above is the page itself, not a call.",
+  "status": "needs-review",
+  "reason": "No dated call listing exists at this URL; pipeline can only monitor for changes / manually create a record when a cohort is announced (possibly via Gust/newsletter for AUC, Google Form status for ITIDA).",
+  "egypt_filter_note": "None needed - Egyptian program."
+ },
+ {
+  "id": "SRC-232",
+  "name": "Flat6Labs Egypt (Accelerator & Ecosystem Programs)",
+  "category": "programs",
+  "adapter_recommended": "none currently - blocked; needs browser-based check by parent/browser agent or manual monitoring",
+  "config": {
+   "url": "https://flat6labs.com/Location/egypt/",
+   "www_variant": "https://www.flat6labs.com/Location/egypt/ returns Cloudflare 'One moment, please... request is being verified' challenge page (200, 7.3KB, no content)"
+  },
+  "live_http_status": 403,
+  "records_found": 0,
+  "samples_verified": [],
+  "precision_note": "No records extractable via plain HTTP: apex domain 403 'Access denied by Imunify360 bot-protection', www serves Cloudflare verification challenge. This explains generic adapter returning 0. No API/JSON could be inspected because no real page HTML is served; not bypassed per instructions.",
+  "status": "blocked",
+  "reason": "Bot protection (Imunify360 403 + Cloudflare challenge). Requires live-browser verification to determine if Egypt program/cohort listing exists and its structure; do not attempt circumvention from pipeline.",
+  "egypt_filter_note": "Egypt location page by definition; unverifiable until access resolved."
+ }
+]

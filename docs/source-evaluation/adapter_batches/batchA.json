@@ -1,0 +1,815 @@
+[
+  {
+    "id": "SRC-012",
+    "name": "Beheira Water and Wastewater Company",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "listing_url_correction": "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/ (registry URL is page/2; start at page 1)",
+      "item_selector": "article.et_pb_post.type-bid",
+      "link_selector": "h2.entry-title a[href]",
+      "title_selector": "h2.entry-title a",
+      "date_selector": "p.post-meta span.published",
+      "deadline_selector": ".post-content (regex: جلسة فتح المظاريف.*?(\\d{1,2}/\\d{1,2}/\\d{4,5}); excerpt truncates deadline for some items, detail page has full table text)",
+      "link_include": "/ws/ar/bid/",
+      "link_exclude": "/page/|more-link text قراءة المزيد (same URL as title, dedupe by URL)",
+      "pagination": "/page/{n}/ (9 items/page, pages 1-6 seen)",
+      "detail_fetch": true,
+      "detail_note": "Detail body contains full announcement table (ref/fees/session); date shown as 'ديسمبر 16, 2026' vs listing '16 ديسمبر 2026'. WP REST not exposed per evidence.",
+      "encoding": "utf-8"
+    },
+    "live_http_status": 200,
+    "records_found": 9,
+    "samples_verified": [
+      {
+        "title": "إحلال وتجديد خط طرد رافع رشيد",
+        "published": "16 ديسمبر 2026",
+        "deadline": "5/1/22027",
+        "org": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+        "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a5%d8%ad%d9%84%d8%a7%d9%84-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ae%d8%b7-%d8%b7%d8%b1%d8%af-%d8%b1%d8%a7%d9%81%d8%b9-%d8%b1%d8%b4%d9%8a%d8%af/",
+        "match": true
+      },
+      {
+        "title": "إحلال وتجديد جزء من خط طرد ادفينا أمام عنبر الطلمبات مركز رشيد",
+        "published": "14 ديسمبر 2026",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+        "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a5%d8%ad%d9%84%d8%a7%d9%84-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ac%d8%b2%d8%a1-%d9%85%d9%86-%d8%ae%d8%b7-%d8%b7%d8%b1%d8%af-%d8%a7%d8%af%d9%81%d9%8a%d9%86%d8%a7-%d8%a3%d9%85%d8%a7%d9%85-%d8%b9/",
+        "match": true
+      },
+      {
+        "title": "تطوير مركز خدمة العملاء بمركز كوم حمادة",
+        "published": "14 ديسمبر 2026",
+        "deadline": "22/12/2026",
+        "org": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+        "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-%d9%85%d8%b1%d9%83%d8%b2-%d8%ae%d8%af%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%a1-%d8%a8%d9%85%d8%b1%d9%83%d8%b2-%d9%83%d9%88%d9%85-%d8%ad%d9%85%d8%a7%d8%af/",
+        "match": true
+      },
+      {
+        "title": "تقديم الخدمات الاستشارية لدراسة وتقييم ووضع الحلول الفنية لإعادة تأهيل وتطوير الخطوط الرئيسية أمام المركز الرئيسي لشركة مياه الشرب والصرف الصحى بالبحيرة (بين مزلقان شارع النصر ومزلقان سكة حديد دسوق)",
+        "published": "14 ديسمبر 2026",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+        "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%82%d8%af%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%b4%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d8%af%d8%b1%d8%a7%d8%b3%d8%a9-%d9%88%d8%aa%d9%82%d9%8a/",
+        "match": true
+      },
+      {
+        "title": "توريد أجهزة لاسلكى مستعملة وبطاريات وشواحن لأجهزة اللاسلكى اليدوية",
+        "published": "14 ديسمبر 2026",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+        "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%84%d8%a7%d8%b3%d9%84%d9%83%d9%89-%d9%85%d8%b3%d8%aa%d8%b9%d9%85%d9%84%d8%a9-%d9%88%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88/",
+        "match": true
+      }
+    ],
+    "precision_note": "9/9 page-1 items are real tenders/practices (5 مناقصة عامة + 4 ممارسة عامة in excerpt). Deadline visible in listing excerpt for 6/9; first item deadline printed as '5/1/22027' in source (typo, preserved not guessed). Detail titles matched 5/5.",
+    "status": "verified",
+    "reason": "Clean Divi/WP archive extraction; fix registry URL from page/2 to page 1. Slow site (one detail read-timeout at 60s, succeeded on retry) - keep 90s timeout.",
+    "egypt_filter_note": "Egyptian official water company; no Egypt filter needed. Exclude مزايدة/تعديل جلسة posts by excerpt keyword when they appear."
+  },
+  {
+    "id": "SRC-020",
+    "name": "Development and Reconstruction Studies Organization (DRSO)",
+    "category": "tenders",
+    "adapter_recommended": "json_api",
+    "config": {
+      "listing_url_correction": "http://www.drso.gov.eg/api/api/Tender/GetTendersWithPagination?PageNumber=1&StartDate=&EndDate=&PageSize=100&TitleA= (registry /tenders is a React SPA shell, 1255 bytes, no records in HTML)",
+      "items_path": "result.items",
+      "field_map": {
+        "title": "titleA",
+        "published_at": "startDate",
+        "deadline": "endDate",
+        "text": "descriptionA",
+        "ref": "id"
+      },
+      "detail_url_template": "http://www.drso.gov.eg/tenders/details/{id}",
+      "pagination": "PageNumber/PageSize query params; result.totalCount/totalPages (23 total, 1 page at PageSize=100)",
+      "detail_fetch": false,
+      "detail_note": "Detail URL returns same SPA shell; API already has title/start/end/description. urlA field points to gcs.digitalegypt.gov.eg submission portal.",
+      "tls_note": "http works; https previously failed via proxy per evidence. Registry tls_warning_verified=true but no TLS proceed was needed/used on http."
+    },
+    "live_http_status": 200,
+    "records_found": 23,
+    "samples_verified": [
+      {
+        "title": "اعمال الدعم الفنى والاشراف على التنفيذ لمشروع انشاء مبنى الامتداد بمستشفى البنك الاهلى للرعاية المتكاملة بالمعادى القاهرة",
+        "published": "2026-11-05",
+        "deadline": "2026-12-23",
+        "org": "Development and Reconstruction Studies Organization (DRSO)",
+        "url": "http://www.drso.gov.eg/tenders/details/77",
+        "match": true
+      },
+      {
+        "title": "اعمال الدعم الفنى والاشراف الدائم على التنفيذ لمشروع مركز اورام سوهاج ( تطوير الدور الثالث والثانى وواجهات المبنى القديم واعادة الربط واعمال الموقع العام واعمال الحماية المدنية )",
+        "published": "2026-11-05",
+        "deadline": "2026-12-23",
+        "org": "Development and Reconstruction Studies Organization (DRSO)",
+        "url": "http://www.drso.gov.eg/tenders/details/76",
+        "match": true
+      },
+      {
+        "title": "اعمال الدعم الفنى والاشراف الدائم على التنفيذ لمشروع انشاء مبنى العيادات بمستشفى قها التخصصى",
+        "published": "2026-11-05",
+        "deadline": "2026-12-30",
+        "org": "Development and Reconstruction Studies Organization (DRSO)",
+        "url": "http://www.drso.gov.eg/tenders/details/75",
+        "match": true
+      },
+      {
+        "title": "الاشراف على التنفيذ لمشروع انشاء مقر متكامل للجهاز التنفيذى لتعمير سيناء ومدن القناة ( منطقة تعمير جنوب سيناء ) بمدينة شرم الشيخ",
+        "published": "2026-10-29",
+        "deadline": "2026-12-30",
+        "org": "Development and Reconstruction Studies Organization (DRSO)",
+        "url": "http://www.drso.gov.eg/tenders/details/74",
+        "match": true
+      },
+      {
+        "title": "الاعمال الاستشارية والدعم الفنى والاشراف الدائم على التنفيذ لمشروع انشاء مستشفى مغاغة الصحراوى بسعة 500 سرير محافظة المنيا",
+        "published": "2026-09-30",
+        "deadline": "2026-11-30",
+        "org": "Development and Reconstruction Studies Organization (DRSO)",
+        "url": "http://www.drso.gov.eg/tenders/details/73",
+        "match": true
+      }
+    ],
+    "precision_note": "23/23 API items are tender announcements with start/end dates; no nav/noise. Titles do not state مناقصة vs ممارسة - classify as tender per section, flag type as source-stated only.",
+    "status": "verified",
+    "reason": "Public JSON API verified live (totalCount=23). Switch adapter from html_listing to json_api with items_path/field_map above.",
+    "egypt_filter_note": "Egyptian official (.gov.eg); no filter needed."
+  },
+  {
+    "id": "SRC-027",
+    "name": "Egyptian Environmental Affairs Agency (EEAA)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "#tblList tr",
+      "link_selector": "h4 a[href]",
+      "title_selector": "h4 a",
+      "date_selector": "td div > span",
+      "deadline_selector": "detail page only: text after 'تاريخ النهاية' (تاريخ البداية = published); no deadline in listing",
+      "link_include": "/Notification/\\d+/Details",
+      "link_exclude": "nav/login links outside #tblList",
+      "pagination": "none - single page, 62 rows back to 2022",
+      "detail_fetch": true,
+      "title_include_regex": "طلب عروض|طلب تقديم عروض|مناقصة|ممارسة|RFQ|RFP",
+      "title_exclude_regex": "إبداء اهتمام|جلسة|تدريب|وظائف|حاضنة|مسرع|شهادات خفض الانبعاثات|نتائج|تأهيل مسبق"
+    },
+    "live_http_status": 200,
+    "records_found": 62,
+    "samples_verified": [
+      {
+        "title": "مشروع إدارة تلوث الهواء وتغير المناخ في القاهرة الكبرى - إعلان طلب عروض - توريد وتركيب واختبار وتشغيل وحدات معالجة النفايات الطبية الخطرة لمستشفى عين شمس التخصصي، ومستشفى قصر العيني الفرنسي، ومستشفى الدمرداش",
+        "published": "2026-11-19",
+        "deadline": "2027-01-04",
+        "org": "Egyptian Environmental Affairs Agency (EEAA)",
+        "url": "https://www.eeaa.gov.eg/Notification/69/Details",
+        "match": true
+      },
+      {
+        "title": "مشروع إدارة تلوث الهواء وتغير المناخ في القاهرة الكبرى - إشعار طلب تقديم عروض - إنشاء خلية الطمر الأولى - عقد مستقل للتصميم والبناء وفقاً للكتاب الأصفر الصادر عن (FIDIC)",
+        "published": "2026-11-19",
+        "deadline": "2026-12-24",
+        "org": "Egyptian Environmental Affairs Agency (EEAA)",
+        "url": "https://www.eeaa.gov.eg/Notification/70/Details",
+        "match": true
+      },
+      {
+        "title": "مشروع إدارة تلوث الهواء وتغير المناخ فى القاهرة الكبرى - دعوة عامة لحضور جلسة التفاعل المبكر مع السوق",
+        "published": "2026-11-10",
+        "deadline": "2026-11-10",
+        "org": "Egyptian Environmental Affairs Agency (EEAA)",
+        "url": "https://www.eeaa.gov.eg/Notification/68/Details",
+        "match": true
+      },
+      {
+        "title": "مشروع إدارة تلوث الهواء وتغير المناخ فى القاهرة الكبرى - طلب إبداء اهتمام لتقديم خدمات استشارية هندسية للإشراف على مشروع اغلاق مقلب ابو زعبل وإدارته تعاقدياً",
+        "published": "2026-10-26",
+        "deadline": "2026-11-11",
+        "org": "Egyptian Environmental Affairs Agency (EEAA)",
+        "url": "https://www.eeaa.gov.eg/Notification/66/Details",
+        "match": true
+      },
+      {
+        "title": "مشروع إدارة تلوث الهواء وتغير المناخ في القاهرة الكبرى - إشعار طلب تقديم عروض - إنشاء خلية الطمر الأولى - عقد مستقل للتصميم والبناء وفقاً للكتاب الأصفر الصادر عن (FIDIC)",
+        "published": "2026-10-26",
+        "deadline": "2026-11-30",
+        "org": "Egyptian Environmental Affairs Agency (EEAA)",
+        "url": "https://www.eeaa.gov.eg/Notification/67/Details",
+        "match": true
+      }
+    ],
+    "precision_note": "Extraction 62/62 rows clean, but content precision low without classification: only ~5 طلب عروض/تقديم عروض + 7 مناقصة-titled among 62; rest EOI (إبداء اهتمام), market sessions, training, jobs, incubator, carbon-certificate sale. Of 5 samples verified on detail pages, 3 are RFPs, 1 market-engagement event, 1 EOI; one RFP (67) is superseded by updated notice 70 - dedupe/update handling needed. Detail title/start/end matched 5/5.",
+    "status": "needs-review",
+    "reason": "Extractable and dated, but mixed notifications stream requires title classification + detail fetch for deadline + duplicate/update suppression before export. Intermittent proxy connection drops; succeeded on retry.",
+    "egypt_filter_note": "Egyptian official; projects are Egypt-based. No geographic filter, but category filter essential."
+  },
+  {
+    "id": "SRC-033",
+    "name": "General Authority for Government Services — EONEPS",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (POST search form, session+CSRF)",
+    "config": {
+      "listing_url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+      "method": "GET first for JSESSIONID cookie + _csrf hidden field, then POST same URL",
+      "form_name": "frm",
+      "post_fields": {
+        "recordCountPerPage": "100",
+        "srchSubmDlineFromDt": "01/01/{year} (default is today..+3mo and hides almost everything; widen explicitly)",
+        "srchSubmDlineToDt": "31/12/{year+1}",
+        "srchSeltnMthodCd": "'' (all) then filter in code, or PUT/PUP/LIT/LIP/TST/LOT per query",
+        "currentPageNo": "1..n"
+      },
+      "search_conditions_encoding": "REQUIRED: searchConditions = '[sep]'+name+'[sep]'+value concatenated for every frm field in DOM order except _csrf/searchConditions/currentPageNo (util_initCompSearchConditionsCurrentFrame in /js/utils.js). POST without it is ignored and returns default 1-row result - verified live.",
+      "item_selector": "table tr (skip header row)",
+      "columns": [
+        "Operation Name",
+        "Operation No.",
+        "Procurement Type",
+        "Operation Type",
+        "Selection method",
+        "Publish date",
+        "Submission deadline (Auction Date)",
+        "Status"
+      ],
+      "title_selector": "td:nth-child(1)",
+      "date_selector": "td:nth-child(6) (dd/mm/yyyy)",
+      "deadline_selector": "td:nth-child(7) (dd/mm/yyyy)",
+      "link_selector": "td:nth-child(2) a[href^='javascript:'] onclick fn_moveDetail(opNo) - no GET detail URL",
+      "detail_fetch": true,
+      "detail_note": "Detail = POST /eb/operation/moveOpSuplrDetail.do with movefrm fields (_csrf, searchConditions, opNo, opStageCd='', acesType='CMPY'); gives Entity Name (org), register date, session date. Verified live for PUT/13101900/2026/2027/000023-00 -> Entity 'Abu Simbel Hospital in Aswan', session 29/12/2026 matches listing deadline. Org is NOT in listing, so detail POST per record (or accept org=Unknown).",
+      "method_include": [
+        "Public tender",
+        "Public practice",
+        "Limited tender",
+        "Limited practice",
+        "Local tender",
+        "Two-stage tender"
+      ],
+      "method_exclude": [
+        "Public auction",
+        "Public auction with sealed",
+        "Limited auction",
+        "Local auction",
+        "Direct contracting",
+        "Prequalification",
+        "Express Of Interest",
+        "Request For Information",
+        "Competition"
+      ],
+      "pagination": "fn_pageview(n) POST with currentPageNo=n and same searchConditions; 100/page"
+    },
+    "live_http_status": 200,
+    "records_found": 100,
+    "samples_verified": [
+      {
+        "title": "شراء اجهزة انذار - Noha Taher",
+        "published": "30/11/2026",
+        "deadline": "29/12/2026",
+        "org": "Abu Simbel Hospital in Aswan (from detail POST)",
+        "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+        "match": true
+      },
+      {
+        "title": "اثاث مكتبي",
+        "published": "29/11/2026",
+        "deadline": "29/11/2026",
+        "org": "",
+        "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+        "match": true
+      },
+      {
+        "title": "شراء معدات هندسية",
+        "published": "22/10/2026",
+        "deadline": "30/11/2026",
+        "org": "",
+        "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+        "match": true
+      },
+      {
+        "title": "شراء مسنحضرات طبية",
+        "published": "22/10/2026",
+        "deadline": "16/11/2026",
+        "org": "",
+        "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+        "match": true
+      },
+      {
+        "title": "انشاء كشك غفير",
+        "published": "22/10/2026",
+        "deadline": "11/11/2026",
+        "org": "",
+        "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+        "match": true
+      }
+    ],
+    "precision_note": "100/100 rows on POST page 1 are Purchase tenders/practices (86 Public tender, 13 Public practice, 1 Limited practice); 1 'Test Inquiry' and several operator-name titles (e.g. '- Noha Taher') indicate pilot/test data - exclude Test* titles, flag operator-suffixed titles for review. Default GET shows only 1 row due deadline filter.",
+    "status": "verified",
+    "reason": "POST search + [sep] searchConditions encoding + detail POST all verified live. Needs custom POST adapter, not plain GET html_listing; org requires per-record detail POST.",
+    "egypt_filter_note": "Egypt national e-procurement portal; all entities Egyptian, no filter needed."
+  },
+  {
+    "id": "SRC-038",
+    "name": "Helwan Engineering Industries",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (embedded JSON)",
+    "config": {
+      "listing_url": "https://fact99.momp.gov.eg/99/Tenders",
+      "embedded_json_selector": "script#tenders-data[type='application/json']",
+      "items": "JSON array, 934 records, newest first",
+      "field_map": {
+        "title": "title",
+        "published_at": "date",
+        "deadline": "deadline",
+        "ref": "number",
+        "type": "type",
+        "status": "status",
+        "document": "pdfUrl"
+      },
+      "link_include": "/99/Tenders/File/\\d+",
+      "pagination": "none - full archive embedded in one page (back to 2009); filter by date/status in code",
+      "detail_fetch": true,
+      "detail_note": "pdfUrl is scanned tender PDF (verified %PDF, application/pdf for 2 samples) - OCR for full fields. 49/934 have no pdfUrl, 3 no deadline.",
+      "type_exclude": [
+        "مزايده محدوده",
+        "مزاد",
+        "مزايدة علنية"
+      ],
+      "tls_note": "CERTIFICATE_VERIFY_FAILED (unable to get local issuer certificate) on verified official momp.gov.eg subdomain; proceeded verify=False per registry tls_warning_verified=true - FLAGGED."
+    },
+    "live_http_status": 200,
+    "records_found": 934,
+    "samples_verified": [
+      {
+        "title": "علب كرتون اوفست ملون",
+        "published": "2026-11-23",
+        "deadline": "2026-11-29",
+        "org": "Helwan Engineering Industries (Factory 99)",
+        "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011909",
+        "match": true
+      },
+      {
+        "title": "افرخ كرتون مكروفلت",
+        "published": "2026-11-23",
+        "deadline": "2026-12-08",
+        "org": "Helwan Engineering Industries (Factory 99)",
+        "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011910",
+        "match": true
+      },
+      {
+        "title": "100متر مكعب غاز هيليوم",
+        "published": "2026-11-23",
+        "deadline": "2026-11-26",
+        "org": "Helwan Engineering Industries (Factory 99)",
+        "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011911",
+        "match": true
+      },
+      {
+        "title": "كمية 200 كيلو شحم ايروشيل",
+        "published": "2026-11-17",
+        "deadline": "2026-11-25",
+        "org": "Helwan Engineering Industries (Factory 99)",
+        "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011893",
+        "match": true
+      },
+      {
+        "title": "كتبات للشركة مقاسات مختلفة",
+        "published": "2026-11-16",
+        "deadline": "2026-12-01",
+        "org": "Helwan Engineering Industries (Factory 99)",
+        "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011894",
+        "match": true
+      }
+    ],
+    "precision_note": "934 embedded records: 493 ممارسة محدودة + 361 محدودة + 28 عامة + others; only 4 auction-type (مزايدة/مزاد) to exclude. Archive goes back to 2009 - must filter by date (e.g. deadline>=today or date within window) and status; statuses include معلنه/يمكن التقدم لها/تم اصدار امر التوريد. Sample titles/dates/deadlines match JSON exactly; PDFs live.",
+    "status": "verified",
+    "reason": "Structured embedded JSON is cleanest possible extraction; generic html_listing table/card parsing would find nothing (0 tables/articles). Needs embedded-JSON config + date/status/type filters + TLS-proceed flag.",
+    "egypt_filter_note": "Egyptian military-production factory; no filter needed."
+  },
+  {
+    "id": "SRC-039",
+    "name": "Helwan Foundries",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (embedded JSON)",
+    "config": {
+      "listing_url_correction": "https://fact9.momp.gov.eg/9/Tenders/ (TRAILING SLASH REQUIRED: registry URL without slash returns HTTP 404 live; with slash returns 200)",
+      "embedded_json_selector": "script#tenders-data[type='application/json']",
+      "items": "JSON array, 132 records, newest first",
+      "field_map": {
+        "title": "title",
+        "published_at": "date",
+        "deadline": "deadline",
+        "ref": "number",
+        "type": "type",
+        "status": "status",
+        "document": "pdfUrl"
+      },
+      "link_include": "/9/Tenders/File/\\d+",
+      "pagination": "none - full archive embedded (back to 2010); filter by date/status",
+      "detail_fetch": true,
+      "detail_note": "Scanned PDF per record (verified %PDF for 2 samples); 6/132 no pdfUrl.",
+      "type_exclude": [
+        "مزايده محدوده",
+        "مزاد"
+      ],
+      "tls_note": "Same cert failure as fact99 on official momp.gov.eg subdomain; proceeded verify=False per registry tls_warning_verified=true - FLAGGED. Root /9 redirects to momp.gov.eg homepage."
+    },
+    "live_http_status": 404,
+    "records_found": 132,
+    "samples_verified": [
+      {
+        "title": "لتوريد : 7 طن ریزن كولد بوكس + 7 طن حامض كولد بوكس + 4 طن كتالیست",
+        "published": "2026-11-30",
+        "deadline": "2026-12-14",
+        "org": "Helwan Foundries (Factory 9)",
+        "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011949",
+        "match": true
+      },
+      {
+        "title": "طوب جانب محلي 116×134×90×250 مم",
+        "published": "2026-11-08",
+        "deadline": "2026-11-18",
+        "org": "Helwan Foundries (Factory 9)",
+        "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011874",
+        "match": true
+      },
+      {
+        "title": "3.5 طن سليستر",
+        "published": "2026-11-03",
+        "deadline": "2026-11-25",
+        "org": "Helwan Foundries (Factory 9)",
+        "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011844",
+        "match": true
+      },
+      {
+        "title": "توريد 50 طن جرافيت صناعي",
+        "published": "2026-11-02",
+        "deadline": "2026-11-19",
+        "org": "Helwan Foundries (Factory 9)",
+        "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011849",
+        "match": true
+      },
+      {
+        "title": "توريد 85 طن رش صلب",
+        "published": "2026-11-02",
+        "deadline": "2026-11-23",
+        "org": "Helwan Foundries (Factory 9)",
+        "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011850",
+        "match": true
+      }
+    ],
+    "precision_note": "132 records: 53 محدودة + 51 ممارسة محدودة + 19 عامة + 8 auction-type to exclude + 1 محليه-خاصة. Live HTTP status above is registry URL (404); corrected trailing-slash URL is 200 with full data. Samples match JSON; PDFs live.",
+    "status": "verified",
+    "reason": "Verified after trailing-slash URL correction; same embedded-JSON structure as SRC-038. Registry URL must be fixed or adapter will 404.",
+    "egypt_filter_note": "Egyptian military-production factory; no filter needed."
+  },
+  {
+    "id": "SRC-042",
+    "name": "Industrial Development Authority (IDA)",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "div.entry",
+      "link_selector": ".entry-title h2 a[href] (NOT .entry-image a, which is a lightbox JPG)",
+      "title_selector": ".entry-title h2 a",
+      "date_selector": ".entry-meta li (dd-mm-yyyy)",
+      "deadline_selector": "not in listing/detail text - inside كراسة الشروط PDF linked from detail page",
+      "link_include": "/ar/news/\\d+$",
+      "link_exclude": "/uploads/images/ (lightbox)",
+      "pagination": "?page={n} (a.page-link, 9 items/page, 37 pages seen; last next-link href is malformed '/ar/https://...' - construct ?page=n manually)",
+      "detail_fetch": true,
+      "detail_note": "Detail confirms title/date/scope and links كراسة PDF (e.g. news/347 -> ida.gov.eg/uploads/files/6b1e922d1c7c4.pdf) for deadline/fees via PDF/OCR.",
+      "title_include_regex": "مناقصة|ممارسة|الممارسات",
+      "title_exclude_regex": "مزايدة|مزاد|نتائج|طرح.*(أرض|وحدات)|حملات|زيارة"
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (14) للعام المالي 2026/2027",
+        "published": "14-12-2026",
+        "deadline": "",
+        "org": "الهيئة العامة للتنمية الصناعية (IDA)",
+        "url": "https://www.ida.gov.eg/ar/news/347",
+        "match": true
+      },
+      {
+        "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (13) للعام المالي 2026/2027",
+        "published": "20-11-2026",
+        "deadline": "",
+        "org": "الهيئة العامة للتنمية الصناعية (IDA)",
+        "url": "https://www.ida.gov.eg/ar/news/341",
+        "match": true
+      },
+      {
+        "title": "التنمية الصناعية تعلن عن طرح الممارسات العامة رقم (3) و رقم (4) للعام المالي 2026/2027",
+        "published": "20-11-2026",
+        "deadline": "",
+        "org": "الهيئة العامة للتنمية الصناعية (IDA)",
+        "url": "https://www.ida.gov.eg/ar/news/340",
+        "match": true
+      }
+    ],
+    "precision_note": "Page 1: 9 news posts, only 3 are tender/practice announcements after keyword filter (347 tender 14, 341 tender 13, 340 practices 3+4 in ONE post = 4 opportunities in 3 posts - multi-opportunity splitting required). Unfiltered precision 3/9. Detail title/date matched 3/3; deadline not stated in HTML.",
+    "status": "needs-review",
+    "reason": "Clean card extraction but tenders are inside general news stream: keyword classification, multi-post splitting, and PDF deadline extraction required. Slow (one detail timeout, retry ok).",
+    "egypt_filter_note": "Egyptian official authority; no geographic filter. Land/unit offerings in same stream must not be misclassified as tenders."
+  },
+  {
+    "id": "SRC-047",
+    "name": "Luxor Water and Wastewater Company",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "article.blog-post.blog-listing",
+      "link_selector": "a[href$='.pdf'] (download/spec link; title link href='#' is dead)",
+      "title_selector": ".blog-desc h4 a",
+      "date_selector": ".post-detail span:last-child (yyyy/mm/dd; .date .day/.publish-month is day+Arabic month only)",
+      "deadline_selector": "rarely in title (جلسه yyyy/m/d); normally inside PDF spec or announcement image - OCR",
+      "link_include": "\\.pdf$",
+      "pagination": "none - single page, 86 items back to 2022",
+      "detail_fetch": true,
+      "detail_note": "56/86 items have >=1 PDF (verified %PDF for first 3); 30/86 have no PDF - umbrella announcements/results with .timeline-image img announcement JPG needing OCR (31 items have timeline images). Some items have 2-6 PDFs (component tenders).",
+      "encoding": "utf-8-sig (no charset header; requests guesses ISO-8859-1 and garbles Arabic - force utf-8)",
+      "title_exclude_regex": "نتيجة البت|اخطار بنتيجة|ملحق|استدراك|تنويه (results/supplements/corrections, route to amendment handling not new records)"
+    },
+    "live_http_status": 200,
+    "records_found": 86,
+    "samples_verified": [
+      {
+        "title": "📌 ملحق / كراسة الشروط والمواصفات الفنية / عملية توريد الاحتياجات رفع كفاءة عنمبر العكرة لمحطة الاقصر الشرقية والاقصر الغربية للوفاء بمتطلبات فندق الورسيزون والممول من مجموعة طلعت مصطفى .",
+        "published": "2026/11/12",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالأقصر",
+        "url": "https://www.lcww.com.eg/pdf/ملحق كراسة الشروط لمناقصه عامه رقم ١.pdf",
+        "match": true
+      },
+      {
+        "title": "📌 كراسة الشروط والمواصفات الفنية / عملية توريد الاحتياجات رفع كفاءة عنمبر العكرة لمحطة الاقصر الشرقية والاقصر الغربية للوفاء بمتطلبات فندق الورسيزون والممول من مجموعة طلعت مصطفى .",
+        "published": "2026/10/25",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالأقصر",
+        "url": "https://www.lcww.com.eg/pdf/كراسة الشروط والمواصفات .pdf",
+        "match": true
+      },
+      {
+        "title": "📌 عملية توريد احتياجات لزوم توصيل مياه الشرب وتوصيل الصرف الصحي لصالح الغير مناقصه محدود رقم (1) جلسه 2026/8/12 بنظام المظروف الواحد (فنى - مالى ) .",
+        "published": "2026/08/12",
+        "deadline": "2026/8/12",
+        "org": "شركة مياه الشرب والصرف الصحي بالأقصر",
+        "url": "https://www.lcww.com.eg/pdf/كراسة شروط ومواصفات التنفيذ الذاتى.pdf",
+        "match": true
+      },
+      {
+        "title": "📌 كراسةالشروط والمواصفات لعملية / توريد الزيوت والمحركات مناقصه محدودة رقم 5 .",
+        "published": "2026/06/04",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالأقصر",
+        "url": "https://www.lcww.com.eg/pdf/كراسه الشروط والمواصفات لعمليه توريد الزيوت والمحركات مناقصه محدودخ رقم 5.pdf",
+        "match": true
+      },
+      {
+        "title": "📌 كراسةالشروط والمواصفات الفنية لمشروع / احلال وتجديد محطة رفع صرف صحى رقم 3 الرئيسية - ادارة اسنا مرحلة اولى .",
+        "published": "2026/04/19",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالأقصر",
+        "url": "https://www.lcww.com.eg/pdf/كراسة شروط صرف صحي 3 اسنا (22).pdf",
+        "match": true
+      }
+    ],
+    "precision_note": "86 items mixed: 34 contain نتيجة (award/evaluation results), 23 اخطار بنتيجة, 1 ملحق supplement (newest item), umbrella 'تعلن عن المناقصات التالية' posts containing multiple tenders in an image, plus genuine كراسة الشروط spec posts. Raw precision as new opportunities is low (~1/3); title classification + image/PDF OCR + umbrella splitting required. Sample title/date/PDF links verified live.",
+    "status": "needs-review",
+    "reason": "Listing extraction is clean and dated, but content is a mix of specs, results, supplements and umbrella image announcements; deadline almost never in HTML.",
+    "egypt_filter_note": "Egyptian official water company; no filter needed."
+  },
+  {
+    "id": "SRC-049",
+    "name": "Menoufia Governorate",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (SharePoint list table)",
+    "config": {
+      "item_selector": "table.ms-listviewtable tr with direct td.ms-vb-title (100 rows; generic table parsing breaks on nested SharePoint layout tables - must select outer list rows only)",
+      "link_selector": "td.ms-vb-title a[href*='DispForm.aspx?ID=']",
+      "title_selector": "construct from td:nth-child(3) (الوصف) + td:nth-child(4) (التفاصيل) start; td.ms-vb-title text is often generic 'إعلان هام' or '(بلا عنوان)' and must NOT be used alone as title (duplicate-title risk for main-site dedupe)",
+      "date_selector": "regex in التفاصيل cell: التاريخ\\s*:\\s*(\\d{1,2}/\\d{1,2}/\\d{4}) (parsed 95/100)",
+      "deadline_selector": "regex: جلسة[^0-9٠-٩]{0,60}?([\\d٠-٩]{1,4}\\s*/\\s*[\\d٠-٩]{1,2}\\s*/\\s*[\\d٠-٩]{1,4}) with Arabic-Indic digit normalization (parsed 61/100)",
+      "org_selector": "regex: المصدر\\s*:\\s*(.+?)\\s*التاريخ\\s*: (parsed 96/100)",
+      "link_include": "DispForm\\.aspx\\?ID=\\d+",
+      "pagination": "none seen - 100 items on one AllItems page",
+      "detail_fetch": false,
+      "detail_note": "DispForm detail repeats same fields (verified ID 1129/1128/1127: title/date/source/session match listing); detail only needed for attachment (مستند العطاء) if present.",
+      "title_exclude_regex": "مزاد|مزايدة (auctions: 38/100 mention مزاد) - classify مناقصة/ممارسة vs مزاد vs احتياجات/استدراك عروض (needs/quotation notices)"
+    },
+    "live_http_status": 200,
+    "records_found": 100,
+    "samples_verified": [
+      {
+        "title": "إعلان هام تعلن مديرية الشئون الصحية بالمنوفية عن طرح المناقصة العامة الخاصة بالتعاقد على توفير عدد (٢٩) فرد امن وحراسة (وردية ٨ ساعات) + عدد (١) مشرف امن وحراسة (وردية ٨ ساعات) لمستشفى زاوية الناعورة + عدد (٤٦) فرد امن و",
+        "published": "13/12/2026",
+        "deadline": "٢٠٢٦/١٢/٩",
+        "org": "مديرية الشئون الصحية بالمنوفية",
+        "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/DispForm.aspx?ID=1129",
+        "match": true
+      },
+      {
+        "title": "تعلن مديرية الشئون الصحية بالمنوفية عن اعادة طرح المناقصة العامة للتعاقد علي توفيرعدد (57) فرد نظافة + عدد (3) مشرف نظافة (وردية 8 ساعات) لمستشفي منوف العام ، عدد(72) فرد نظافة +عدد (3) مشرف نظافة (وردية 8 ساعات) لمستشفي",
+        "published": "30/11/2026",
+        "deadline": "23/12/2026",
+        "org": "مديرية الشئون الصحية بالمنوفية",
+        "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/DispForm.aspx?ID=1128",
+        "match": true
+      },
+      {
+        "title": "إعلان هام عن طرح مناقصات عامة للأعمال التكميلية لطبقات الرصف، يعلن مشروع وحدة الرصف عن طرح مناقصات عامة للأعمال التكميلية لطبقات الرصف، من رفع مطابق وطبقات أساس وقطع فرمة وغيرها من خطة العام المالي 2026/2027 للمزيد إضغط ",
+        "published": "11/11/2026",
+        "deadline": "",
+        "org": "مشروع وحدة الرصف",
+        "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/DispForm.aspx?ID=1127",
+        "match": true
+      },
+      {
+        "title": "تعلن الوحدة المحلية لمركز ومدينة الشهداء - منوفية عن إجراء مزاد محلي لتأجير حديقة الطفل بناحية الشهداء - وذلك باتجاه الموقف النموذجي بناحية الشهداء وعلى امتداد الممشى الحضاري بالشهداء وهي على مساحة 170 م × 7 م ع تقريبا. ",
+        "published": "9/11/2026",
+        "deadline": "2026/12/9",
+        "org": "الوحدة المحلية لمجلس و مدينة الشهداء",
+        "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/DispForm.aspx?ID=1126",
+        "match": true
+      },
+      {
+        "title": "(بلا عنوان) يعلن مركز تدريب علوم الحاسب الآلي وتكنولوجيا المعلومات واللغات عن احتياجاته إلي : م اسم الصنف الوحدة الكمية 1 يافتة فليكس مضيئة متر 10 2 لوجو باسم شعار المحافظة مقاس 80سم * 80سم أكليريك عدد 1 3 لوجو باسم شعار",
+        "published": "2/11/2026",
+        "deadline": "",
+        "org": "مركز إعلام محافظة المنوفية",
+        "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/DispForm.aspx?ID=1125",
+        "match": true
+      }
+    ],
+    "precision_note": "100 rows all real announcements but mixed types: ~19 مناقصة + 8 مناقصات + 1 ممارسة titled, many مزاد auctions and احتياجات needs notices. Samples: 2 genuine tenders, 1 plural paving-tenders post, 1 auction, 1 needs notice - classification mandatory. Generic titles (إعلان هام) would collide in title+org dedupe if not reconstructed from description.",
+    "status": "needs-review",
+    "reason": "Full text+date+source inline is highly extractable, but SharePoint nested tables, generic titles, auction/needs mixing and regex dates need the precise config above plus classification.",
+    "egypt_filter_note": "Egyptian governorate portal; org varies per item (health directorate, paving unit, local councils) - use المصدر field, not governorate, as organization."
+  },
+  {
+    "id": "SRC-053",
+    "name": "Ministry of Civil Aviation",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "table.dataTable tbody tr",
+      "link_selector": "td:nth-child(1) a[href]",
+      "title_selector": "td:nth-child(1) a",
+      "date_selector": "td:nth-child(2) (من تاريخ, yyyy-mm-dd)",
+      "deadline_selector": "td:nth-child(3) (الى تاريخ, yyyy-mm-dd)",
+      "link_include": "/Moca/AdsDetails/\\d+",
+      "pagination": "none - 8 notices total",
+      "detail_fetch": true,
+      "detail_note": "Detail page (موضوع الاعلان) contains the actual operations list; AdsDetails/9 contains 8 general tenders + 10 general practices in one notice - must split into individual records. Verified detail 9 and 12 live.",
+      "title_include_regex": "طرح العمليات|مناقصة|ممارسة",
+      "title_exclude_regex": "تأهيل مسبق|المتقدمين المؤه|تنويه لمد|جائزة|منحة|نتائج"
+    },
+    "live_http_status": 200,
+    "records_found": 8,
+    "samples_verified": [
+      {
+        "title": "إعلان عن المتقدمين المؤهَّلين تأهيلاً مسبقاً لتشغيل وإدارة وتطوير مطار الغردقة الدولي",
+        "published": "2026-09-28",
+        "deadline": "2027-03-28",
+        "org": "وزارة الطيران المدني (Ministry of Civil Aviation)",
+        "url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/12",
+        "match": true
+      },
+      {
+        "title": "مشروع الشراكة مع القطاع الخاص لإدارة وتشغيل وتطوير مطار الغردقة الدولي - تنويه لمد معاد الدعوة للتأهيل المسبق رقم (1) لسنة 2025",
+        "published": "2026-03-12",
+        "deadline": "2026-03-26",
+        "org": "وزارة الطيران المدني (Ministry of Civil Aviation)",
+        "url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/11",
+        "match": true
+      },
+      {
+        "title": "مشروع الشراكة مع القطاع الخاص لإدارة وتشغيل وتطوير مطار الغردقة الدولي - تنويه لمد معاد الدعوة للتأهيل المسبق رقم (1) لسنة 2025",
+        "published": "2026-02-13",
+        "deadline": "2026-03-12",
+        "org": "وزارة الطيران المدني (Ministry of Civil Aviation)",
+        "url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/10",
+        "match": true
+      },
+      {
+        "title": "تعلن وزارة الطيران المدنى عن طرح العمليات",
+        "published": "2025-12-17",
+        "deadline": "2026-01-30",
+        "org": "وزارة الطيران المدني (Ministry of Civil Aviation)",
+        "url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/9",
+        "match": true
+      },
+      {
+        "title": "مشروع الشراكة مع القطاع الخاص لإدارة وتشغيل وتطوير مطار الغردقة الدولي",
+        "published": "2025-12-10",
+        "deadline": "2026-02-12",
+        "org": "وزارة الطيران المدني (Ministry of Civil Aviation)",
+        "url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/8",
+        "match": true
+      }
+    ],
+    "precision_note": "Only 1/8 notices is a qualifying tender/practice batch (2025-12-17, containing 18 operations); rest are Hurghada PPP prequalification/results/extensions, awards and a Chevening grant. Extraction matches listing/detail 5/5 sampled, but publishable precision without classification+splitting is 1/8 notices. Low recency/volume.",
+    "status": "needs-review",
+    "reason": "Trivially extractable table, but almost everything is non-qualifying and the one qualifying notice needs detail splitting into 18 records.",
+    "egypt_filter_note": "Egyptian ministry; no filter needed."
+  },
+  {
+    "id": "SRC-054",
+    "name": "Ministry of Communications and Information Technology",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (unverified - blocked live)",
+    "config": {
+      "listing_url": "https://mcit.gov.eg/en/Tenders",
+      "item_selector": "UNKNOWN - could not fetch live HTML to inspect; do not guess selectors",
+      "pagination": "per prior evidence: pages 1-6, JS/postback pagination; detail pattern /en/Tenders/{id} e.g. /5495",
+      "detail_fetch": true,
+      "tls_note": "Registry tls_warning_verified=true but failure is connection drop, not certificate; no TLS proceed attempted/needed."
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "No live records extracted in this batch. Prior evidence (crawler copy 2026-12-17) showed structured listing with dated Invitation to Bid items and PDF dossiers, but that was not re-verified live here.",
+    "status": "blocked",
+    "reason": "Connection dropped (ProxyError/RemoteDisconnected) on all attempts: https://mcit.gov.eg/en/Tenders x3 retries, www variant, http variant, /ar/Tenders, and homepage. Same failure as prior evaluation. Needs retry from different network/browser or Egypt egress; do not enable adapter until live HTML inspected. No login/CAPTCHA bypass attempted.",
+    "egypt_filter_note": "Egyptian ministry; no filter would be needed if reachable."
+  },
+  {
+    "id": "SRC-055",
+    "name": "Ministry of Electricity and Renewable Energy tender portal",
+    "category": "tenders",
+    "adapter_recommended": "html_listing (3-row grouped table)",
+    "config": {
+      "listing_url_correction": "PRIMARY http://www.moee.gov.eg/test_new/tender_new.aspx (current, 15 records) + SECONDARY registry http://www.moee.gov.eg/test_new/tender_exp.aspx (expired, 20 records). Registry alone misses all current tenders.",
+      "item_selector": "#tendertable tr.Sttdbackground with >=6 direct td, grouped in 3s: row1=data, row2=organization, row3=reference (مناقصة رقم ...)",
+      "columns": [
+        "المناقصة (parent, usually الشركة القابضة لكهرباء مصر)",
+        "الموضوع (title)",
+        "تاريخ الانتهاء (deadline)",
+        "تاريخ النشر (published)",
+        "سعر كراسة الشروط",
+        "التأمين الابتدائى",
+        "المحتوى (announcement JPG link)"
+      ],
+      "title_selector": "td:nth-child(2)",
+      "date_selector": "td:nth-child(4) (yyyy/m/d)",
+      "deadline_selector": "td:nth-child(3) (yyyy/m/d)",
+      "org_selector": "next sibling tr text (affiliated company, e.g. شركة البحيرة لتوزيع الكهرباء) - NOT td:nth-child(1) parent holding company",
+      "ref_selector": "second sibling tr text",
+      "link_selector": "td:nth-child(7) a[href] announcement image JPG (shared per company/batch, OCR for details; verified image/jpeg live)",
+      "pagination": "none - current page lists all open, expired page lists 20 most recent expired; poll both and dedupe by ref+org",
+      "detail_fetch": true,
+      "detail_note": "No detail page; announcement JPG is the document (OCR). Same JPG reused for multiple tenders of same company/date."
+    },
+    "live_http_status": 200,
+    "records_found": 15,
+    "samples_verified": [
+      {
+        "title": "عملية تغيير بلاط الكنترول الرئيسي بالكامل بمحطة توليد كهرباء طلخا 750 م.و",
+        "published": "2026/12/2",
+        "deadline": "2026/12/17",
+        "org": "شركة وسط الدلتا لإنتاج الكهرباء",
+        "url": "http://www.moee.gov.eg/test_new/images/images_tenders/NCEDC_12_9_2026.JPG",
+        "match": true
+      },
+      {
+        "title": "توريد مولدات ديزل محملة على سيارة",
+        "published": "2026/12/5",
+        "deadline": "2026/12/19",
+        "org": "شركة البحيرة لتوزيع الكهرباء",
+        "url": "http://www.moee.gov.eg/test_new/images/images_tenders/BEDC_12_9_2026.JPG",
+        "match": true
+      },
+      {
+        "title": "التعاقد مع إستشارى متخصص بأنظمة تأمين الكاميرات و المراقبة",
+        "published": "2026/12/5",
+        "deadline": "2026/12/19",
+        "org": "شركة البحيرة لتوزيع الكهرباء",
+        "url": "http://www.moee.gov.eg/test_new/images/images_tenders/BEDC_12_9_2026.JPG",
+        "match": true
+      },
+      {
+        "title": "التعاقد مع إستشارى مسجل فى مكافحة الحريق",
+        "published": "2026/12/5",
+        "deadline": "2026/12/19",
+        "org": "شركة البحيرة لتوزيع الكهرباء",
+        "url": "http://www.moee.gov.eg/test_new/images/images_tenders/BEDC_12_9_2026.JPG",
+        "match": true
+      },
+      {
+        "title": "تأمين لوحات التوزيع بالهندسات بنظام الغمر الكلى",
+        "published": "2026/12/5",
+        "deadline": "2026/12/20",
+        "org": "شركة البحيرة لتوزيع الكهرباء",
+        "url": "http://www.moee.gov.eg/test_new/images/images_tenders/BEDC_12_9_2026.JPG",
+        "match": true
+      }
+    ],
+    "precision_note": "15/15 current rows are real general tenders with title/org/ref/publish/deadline/fees; expired page adds 20/20 real. No nav/noise inside #tendertable. Generic table parser would emit 46 rows (incl org/ref sub-rows) instead of 15 records - 3-row grouping is essential.",
+    "status": "verified",
+    "reason": "Clean structured table once 3-row grouping and current+expired URL pair are configured. Registry URL (expired only) must be supplemented with tender_new.aspx.",
+    "egypt_filter_note": "Egyptian electricity holding/affiliated companies; org is the affiliated company in sub-row. No geographic filter."
+  }
+]

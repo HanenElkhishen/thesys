@@ -1,0 +1,800 @@
+[
+  {
+    "id": "SRC-059",
+    "name": "Minya Water and Wastewater Company",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "start_url": "https://miniawater.com/monakasat",
+      "registry_url_note": "registry has ?page=2 (older cards); poll page 1 first",
+      "item_selector": ".card",
+      "link_selector": "a[href*='/monakasat/']",
+      "title_selector": ".card-title",
+      "date_selector": ".card-span",
+      "image_selector": "img.card-img-top",
+      "link_include": "/monakasat/\\d+$",
+      "pagination": "?page=N (9 cards/page, pages 1-10 linked); stop when card date <= last poll",
+      "detail_fetch": true,
+      "ocr_detail": true,
+      "deadline_selector": null,
+      "notes": "Card title is generic 'مناقصه عامه' for every card; real tender rows/deadlines/org detail only inside notice image (detail page = same image). OCR + row-splitting mandatory before export; dedupe by card id, then by OCR tender number."
+    },
+    "live_http_status": 200,
+    "records_found": 9,
+    "samples_verified": [
+      {
+        "title": "مناقصه عامه",
+        "published": "2026-09-27 11:28:41",
+        "deadline": "Unknown",
+        "org": "Minya Water and Wastewater Company",
+        "url": "https://miniawater.com/monakasat/114",
+        "match": "card id/date/image exact vs listing p1; detail /monakasat/114 checked (image only); title generic, deadline Unknown pending OCR"
+      },
+      {
+        "title": "مناقصه عامه",
+        "published": "2026-09-27 11:28:04",
+        "deadline": "Unknown",
+        "org": "Minya Water and Wastewater Company",
+        "url": "https://miniawater.com/monakasat/113",
+        "match": "card id/date/image exact vs listing p1; detail /monakasat/114 checked (image only); title generic, deadline Unknown pending OCR"
+      },
+      {
+        "title": "مناقصه عامه",
+        "published": "2026-09-27 11:27:45",
+        "deadline": "Unknown",
+        "org": "Minya Water and Wastewater Company",
+        "url": "https://miniawater.com/monakasat/112",
+        "match": "card id/date/image exact vs listing p1; detail /monakasat/114 checked (image only); title generic, deadline Unknown pending OCR"
+      },
+      {
+        "title": "مناقصه عامه",
+        "published": "2026-09-27 11:27:17",
+        "deadline": "Unknown",
+        "org": "Minya Water and Wastewater Company",
+        "url": "https://miniawater.com/monakasat/111",
+        "match": "card id/date/image exact vs listing p1; detail /monakasat/114 checked (image only); title generic, deadline Unknown pending OCR"
+      },
+      {
+        "title": "مناقصه عامه",
+        "published": "2026-09-27 11:26:18",
+        "deadline": "Unknown",
+        "org": "Minya Water and Wastewater Company",
+        "url": "https://miniawater.com/monakasat/110",
+        "match": "card id/date/image exact vs listing p1; detail /monakasat/114 checked (image only); title generic, deadline Unknown pending OCR"
+      }
+    ],
+    "precision_note": "Discovery precision 9/9 cards on p1 (page2 also 9/9). Record precision low without OCR: 1 card can contain multiple tenders (evidence: 43 rows/16 cards).",
+    "status": "needs-review",
+    "reason": "Selector verified, but publishable records require OCR of notice images and multi-tender splitting; generic titles would collide on title+org duplicate key.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-063",
+    "name": "New Mansoura University",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": ".th-blog.blog-single",
+      "link_selector": "h4.blog-title a[href*='/ar/tender/']",
+      "title_selector": "h4.blog-title a",
+      "date_selector": ".blog-meta",
+      "link_include": "/ar/tender/\\d+$",
+      "link_exclude": "قراءة المزيد|\\\\.pdf$ (menu كراسة links are attachments, not records)",
+      "pagination": "none (?page=2 empty per evidence); single listing, 7 items",
+      "detail_fetch": true,
+      "deadline_selector": null,
+      "notes": "Detail HTML carries title/date + كراسة PDF link only; deadline/session inside PDF - extract from PDF or leave Unknown. Arabic date '23 ديسمبر 2026' needs Arabic month parser."
+    },
+    "live_http_status": 200,
+    "records_found": 7,
+    "samples_verified": [
+      {
+        "title": "مناقصة عامة رقم (12 / 2026 / 2027) لعملية شراء وتوريد ورق تصوير وأدوات كتابية لجامعة المنصورة الجديدة",
+        "published": "23 ديسمبر 2026",
+        "deadline": "Unknown",
+        "org": "New Mansoura University",
+        "url": "https://nmu.edu.eg/ar/tender/9",
+        "match": "title/date/url exact vs listing; /ar/tender/7 detail <title> matches listing title; deadline Unknown (in كراسة PDF)"
+      },
+      {
+        "title": "مناقصة عامة رقم (11 / 2026 / 2027) بتوريد وتركيب عدد (6) أجهزة تكييف قدرة 4 حصان لعيادات كلية طب الأسنان بمبنى (7)",
+        "published": "20 ديسمبر 2026",
+        "deadline": "Unknown",
+        "org": "New Mansoura University",
+        "url": "https://nmu.edu.eg/ar/tender/8",
+        "match": "title/date/url exact vs listing; /ar/tender/7 detail <title> matches listing title; deadline Unknown (in كراسة PDF)"
+      },
+      {
+        "title": "مناقصة عامة رقم (10 / 2026 / 2027) لتوريد مستلزمات السباكة والكهرباء لصالح السكن الجامعي وجامعة المنصورة الجديدة",
+        "published": "29 نوفمبر 2026",
+        "deadline": "Unknown",
+        "org": "New Mansoura University",
+        "url": "https://nmu.edu.eg/ar/tender/7",
+        "match": "title/date/url exact vs listing; /ar/tender/7 detail <title> matches listing title; deadline Unknown (in كراسة PDF)"
+      },
+      {
+        "title": "مناقصة عامة رقم (9) لسنة 2026/2027 بشأن توريد وتركيب لوكرات معدنية",
+        "published": "25 نوفمبر 2026",
+        "deadline": "Unknown",
+        "org": "New Mansoura University",
+        "url": "https://nmu.edu.eg/ar/tender/5",
+        "match": "title/date/url exact vs listing; /ar/tender/7 detail <title> matches listing title; deadline Unknown (in كراسة PDF)"
+      },
+      {
+        "title": "ممارسة عامة رقم (2 / 2026 / 2027) بتوريد وتركيب عدد (5) أجهزة تكييف قدرة 4 حصان لعيادات كلية طب الأسنان بمبنى (7)",
+        "published": "24 نوفمبر 2026",
+        "deadline": "Unknown",
+        "org": "New Mansoura University",
+        "url": "https://nmu.edu.eg/ar/tender/6",
+        "match": "title/date/url exact vs listing; /ar/tender/7 detail <title> matches listing title; deadline Unknown (in كراسة PDF)"
+      }
+    ],
+    "precision_note": "7/7 listing items are tenders/practices (incl. 2 post-2026-12-16 items 11,12/2026-2027); no nav/menu leakage with selector.",
+    "status": "verified",
+    "reason": "Precise selector; only gap is deadline in PDF.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-064",
+    "name": "New Urban Communities Authority",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "table.ms-listviewtable > tr (outer row; nested table.ms-unselectedtitle holds title link - generic table parsing duplicates/mangles)",
+      "link_selector": "a[href*='DispForm.aspx?ID=']",
+      "title_selector": "td.ms-vb-title a",
+      "date_selector": "outer-row td matching DD/MM/YYYY (تاريخ المناقصة column)",
+      "link_include": "DispForm\\\\.aspx\\\\?ID=\\\\d+",
+      "title_exclude": "استدراك|مزاد|مزايد",
+      "pagination": "SharePoint list shows newest 100 (IDs 1103 down); poll newest IDs only, dedupe by ID",
+      "detail_fetch": true,
+      "ocr_detail": true,
+      "notes": "Detail: العنوان/تاريخ المناقصة/تاريخ النهاية (often blank) + embedded notice image in الموضوع; deadline/org-city detail via OCR. Titles saying عدد (2)/(3)/(4) مناقصات = multiple records after OCR. Current generic parse_html_listing returns early on any table and will produce nested-table garbage - needs item_selector honoured before table branch."
+    },
+    "live_http_status": 200,
+    "records_found": 95,
+    "samples_verified": [
+      {
+        "title": "طرح أعمال النظافة طبقا للمنشور بالإعلان التالى بمدينة طيبة الجديدة",
+        "published": "09/04/2026",
+        "deadline": "Unknown",
+        "org": "New Urban Communities Authority",
+        "url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1103",
+        "match": "title/date/ID exact vs list; DispForm ID=1103 detail confirms title + تاريخ المناقصة 09/04/2026; deadline Unknown (تاريخ النهاية blank, in image)"
+      },
+      {
+        "title": "طرح اصلاح السيارة رقم 3817 ط د أ بنقطة اطفاء المنطقة الصناعية طبقا للمنشور بالإعلان التالى بمدينة دمياط الجديدة",
+        "published": "20/02/2026",
+        "deadline": "Unknown",
+        "org": "New Urban Communities Authority",
+        "url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1102",
+        "match": "title/date/ID exact vs list; DispForm ID=1103 detail confirms title + تاريخ المناقصة 09/04/2026; deadline Unknown (تاريخ النهاية blank, in image)"
+      },
+      {
+        "title": "طرح عدد (2) مناقصة عامة طبقا للمنشور بالإعلان التالى بهيئة المجتمعات العمرانية الجديدة",
+        "published": "20/02/2026",
+        "deadline": "Unknown",
+        "org": "New Urban Communities Authority",
+        "url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1101",
+        "match": "title/date/ID exact vs list; DispForm ID=1103 detail confirms title + تاريخ المناقصة 09/04/2026; deadline Unknown (تاريخ النهاية blank, in image)"
+      },
+      {
+        "title": "طرح أعمال التأمين على السيارات والمعدات المملوكة لجهاز المدينة طبقا للمنشور بالإعلان التالى بمدينة المنيا الجديدة",
+        "published": "20/02/2026",
+        "deadline": "Unknown",
+        "org": "New Urban Communities Authority",
+        "url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1100",
+        "match": "title/date/ID exact vs list; DispForm ID=1103 detail confirms title + تاريخ المناقصة 09/04/2026; deadline Unknown (تاريخ النهاية blank, in image)"
+      },
+      {
+        "title": "طرح أعمال النظافة طبقا للمنشور بالإعلان التالى بمدينة اكتوبر الجديدة",
+        "published": "20/02/2026",
+        "deadline": "Unknown",
+        "org": "New Urban Communities Authority",
+        "url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1099",
+        "match": "title/date/ID exact vs list; DispForm ID=1103 detail confirms title + تاريخ المناقصة 09/04/2026; deadline Unknown (تاريخ النهاية blank, in image)"
+      }
+    ],
+    "precision_note": "100 list rows -> 95 after excluding 5 استدراك/مزاد titles. Remaining are طرح announcements; some bundle 2-4 tenders.",
+    "status": "needs-review",
+    "reason": "Selector verified but list stale (newest 2026-04-09), OCR/splitting needed, engine table-branch fix needed.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-071",
+    "name": "Qalyubia Water and Wastewater Company",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "article.trow",
+      "link_selector": ".trow-a a[href$='.pdf']",
+      "title_selector": ".tn + ' - ' + .trow-m p (h3 is duplicated boilerplate, do not use)",
+      "date_selector": null,
+      "published_from": "PDF filename tender_(\\\\d{8})_\\\\d{6}_ = upload/publication date",
+      "deadline_selector": ".trow-d b (موعد فتح المظاريف الفنية)",
+      "link_include": "mydeals/tender_\\\\d{8}_\\\\d{6}_[0-9a-f]+\\\\.pdf$",
+      "pagination": "none; current batch only, replaced over time - poll daily and archive",
+      "detail_fetch": false,
+      "notes": "PDF is scanned booklet; listing already has title/number/opening date."
+    },
+    "live_http_status": 200,
+    "records_found": 13,
+    "samples_verified": [
+      {
+        "title": "مناقصة عامة رقم (23) - عملية/ اعادة لف (صيانة ) الاستيتورات الخاصة بالطلمبات الموجودة فى ورشة اتريب",
+        "published": "2026-11-17",
+        "deadline": "06/12/2026",
+        "org": "Qalyubia Water and Wastewater Company",
+        "url": "https://qlbww.com.eg/mydeals/tender_20261117_124555_01b132.pdf",
+        "match": "number/title/opening-date/PDF exact vs listing; published 2026-11-17 from PDF filename timestamps (evidence: PDF metadata same date)"
+      },
+      {
+        "title": "مناقصة عامة رقم (24) - عملية/ إنشاء وتوصيل الوصلات المنزلية لقرية قرنفيل – فرع القناطر الخيرية.",
+        "published": "2026-11-17",
+        "deadline": "06/12/2026",
+        "org": "Qalyubia Water and Wastewater Company",
+        "url": "https://qlbww.com.eg/mydeals/tender_20261117_124632_3bcad6.pdf",
+        "match": "number/title/opening-date/PDF exact vs listing; published 2026-11-17 from PDF filename timestamps (evidence: PDF metadata same date)"
+      },
+      {
+        "title": "مناقصة عامة رقم (25) - عملية/ إنشاء وتوصيل الوصلات المنزلية لقرية سنديون (عقد1) – فرع قليوب.",
+        "published": "2026-11-17",
+        "deadline": "06/12/2026",
+        "org": "Qalyubia Water and Wastewater Company",
+        "url": "https://qlbww.com.eg/mydeals/tender_20261117_124710_74d8e5.pdf",
+        "match": "number/title/opening-date/PDF exact vs listing; published 2026-11-17 from PDF filename timestamps (evidence: PDF metadata same date)"
+      },
+      {
+        "title": "مناقصة عامة رقم (26) - عملية/ إحلال وتجديد المطرقة المائية بمحطة مياه كوم أشفين – فرع قليوب.",
+        "published": "2026-11-17",
+        "deadline": "07/12/2026",
+        "org": "Qalyubia Water and Wastewater Company",
+        "url": "https://qlbww.com.eg/mydeals/tender_20261117_124750_52a72b.pdf",
+        "match": "number/title/opening-date/PDF exact vs listing; published 2026-11-17 from PDF filename timestamps (evidence: PDF metadata same date)"
+      },
+      {
+        "title": "مناقصة عامة رقم (27) - عملية/ إنشاء وتوصيل الوصلات المنزلية لعزبة صبري بسرياقوس – فرع جنوب الخانكة.",
+        "published": "2026-11-17",
+        "deadline": "07/12/2026",
+        "org": "Qalyubia Water and Wastewater Company",
+        "url": "https://qlbww.com.eg/mydeals/tender_20261117_124833_6b1db8.pdf",
+        "match": "number/title/opening-date/PDF exact vs listing; published 2026-11-17 from PDF filename timestamps (evidence: PDF metadata same date)"
+      }
+    ],
+    "precision_note": "13/13 are general tenders 23-35 FY2026/2027; no other content in selector.",
+    "status": "verified",
+    "reason": "Precise selector, explicit deadline, stable PDF URLs.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-073",
+    "name": "Red Sea Governorate",
+    "category": "tenders",
+    "adapter_recommended": "json_api",
+    "config": {
+      "endpoint": "POST https://redsea.gov.eg/api/TenderAuction/GetTenderAuctionList",
+      "body": {
+        "tenderAuctionId": 0,
+        "PageNumber": 1,
+        "PageSize": 999
+      },
+      "detail_endpoint": "GET https://redsea.gov.eg/api/TenderAuction/Details?id={id}",
+      "items_path": "result.items",
+      "field_map": {
+        "title": "titleA",
+        "published_at": "startDate",
+        "deadline": "endDate",
+        "url": "https://www.redsea.gov.eg/tenderAuctionDetails/{id}",
+        "text": "descriptionA",
+        "attachment": "attachmentA"
+      },
+      "filter": "tenderAuctionId==2 (tenders); exclude title containing مزايد (id13 misclassified 2017 auction); dedupe near-duplicate empty postings (id26 vs id25 same scope, id26 no attachment/description detail) - keep richest",
+      "notes": "Registry HTML URL is React SPA shell (695B, no records); must use API. Engine needs POST json_api support (current json_api is GET-only via Fetcher.fetch)."
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "مناقصة عامة لتوريد أجهزة لمديرية الاسكان",
+        "published": "2026-12-06",
+        "deadline": "2026-12-27",
+        "org": "Red Sea Governorate",
+        "url": "https://www.redsea.gov.eg/tenderAuctionDetails/25",
+        "match": "API fields exact; Details?id=25 verified: title/start 2026-12-06/end=session 2026-12-27/attachment Red_Sea_Tender_Compressed.pdf"
+      },
+      {
+        "title": "مناقصة عامة لتوريد أجهزة لمديرية الاسكان بالبحر الاحمر ",
+        "published": "2026-12-04",
+        "deadline": "2026-12-09",
+        "org": "Red Sea Governorate",
+        "url": "https://www.redsea.gov.eg/tenderAuctionDetails/26",
+        "match": "API fields exact; Details?id=25 verified: title/start 2026-12-06/end=session 2026-12-27/attachment Red_Sea_Tender_Compressed.pdf"
+      },
+      {
+        "title": "مناقصة عامة رقم 3 للعام المالى 2021/2022",
+        "published": "2025-10-08",
+        "deadline": "2025-10-08",
+        "org": "Red Sea Governorate",
+        "url": "https://www.redsea.gov.eg/tenderAuctionDetails/8",
+        "match": "API fields exact; Details?id=25 verified: title/start 2026-12-06/end=session 2026-12-27/attachment Red_Sea_Tender_Compressed.pdf"
+      }
+    ],
+    "precision_note": "15 API items -> 4 tenderAuctionId==2 -> 3 after مزايدة-title exclusion; of those id26 is empty duplicate of id25 and id8 is FY2021/22 repost (2025-10-08), so 1 current qualifying tender. Filter+dedupe essential.",
+    "status": "verified",
+    "reason": "Clean public API verified live incl. detail endpoint; needs POST support + dedupe rule in engine.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-074",
+    "name": "Red Sea Ports Authority",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "table tr (only table on page; header: اسم العملية|طريقة الطرح|التأمين|قيمة الكراسة|تاريخ الطرح)",
+      "title_selector": "td:nth-child(1)",
+      "method_selector": "td:nth-child(2)",
+      "date_selector": "td:nth-child(5) (تاريخ الطرح = published)",
+      "title_exclude": "الاتفاق المباشر (method cell)",
+      "pagination": "none; current batch replaced over time - poll daily and archive, dedupe title+published",
+      "detail_fetch": false,
+      "deadline_selector": null,
+      "notes": "No detail links; record URL = listing page. Deadline/session not on page = Unknown."
+    },
+    "live_http_status": 200,
+    "records_found": 5,
+    "samples_verified": [
+      {
+        "title": "عملية العناية بالمزروعات بميناء شرم الشيخ البحري",
+        "published": "11/11/2026",
+        "deadline": "Unknown",
+        "org": "Red Sea Ports Authority",
+        "url": "http://www.rspa.gov.eg/rs-tenders.html",
+        "match": "title/method/تاريخ الطرح exact vs table rows; deadline Unknown (not published on page)"
+      },
+      {
+        "title": "عملية الصيانة السنوية لمنظومة المراقبة بالكاميرات والإذاعة الداخلية بموانئ الهيئة والمبنى الإداري",
+        "published": "12/11/2026",
+        "deadline": "Unknown",
+        "org": "Red Sea Ports Authority",
+        "url": "http://www.rspa.gov.eg/rs-tenders.html",
+        "match": "title/method/تاريخ الطرح exact vs table rows; deadline Unknown (not published on page)"
+      },
+      {
+        "title": "عملية إنشاء مبنى موزع الكهرباء الرئيسي ورفع كفاءة رصيف الخدمة بميناء شرم الشيخ البحري",
+        "published": "12/11/2026",
+        "deadline": "Unknown",
+        "org": "Red Sea Ports Authority",
+        "url": "http://www.rspa.gov.eg/rs-tenders.html",
+        "match": "title/method/تاريخ الطرح exact vs table rows; deadline Unknown (not published on page)"
+      },
+      {
+        "title": "عملية صيانة المباني الخدمية والإدارية بميناء شرم الشيخ",
+        "published": "18/11/2026",
+        "deadline": "Unknown",
+        "org": "Red Sea Ports Authority",
+        "url": "http://www.rspa.gov.eg/rs-tenders.html",
+        "match": "title/method/تاريخ الطرح exact vs table rows; deadline Unknown (not published on page)"
+      },
+      {
+        "title": "عملية توريد وتركيب قطع غيار للسيارة أفكو رقم ٧ مطافئ بميناء بورتوفيق",
+        "published": "23/11/2026",
+        "deadline": "Unknown",
+        "org": "Red Sea Ports Authority",
+        "url": "http://www.rspa.gov.eg/rs-tenders.html",
+        "match": "title/method/تاريخ الطرح exact vs table rows; deadline Unknown (not published on page)"
+      }
+    ],
+    "precision_note": "6 data rows -> 5 tenders after excluding 1 direct-agreement row.",
+    "status": "verified",
+    "reason": "Static table, explicit طرح dates; deadline genuinely absent.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-081",
+    "name": "South Sinai Governorate",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": ".result",
+      "link_selector": "a[href*='/Advertisement/Details/']",
+      "title_selector": "a[href*='/Advertisement/Details/']",
+      "category_selector": ".text-muted",
+      "date_selector": ".mx-3 (Arabic date)",
+      "link_include": "/Advertisement/Details/\\\\d+$",
+      "pagination": "none; single page lists all 783 (2021-2026) - poll top/new IDs only",
+      "detail_fetch": true,
+      "notes": "Category unreliable (qualifying practice filed إعلانات عامة; auctions under مزايدات 220). Must detail-fetch every new ID and classify body: include مناقصة/ممارسة/مقايسة, exclude مزايدة/حق انتفاع/تأجير/اتفاق مباشر/تأجيل/تنويهات. Multi-operation posts split. Deadline only in detail body text."
+    },
+    "live_http_status": 200,
+    "records_found": 783,
+    "samples_verified": [
+      {
+        "title": "عملية / توريد سيارة دوبل كابينة مجهزة بمعدات مكافحة الافات والبعوض بمدينة رأس سدر",
+        "published": "2026-11-18",
+        "deadline": "2026-12-03 (جلسة, detail body)",
+        "org": "South Sinai Governorate / الوحدة المحلية لمدينة رأس سدر",
+        "url": "https://southsinai.gov.eg/Advertisement/Details/2776",
+        "match": "listing title/date exact; detail confirms ممارسة عامة despite category إعلانات عامة"
+      },
+      {
+        "title": "رفع كفاءة وعمل شبكة حريق بمبنى الوحدة المحلية بمدينة أبوزنيمة",
+        "published": "2026-11-11",
+        "deadline": "2026-12-01 (فض مظاريف فنية, detail body)",
+        "org": "South Sinai Governorate",
+        "url": "https://southsinai.gov.eg/Advertisement/Details/2773",
+        "match": "listing (cat مناقصات) + detail body/date exact"
+      },
+      {
+        "title": "يعلن مجلس مدينة شرم الشيخ عن طرح العمليات (3 مناقصات: أمن/نظافة/حماية مدنية)",
+        "published": "2026-11-09",
+        "deadline": "2026-11-30 / 2026-12-02 (per-operation, detail body)",
+        "org": "South Sinai Governorate / مجلس مدينة شرم الشيخ",
+        "url": "https://southsinai.gov.eg/Advertisement/Details/2771",
+        "match": "listing title generic; detail contains 3 separate tenders - must split"
+      },
+      {
+        "title": "طرح المناقصة العامة لمدينة رأس سدر",
+        "published": "2026-08-01",
+        "deadline": "2026-09-13 (جلسة الفض, detail body)",
+        "org": "South Sinai Governorate / الوحدة المحلية لمدينة رأس سدر",
+        "url": "https://southsinai.gov.eg/Advertisement/Details/2730",
+        "match": "listing + detail exact; 2 vehicles in one post"
+      },
+      {
+        "title": "مناقصة توريد أجهزة كمبيوتر بمشتملاته ضمن مشروعات العام المالى الحالى 2024-2025",
+        "published": "2025-12-23",
+        "deadline": "Unknown (detail is scanned images)",
+        "org": "South Sinai Governorate",
+        "url": "https://southsinai.gov.eg/Advertisement/Details/2503",
+        "match": "listing title/date exact; detail attachments are PNG scans (OCR)"
+      }
+    ],
+    "precision_note": "Listing selector 783/783 announcements exact, but tender precision from listing alone poor: cats إعلانات عامة 468/مزايدات 220/مناقصات 53/تنويهات 42, title-keyword مناقص/ممارس only 27. Detail classification required (evidence: 17 qualifying/year from 179 details).",
+    "status": "needs-review",
+    "reason": "Discovery verified; publishable extraction needs detail-fetch classification + multi-tender splitting, not listing-only.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-083",
+    "name": "Suez Canal Economic Zone",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": ".vc_row:has(> .wpb_column h3.consulting-custom-title)",
+      "title_selector": "h3.consulting-custom-title",
+      "title_include": "^(المناقصة|الممارسة)",
+      "title_exclude": "^المزايدة",
+      "date_regex": "(\\\\d{1,2}-\\\\d{1,2}-20\\\\d\\\\d)\\\\s+تاريخ النشر",
+      "deadline_regex": "موعد غايته\\\\s*(\\\\d{1,2}/\\\\d{1,2}/20\\\\d\\\\d)",
+      "link_selector": "a[href$='.pdf'] (كراسة الشروط attachment)",
+      "pagination": "none; single archive page (40 announcements)",
+      "detail_fetch": false,
+      "notes": "Requires browser-like User-Agent/Accept-Language (evidence: bare request 406; with UA 200 today). Record URL = listing + PDF; dedupe title+published. Body also has fees/session/phone."
+    },
+    "live_http_status": 200,
+    "records_found": 32,
+    "samples_verified": [
+      {
+        "title": "الممارسة العامة رقم (8) لسنة 2026/2027 بشـــأن التعاقد على أعمال مكافحة الآفات والحشرات لمقر الهيئة بالعين السخنة وموانئ المنطقة الجنوبية (ميناء السخنة – ميناء الادبية).",
+        "published": "16-12-2026",
+        "deadline": "29/12/2026",
+        "org": "Suez Canal Economic Zone",
+        "url": "https://sczone.eg/tenders/",
+        "match": "title/تاريخ النشر/موعد غايته/PDF exact vs row text"
+      },
+      {
+        "title": "الممارسة العامة رقم (7) لسنة 2026/2027 بشـــأن عملية تجديد رخص التشغيل لأجهزة تامين الشبكات والمعلومات بمراكز البيانات الخاصة بمواقع الهيئة وتوريد أجهزة تأمين الشبكات والمعلومات المطلوبة",
+        "published": "16-12-2026",
+        "deadline": "28/12/2026",
+        "org": "Suez Canal Economic Zone",
+        "url": "https://sczone.eg/tenders/",
+        "match": "title/تاريخ النشر/موعد غايته/PDF exact vs row text"
+      },
+      {
+        "title": "الممارسة العامة رقم (6) لسنة 2026/2027 بشـــأن عملية التعاقد مع شركة متخصصة للقيام بأعمال النظافة بميناءغرب بورسعيد والمناطق والمنشآت التابعة لها",
+        "published": "30-11-2026",
+        "deadline": "21/12/2026",
+        "org": "Suez Canal Economic Zone",
+        "url": "https://sczone.eg/tenders/",
+        "match": "title/تاريخ النشر/موعد غايته/PDF exact vs row text"
+      },
+      {
+        "title": "الممارسة العامة رقم (5) لسنة 2026/2027 بشأن عملية التعاقد مع شركة متخصصة لتوريد عمال ومهمات نظافة بميناء العريش البحري بنظام النقاط",
+        "published": "26-10-2026",
+        "deadline": "17/11/2026",
+        "org": "Suez Canal Economic Zone",
+        "url": "https://sczone.eg/tenders/",
+        "match": "title/تاريخ النشر/موعد غايته/PDF exact vs row text"
+      },
+      {
+        "title": "الممارسة العامة رقم (4) لسنة 2026/2027 بشـــأن عملية التعاقد مع إحدى الشركات المتخصصة للقيام بأعمال النظافة بمبني خدمة المستثمرين بالعين السخنة بنظام النقاط",
+        "published": "26-10-2026",
+        "deadline": "8/11/2026",
+        "org": "Suez Canal Economic Zone",
+        "url": "https://sczone.eg/tenders/",
+        "match": "title/تاريخ النشر/موعد غايته/PDF exact vs row text"
+      }
+    ],
+    "precision_note": "40 announcement rows -> 32 tenders/practices after excluding 8 مزايدة rows; dates/deadlines regex-extracted from row text.",
+    "status": "verified",
+    "reason": "Precise row selector + explicit نشر/deadline in text.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-087",
+    "name": "Zagazig University",
+    "category": "tenders",
+    "adapter_recommended": "html_listing",
+    "config": {
+      "item_selector": "article.edgt-cl-item",
+      "link_selector": "a.edgt-cli-link[href*='/Contents/Details/']",
+      "title_selector": "h4.entry-title",
+      "excerpt_selector": ".edgt-cli-excerpt",
+      "title_include": "^(مناقص[ةه]|المناقص[ةه]|ممارس[ةه]|الممارس[ةه])\\\\s|^تعلن.*(مناقص|ممارس)",
+      "title_exclude": "امر مباشر|أمر مباشر|نتيج|محضر|تقرير|بت فنى|استفسار|تأجيل|تاجيل|مزاد|مزايد",
+      "link_include": "/Contents/Details/\\\\d+$",
+      "date_regex": "(\\\\d{1,2})/(\\\\d{1,2})/(20\\\\d\\\\d)\\\\s*\\\\)?\\\\s*$ on title (published)",
+      "deadline_regex": "موعد الجلسة\\\\s*(\\\\d{1,2}/\\\\d{1,2}/20\\\\d\\\\d) on excerpt",
+      "pagination": "none; single 8.9MB page with all 3301 items newest-first - parse top N / stop at known ID, do not detail-fetch all",
+      "detail_fetch": false,
+      "notes": "Detail page repeats title/excerpt only (no extra fields; some excerpts embed Google Drive كراسة link). Generic selector gave 3433 links because nav+all 3301 articles; anchored title regex is the fix. Dedupe by Details ID (same-title repeats are distinct IDs/dates)."
+    },
+    "live_http_status": 200,
+    "records_found": 566,
+    "samples_verified": [
+      {
+        "title": "مناقصة عامة توريد وتركيب وتشغيل كاميرات مراقبة للحرم الجامعى 15/12/2026",
+        "published": "2026-12-15",
+        "deadline": "Unknown",
+        "org": "Zagazig University",
+        "url": "https://www.zu.edu.eg/Contents/Details/40364",
+        "match": "title/trailing published date/ID exact vs listing; 40364 detail page title matches; deadline from excerpt موعد الجلسة (40364 excerpt has no session date = Unknown)"
+      },
+      {
+        "title": "مناقصة محدودة عمل سلك اسلامى بفريم حديد لحماية مرضى المتوطنة 7/12/2026",
+        "published": "2026-12-07",
+        "deadline": "28/12/2026",
+        "org": "Zagazig University",
+        "url": "https://www.zu.edu.eg/Contents/Details/40343",
+        "match": "title/trailing published date/ID exact vs listing; 40364 detail page title matches; deadline from excerpt موعد الجلسة (40364 excerpt has no session date = Unknown)"
+      },
+      {
+        "title": "مناقصة محدودة لعملية توريد وتركيب بوابة حديد للمدخل الرئيسى لقطاع السلام 7/12/2026",
+        "published": "2026-12-07",
+        "deadline": "28/12/2026",
+        "org": "Zagazig University",
+        "url": "https://www.zu.edu.eg/Contents/Details/40342",
+        "match": "title/trailing published date/ID exact vs listing; 40364 detail page title matches; deadline from excerpt موعد الجلسة (40364 excerpt has no session date = Unknown)"
+      },
+      {
+        "title": "مناقصة محدودة انشاء غرفة لعمل منطقة غسيل الادوات قبل التعقيم بمستشفى القلب والصدر 3/12/2026",
+        "published": "2026-12-03",
+        "deadline": "21/12/2026",
+        "org": "Zagazig University",
+        "url": "https://www.zu.edu.eg/Contents/Details/40330",
+        "match": "title/trailing published date/ID exact vs listing; 40364 detail page title matches; deadline from excerpt موعد الجلسة (40364 excerpt has no session date = Unknown)"
+      },
+      {
+        "title": "مناقصة محدودة لشراء 2 بساط جمباز ايروبيك قانونى بمشتملاته 29/11/2026",
+        "published": "2026-11-29",
+        "deadline": "6/12/2026",
+        "org": "Zagazig University",
+        "url": "https://www.zu.edu.eg/Contents/Details/40314",
+        "match": "title/trailing published date/ID exact vs listing; 40364 detail page title matches; deadline from excerpt موعد الجلسة (40364 excerpt has no session date = Unknown)"
+      }
+    ],
+    "precision_note": "3301 articles -> 566 qualifying all-time with anchored regex (12 in first 100 = evidence monthly 12). Excluded bulk: امر/أمر مباشر ~2066, نتيجة البت ~361, مزاد/مزايدة ~80. Recall tradeoff: rare 'تعلن...' forms included; محضر/تقرير/استفسار amendments excluded.",
+    "status": "verified",
+    "reason": "Precise selector+anchored title filter solves noise; verified against evidence monthly set.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-040",
+    "name": "Holding Company for Water and Wastewater",
+    "category": "tenders",
+    "adapter_recommended": "wordpress_api",
+    "config": {
+      "endpoint": "https://www.hcww.com.eg/wp-json/wp/v2/posts?categories=20&per_page=100&after={last_poll_iso}&_fields=id,date,link,title,content,categories,slug",
+      "params": {
+        "categories": 20,
+        "per_page": 100,
+        "after": "incremental watermark (mandatory: X-WP-Total=3407, 35 pages)",
+        "orderby": "date desc (default)"
+      },
+      "field_map": {
+        "title": "title.rendered",
+        "published_at": "date",
+        "url": "link",
+        "images": "content.rendered img[src]"
+      },
+      "ocr_detail": true,
+      "notes": "Content is a single newspaper-notice image, no text; each post bundles multiple tenders/practices (evidence 62 rows/20 posts) and may contain مزايدة/lease rows to exclude after OCR. Org = subsidiary named in title/image, not HCWW itself. Default per_page=10 in registry URL - raise to 100 + after."
+    },
+    "live_http_status": 200,
+    "records_found": 100,
+    "samples_verified": [
+      {
+        "title": "مناقصة عامة: شركة مياه الشرب والصرف الصحي بالمنيا",
+        "published": "2026-09-29",
+        "deadline": "Unknown",
+        "org": "Holding Company for Water and Wastewater (subsidiary in title/image)",
+        "url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84-1569",
+        "match": "WP id/date/title/link/image exact vs API (cat 20 all 100); deadline Unknown pending OCR of notice image"
+      },
+      {
+        "title": "مناقصة عامة: شركة مياه الشرب والصرف الصحي بالشرقية",
+        "published": "2026-08-13",
+        "deadline": "Unknown",
+        "org": "Holding Company for Water and Wastewater (subsidiary in title/image)",
+        "url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84-1568",
+        "match": "WP id/date/title/link/image exact vs API (cat 20 all 100); deadline Unknown pending OCR of notice image"
+      },
+      {
+        "title": "مناقصة عامة: شركة مياه الشرب بالإسكندرية",
+        "published": "2026-08-13",
+        "deadline": "Unknown",
+        "org": "Holding Company for Water and Wastewater (subsidiary in title/image)",
+        "url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d8%a8%d8%a7%d9%84%d8%a5%d8%b3%d9%83%d9%86%d8%af%d8%b1-17",
+        "match": "WP id/date/title/link/image exact vs API (cat 20 all 100); deadline Unknown pending OCR of notice image"
+      },
+      {
+        "title": "مناقصة عامة: شركة مياه الشرب بالإسكندرية",
+        "published": "2026-06-23",
+        "deadline": "Unknown",
+        "org": "Holding Company for Water and Wastewater (subsidiary in title/image)",
+        "url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d8%a8%d8%a7%d9%84%d8%a5%d8%b3%d9%83%d9%86%d8%af%d8%b1-16",
+        "match": "WP id/date/title/link/image exact vs API (cat 20 all 100); deadline Unknown pending OCR of notice image"
+      },
+      {
+        "title": "مناقصة عامة: شركة مياه الشرب والصرف الصحي بمطروح",
+        "published": "2026-06-16",
+        "deadline": "Unknown",
+        "org": "Holding Company for Water and Wastewater (subsidiary in title/image)",
+        "url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84-1567",
+        "match": "WP id/date/title/link/image exact vs API (cat 20 all 100); deadline Unknown pending OCR of notice image"
+      }
+    ],
+    "precision_note": "Category 20 is pure tender-announcement posts (100/100 titles مناقصة عامة: subsidiary), but post != record: OCR row-splitting required.",
+    "status": "needs-review",
+    "reason": "API verified; publishable records need OCR splitting + subsidiary org extraction.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-079",
+    "name": "Sohag University",
+    "category": "tenders",
+    "adapter_recommended": "wordpress_api",
+    "config": {
+      "endpoint": "https://www.sohag-univ.edu.eg/ar/wp-json/wp/v2/posts?categories=345&per_page=100&after={last_poll_iso}",
+      "params": {
+        "categories": 345,
+        "per_page": 100
+      },
+      "field_map": {
+        "title": "title.rendered",
+        "published_at": "date",
+        "url": "link",
+        "text": "content.rendered"
+      },
+      "filter": "Content classification mandatory: include مناقصة/ممارسة/طلب عروض أسعار in title+body; exclude مزايدة/بيع/أمر مباشر (unless body says طلب عروض)/إبداء اهتمام/news. Image-only posts (e.g. 2026-08-08) need OCR and may bundle tenders+auction.",
+      "ocr_detail": true,
+      "notes": "Category 345 contaminated and unstable: evidence latest 2026-10-11 post no longer in API today (12 posts, latest 2026-08-23 news item) - posts removed/recategorized; archive on poll, do not rely on backfill."
+    },
+    "live_http_status": 200,
+    "records_found": 12,
+    "samples_verified": [
+      {
+        "title": "جامعة سوهاج تطرح مناقصة لتوريد كيماويات ومستلزمات معملية لكلية الطب البشري",
+        "published": "2026-07-27",
+        "deadline": "Unknown",
+        "org": "Sohag University",
+        "url": "https://www.sohag-univ.edu.eg/ar/%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d8%b3%d9%88%d9%87%d8%a7%d8%ac-%d8%aa%d8%b7%d8%b1%d8%ad-%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d9%84%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%83%d9%8a%d9%85%d8%a7%d9%88%d9%8a/",
+        "match": "title/date/link exact vs API; body confirms مناقصة كيماويات"
+      },
+      {
+        "title": "الاعلان عن المزايدة العامة والمناقصات العامة",
+        "published": "2026-08-08",
+        "deadline": "Unknown",
+        "org": "Sohag University",
+        "url": "https://www.sohag-univ.edu.eg/ar/%d8%a7%d9%84%d8%a7%d8%b9%d9%84%d8%a7%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%85%d8%b2%d8%a7%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7/",
+        "match": "exact vs API; content empty/image-only, bundles مزايدة+مناقصات - OCR split"
+      },
+      {
+        "title": "جامعة سوهاج تعلن عن أمر مباشر لشراء سماعات طبية متطورة لدعم الطلاب ذوي الهمم",
+        "published": "2026-07-27",
+        "deadline": "Unknown",
+        "org": "Sohag University",
+        "url": "https://www.sohag-univ.edu.eg/ar/%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d8%b3%d9%88%d9%87%d8%a7%d8%ac-%d8%aa%d8%b9%d9%84%d9%86-%d8%b9%d9%86-%d9%85%d9%85%d8%a7%d8%b1%d8%b3%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b3/",
+        "match": "exact vs API; title أمر مباشر but body طلب عروض أسعار = practice"
+      },
+      {
+        "title": "جامعة سوهاج تطرح مناقصة لتوريد قطع غيار وأحبار لماكينات التصوير والطابعات بمركز الخدمة العامة للصيانة",
+        "published": "2026-07-08",
+        "deadline": "Unknown",
+        "org": "Sohag University",
+        "url": "https://www.sohag-univ.edu.eg/ar/%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d8%b3%d9%88%d9%87%d8%a7%d8%ac-%d8%aa%d8%b7%d8%b1%d8%ad-%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d9%84%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%82%d8%b7%d8%b9-%d8%ba%d9%8a%d8%a7/",
+        "match": "exact vs API; مناقصة قطع غيار/أحبار"
+      },
+      {
+        "title": "جامعة سوهاج تخطو نحو التصنيع الأخضر.. ورشة لتجميع السيارات بالطاقة الشمسية وتوفير 25 فرصة عمل",
+        "published": "2026-08-23",
+        "deadline": "Unknown",
+        "org": "Sohag University",
+        "url": "https://www.sohag-univ.edu.eg/ar/%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d8%b3%d9%88%d9%87%d8%a7%d8%ac-%d8%aa%d8%ae%d8%b7%d9%88-%d9%86%d8%ad%d9%88-%d8%a7%d9%84%d8%aa%d8%b5%d9%86%d9%8a%d8%b9-%d8%a7%d9%84%d8%a3%d8%ae%d8%b6%d8%b1-%d9%88%d8%b1/",
+        "match": "exact vs API; NON-qualifying news in cat345 - proves filter needed"
+      }
+    ],
+    "precision_note": "12 cat-345 posts: ~5 qualifying tender/practice posts (one image-bundled), rest auctions/direct-sale/EOI/news. Raw category precision ~40%.",
+    "status": "needs-review",
+    "reason": "API works but category contaminated + Oct-2026 post disappeared since evidence; needs classifier + OCR + archive-on-poll.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  },
+  {
+    "id": "SRC-089",
+    "name": "Life Makers Foundation Egypt",
+    "category": "tenders",
+    "adapter_recommended": "json_api",
+    "config": {
+      "endpoint": "GET https://lifemakers.org/api/tenders/GetAllTenders",
+      "items_path": "data",
+      "field_map": {
+        "title": "nameAr",
+        "published_at": "startDate",
+        "deadline": "endDate",
+        "text": "descriptionAr",
+        "type": "tenderType.nameAr",
+        "attachment": "detailsAttachmentUrl -> https://lifemakers.org/Public/{detailsAttachmentUrl}"
+      },
+      "filter": "tenderTypeId 1=المناقصات, 2=العقود (contract/RFP = practice); exclude job-like items (id20 Communication Assistant) and empty nameAr (id17, title Unknown - derive from descriptionAr/PDF or hold for review); dedupe by id",
+      "notes": "title/description fields are null - must map nameAr/descriptionAr (generic json_api defaults would yield empty titles). createdOn is 0001-01-01, ignore. No pagination; 19 items, archive on poll."
+    },
+    "live_http_status": 200,
+    "records_found": 19,
+    "samples_verified": [
+      {
+        "title": "تُعلن مؤسسة صناع الحياة مصر  عن طرح مناقصة محدودة رقم (8) للاستشاريين الأفراد والشركات والفرق الاستشارية المتخصصة لتنفيذ استشارة فنية لتطوير مناهج ومواد تعليمية وتدريب معلمين في إطار مشروع الاستجابة الإنسانية والتعليمية للأطفال الفلسطينيين في نطاق القاهرة الكبرى.",
+        "published": "2026-11-29",
+        "deadline": "2026-12-09",
+        "org": "Life Makers Foundation Egypt",
+        "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/98e7767c-ed86-4f01-b2b2-6afe676cebe7.pdf",
+        "match": "nameAr/startDate/endDate/type/attachment exact vs API"
+      },
+      {
+        "title": "التعاقد مع مزود حلول أعمال معتمد من شركة ميتا (Meta Business Solution Provider) لتوفير وتشغيل منصة واتساب للأعمال عبر الواجهة الرسمية (WhatsApp Business Platform / Cloud API).",
+        "published": "2026-11-24",
+        "deadline": "2026-12-02",
+        "org": "Life Makers Foundation Egypt",
+        "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/3ab41357-28a2-4417-963a-33988d230c74.pdf",
+        "match": "nameAr/startDate/endDate/type/attachment exact vs API"
+      },
+      {
+        "title": "التعاقد لتنظيم وتنفيذ ملتقى التوظيف – مشروع «خطوات للأمام (Steps Forward)»",
+        "published": "2026-11-23",
+        "deadline": "2026-12-02",
+        "org": "Life Makers Foundation Egypt",
+        "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/d6b47293-0e99-4cdf-8419-2adbc03ba4f6.pdf",
+        "match": "nameAr/startDate/endDate/type/attachment exact vs API"
+      },
+      {
+        "title": "تقييم وتطوير القدرات المؤسسية Digital Steps",
+        "published": "2026-11-12",
+        "deadline": "2026-11-20",
+        "org": "Life Makers Foundation Egypt",
+        "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/01e11ebf-d15f-42c2-bec8-de07a282d5fc.pdf",
+        "match": "nameAr/startDate/endDate/type/attachment exact vs API"
+      },
+      {
+        "title": "إعلان عن التعاقد لتصميم وتنظيم وإدارة معسكر تبادل الخبرات – مشروع جاهزون للغد",
+        "published": "2026-11-12",
+        "deadline": "2026-11-22",
+        "org": "Life Makers Foundation Egypt",
+        "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/a74b6dfe-e641-4e50-9c19-ffd3c1dab4e5.pdf",
+        "match": "nameAr/startDate/endDate/type/attachment exact vs API"
+      }
+    ],
+    "precision_note": "19 items: 6 tender-type + 13 contract-type; 1 job-like + 1 empty-title among them => ~17 qualifying. Dates/deadlines explicit.",
+    "status": "verified",
+    "reason": "Clean JSON API with explicit start/end dates; field_map + job/empty-title filter specified.",
+    "egypt_filter_note": "Egyptian official/NGO source; no Egypt filter needed."
+  }
+]

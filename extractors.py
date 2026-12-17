@@ -363,12 +363,16 @@ def parse_html_listing(html, base_url, config=None):
     # 2) Explicit item selector: trust it, still apply link filters.
     if config.get("item_selector"):
         for item in soup.select(config["item_selector"]):
-            anchor = item.select_one(config.get("link_selector") or "a[href]")
+            anchor = item if item.name == "a" and item.get("href") else \
+                item.select_one(config.get("link_selector") or "a[href]")
             if anchor is None or not anchor.get("href"):
                 continue
             url = urljoin(base_url, anchor["href"])
             title_node = item.select_one(config["title_selector"]) if config.get("title_selector") else None
             title = _clean_text(title_node) or _clean_text(anchor) or _clean_text(item.select_one("h1,h2,h3,h4"))
+            if title.strip().lower() in _GENERIC_TITLES or len(title) < min_title:
+                heading = _clean_text(item.select_one("h1,h2,h3,h4"))
+                title = heading or _clean_text(item).split(" Grant :")[0][:160]
             published, deadline = _extract_dates(item, config)
             add(title, url, _clean_text(item), published=published, deadline=deadline)
         return records[:max_items]
@@ -497,6 +501,11 @@ def parse_json_api(payload, config=None):
                 values[attr] = _strip_html(value) if isinstance(value, str) else value
         title = values.pop("title", "") or _strip_html(item.get("title") or item.get("name") or "")
         url = values.pop("url", "") or item.get("url") or item.get("link") or ""
+        if not url and config.get("url_template"):
+            try:
+                url = config["url_template"].format(**item)
+            except (KeyError, IndexError):
+                url = ""
         published = values.pop("published_at", "") or item.get("date") or item.get("published_at") or ""
         text = values.pop("text", "") or _strip_html(item.get("description") or item.get("summary") or "")
         records.append(RawRecord(

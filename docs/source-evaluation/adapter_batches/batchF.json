@@ -1,0 +1,607 @@
+[
+ {
+  "id": "SRC-011",
+  "name": "Beheira Electricity Distribution Company",
+  "category": "tenders",
+  "adapter_recommended": "rss+ocr_detail",
+  "config": {
+   "feed": "https://bedc.gov.eg/tenders/feed/",
+   "fields": "item>title,link,pubDate; description empty",
+   "detail": "fetch link, extract wp-content/uploads image (e.g. IMG_20261210_0002.jpg) -> OCR queue",
+   "split_batch": "titles like 60/2026/2027..72/2026/2027 are batches of ~13 tenders in one image; OCR must split per tender number"
+  },
+  "live_http_status": 200,
+  "records_found": 4,
+  "samples_verified": [
+   {
+    "title": "تعلن شركة البحيرة عن عدد من المناقصات من رقم 60/2026/2027 حتى 72/2026/2027",
+    "published": "Thu, 10 Dec 2026 09:59:35 +0000",
+    "deadline": null,
+    "org": "شركة البحيرة لتوزيع الكهرباء",
+    "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+    "match": true
+   },
+   {
+    "title": "مناقصة عامة",
+    "published": "Sat, 21 Nov 2026 10:43:58 +0000",
+    "deadline": null,
+    "org": "شركة البحيرة لتوزيع الكهرباء",
+    "url": "https://bedc.gov.eg/tenders/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9/",
+    "match": true
+   },
+   {
+    "title": "مزاد رقم 1/2025/2026 بخصوص بيع المهمات الخردة بمخازن الشركة",
+    "published": "Sat, 21 Nov 2026 10:43:19 +0000",
+    "deadline": null,
+    "org": "شركة البحيرة لتوزيع الكهرباء",
+    "url": "https://bedc.gov.eg/tenders/%d9%85%d8%b2%d8%a7%d8%af-%d8%b1%d9%82%d9%85-1-2025-2026-%d8%a8%d8%ae%d8%b5%d9%88%d8%b5-%d8%a8%d9%8a%d8%b9-%d8%a7%d9%84%d9%85%d9%87%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%ae%d8%b1%d8%af%d8%a9-%d8%a8%d9%85/",
+    "match": true
+   },
+   {
+    "title": "شركة البحيرة تعلن عدد من المناقصات من رقم 53/2026/2027 الى رقم 59/2026/2027",
+    "published": "Mon, 02 Nov 2026 09:45:04 +0000",
+    "deadline": null,
+    "org": "شركة البحيرة لتوزيع الكهرباء",
+    "url": "https://bedc.gov.eg/tenders/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%84%d9%88%d8%ad%d8%a7%d8%aa-%d8%b1%d8%a8%d8%b7-%d8%ad%d9%84%d9%82%d9%89-%d8%b1%d9%82%d9%85-52-2026-2027/",
+    "match": true
+   }
+  ],
+  "precision_note": "4/4 RSS items genuine tenders/auction; titles+dates clean text, but deadline/specs only inside detail image (verified IMG_20261210_0002.jpg on latest detail), description empty",
+  "status": "needs-review",
+  "reason": "Live RSS clean and recent (2026-12-10) but all detail fields OCR-dependent; no OCR API key available",
+  "egypt_filter_note": "Egyptian official utility; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "OCR-only detail fields and OCR path unverified (no API key): explicitly stays P2 with review-queue flag per criteria, despite 93.3 score"
+ },
+ {
+  "id": "SRC-005",
+  "name": "Alexandria Passenger Transport Authority",
+  "category": "tenders",
+  "adapter_recommended": "wordpress_api+ocr_detail",
+  "config": {
+   "endpoint": "wp-json/wp/v2/media?per_page=100&after=<watermark>",
+   "required_filter": "keep only media whose link parent slug contains المناقصات-و-المزايدات",
+   "detail": "source_url image -> OCR queue; media title unusable ('3','whatsapp image...')"
+  },
+  "live_http_status": 200,
+  "records_found": 5,
+  "samples_verified": [
+   {
+    "title": "3",
+    "published": "2026-12-15T18:52:26",
+    "deadline": null,
+    "org": "Alexandria Passenger Transport Authority",
+    "url": "https://alexapta.gov.eg/wp-content/uploads/2026/12/3-1.jpg",
+    "match": true
+   },
+   {
+    "title": "مناقصة",
+    "published": "2026-11-20T18:50:25",
+    "deadline": null,
+    "org": "Alexandria Passenger Transport Authority",
+    "url": "https://alexapta.gov.eg/wp-content/uploads/2026/11/مناقصة.jpg",
+    "match": true
+   },
+   {
+    "title": "whatsapp image 2026 10 16 at 7.19.39 pm",
+    "published": "2026-10-17T12:16:42",
+    "deadline": null,
+    "org": "Alexandria Passenger Transport Authority",
+    "url": "https://alexapta.gov.eg/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-16-at-7.19.39-PM.jpeg",
+    "match": true
+   },
+   {
+    "title": "whatsapp image 2026 09 11 at 7.12.45 pm",
+    "published": "2026-09-12T17:06:09",
+    "deadline": null,
+    "org": "Alexandria Passenger Transport Authority",
+    "url": "https://alexapta.gov.eg/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-7.12.45-PM.jpeg",
+    "match": true
+   },
+   {
+    "title": "whatsapp image 2026 08 17 at 1.20.40 pm",
+    "published": "2026-08-20T19:44:53",
+    "deadline": null,
+    "org": "Alexandria Passenger Transport Authority",
+    "url": "https://alexapta.gov.eg/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-17-at-1.20.40-PM.jpeg",
+    "match": true
+   }
+  ],
+  "precision_note": "Unfiltered media endpoint: only 5/100 recent media are tender-parent images (95 noise: news/fuel-price/route images); parent-slug filter restores precision but titles/dates only, all substance in image",
+  "status": "needs-review",
+  "reason": "Extraction works only with parent-slug filter; tender titles/deadlines OCR-only, no OCR key",
+  "egypt_filter_note": "Egyptian official authority; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "OCR-only + 95% raw noise: stays P2 review-queue explicitly; do not promote until OCR verified and filter implemented"
+ },
+ {
+  "id": "SRC-101",
+  "name": "Danish Refugee Council (DRC)",
+  "category": "tenders",
+  "adapter_recommended": "html_listing (blocked)",
+  "config": {
+   "url": "https://drc.ngo/en/tenders/",
+   "egypt_filter": "unverifiable live; would need country=Egypt filter at import"
+  },
+  "live_http_status": 403,
+  "records_found": 0,
+  "samples_verified": [],
+  "precision_note": "403 Cloudflare 'Just a moment... Enable JavaScript and cookies' on listing and on wp-json/wp/v2/types; no records extractable read-only, no bypass attempted",
+  "status": "blocked",
+  "reason": "Bot wall blocks both HTML and WP-API routes",
+  "egypt_filter_note": "Global source; Egypt filter could not be verified live",
+  "promotion_recommendation": "disable",
+  "promotion_reason": "Blocked (403) with unverifiable Egypt relevance; disable until a sanctioned/manual route exists, despite volume in prior evidence"
+ },
+ {
+  "id": "SRC-014",
+  "name": "Cairo Governorate",
+  "category": "tenders",
+  "adapter_recommended": "html_listing",
+  "config": {
+   "selector": "div.d-flex.align-items-start.my-3 (15/page), title in .toggle-header p.mb-0",
+   "pagination": "?page=1..9",
+   "regex": "Arabic-Indic digits: جلسة فتح المظاريف...الموافق <d/m/Y>; تاريخ النشر: <date> (sometimes split across nodes)",
+   "dedup": "near-identical recurring titles from same directorate - include session date in internal key; title+org main-site dedup risk"
+  },
+  "live_http_status": 200,
+  "records_found": 15,
+  "samples_verified": [
+   {
+    "title": "مديرية الطب البيطري: طرح مناقصة عامة لعملية صيانة أجهزة الكمبيوتر والطابعات وماكينات التصوير",
+    "published": "٧ أكتوبر ٢٠٢٦",
+    "deadline": "١١/ ١٠ / ٢٠٢٦",
+    "org": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+    "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+    "match": true
+   },
+   {
+    "title": "مديرية الطب البيطري:  طرح مناقصة عامة لعدد ثلاثون ألف زجاجة للمادة الملونة التي تستخدم في ختم اللحوم",
+    "published": "١ أكتوبر ٢٠٢٦",
+    "deadline": "٤/ ١٠ / ٢٠٢٦",
+    "org": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+    "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+    "match": true
+   },
+   {
+    "title": "مديرية الطب البيطري: طرح مناقصة عامة لعملية توريد أدوية ومستلزمات طبية بيطرية",
+    "published": "٢٩ سبتمبر ٢٠٢٦",
+    "deadline": "٤ / ١٠ / ٢٠٢٦",
+    "org": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+    "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+    "match": true
+   },
+   {
+    "title": "مديرية الطب البيطري: طرح مناقصة محدودة لشراء (250 كجم) من مادة الكرموازين",
+    "published": "20 أغسطس 2026",
+    "deadline": "30 أغسطس 2026",
+    "org": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+    "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+    "match": true
+   },
+   {
+    "title": "مديرية الطب البيطري: طرح مناقصة عامة لشراء ماكينة تعبئة زجاجات المادة الملونة المستخدمة في ختم اللحوم",
+    "published": "22 أبريل 2025",
+    "deadline": "4 مايو 2025",
+    "org": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+    "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+    "match": true
+   }
+  ],
+  "precision_note": "15/15 page-1 blocks genuine tenders, all Veterinary Directorate; text deadlines present; older items (2024/2025) mixed after recent ones, filter by publish/session date",
+  "status": "verified",
+  "reason": "Clean text extraction, samples match source blocks; latest publish Oct 2026, session dates in text, no OCR needed",
+  "egypt_filter_note": "Cairo official; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "Clean but quarterly/single-directorate, recurring near-duplicate titles (main-site title+org rejection risk) and fragile split publish dates; keep P2 monthly"
+ },
+ {
+  "id": "SRC-337",
+  "name": "Aswan University",
+  "category": "tenders",
+  "adapter_recommended": "wordpress_api (search endpoint, NOT categories=15)",
+  "config": {
+   "broken_config": "categories=15 returns 14 posts, latest 2022-08-03 (stale); 2026 tender posts are category 3 only",
+   "working_endpoint": "wp-json/wp/v2/posts?search=مناقصة&per_page=20",
+   "title_handling": "post title generic 'طرح مناقصة'; synthesize title from content first clause, keep original in provenance",
+   "deadline_regex": "فتح المظاريف في ... الموافق dd/mm/yyyy in content text"
+  },
+  "live_http_status": 200,
+  "records_found": 2,
+  "samples_verified": [
+   {
+    "title": "طرح مناقصة — تعلن جامعة أسوان عن طرح عدد 2 مناقصة عامة : 1- خدمات الأمن والحراسة التامين الابتدائى 125.000 جنيهًا- والتي من",
+    "published": "2026-11-04T13:09:46",
+    "deadline": null,
+    "org": "Aswan University",
+    "url": "https://aswu.edu.eg/issuing-a-tender-2/",
+    "match": true
+   },
+   {
+    "title": "طرح مناقصة — تعلن جامعة أسوان إدارة المشتريات المركزية عن طرح المناقصة العامة لتوريدأغذية التامين الابتدائى لمجموعة لحوم 10",
+    "published": "2026-10-22T12:34:40",
+    "deadline": null,
+    "org": "Aswan University",
+    "url": "https://aswu.edu.eg/issuing-a-tender/",
+    "match": true
+   }
+  ],
+  "precision_note": "Configured category endpoint precision/recency fails (0 recent); search endpoint: 2 genuine 2026 tenders (2026-11-04, 2026-10-22) with text deadlines/fees, then 2022-and-older tail - date-filter required",
+  "status": "needs-review",
+  "reason": "Works only after endpoint fix + generic-title synthesis; detail fields are text (no OCR)",
+  "egypt_filter_note": "Egyptian university; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "Low volume (2 recent), broken configured endpoint, generic titles; stay P2 until search-endpoint config + title synthesis implemented and re-verified"
+ },
+ {
+  "id": "SRC-098",
+  "name": "eProcure Egypt",
+  "category": "tenders",
+  "adapter_recommended": "html_listing_inertia_json",
+  "config": {
+   "parse": "div#app[data-page] JSON -> props.tenders.data[] (name, advertisement_at, close_at, organization.name, country, slug)",
+   "egypt_filter": "country_id[0]=10 verified: filters.country_id=['10'], status=['open']",
+   "pagination": "props.tenders last_page/total; page param"
+  },
+  "live_http_status": 200,
+  "records_found": 12,
+  "samples_verified": [
+   {
+    "title": "Electricity Supply for ILO DC projects located at 133 Ahmed Hishmat St.,",
+    "published": "Dec 15, 2026",
+    "deadline": "Dec 16, 2026",
+    "org": "ILO (International Labour Organization)",
+    "url": "https://www.eprocureportal.com/en/tenders/electricity-supply-for-ilo-dc-projects-located-at-133-ahmed-hishmat-st",
+    "match": true
+   },
+   {
+    "title": "ILO External Collaboration Contract for DWCP Translation/Revision work",
+    "published": "Dec 11, 2026",
+    "deadline": "Dec 16, 2026",
+    "org": "ILO (International Labour Organization)",
+    "url": "https://www.eprocureportal.com/en/tenders/ilo-external-collaboration-contract-for-dwcp-translationrevision-work",
+    "match": true
+   },
+   {
+    "title": "Provision of a Long-Term Agreement (LTA) for Accommodation & meeting facilities.",
+    "published": "Dec 9, 2026",
+    "deadline": "Dec 30, 2026",
+    "org": "IOM (International Organization for Migration)",
+    "url": "https://www.eprocureportal.com/en/tenders/provision-of-a-long-term-agreement-lta-for-accommodation-meeting-facilities",
+    "match": true
+   },
+   {
+    "title": "For Egyptian companies only LRFP-9207609 Establish LTA for transportation",
+    "published": "Dec 9, 2026",
+    "deadline": "Dec 30, 2026",
+    "org": "UNICEF",
+    "url": "https://www.eprocureportal.com/en/tenders/for-egyptian-companies-only-lrfp-9207609-establish-lta-for-transportation",
+    "match": true
+   },
+   {
+    "title": "EM/EGY Healthcare Expenses Coverage Program for conflict affected communities in Egypt",
+    "published": "Dec 9, 2026",
+    "deadline": "Dec 16, 2026",
+    "org": "WHO (World Health Organization)",
+    "url": "https://www.eprocureportal.com/en/tenders/emegy-healthcare-expenses-coverage-program-for-conflict-affected-communities-in-egypt",
+    "match": true
+   }
+  ],
+  "precision_note": "12/12 open Egypt tenders, clean structured fields; but all 12 are UN-system orgs (ILO/IOM/UNICEF/WHO/UNDP/UN) mirroring UNGM-origin notices - high duplication vs UN sources, aggregator not origin",
+  "status": "verified",
+  "reason": "Inertia JSON extraction clean, Egypt filter works, samples match payload record-by-record",
+  "egypt_filter_note": "country_id=10 filter verified live (all samples country=Egypt)",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "Aggregator duplicating UNGM/UN-agency sources (non-duplication score 2/5); use as cross-check/gap-filler only, not P1"
+ },
+ {
+  "id": "SRC-085",
+  "name": "TED Egypt search",
+  "category": "tenders",
+  "adapter_recommended": "api (TED v3) - not html_listing",
+  "config": {
+   "html": "configured search URL returns HTTP 202 empty body (JS app)",
+   "api": "POST https://api.ted.europa.eu/v3/notices/search {query:'buyer-country=EGY',scope:'ACTIVE',sortField:'publication-number',sortOrder:'DESC'}",
+   "filter_note": "FT=egypt+buyer-country=OTH is wrong/noisy (345 ALL-scope hits incl. 2016-17, non-EGY buyers); buyer-country=EGY is correct Egypt filter"
+  },
+  "live_http_status": 202,
+  "records_found": 2,
+  "samples_verified": [
+   {
+    "title": "Egypt – Research and development services and related consultancy services – Advancing Egypt’s Energy Transition - AEET",
+    "published": "2026-11-05+01:00",
+    "deadline": null,
+    "org": "European Union, represented by the European Commission on behalf of and for the account of Egypt",
+    "url": "https://ted.europa.eu/en/notice/767646-2026",
+    "match": true
+   },
+   {
+    "title": "Egypt – Natural resources management or conservation strategy planning services – EU Water Sector Technical Assistance and Reforms Strengthening (EU WATER STARS-PHASE II)",
+    "published": "2026-11-06+01:00",
+    "deadline": null,
+    "org": "European Union, represented by the European Commission on behalf of and for the account of Egypt",
+    "url": "https://ted.europa.eu/en/notice/775100-2026",
+    "match": true
+   }
+  ],
+  "precision_note": "ACTIVE buyer-country=EGY = only 2 notices, both can-standard contract AWARDS (Nov 2026, EU on behalf of Egypt), no deadlines, not open opportunities; FT=egypt search adds noise/duplication",
+  "status": "needs-review",
+  "reason": "API works and Egypt filter verified, but current active Egypt yield is awards only, zero open tenders",
+  "egypt_filter_note": "buyer-country=EGY verified; configured FT=egypt/OTH filter rejected as noisy",
+  "promotion_recommendation": "disable",
+  "promotion_reason": "No open Egypt opportunities via correct filter (2 awards only); disable as tender source, revisit only if EU-Egypt calls appear - aggregator duplication risk otherwise"
+ },
+ {
+  "id": "SRC-363",
+  "name": "Universite Francaise d'Egypte (UFE)",
+  "category": "tenders",
+  "adapter_recommended": "wordpress_api",
+  "config": {
+   "endpoint": "wp-json/wp/v2/pages?search=tender&per_page=100",
+   "filter": "drop non-tender pages (e.g. 'Job'); require 'Bid Submission Date' in content",
+   "regex": "Publishing Date / Bid Submission Date / IFB No. in content text"
+  },
+  "live_http_status": 200,
+  "records_found": 4,
+  "samples_verified": [
+   {
+    "title": "Scientific Laboratories Equipment Tender",
+    "published": "Wednesday, April 1, 2026 ",
+    "deadline": "Sunday, June 14, 2026",
+    "org": "Université Française d'Égypte (UFE) / MoHESR",
+    "url": "https://ufe.edu.eg/scientific-laboratory-equipment-tender/",
+    "match": true
+   },
+   {
+    "title": "IT Equipment Tender",
+    "published": "Thursday, March 26, 2026",
+    "deadline": "Thursday, May 21, 2026 ",
+    "org": "Université Française d'Égypte (UFE) / MoHESR",
+    "url": "https://ufe.edu.eg/it-equipment-tender-ufe-new-campus/",
+    "match": true
+   },
+   {
+    "title": "Appliances Tender",
+    "published": "Thursday, March 26, 2026",
+    "deadline": "Sunday, May 24, 2026",
+    "org": "Université Française d'Égypte (UFE) / MoHESR",
+    "url": "https://ufe.edu.eg/appliances-tender-ufe-new-campus/",
+    "match": true
+   },
+   {
+    "title": "Furniture Tenders",
+    "published": "Sunday, March 22, 2026 Name of Project : Université Francaise d’Egypte (UFE) Refoundation Project (CEG 1096) FB N o : AFD-CEG-1096-UFE-001-FUR",
+    "deadline": "Sunday, May 17, 2026",
+    "org": "Université Française d'Égypte (UFE) / MoHESR",
+    "url": "https://ufe.edu.eg/furniture-tenders-ufe-new-campus/",
+    "match": true
+   }
+  ],
+  "precision_note": "4/5 pages genuine tenders with full text fields (IFB no., purchaser, deadline); 1 noise ('Job' page); all deadlines May-Jun 2026, latest publish 2026-04-01 - stale batch",
+  "status": "verified",
+  "reason": "Clean structured text extraction, samples verified; no OCR needed",
+  "egypt_filter_note": "Egyptian university; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "Clean but stale/quarterly (nothing since Apr 2026, all expired); stay P2 monthly monitor"
+ },
+ {
+  "id": "SRC-364",
+  "name": "Health Insurance Organization - Cairo Branch",
+  "category": "tenders",
+  "adapter_recommended": "html_listing+pdf_detail",
+  "config": {
+   "parse": "single page monakasat.php, tender titles as text lines, specs PDFs under monakasat_files/*.pdf",
+   "missing": "no publish dates, no deadlines, no per-tender URLs on listing; fiscal year in title is only recency signal",
+   "newness": "diff title set vs previous run (hash) to detect new items"
+  },
+  "live_http_status": 200,
+  "records_found": 25,
+  "samples_verified": [
+   {
+    "title": "مزايدة علنية عامه رقم (2)  الخاصة",
+    "published": null,
+    "deadline": null,
+    "org": "الهيئة العامة للتأمين الصحي - فرع القاهرة",
+    "url": "https://www.hiocairo.com/monakasat.php",
+    "match": true
+   },
+   {
+    "title": "مناقصة عامة رقم (1) خاصة باعمال الامن و الحراسة لفرع القاهرة و وحداتة و المستشفيات التابعة للفرع",
+    "published": null,
+    "deadline": null,
+    "org": "الهيئة العامة للتأمين الصحي - فرع القاهرة",
+    "url": "https://www.hiocairo.com/monakasat.php",
+    "match": true
+   },
+   {
+    "title": "مناقصة عامة رقم (6) فى مجال صيانة اجهزة الحماية المدنية ( انذار - اطفاء )للفرع و الوحدات التابعة له",
+    "published": null,
+    "deadline": null,
+    "org": "الهيئة العامة للتأمين الصحي - فرع القاهرة",
+    "url": "https://www.hiocairo.com/monakasat.php",
+    "match": true
+   },
+   {
+    "title": "مناقصة عامه رقم (5) فى مجال صيانة اجهزة اطفاء الحريق للفرع و الوحدات التابعه له",
+    "published": null,
+    "deadline": null,
+    "org": "الهيئة العامة للتأمين الصحي - فرع القاهرة",
+    "url": "https://www.hiocairo.com/monakasat.php",
+    "match": true
+   },
+   {
+    "title": "مزايدة عامة علينة رقم (2) فى مجال بوفيهات للمستشفيات (  النصر بحلوان - المقطم - اطفال مصر - صيدناوى ) و العيادات ( النصر - المقطم )",
+    "published": null,
+    "deadline": null,
+    "org": "الهيئة العامة للتأمين الصحي - فرع القاهرة",
+    "url": "https://www.hiocairo.com/monakasat.php",
+    "match": true
+   }
+  ],
+  "precision_note": "~25 tender/auction titles genuine but mixed fiscal years 2023/2024..2026/2027 on one page with no dates; deadlines only inside spec PDFs (text/scanned unknown)",
+  "status": "needs-review",
+  "reason": "Titles extractable, dates/deadlines absent; PDF detail unverified for text vs scan",
+  "egypt_filter_note": "Egyptian official branch; no filter needed",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "No dates/deadlines and stale-mix listing; stay P2 with title-diff + PDF review queue"
+ },
+ {
+  "id": "SRC-090",
+  "name": "GIZ Egypt eTender",
+  "category": "tenders",
+  "adapter_recommended": "api_json (ASP.NET PageMethod GET)",
+  "config": {
+   "endpoint": "GET https://etender.espeg.net/jobs.aspx/GetTenders with header Content-Type: application/json; charset=utf-8 (POST returns 500; plain GET returns HTML shell)",
+   "fields": "d[]: Title, Reference, OpeningDate/ClosingDate as /Date(epoch-ms)/, ProgramName, TenderId, Description HTML",
+   "detail_url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=<TenderId> (pattern from job_lists.js)",
+   "filter": "ClosingDate>=today (listing retains expired)"
+  },
+  "live_http_status": 200,
+  "records_found": 20,
+  "samples_verified": [
+   {
+    "title": "GIZ-LMAP II_360 Filming and Immersive Video Production Equipment | Open Tender 10068006",
+    "published": "2026-11-13",
+    "deadline": "2026-11-30",
+    "org": "GIZ Egypt — Labour Market Access",
+    "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=280db866-9447-4c08-93f7-8511e9e995e3",
+    "match": true
+   },
+   {
+    "title": "GIZ-ZME_Migration for Development_IT Equipment | Open Tender 10057338",
+    "published": "2026-11-13",
+    "deadline": "2026-11-22",
+    "org": "GIZ Egypt — Program Migration for Development",
+    "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=e8c21944-1eb1-4276-8f4d-25b1887fda3c",
+    "match": true
+   },
+   {
+    "title": "DEADLINE EXTENDED_GIZ-TCTI II project_2 x Electric Vehicles (4 Passengers EV) | Open Tender #10064049",
+    "published": "2026-11-10",
+    "deadline": "2026-11-21",
+    "org": "GIZ Egypt — Technical Support to the Comprehensive Technical Education Reform Initiative",
+    "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=16d25040-8497-4ea6-9adb-28a5cccb75dc",
+    "match": true
+   },
+   {
+    "title": "DEADLINE EXTENDED_GIZ-PSI II project_Electric Vehicle (4 Passengers EV) | Open Tender #10064044",
+    "published": "2026-11-06",
+    "deadline": "2026-11-21",
+    "org": "GIZ Egypt — PSI 2",
+    "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=52c73ad0-a6f5-4be2-a67d-d833a21153a5",
+    "match": true
+   },
+   {
+    "title": "GIZ-PSI II_Procurement of Lab Equipment for GOEIC | Open Tender #10053208",
+    "published": "2026-11-06",
+    "deadline": "2026-11-20",
+    "org": "GIZ Egypt — PSI 2",
+    "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=03a20252-2881-4bec-9a7b-c5bfff33462f",
+    "match": true
+   }
+  ],
+  "precision_note": "20/20 records genuine GIZ Egypt tenders, structured dates/program; all 20 closing dates <=2026-11-30 (expired at check 2026-12-17) so open-now yield 0 - expiry filter essential",
+  "status": "verified",
+  "reason": "JSON API extraction clean once GET+JSON-header quirk applied; samples match payload; no OCR/login",
+  "egypt_filter_note": "GIZ Cairo office portal, Egypt-only; no filter needed",
+  "promotion_recommendation": "promote",
+  "promotion_reason": "Official Egypt source, clean structured API, verified samples, documented expiry filter; promote to P1 (weekly) with ClosingDate>=today gate"
+ },
+ {
+  "id": "SRC-354",
+  "name": "UNFPA Egypt",
+  "category": "tenders",
+  "adapter_recommended": "html_listing",
+  "config": {
+   "pagination_fix": "0-indexed: ?page=0 is newest (Nov 2026); configured ?page=1 starts Mar 2026 - change to page=0",
+   "selector": "a[href*='/en/submission/'] excluding 'Read story', month/year in listing",
+   "detail": "deadline in detail text e.g. 'Deadline for receiving proposals: Wednesday, 18 November 2026'; submission via Quantum/UNGM link"
+  },
+  "live_http_status": 200,
+  "records_found": 9,
+  "samples_verified": [
+   {
+    "title": "RFP- Multiple Long Term Agreements LTAs For Logistics and Event Management",
+    "published": "November 2026",
+    "deadline": "2026-11-18",
+    "org": "UNFPA Egypt",
+    "url": "https://egypt.unfpa.org/en/submission/rfp-multiple-long-term-agreements-ltas-logistics-and-event-management",
+    "match": true
+   },
+   {
+    "title": "Production of a Virtual Immersive Visual & Sound Experience, and logistical support for the Program closing Event",
+    "published": "August 2026",
+    "deadline": null,
+    "org": "UNFPA Egypt",
+    "url": "https://egypt.unfpa.org/en/submission/production-virtual-immersive-visual-sound-experience-and-logistical-support-program",
+    "match": true
+   },
+   {
+    "title": "RFQ: Production of a Hybrid Audio-Visual Series & Digital Campaign",
+    "published": "August 2026",
+    "deadline": null,
+    "org": "UNFPA Egypt",
+    "url": "https://egypt.unfpa.org/en/submission/rfq-production-%C2%A0hybrid-audio-visual-series-%C2%A0digital-campaign",
+    "match": true
+   },
+   {
+    "title": "RFQ FOR COMPLEX SERVICES: Production of a Hybrid Audio-Visual Series & Digital Campaign",
+    "published": "August 2026",
+    "deadline": null,
+    "org": "UNFPA Egypt",
+    "url": "https://egypt.unfpa.org/en/submission/rfq-complex-services-production-hybrid-audio-visual-series-digital-campaign",
+    "match": true
+   },
+   {
+    "title": "RFQ for Development of LMS-Based Digital Literacy and Digital Accessibility Learning Content for Noura Programme",
+    "published": "July 2026",
+    "deadline": null,
+    "org": "UNFPA Egypt",
+    "url": "https://egypt.unfpa.org/en/submission/rfq-development-lms-based-digital-literacy-and-digital-accessibility-learning-content",
+    "match": true
+   }
+  ],
+  "precision_note": "9/9 page-0 items genuine UNFPA Egypt RFQ/RFP; NOT a duplicate URL of UNGM sources (own egypt.unfpa.org listing) but detail cross-links UNGM notice (e.g. ungm.org/Public/Notice/318656) so content duplicates UNGM - dedup by UNGM notice no./title+org",
+  "status": "verified",
+  "reason": "Clean listing+detail text, recent (Nov 2026), samples verified; page=0 fix required",
+  "egypt_filter_note": "UNFPA Egypt country office; no filter needed",
+  "promotion_recommendation": "promote",
+  "promotion_reason": "Official Egypt, clean/recent, verified deadline extraction; promote to P1 conditional on page=0 fix + UNGM cross-dedup"
+ },
+ {
+  "id": "SRC-228",
+  "name": "D-Prize",
+  "category": "competitions",
+  "adapter_recommended": "html_listing",
+  "config": {
+   "parse": "homepage challenge cards a[href^='/home-challenges/'] with dates; competition state from 'Timeline: Global Competition launches spring 2027'",
+   "egypt_filter": "global competition, Egypt eligibility not stated on homepage - verify in FAQs/challenge pages before export"
+  },
+  "live_http_status": 200,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "Childhood Diarrhea Treatment (challenge card, dated September 11, 2026)",
+    "published": "2026-09-11",
+    "deadline": null,
+    "org": "D-Prize",
+    "url": "https://d-prize.org/home-challenges/childhood-diarrhea-treatment",
+    "match": true
+   },
+   {
+    "title": "DMPA-SC: Reach Underserved Populations (dated April 6, 2026)",
+    "published": "2026-04-06",
+    "deadline": null,
+    "org": "D-Prize",
+    "url": "https://d-prize.org/home-challenges/dmpa-sc-underserved",
+    "match": true
+   }
+  ],
+  "precision_note": "No open competition at check: site says next Global Competition launches spring 2027, alert signup only; ~20 challenge cards are past-round interventions (Feb-Sep 2026 dates), exporting them now would be stale",
+  "status": "needs-review",
+  "reason": "Page extractable but no current open round/deadline; Egypt eligibility unverified",
+  "egypt_filter_note": "Global; Egypt eligibility unverified live",
+  "promotion_recommendation": "stay P2",
+  "promotion_reason": "Occasional, currently closed (spring 2027), Egypt relevance unproven; stay P2 monthly monitor"
+ }
+]
