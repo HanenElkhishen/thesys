@@ -1,1 +1,0 @@
-/home/hatch/workspace/projects/hot-information-scanner/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/postgres "-D" "/home/hatch/workspace/projects/hot-information-scanner/.pgtest-trb397d4/pgdata" "-h" "" "-k" "/home/hatch/workspace/projects/hot-information-scanner/.pgtest-trb397d4/pgdata"

@@ -16,3 +16,5 @@ opportunity-import-tender-*.json
 *.db-shm
 *.db-journal
 opportunities.db*
+
+.pgtest*/
