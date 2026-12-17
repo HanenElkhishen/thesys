@@ -1,0 +1,966 @@
+{
+ "description": "Golden dataset built ONLY from real evidence: adapter_verification samples (org/date/url as recorded) and monthly_evidence items (organization=null when evidence did not record it; publisher kept in provenance, never promoted to organization). Unknown fields are null, never invented.",
+ "built_from": [
+  "adapter_verification_p1.json",
+  "adapter_verification_p2_rest.json",
+  "evidence/*.json monthly_evidence",
+  "evidence-rest/*.json monthly_evidence"
+ ],
+ "count": 53,
+ "items": [
+  {
+   "category": "tenders",
+   "title": "توريد 50 طن جرافيت صناعي",
+   "organization": "Helwan Foundries (Factory 9)",
+   "date": "2026-11-19",
+   "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011849",
+   "source_id": "SRC-039",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Helwan Foundries",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "توريد 50 طن جرافيت صناعي"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "لتوريد : 7 طن ریزن كولد بوكس + 7 طن حامض كولد بوكس + 4 طن كتالیست",
+   "organization": "Helwan Foundries (Factory 9)",
+   "date": "2026-12-14",
+   "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011949",
+   "source_id": "SRC-039",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Helwan Foundries",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "لتوريد : 7 طن ریزن كولد بوكس + 7 طن حامض كولد بوكس + 4 طن كتالیست"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "DEADLINE EXTENDED_GIZ-PSI II project_Electric Vehicle (4 Passengers EV) | Open Tender #10064044",
+   "organization": "GIZ Egypt — PSI 2",
+   "date": "2026-11-21",
+   "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=52c73ad0-a6f5-4be2-a67d-d833a21153a5",
+   "source_id": "SRC-090",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "GIZ Egypt eTender",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "DEADLINE EXTENDED_GIZ-PSI II project_Electric Vehicle (4 Passengers EV) | Open Tender #10064044"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "DEADLINE EXTENDED_GIZ-TCTI II project_2 x Electric Vehicles (4 Passengers EV) | Open Tender #10064049",
+   "organization": "GIZ Egypt — Technical Support to the Comprehensive Technical Education Reform Initiative",
+   "date": "2026-11-21",
+   "url": "https://etender.espeg.net/jobs.aspx/_details.aspx?id=16d25040-8497-4ea6-9adb-28a5cccb75dc",
+   "source_id": "SRC-090",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "GIZ Egypt eTender",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "DEADLINE EXTENDED_GIZ-TCTI II project_2 x Electric Vehicles (4 Passengers EV) | Open Tender #10064049"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "مشروع إدارة تلوث الهواء وتغير المناخ في القاهرة الكبرى - إعلان طلب عروض - توريد وتركيب واختبار وتشغيل وحدات معالجة النفايات الطبية الخطرة لمستشفى عين شمس التخصصي، ومستشفى قصر العيني الفرنسي، ومستشفى الدمرداش",
+   "organization": "Egyptian Environmental Affairs Agency (EEAA)",
+   "date": "2027-01-04",
+   "url": "https://www.eeaa.gov.eg/Notification/69/Details",
+   "source_id": "SRC-027",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Egyptian Environmental Affairs Agency (EEAA)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "مشروع إدارة تلوث الهواء وتغير المناخ في القاهرة الكبرى - إعلان طلب عروض - توريد وتركيب واختبار وتشغيل وحدات معالجة النفايات الطبية الخطرة لمستشفى عين شمس التخصصي، ومستشفى قصر العيني الفرنسي، ومستشفى الدمرداش"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "توريد أجهزة لاسلكى مستعملة وبطاريات وشواحن لأجهزة اللاسلكى اليدوية",
+   "organization": "شركة مياه الشرب والصرف الصحي بالبحيرة",
+   "date": null,
+   "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%84%d8%a7%d8%b3%d9%84%d9%83%d9%89-%d9%85%d8%b3%d8%aa%d8%b9%d9%85%d9%84%d8%a9-%d9%88%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88/",
+   "source_id": "SRC-012",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Beheira Water and Wastewater Company",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "توريد أجهزة لاسلكى مستعملة وبطاريات وشواحن لأجهزة اللاسلكى اليدوية"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "مديرية الطب البيطري:  طرح مناقصة عامة لعدد ثلاثون ألف زجاجة للمادة الملونة التي تستخدم في ختم اللحوم",
+   "organization": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+   "date": null,
+   "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+   "source_id": "SRC-014",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Cairo Governorate",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "مديرية الطب البيطري:  طرح مناقصة عامة لعدد ثلاثون ألف زجاجة للمادة الملونة التي تستخدم في ختم اللحوم"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "مديرية الطب البيطري: طرح مناقصة عامة لشراء ماكينة تعبئة زجاجات المادة الملونة المستخدمة في ختم اللحوم",
+   "organization": "مديرية الطب البيطري بالقاهرة / Cairo Governorate",
+   "date": null,
+   "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+   "source_id": "SRC-014",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Cairo Governorate",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "مديرية الطب البيطري: طرح مناقصة عامة لشراء ماكينة تعبئة زجاجات المادة الملونة المستخدمة في ختم اللحوم"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (13) للعام المالي 2026/2027",
+   "organization": "الهيئة العامة للتنمية الصناعية (IDA)",
+   "date": null,
+   "url": "https://www.ida.gov.eg/ar/news/341",
+   "source_id": "SRC-042",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Industrial Development Authority (IDA)",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (13) للعام المالي 2026/2027"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (14) للعام المالي 2026/2027",
+   "organization": "الهيئة العامة للتنمية الصناعية (IDA)",
+   "date": null,
+   "url": "https://www.ida.gov.eg/ar/news/347",
+   "source_id": "SRC-042",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Industrial Development Authority (IDA)",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (14) للعام المالي 2026/2027"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "📌 عملية توريد احتياجات لزوم توصيل مياه الشرب وتوصيل الصرف الصحي لصالح الغير مناقصه محدود رقم (1) جلسه 2026/8/12 بنظام المظروف الواحد (فنى - مالى ) .",
+   "organization": "شركة مياه الشرب والصرف الصحي بالأقصر",
+   "date": null,
+   "url": "https://www.lcww.com.eg/pdf/كراسة شروط ومواصفات التنفيذ الذاتى.pdf",
+   "source_id": "SRC-047",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Luxor Water and Wastewater Company",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "📌 عملية توريد احتياجات لزوم توصيل مياه الشرب وتوصيل الصرف الصحي لصالح الغير مناقصه محدود رقم (1) جلسه 2026/8/12 بنظام المظروف الواحد (فنى - مالى ) ."
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "📌 كراسةالشروط والمواصفات لعملية / توريد الزيوت والمحركات مناقصه محدودة رقم 5 .",
+   "organization": "شركة مياه الشرب والصرف الصحي بالأقصر",
+   "date": null,
+   "url": "https://www.lcww.com.eg/pdf/كراسه الشروط والمواصفات لعمليه توريد الزيوت والمحركات مناقصه محدودخ رقم 5.pdf",
+   "source_id": "SRC-047",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Luxor Water and Wastewater Company",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "📌 كراسةالشروط والمواصفات لعملية / توريد الزيوت والمحركات مناقصه محدودة رقم 5 ."
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "توريد مولدات ديزل محملة على سيارة",
+   "organization": "شركة البحيرة لتوزيع الكهرباء",
+   "date": null,
+   "url": "http://www.moee.gov.eg/test_new/images/images_tenders/BEDC_12_9_2026.JPG",
+   "source_id": "SRC-055",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Ministry of Electricity and Renewable Energy tender portal",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "توريد مولدات ديزل محملة على سيارة"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "tenders",
+   "title": "مناقصة عامة رقم 3 للعام المالى 2021/2022",
+   "organization": "Red Sea Governorate",
+   "date": "2025-10-08",
+   "url": "https://www.redsea.gov.eg/tenderAuctionDetails/8",
+   "source_id": "SRC-073",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Red Sea Governorate",
+    "date_kind": "deadline",
+    "adapter_match": "API fields exact; Details?id=25 verified: title/start 2026-12-06/end=session 2026-12-27/attachment Red_Sea_Tender_Compressed.pdf",
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "مناقصة عامة رقم 3 للعام المالى 2021/2022"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Scholars Collaborative Grants Program (SCG) Cycle 3",
+   "organization": "Arab Council for the Social Sciences (ACSS)",
+   "date": "2027-01-25",
+   "url": "https://theacss.org/about-grants-fellowships/scg-cycle-3-call-for-applications-2/",
+   "source_id": "SRC-129",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Arab Council for the Social Sciences (ACSS)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Scholars Collaborative Grants Program (SCG) Cycle 3"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Small Grants Program (SGP) - Cycle 11",
+   "organization": "Arab Council for the Social Sciences (ACSS)",
+   "date": "2026-11-01",
+   "url": "https://theacss.org/sgp-cycle-11-call-for-applications-2/",
+   "source_id": "SRC-129",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Arab Council for the Social Sciences (ACSS)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Small Grants Program (SGP) - Cycle 11"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Call for Letters of Inquiry for Large Grants",
+   "organization": "CEPF (Mountains of Central Asia)",
+   "date": "2026-12-31",
+   "url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-mountains-of-central-asia-call-for-letters-of-inquiry-for-large-grants",
+   "source_id": "SRC-134",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Critical Ecosystem Partnership Fund (CEPF)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Call for Letters of Inquiry for Large Grants"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Call for Letters of Inquiry for the GEF Small Grants Program",
+   "organization": "CEPF / GEF Small Grants Program (Turkmenistan)",
+   "date": "2026-12-21",
+   "url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-turkmenistan-call-for-lois-gef-sgp",
+   "source_id": "SRC-134",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Critical Ecosystem Partnership Fund (CEPF)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Call for Letters of Inquiry for the GEF Small Grants Program"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "The 2026 Call for Funding Requests to the International Fund for Cultural Diversity is now open!",
+   "organization": "UNESCO",
+   "date": "2026-05-06",
+   "url": "https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open",
+   "source_id": "SRC-145",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "UNESCO International Fund for Cultural Diversity (IFCD)",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "The 2026 Call for Funding Requests to the International Fund for Cultural Diversity is now open!"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "ETH for Development (ETH4D) Faculty Exchange Visiting Scientist Grant 2027 (up to 10,000 CHF)",
+   "organization": "ETH for Development (ETH4D)",
+   "date": "2027-01-17",
+   "url": "https://opportunitydesk.org/2026/12/15/eth4d-faculty-exchange-visiting-scientist-grant-2027/",
+   "source_id": "SRC-153",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Opportunity Desk, Grants",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "ETH for Development (ETH4D) Faculty Exchange Visiting Scientist Grant 2027 (up to 10,000 CHF)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "ETH4D Faculty Exchange Teaching Stay Grants 2027 (up to 5,000 CHF)",
+   "organization": "ETH for Development (ETH4D)",
+   "date": "2027-01-17",
+   "url": "https://opportunitydesk.org/2026/12/14/eth4d-faculty-exchange-teaching-stay-grants-2027/",
+   "source_id": "SRC-153",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Opportunity Desk, Grants",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "ETH4D Faculty Exchange Teaching Stay Grants 2027 (up to 5,000 CHF)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "EU STREAMING Innovation Transfer Grant 2027: Apply for Up to €50,000 in Funding for Sustainable Food Innovation and EU-Africa Cooperation",
+   "organization": "EU STREAMING Project",
+   "date": "2026-12-16",
+   "url": "https://opportunitiesforyouth.org/2026/12/16/eu-streaming-innovation-transfer-grant-2027-apply-for-up-to-e50000-in-funding-for-sustainable-food-innovation-and-eu-africa-cooperation/",
+   "source_id": "SRC-154",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Opportunities for Youth",
+    "date_kind": "published",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "EU STREAMING Innovation Transfer Grant 2027: Apply for Up to €50,000 in Funding for Sustainable Food Innovation and EU-Africa Cooperation"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "OpenAlex Global Health Research Funding Opportunity 2027: Earn $25,000 USD to Conduct a Worldwide Health Research Funding Study",
+   "organization": "OpenAlex",
+   "date": "2027-01-08",
+   "url": "https://opportunitiesforyouth.org/2026/12/16/openalex-global-health-research-funding-opportunity-2027-earn-25000-usd-to-conduct-a-worldwide-health-research-funding-study/",
+   "source_id": "SRC-154",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Opportunities for Youth",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "OpenAlex Global Health Research Funding Opportunity 2027: Earn $25,000 USD to Conduct a Worldwide Health Research Funding Study"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Call for Applications: Ireland Emigrant Support Programme 2027/2028",
+   "organization": "Government of Ireland",
+   "date": "2027-01-14",
+   "url": "https://www.globalsouthopportunities.com/2026/12/15/ireland-15/",
+   "source_id": "SRC-155",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Global South Opportunities, Funding",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Call for Applications: Ireland Emigrant Support Programme 2027/2028"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Conservation, Food Security and Public Health Grants 2027: Funding of US$25,000–US$50,000 for Projects in Africa and Other Developing Regions",
+   "organization": "Conservation, Food & Health Foundation",
+   "date": "2026-12-22",
+   "url": "https://www.globalsouthopportunities.com/2026/12/15/conservation-9/",
+   "source_id": "SRC-155",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Global South Opportunities, Funding",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Conservation, Food Security and Public Health Grants 2027: Funding of US$25,000–US$50,000 for Projects in Africa and Other Developing Regions"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "grants",
+   "title": "Global Raptor Research and Conservation Grant",
+   "organization": "HawkWatch International",
+   "date": "2026-12-31",
+   "url": "https://naturefunding.org/p/hawkwatch-raptor-grant/",
+   "source_id": "SRC-157",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "naturefunding.org, Middle East",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "grants",
+    "supporting_text": "Global Raptor Research and Conservation Grant"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "Short+Sweet Global Festival is Coming to EUI!",
+   "organization": "Egypt University of Informatics (EUI)",
+   "date": "2026-12-15",
+   "url": "https://eui.edu.eg/events/shortsweet-global-festival-coming-eui",
+   "source_id": "SRC-022",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Egypt University of Informatics (EUI) — Events & Open Days",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "Short+Sweet Global Festival is Coming to EUI!"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "Traverse Summit - Round 11",
+   "organization": "Egypt University of Informatics (EUI)",
+   "date": "2026-12-04",
+   "url": "https://eui.edu.eg/events/traverse-summit-round-11",
+   "source_id": "SRC-022",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Egypt University of Informatics (EUI) — Events & Open Days",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "Traverse Summit - Round 11"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "ملتقى توظيف شباب مصر",
+   "organization": "YLY Union (Ministry of Youth and Sports)",
+   "date": "2026-11-28",
+   "url": "https://www.ylyunion.com/events/8",
+   "source_id": "SRC-304",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "YLY Union (Ministry of Youth and Sports) — Employment Fair",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "ملتقى توظيف شباب مصر"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "A Day of Conversations, Connections, and New Experiences at BYF Summit 2026",
+   "organization": "Zewail City",
+   "date": "2026-11-21",
+   "url": "https://www.zewailcity.edu.eg/events",
+   "source_id": "SRC-266",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Zewail City of Science, Technology and Innovation — Events",
+    "date_kind": "deadline",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "A Day of Conversations, Connections, and New Experiences at BYF Summit 2026"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "انطلاق فعاليات المؤتمر الدولي الثاني عشر للمعهد العالي للصحة العامة تحت عنوان «الصحة العامة في الطوارئ»",
+   "organization": "Alexandria University",
+   "date": "2026-11-30",
+   "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11602",
+   "source_id": "SRC-288",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Alexandria University — Conferences and Seminars",
+    "date_kind": "published",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "انطلاق فعاليات المؤتمر الدولي الثاني عشر للمعهد العالي للصحة العامة تحت عنوان «الصحة العامة في الطوارئ»"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "انطلاق فعاليات المؤتمر الدولي الـ24 لطب الأسنان جامعة الإسكندرية",
+   "organization": "Alexandria University",
+   "date": "2026-11-04",
+   "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11498",
+   "source_id": "SRC-288",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Alexandria University — Conferences and Seminars",
+    "date_kind": "published",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "انطلاق فعاليات المؤتمر الدولي الـ24 لطب الأسنان جامعة الإسكندرية"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "GUC Hosts the 10th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA2027)",
+   "organization": "German University in Cairo (GUC)",
+   "date": null,
+   "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=382",
+   "source_id": "SRC-290",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "German University in Cairo (GUC) — Conferences & Symposiums",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "GUC Hosts the 10th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA2027)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "Annual Central Bank Conference on Development Economics in MENAAP",
+   "organization": "ERF / World Bank MENAAP RRN",
+   "date": "2026-10-29",
+   "url": "https://erf.org.eg/annual-central-bank-conference-on-development-economics-in-menaap/",
+   "source_id": "SRC-300",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Economic Research Forum (ERF) — Annual Conference & CFP",
+    "date_kind": "published",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "Annual Central Bank Conference on Development Economics in MENAAP"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "Advanced Flutter Training for Mobile App Developers",
+   "organization": "Creativa Innovation Hub – Ismailia",
+   "date": "2026-12-19",
+   "url": "https://egyptinnovate.com/en/events/advanced-flutter-training-for-mobile-app-developers",
+   "source_id": "SRC-223",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "EgyptInnovate upcoming events",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "Advanced Flutter Training for Mobile App Developers"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "events",
+   "title": "Data Privacy and Fairness: Concepts, Challenges, and Solutions",
+   "organization": "TIEC",
+   "date": "2026-12-23",
+   "url": "https://egyptinnovate.com/en/events/data-privacy-and-fairness-concepts-challenges-and-solutions",
+   "source_id": "SRC-223",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "EgyptInnovate upcoming events",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "Data Privacy and Fairness: Concepts, Challenges, and Solutions"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "DarE Program — Accelerating the Next Generation of Built Environment Technology",
+   "organization": "Dar Ventures / Plug and Play",
+   "date": "2026-10-24",
+   "url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+   "source_id": "SRC-261",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Acasia Group & Dar Ventures — DarE Incubator",
+    "date_kind": "deadline",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "programs",
+    "supporting_text": "DarE Program — Accelerating the Next Generation of Built Environment Technology"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Information Technology Industry Development Agency (ITIDA) programs",
+   "organization": "ITIDA / TIEC",
+   "date": null,
+   "url": "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+   "source_id": "SRC-043",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "Information Technology Industry Development Agency (ITIDA) programs",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "tenders",
+    "supporting_text": "Information Technology Industry Development Agency (ITIDA) programs"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "AUC Venture Lab — Startup Accelerator",
+   "organization": "AUC Venture Lab",
+   "date": null,
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+   "source_id": "SRC-230",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "AUC Venture Lab — Startup Accelerator",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "programs",
+    "supporting_text": "AUC Venture Lab — Startup Accelerator"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "AUC Venture Lab — Fintech Accelerator",
+   "organization": "AUC Venture Lab",
+   "date": null,
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+   "source_id": "SRC-231",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "AUC Venture Lab — Fintech Accelerator",
+    "date_kind": null,
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "programs",
+    "supporting_text": "AUC Venture Lab — Fintech Accelerator"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Meet the 15 Finalists of the Rally Accelerate Program",
+   "organization": "AASTMT Entrepreneurship Center",
+   "date": "2026-07-21",
+   "url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486107131&event_type_id=1",
+   "source_id": "SRC-262",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "AASTMT Entrepreneurship Center (Youth, Tourism, Supply Chain & Rally Incubators)",
+    "date_kind": "published",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "programs",
+    "supporting_text": "Meet the 15 Finalists of the Rally Accelerate Program"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "ETENA Incubator 2 | application page | EN",
+   "organization": "enpact",
+   "date": "2026-02-12",
+   "url": "https://enpact.org/etena-incubator-2-application-page-en/",
+   "source_id": "SRC-267",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "enpact Egypt — Startup Haus Cairo",
+    "date_kind": "published",
+    "adapter_match": null,
+    "reference": null,
+    "source_category_in_registry": "programs",
+    "supporting_text": "ETENA Incubator 2 | application page | EN"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Export-IT 2025 export support programme - registration and document submission opens 1/12/2026, closes 14/01/2027",
+   "organization": null,
+   "date": "2026-12-01",
+   "url": "https://itida.gov.eg/Arabic/Programs/Export-IT/pages/default.aspx",
+   "source_id": "SRC-043",
+   "provenance": {
+    "origin_file": "evidence-rest/programs-04.json",
+    "publisher": "Information Technology Industry Development Agency (ITIDA) programs",
+    "date_kind": "evidence_date",
+    "adapter_match": null,
+    "reference": "Official ITIDA Arabic programme page: تاريخ البدء 1/12/2026, تاريخ الانتهاء 14/01/2027, info session 8/12/2026",
+    "source_category_in_registry": "tenders",
+    "supporting_text": "Export-IT 2025 export support programme - registration and document submission opens 1/12/2026, closes 14/01/2027"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Hub71+ ClimateTech Startup Accelerator",
+   "organization": null,
+   "date": "2026-12-07",
+   "url": "https://www.for9a.com/en/opportunity/hub71-climatetech-startup-accelerator",
+   "source_id": "SRC-191",
+   "provenance": {
+    "origin_file": "evidence-rest/programs-06.json",
+    "publisher": "For9a",
+    "date_kind": "evidence_date",
+    "adapter_match": null,
+    "reference": "Page 'When: 2026-12-07 to 2027-02-10'; observation only",
+    "source_category_in_registry": "programs",
+    "supporting_text": "Hub71+ ClimateTech Startup Accelerator"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Research to Business R2B Program (Berytech)",
+   "organization": null,
+   "date": "2026-12-07",
+   "url": "https://www.for9a.com/en/opportunity/research-business-r2b-program",
+   "source_id": "SRC-191",
+   "provenance": {
+    "origin_file": "evidence-rest/programs-06.json",
+    "publisher": "For9a",
+    "date_kind": "evidence_date",
+    "adapter_match": null,
+    "reference": "Page 'When: 2026-12-07 to 2026-12-15' (deadline); observation only",
+    "source_category_in_registry": "programs",
+    "supporting_text": "Research to Business R2B Program (Berytech)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "programs",
+   "title": "Cycle 28 applications now open - Startup Accelerator and Fintech Accelerator",
+   "organization": null,
+   "date": "2026-11-28",
+   "url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+   "source_id": "SRC-230",
+   "provenance": {
+    "origin_file": "evidence-rest/programs-01.json",
+    "publisher": "AUC Venture Lab — Startup Accelerator",
+    "date_kind": "evidence_date",
+    "adapter_match": null,
+    "reference": "Deadline 29 Dec 2026; MENA Startup Digest 2026-11-29; Instagram 2026-11-28",
+    "source_category_in_registry": "programs",
+    "supporting_text": "Cycle 28 applications now open - Startup Accelerator and Fintech Accelerator"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "Childhood Diarrhea Treatment (challenge card, dated September 11, 2026)",
+   "organization": "D-Prize",
+   "date": "2026-09-11",
+   "url": "https://d-prize.org/home-challenges/childhood-diarrhea-treatment",
+   "source_id": "SRC-228",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "D-Prize",
+    "date_kind": "published",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "competitions",
+    "supporting_text": "Childhood Diarrhea Treatment (challenge card, dated September 11, 2026)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "DMPA-SC: Reach Underserved Populations (dated April 6, 2026)",
+   "organization": "D-Prize",
+   "date": "2026-04-06",
+   "url": "https://d-prize.org/home-challenges/dmpa-sc-underserved",
+   "source_id": "SRC-228",
+   "provenance": {
+    "origin_file": "adapter_verification_p1.json",
+    "publisher": "D-Prize",
+    "date_kind": "published",
+    "adapter_match": true,
+    "reference": null,
+    "source_category_in_registry": "competitions",
+    "supporting_text": "DMPA-SC: Reach Underserved Populations (dated April 6, 2026)"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "SANAD ElevateHer Regional Competition",
+   "organization": "Techne Summit",
+   "date": null,
+   "url": "https://technesummit.com/2027/compete",
+   "source_id": "SRC-277",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Techne Summit",
+    "date_kind": null,
+    "adapter_match": false,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "SANAD ElevateHer Regional Competition"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "Startup World Cup Regional Competition in Techne Summit Alexandria",
+   "organization": "Techne Summit / Pegasus Tech Ventures",
+   "date": null,
+   "url": "https://technesummit.com/2027/compete",
+   "source_id": "SRC-277",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Techne Summit",
+    "date_kind": null,
+    "adapter_match": false,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "Startup World Cup Regional Competition in Techne Summit Alexandria"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "Techne AI Startup Competition — Powered by the Swedish Embassy in Egypt",
+   "organization": "Techne Summit / Swedish Embassy in Egypt",
+   "date": null,
+   "url": "https://technesummit.com/2027/compete",
+   "source_id": "SRC-277",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Techne Summit",
+    "date_kind": null,
+    "adapter_match": false,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "Techne AI Startup Competition — Powered by the Swedish Embassy in Egypt"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "V-Lab AI & Deep Tech Challenge",
+   "organization": "Techne + AUC Venture Lab",
+   "date": null,
+   "url": "https://technesummit.com/2027/compete",
+   "source_id": "SRC-277",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Techne Summit",
+    "date_kind": null,
+    "adapter_match": false,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "V-Lab AI & Deep Tech Challenge"
+   },
+   "reviewed": "evidence-reviewed"
+  },
+  {
+   "category": "competitions",
+   "title": "UNIDO Cleantech Egypt Pitch Showcase 2026",
+   "organization": "Techne Summit / UNIDO Cleantech Egypt",
+   "date": null,
+   "url": "https://technesummit.com/2027/compete",
+   "source_id": "SRC-277",
+   "provenance": {
+    "origin_file": "adapter_verification_p2_rest.json",
+    "publisher": "Techne Summit",
+    "date_kind": null,
+    "adapter_match": false,
+    "reference": null,
+    "source_category_in_registry": "events",
+    "supporting_text": "UNIDO Cleantech Egypt Pitch Showcase 2026"
+   },
+   "reviewed": "evidence-reviewed"
+  }
+ ]
+}

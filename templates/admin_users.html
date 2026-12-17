@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>إدارة المستخدمين | نظام ذكاء الفرص — The System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5; --surface: #ffffff; --surface-muted: #eef3f0;
+      --text: #17251e; --muted: #5c6f65; --border: #d9e3dc;
+      --accent: #0e7a4f; --accent-dark: #0a5f3d; --accent-soft: #e2f2e9;
+      --danger: #b3261e; --danger-soft: #fdecea;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(23,37,30,.07), 0 8px 24px rgba(23,37,30,.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    header.page-head {
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+      justify-content: space-between; margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 1.5rem; margin: 0; }
+    h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .alert { border-radius: 10px; padding: .7rem .9rem; margin-bottom: 1rem; font-weight: 600; }
+    .alert-error { background: var(--danger-soft); color: var(--danger); }
+    .alert-ok { background: var(--accent-soft); color: var(--accent-dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem; }
+    label { display: block; font-weight: 700; margin-bottom: .3rem; }
+    input, select {
+      width: 100%; padding: .6rem .75rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface); color: var(--text);
+      font: inherit;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(14,122,79,.45); outline-offset: 2px;
+    }
+    .btn {
+      display: inline-block; padding: .55rem 1rem; border: 1px solid transparent;
+      border-radius: 10px; background: var(--accent); color: #fff;
+      font: inherit; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn[disabled] { opacity: .6; cursor: wait; }
+    .btn-ghost {
+      background: var(--surface); color: var(--accent-dark);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-muted); }
+    .btn-danger { background: var(--surface); color: var(--danger); border-color: var(--border); }
+    .btn-danger:hover { background: var(--danger-soft); }
+    .btn-sm { padding: .3rem .7rem; font-size: .92rem; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: .65rem .6rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { color: var(--muted); font-size: .92rem; }
+    .badge {
+      display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      font-size: .88rem; font-weight: 700; margin-inline-end: .3rem;
+    }
+    .badge-off { background: var(--danger-soft); color: var(--danger); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+    .row-actions select { width: auto; padding: .3rem .5rem; }
+    .head-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-head">
+      <div>
+        <h1>إدارة المستخدمين</h1>
+        <p class="muted">إنشاء المستخدمين وتفعيلهم وتعيين الأدوار (مدير / مشغّل / مشاهد).</p>
+      </div>
+      <div class="head-actions">
+        {% if current_user %}
+        <span class="muted">مسجّل كـ <strong>{{ current_user.username }}</strong></span>
+        {% endif %}
+        <a class="btn btn-ghost" href="/">الرئيسية</a>
+        {# Logout button snippet — copy into any page header:
+           <form method="post" action="/logout" style="display:inline">
+             <button class="btn btn-ghost" type="submit">تسجيل الخروج</button>
+           </form>
+           The JS below falls back to POST /api/auth/logout if /logout
+           is not wired yet. #}
+        <form id="logout-form" method="post" action="/logout" style="display:inline">
+          {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+          <button class="btn btn-ghost" type="submit">تسجيل الخروج</button>
+        </form>
+      </div>
+    </header>
+
+    <div id="page-alert" class="alert" role="alert" hidden></div>
+    {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+
+    <section class="card" aria-labelledby="create-title">
+      <h2 id="create-title">إنشاء مستخدم جديد</h2>
+      <form id="create-user-form">
+        <div class="grid">
+          <div>
+            <label for="new-username">اسم المستخدم *</label>
+            <input id="new-username" name="username" type="text" required
+                   autocomplete="off" dir="ltr" style="text-align:left">
+          </div>
+          <div>
+            <label for="new-password">كلمة المرور * (٨ حروف على الأقل)</label>
+            <input id="new-password" name="password" type="password" required
+                   minlength="8" autocomplete="new-password" dir="ltr" style="text-align:left">
+          </div>
+          <div>
+            <label for="new-display-name">الاسم الظاهر</label>
+            <input id="new-display-name" name="display_name" type="text" autocomplete="off">
+          </div>
+          <div>
+            <label for="new-email">البريد الإلكتروني</label>
+            <input id="new-email" name="email" type="email" autocomplete="off"
+                   dir="ltr" style="text-align:left">
+          </div>
+          <div>
+            <label for="new-role">الدور</label>
+            <select id="new-role" name="role">
+              <option value="viewer">مشاهد (viewer)</option>
+              <option value="operator">مشغّل (operator)</option>
+              <option value="admin">مدير (admin)</option>
+            </select>
+          </div>
+        </div>
+        <p style="margin-top:1rem">
+          <button class="btn" type="submit">إنشاء المستخدم</button>
+        </p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="users-title">
+      <h2 id="users-title">المستخدمون</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم المستخدم</th><th>الاسم الظاهر</th><th>البريد</th>
+              <th>الأدوار</th><th>الحالة</th><th>آخر دخول</th><th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="users-body">
+            {% for user in users|default([]) %}
+            <tr data-user-id="{{ user.id }}">
+              <td dir="ltr" style="text-align:left">{{ user.username }}</td>
+              <td>{{ user.display_name|default('') }}</td>
+              <td dir="ltr" style="text-align:left">{{ user.email|default('') or '—' }}</td>
+              <td>{% for role in user.roles|default([]) %}<span class="badge">{{ role }}</span>{% endfor %}</td>
+              <td>{% if user.is_active %}<span class="badge">مفعّل</span>{% else %}<span class="badge badge-off">موقوف</span>{% endif %}</td>
+              <td>{{ user.last_login_at|default('') or '—' }}</td>
+              <td class="muted">…</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p id="users-empty" class="muted" hidden>لا يوجد مستخدمون بعد.</p>
+      <p style="margin-top:1rem">
+        <button class="btn btn-ghost btn-sm" id="refresh-users" type="button">تحديث القائمة</button>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    // Admin users API contract (coordinator routes):
+    //   GET    /api/admin/users                  -> {users: [...]} or [...]
+    //   POST   /api/admin/users                  {username,password,email,display_name,roles:[role]}
+    //   POST   /api/admin/users/<id>/activate    {active: true|false}
+    //   POST   /api/admin/users/<id>/roles       {role}
+    //   DELETE /api/admin/users/<id>/roles       {role}   (revoke, optional)
+    const alertBox = document.getElementById('page-alert');
+    const usersBody = document.getElementById('users-body');
+    const usersEmpty = document.getElementById('users-empty');
+    const ROLE_LABELS = {admin: 'مدير', operator: 'مشغّل', viewer: 'مشاهد'};
+
+    function showAlert(message, ok) {
+      alertBox.textContent = message;
+      alertBox.className = 'alert ' + (ok ? 'alert-ok' : 'alert-error');
+      alertBox.hidden = false;
+    }
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[ch]));
+    }
+    async function api(path, options) {
+      const response = await fetch(path, {
+        headers: {'Content-Type': 'application/json'},
+        ...options,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || ('تعذر تنفيذ الطلب (' + response.status + ').'));
+      }
+      return data;
+    }
+
+    function renderUsers(users) {
+      usersEmpty.hidden = users.length > 0;
+      usersBody.innerHTML = users.map((user) => {
+        const roles = (user.roles || []).map((role) =>
+          '<span class="badge">' + escapeHtml(ROLE_LABELS[role] || role) +
+          ' (' + escapeHtml(role) + ')</span>').join('');
+        const active = user.is_active === true || user.is_active === 1;
+        const roleOptions = Object.keys(ROLE_LABELS).map((role) =>
+          '<option value="' + role + '"' +
+          ((user.roles || []).includes(role) ? ' disabled' : '') + '>' +
+          ROLE_LABELS[role] + ' (' + role + ')</option>').join('');
+        return '<tr data-user-id="' + escapeHtml(user.id) + '">' +
+          '<td dir="ltr" style="text-align:left">' + escapeHtml(user.username) + '</td>' +
+          '<td>' + escapeHtml(user.display_name || '') + '</td>' +
+          '<td dir="ltr" style="text-align:left">' + escapeHtml(user.email || '—') + '</td>' +
+          '<td>' + (roles || '—') + '</td>' +
+          '<td>' + (active
+            ? '<span class="badge">مفعّل</span>'
+            : '<span class="badge badge-off">موقوف</span>') + '</td>' +
+          '<td>' + escapeHtml(user.last_login_at || '—') + '</td>' +
+          '<td><div class="row-actions">' +
+            '<button type="button" class="btn btn-sm ' + (active ? 'btn-danger' : 'btn-ghost') +
+              '" data-action="toggle-active" data-active="' + (active ? '0' : '1') + '">' +
+              (active ? 'إيقاف' : 'تفعيل') + '</button>' +
+            '<select data-role-select aria-label="تعيين دور">' + roleOptions + '</select>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-action="assign-role">تعيين الدور</button>' +
+          '</div></td></tr>';
+      }).join('');
+    }
+
+    async function loadUsers() {
+      try {
+        const data = await api('/api/admin/users');
+        renderUsers(Array.isArray(data) ? data : (data.users || []));
+      } catch (error) {
+        showAlert(error.message, false);
+      }
+    }
+
+    document.getElementById('refresh-users').addEventListener('click', loadUsers);
+
+    document.getElementById('create-user-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        await api('/api/admin/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: form.username.value.trim(),
+            password: form.password.value,
+            display_name: form.display_name.value.trim(),
+            email: form.email.value.trim() || null,
+            roles: [form.role.value],
+          }),
+        });
+        form.reset();
+        showAlert('تم إنشاء المستخدم بنجاح.', true);
+        await loadUsers();
+      } catch (error) {
+        showAlert(error.message, false);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    usersBody.addEventListener('click', async (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const row = button.closest('tr[data-user-id]');
+      const userId = row.dataset.userId;
+      button.disabled = true;
+      try {
+        if (button.dataset.action === 'toggle-active') {
+          await api('/api/admin/users/' + encodeURIComponent(userId) + '/activate', {
+            method: 'POST',
+            body: JSON.stringify({active: button.dataset.active === '1'}),
+          });
+          showAlert('تم تحديث حالة المستخدم.', true);
+        } else if (button.dataset.action === 'assign-role') {
+          const role = row.querySelector('[data-role-select]').value;
+          await api('/api/admin/users/' + encodeURIComponent(userId) + '/roles', {
+            method: 'POST',
+            body: JSON.stringify({role}),
+          });
+          showAlert('تم تعيين الدور بنجاح.', true);
+        }
+        await loadUsers();
+      } catch (error) {
+        showAlert(error.message, false);
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById('logout-form').addEventListener('submit', async (event) => {
+      // Prefer the page route POST /logout; fall back to the JSON API.
+      event.preventDefault();
+      try {
+        const response = await fetch('/logout', {method: 'POST', redirect: 'manual'});
+        if (response.status === 404 || response.status === 405) {
+          await fetch('/api/auth/logout', {method: 'POST'});
+        }
+      } catch (error) { /* still leave to the login page */ }
+      window.location.href = '/login';
+    });
+
+    loadUsers();
+  </script>
+</body>
+</html>

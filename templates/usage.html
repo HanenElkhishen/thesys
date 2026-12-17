@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>استخدام الذكاء الاصطناعي والتكلفة | نظام ذكاء الفرص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f4f7f5;--surface:#fff;--ink:#17231c;--muted:#5c6b62;--line:#dde6df;
+      --accent:#14714d;--accent-soft:#e3f2ea;--warn:#b26a00;--danger:#b3261e;--radius:14px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);
+      font-family:"Cairo",system-ui,sans-serif;line-height:1.6}
+    .wrap{max-width:1180px;margin:0 auto;padding:24px 18px 48px}
+    header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    h1{font-size:1.6rem;margin:0} h2{font-size:1.15rem;margin:0 0 12px}
+    .sub{color:var(--muted);margin:4px 0 0}
+    .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);
+      color:#fff;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;
+      cursor:pointer;text-decoration:none}
+    .btn.ghost{background:var(--surface);color:var(--accent)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+    .card .label{color:var(--muted);font-size:.9rem}
+    .card .value{font-size:1.5rem;font-weight:800;direction:ltr;text-align:right}
+    .card .hint{color:var(--muted);font-size:.85rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:14px}
+    section.panel{background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius);padding:18px;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+    th{color:var(--muted);font-weight:700}
+    td.num,th.num{direction:ltr;text-align:left}
+    .bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:6px 0}
+    .bar-track{background:var(--accent-soft);border-radius:8px;height:16px;overflow:hidden}
+    .bar-fill{background:var(--accent);height:100%;border-radius:8px;min-width:2px}
+    .bar-val{direction:ltr;text-align:left;font-size:.88rem;color:var(--muted)}
+    .alert{border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--accent-soft)}
+    .alert.warn{background:#fdf0dc;color:var(--warn)}
+    .alert.danger{background:#fbe7e5;color:var(--danger);font-weight:700}
+    .progress{background:var(--accent-soft);border-radius:8px;height:12px;overflow:hidden;margin:6px 0}
+    .progress>div{height:100%;background:var(--accent)}
+    .progress>div.warn{background:var(--warn)} .progress>div.danger{background:var(--danger)}
+    form.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+    label{font-size:.9rem;color:var(--muted);display:block}
+    input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;
+      font:inherit;background:#fff;color:var(--ink)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .row>div{flex:1;min-width:180px}
+    .empty{color:var(--muted)} .error{color:var(--danger);font-weight:700}
+    ul.tips{margin:0;padding-inline-start:20px}
+    .ltr{direction:ltr;unicode-bidi:embed}
+  </style>
+  <script defer src="{{ url_for('static', filename='usage.js', v=1) }}"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>استخدام الذكاء الاصطناعي والتكلفة</h1>
+      <p class="sub">متابعة الطلبات والتوكنز والتكلفة والكاش والميزانيات — من غير عرض أي مفاتيح أو محتوى حساس.</p>
+    </div>
+    <div class="row" style="flex:0 0 auto">
+      <button class="btn ghost" id="refreshBtn" type="button">تحديث</button>
+      <a class="btn" href="/api/usage/export.xlsx">تصدير Excel</a>
+    </div>
+  </header>
+
+  <p id="pageError" class="error" hidden></p>
+
+  <div class="cards" id="overviewCards" aria-live="polite">
+    <div class="card"><div class="label">طلبات API فعلية</div><div class="value" data-k="api_calls">—</div><div class="hint">الكاش مش بيتحسب طلب</div></div>
+    <div class="card"><div class="label">من الكاش</div><div class="value" data-k="cached_hits">—</div><div class="hint" data-k="cache_hit_rate"></div></div>
+    <div class="card"><div class="label">إجمالي التوكنز</div><div class="value" data-k="total_tokens">—</div><div class="hint" data-k="token_split"></div></div>
+    <div class="card"><div class="label">التكلفة الإجمالية</div><div class="value" data-k="total_cost">—</div><div class="hint" data-k="cost_split"></div></div>
+    <div class="card"><div class="label">وفّرنا بالكاش</div><div class="value" data-k="cache_savings">—</div><div class="hint">تكلفة تقديرية متجنبة</div></div>
+    <div class="card"><div class="label">طلبات فاشلة</div><div class="value" data-k="failed">—</div><div class="hint" data-k="unknown_cost"></div></div>
+  </div>
+
+  <section class="panel" id="alertsPanel">
+    <h2>الميزانيات والتنبيهات</h2>
+    <div id="budgetList"><p class="empty">جارٍ التحميل…</p></div>
+    <form class="budget" id="budgetForm">
+      <div><label for="bScope">النطاق</label>
+        <select id="bScope" name="scope_type">
+          <option value="system">النظام كله</option>
+          <option value="monthly">شهري عام</option>
+          <option value="user">مستخدم (رقمه)</option>
+          <option value="category">قسم</option>
+        </select></div>
+      <div><label for="bScopeId">رقم المستخدم / القسم</label>
+        <input id="bScopeId" name="scope_id" placeholder="مثال: tenders"></div>
+      <div><label for="bLimitCost">حد التكلفة (USD)</label>
+        <input id="bLimitCost" name="limit_cost" type="number" min="0" step="0.01"></div>
+      <div><label for="bLimitTokens">حد التوكنز</label>
+        <input id="bLimitTokens" name="limit_tokens" type="number" min="0" step="1000"></div>
+      <div><label for="bAction">عند تجاوز الحد</label>
+        <select id="bAction" name="action">
+          <option value="alert">تنبيه بس</option>
+          <option value="pause">إيقاف الاستخدام</option>
+        </select></div>
+      <button class="btn" type="submit">حفظ الميزانية</button>
+    </form>
+    <p id="budgetMsg" aria-live="polite"></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>الاستخدام عبر الوقت</h2>
+      <div class="row" style="margin-bottom:10px">
+        <div><label for="periodSel">الفترة</label>
+          <select id="periodSel">
+            <option value="daily">يومي</option>
+            <option value="weekly">أسبوعي</option>
+            <option value="monthly">شهري</option>
+          </select></div>
+      </div>
+      <div id="timeseriesChart"><p class="empty">جارٍ التحميل…</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>اقتراحات توفير</h2>
+      <ul class="tips" id="suggestions"><li class="empty">جارٍ التحميل…</li></ul>
+    </section>
+  </div>
+
+  <div class="grid" id="breakdowns">
+    <section class="panel"><h2>حسب المزوّد</h2><div data-dim="provider"></div></section>
+    <section class="panel"><h2>حسب الموديل</h2><div data-dim="model"></div></section>
+    <section class="panel"><h2>حسب القسم</h2><div data-dim="category"></div></section>
+    <section class="panel"><h2>حسب المرحلة</h2><div data-dim="stage"></div></section>
+    <section class="panel"><h2>أغلى المصادر</h2><div data-dim="source_url"></div></section>
+    <section class="panel"><h2>حسب المستخدم</h2><div data-dim="username"></div></section>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>تفاصيل مهمة (Job)</h2>
+    <form class="row" id="jobForm">
+      <div><label for="jobId">رقم / معرّف المهمة</label>
+        <input id="jobId" placeholder="مثال: scan-123" required></div>
+      <button class="btn" type="submit">عرض التفاصيل</button>
+    </form>
+    <div id="jobResult"><p class="empty">اكتب معرّف مهمة عشان تشوف طلباتها وتكلفتها.</p></div>
+  </section>
+</div>
+</body>
+</html>

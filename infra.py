@@ -1,8 +1,13 @@
 """Multi-user infrastructure for The System (gap findings 12-18, 23).
 
-Dev/test backend is SQLite (one connection passed in by the caller); the
-production schema is PostgreSQL (``migrations/postgres/001_init.sql``) with
-the same logical tables/columns. This module provides:
+Production backend is PostgreSQL (the user's local PostgreSQL via
+``DATABASE_URL``; schema in ``migrations/postgres/001_init.sql``, mirrored
+by ``store._POSTGRES_DDL``). SQLite is the explicit dev/test fallback.
+Callers pass one connection: ``Store(...).connection`` (a
+``store.PostgresConnection`` translation wrapper on PostgreSQL, a sqlite3
+connection on SQLite), a raw psycopg connection (adapted automatically),
+or a sqlite3 connection. The same functions run on both backends. This
+module provides:
 
 - users / roles / permissions RBAC (admin / operator / viewer) with
   werkzeug password hashing and an audit log (+ created_by/updated_by
@@ -20,10 +25,12 @@ the same logical tables/columns. This module provides:
 - DB-level duplicate prevention for opportunities: unique fingerprint and
   a partial unique index on (category, title_org_key).
 
-Nothing here imports app.py/store.py: the parent integrates by calling
-``ensure_infra_schema(conn)`` once at startup and wiring routes/workers to
-these functions. Requires (parent to add to requirements.txt):
-``cryptography`` and, for PostgreSQL/S3, ``psycopg[binary]`` / ``boto3``.
+Nothing here imports app.py; store.py is imported lazily only to adapt a
+raw psycopg connection / open the worker's database. The parent integrates
+by calling ``ensure_infra_schema(conn)`` once at startup and wiring
+routes/workers to these functions, plus the session helpers
+(``configure_session``, ``login_required``, ``role_required``,
+``permission_required``, ``needs_bootstrap``) for the login UI.
 """
 import hashlib
 import json
@@ -58,6 +65,43 @@ def _iso(dt=None):
 
 def _row_dict(row):
     return dict(row) if row is not None else None
+
+
+def _loads(value, default):
+    """JSON column value -> object, on either backend (SQLite TEXT,
+    PostgreSQL JSONB already decoded, or the wrapper's JSON text)."""
+    if value is None or value == "":
+        return default
+    if isinstance(value, (dict, list)):
+        return value
+    try:
+        return json.loads(value)
+    except (ValueError, TypeError):
+        return default
+
+
+def _is_unique_violation(error):
+    return isinstance(error, sqlite3.IntegrityError) \
+        or getattr(error, "sqlstate", None) == "23505" \
+        or type(error).__name__ in ("UniqueViolation", "IntegrityError")
+
+
+def adapt_connection(conn):
+    """Return a connection speaking the codebase's sqlite-flavoured SQL:
+    the Store wrapper and sqlite3 connections pass through; a raw psycopg
+    connection is wrapped in store.PostgresConnection."""
+    if conn is None or getattr(conn, "dialect", None) == "postgresql":
+        return conn
+    module = type(conn).__module__.split(".")[0]
+    if module == "psycopg":
+        from store import PostgresConnection
+        return PostgresConnection.wrap(conn)
+    return conn
+
+
+def is_postgres_connection(conn):
+    return getattr(conn, "dialect", None) == "postgresql" \
+        or type(conn).__module__.split(".")[0] == "psycopg"
 
 
 # --------------------------------------------------------------------------
@@ -154,30 +198,38 @@ PERMISSIONS = (
     "opportunities:read", "opportunities:write",
     "exports:read", "exports:create",
     "objects:read", "objects:write", "queue:manage",
+    "usage:read", "usage:read_all", "usage:manage",
 )
 ROLE_PERMISSIONS = {
     "admin": PERMISSIONS,
     "operator": (
         "api_keys:use", "sources:read", "scans:run",
         "opportunities:read", "opportunities:write",
-        "exports:read", "exports:create", "objects:read", "objects:write",
+        "exports:read", "exports:create", "objects:read", "objects:write", "usage:read",
     ),
-    "viewer": ("sources:read", "opportunities:read", "exports:read", "objects:read"),
+    "viewer": ("sources:read", "opportunities:read", "exports:read", "objects:read", "usage:read"),
 }
 
 
 def ensure_infra_schema(conn):
     """Create infra tables + seed RBAC + opportunity unique constraints.
 
-    Idempotent. Raises InfraError if existing opportunities already contain
-    duplicate fingerprints or (category, title+organization) pairs, since
-    the unique indexes cannot be built until those are deduplicated.
+    Works on PostgreSQL (Store wrapper / raw psycopg) and SQLite: the
+    sqlite-typed DDL below is translated by the wrapper, and on a database
+    already initialised by ``Store(DATABASE_URL)`` every statement is a
+    no-op. Idempotent. Raises InfraError if existing opportunities already
+    contain duplicate fingerprints or (category, title+organization)
+    pairs, since the unique indexes cannot be built until deduplicated.
+    Returns the (possibly adapted) connection to use from then on.
     """
-    conn.execute("PRAGMA foreign_keys=ON")
+    conn = adapt_connection(conn)
+    if not is_postgres_connection(conn):
+        conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(_SQLITE_DDL)
     seed_rbac(conn)
     ensure_opportunity_constraints(conn)
     conn.commit()
+    return conn
 
 
 def seed_rbac(conn):
@@ -228,7 +280,7 @@ def list_audit(conn, *, entity_type=None, entity_id=None, limit=100):
     out = []
     for row in rows:
         item = dict(row)
-        item["details"] = json.loads(item.pop("details_json") or "{}")
+        item["details"] = _loads(item.pop("details_json", None), {})
         out.append(item)
     return out
 
@@ -267,6 +319,10 @@ def _public_user(row):
     user = dict(row)
     user.pop("password_hash", None)
     user["is_active"] = bool(user.get("is_active", 1))
+    for key, value in list(user.items()):
+        if isinstance(value, datetime):
+            user[key] = value.astimezone(timezone.utc).isoformat() \
+                if value.tzinfo else value.isoformat()
     return user
 
 
@@ -286,7 +342,9 @@ def create_user(conn, username, password, *, email=None, display_name="",
                VALUES (?,?,?,?,?,1,?,?,?,?)""",
             (username, email or None, hash_password(password), display_name,
              company_id, now, now, created_by, created_by))
-    except sqlite3.IntegrityError as exc:
+    except Exception as exc:
+        if not _is_unique_violation(exc):
+            raise
         conn.rollback()
         raise ValueError(f"username or email already exists: {username}") from exc
     user_id = cursor.lastrowid
@@ -413,6 +471,171 @@ def require_permission(conn, user_id, permission):
     if not has_permission(conn, user_id, permission):
         raise PermissionError(f"user {user_id} lacks permission {permission}")
     return True
+
+
+def user_count(conn):
+    conn = adapt_connection(conn)
+    return conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+
+
+def needs_bootstrap(conn):
+    """True while no user exists: the login page shows the first-admin
+    bootstrap hint and ``bootstrap_admin`` is still allowed."""
+    return user_count(conn) == 0
+
+
+def bootstrap_status(conn):
+    count = user_count(conn)
+    return {"needs_bootstrap": count == 0, "users_exist": count > 0,
+            "user_count": count}
+
+
+# --------------------------------------------------------------------------
+# Flask session security + login/RBAC guards (login UI integration)
+# --------------------------------------------------------------------------
+def session_cookie_secure(env=None):
+    """Secure-cookie decision: explicit THE_SYSTEM_COOKIE_SECURE wins;
+    otherwise on in production (THE_SYSTEM_ENV=production), off for local
+    http://127.0.0.1 development."""
+    env = os.environ if env is None else env
+    explicit = str(env.get("THE_SYSTEM_COOKIE_SECURE", "")).strip().lower()
+    if explicit in ("1", "true", "yes"):
+        return True
+    if explicit in ("0", "false", "no"):
+        return False
+    return str(env.get("THE_SYSTEM_ENV", "")).strip().lower() == "production"
+
+
+def configure_session(app, env=None):
+    """Apply hardened session-cookie settings to a Flask app.
+
+    HttpOnly always; SameSite=Lax by default (THE_SYSTEM_COOKIE_SAMESITE
+    overrides; 'None' forces Secure); Secure per session_cookie_secure();
+    lifetime from THE_SYSTEM_SESSION_HOURS (default 12h). Returns the
+    applied config dict. The secret key itself stays the caller's job
+    (THE_SYSTEM_SECRET_KEY)."""
+    env = os.environ if env is None else env
+    samesite = str(env.get("THE_SYSTEM_COOKIE_SAMESITE", "Lax")).strip() \
+        or "Lax"
+    secure = session_cookie_secure(env) or samesite.lower() == "none"
+    try:
+        hours = float(env.get("THE_SYSTEM_SESSION_HOURS", "12"))
+    except (TypeError, ValueError):
+        hours = 12.0
+    config = {
+        "SESSION_COOKIE_HTTPONLY": True,
+        "SESSION_COOKIE_SAMESITE": samesite,
+        "SESSION_COOKIE_SECURE": secure,
+        "PERMANENT_SESSION_LIFETIME": timedelta(hours=max(hours, 0.25)),
+        "SESSION_REFRESH_EACH_REQUEST": True,
+    }
+    app.config.update(config)
+    return config
+
+
+def login_user_session(user, *, permanent=True):
+    """Store the authenticated user in the Flask session (id + cached
+    username/roles for cheap guards; DB remains the authority)."""
+    from flask import session
+    session.clear()
+    session["user_id"] = user["id"]
+    session["username"] = user.get("username", "")
+    session["roles"] = list(user.get("roles") or [])
+    session.permanent = permanent
+    return user
+
+
+def logout_user_session():
+    from flask import session
+    session.clear()
+
+
+def current_user_id():
+    from flask import session
+    return session.get("user_id")
+
+
+def _guard_denied(login_url, api, status, message):
+    from flask import jsonify, redirect, request
+    wants_api = api or request.path.startswith("/api/")
+    if wants_api:
+        return jsonify({"error": message}), status
+    if status == 401:
+        separator = "&" if "?" in login_url else "?"
+        return redirect(f"{login_url}{separator}next={request.path}")
+    return message, status
+
+
+def login_required(view=None, *, login_url="/login", api=False):
+    """Require a logged-in session user. Page requests redirect to the
+    login page (with ?next=), API requests get 401 JSON."""
+    import functools
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapped(*args, **kwargs):
+            if current_user_id() is None:
+                return _guard_denied(login_url, api, 401,
+                                     "سجّل الدخول أولًا.")
+            return func(*args, **kwargs)
+        return wrapped
+    return decorator(view) if view is not None else decorator
+
+
+def role_required(*roles, conn_getter=None, login_url="/login", api=False):
+    """Require one of ``roles``. With ``conn_getter`` (callable returning a
+    connection) roles are checked live in the DB (deactivation/revocation
+    apply immediately); without it the roles cached in the session at
+    login are used."""
+    import functools
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapped(*args, **kwargs):
+            user_id = current_user_id()
+            if user_id is None:
+                return _guard_denied(login_url, api, 401,
+                                     "سجّل الدخول أولًا.")
+            if conn_getter is not None:
+                conn = adapt_connection(conn_getter())
+                user = get_user(conn, user_id)
+                if user is None or not user.get("is_active"):
+                    logout_user_session()
+                    return _guard_denied(login_url, api, 401,
+                                         "سجّل الدخول أولًا.")
+                held = set(user.get("roles") or [])
+            else:
+                from flask import session
+                held = set(session.get("roles") or [])
+            if roles and not held.intersection(roles):
+                return _guard_denied(
+                    login_url, api, 403,
+                    "صلاحياتك لا تسمح بهذا الإجراء.")
+            return func(*args, **kwargs)
+        return wrapped
+    return decorator
+
+
+def permission_required(permission, *, conn_getter, login_url="/login",
+                        api=False):
+    """Require a DB-checked permission (see has_permission)."""
+    import functools
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapped(*args, **kwargs):
+            user_id = current_user_id()
+            if user_id is None:
+                return _guard_denied(login_url, api, 401,
+                                     "سجّل الدخول أولًا.")
+            conn = adapt_connection(conn_getter())
+            if not has_permission(conn, user_id, permission):
+                return _guard_denied(
+                    login_url, api, 403,
+                    "صلاحياتك لا تسمح بهذا الإجراء.")
+            return func(*args, **kwargs)
+        return wrapped
+    return decorator
 
 
 # --------------------------------------------------------------------------
@@ -568,7 +791,7 @@ def object_metadata(conn, object_key):
     if not row:
         return None
     item = dict(row)
-    item["metadata"] = json.loads(item.pop("metadata_json") or "{}")
+    item["metadata"] = _loads(item.pop("metadata_json", None), {})
     return item
 
 
@@ -721,8 +944,8 @@ def _job_dict(row):
     if row is None:
         return None
     job = dict(row)
-    job["payload"] = json.loads(job.pop("payload_json") or "{}")
-    job["result"] = json.loads(job.pop("result_json") or "{}")
+    job["payload"] = _loads(job.pop("payload_json", None), {})
+    job["result"] = _loads(job.pop("result_json", None), {})
     return job
 
 
@@ -869,10 +1092,16 @@ def fail(conn, job_id, worker_id, error, *, retry_delay_seconds=None):
     return bool(cursor.rowcount)
 
 
-def run_worker(db_path, handlers=None, *, queue_name="default", once=False,
-               poll_seconds=2.0, lease_seconds=120, worker_id=None):
+def run_worker(db_path=None, handlers=None, *, queue_name="default",
+               once=False, poll_seconds=2.0, lease_seconds=120,
+               worker_id=None):
     """Worker loop: claim -> handler(payload, job) -> complete/fail.
 
+    ``db_path`` may be a PostgreSQL URL (production), a SQLite path
+    (dev/test), a Store, an open connection, or None for ``DATABASE_URL``
+    (falling back to ``opportunities.db``). A worker that dies mid-job is
+    resumed by lease expiry: the next claim recovers the stale lease and
+    requeues (or dead-letters) the job — restart-safe on both backends.
     Only job_types present in ``handlers`` are claimed, so an unconfigured
     worker never consumes (or dead-letters) jobs it cannot run; it still
     recovers stale leases. Parent registers real handlers at integration.
@@ -880,10 +1109,16 @@ def run_worker(db_path, handlers=None, *, queue_name="default", once=False,
     import time
     handlers = handlers or {}
     worker_id = worker_id or f"worker-{uuid.uuid4().hex[:8]}"
-    conn = sqlite3.connect(str(db_path), timeout=30)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA busy_timeout=30000")
-    ensure_infra_schema(conn)
+    own_connection = True
+    if db_path is not None and hasattr(db_path, "execute"):
+        conn, own_connection = adapt_connection(db_path), False
+    elif db_path is not None and hasattr(db_path, "connection"):
+        conn, own_connection = db_path.connection, False
+    else:
+        from store import connect_database
+        target = db_path or os.getenv("DATABASE_URL") or "opportunities.db"
+        conn = connect_database(str(target))
+    conn = ensure_infra_schema(conn)
     processed = 0
     try:
         while True:
@@ -905,7 +1140,8 @@ def run_worker(db_path, handlers=None, *, queue_name="default", once=False,
             if once:
                 return processed
     finally:
-        conn.close()
+        if own_connection:
+            conn.close()
 
 
 # --------------------------------------------------------------------------
@@ -940,6 +1176,7 @@ def ensure_opportunity_constraints(conn):
     store DB it adds title_org_key/created_by/updated_by, backfills the
     key, then builds the indexes. Existing duplicates raise InfraError
     (deduplicate first) instead of silently keeping a broken constraint."""
+    conn = adapt_connection(conn)
     conn.execute("""
         CREATE TABLE IF NOT EXISTS opportunities (
             id INTEGER PRIMARY KEY, category TEXT, fingerprint TEXT,
@@ -970,7 +1207,9 @@ def ensure_opportunity_constraints(conn):
                      " ON opportunities(category, title_org_key)"
                      " WHERE title_org_key IS NOT NULL AND title_org_key<>''"
                      " AND amendment_of IS NULL")
-    except sqlite3.IntegrityError as exc:
+    except Exception as exc:
+        if not _is_unique_violation(exc):
+            raise
         conn.rollback()
         raise InfraError(
             "existing opportunities contain duplicate fingerprint or "
@@ -987,6 +1226,7 @@ def insert_opportunity_unique(conn, *, category, title, organization, fingerprin
 
     Race-safe: the unique indexes decide, ON CONFLICT DO NOTHING absorbs
     the loser. Returns (opportunity_id, inserted)."""
+    conn = adapt_connection(conn)
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table'"
                         " AND name='opportunities'").fetchone():
         ensure_opportunity_constraints(conn)
@@ -1128,7 +1368,8 @@ def restore_sqlite(backup_path, dest_path, *, overwrite=False):
     return {**report, "restored_to": str(dest_path), "counts": restored_counts}
 
 
-def backup_postgres(database_url, dest_path, *, overwrite=False):
+def backup_postgres(database_url, dest_path, *, overwrite=False,
+                    timeout=600):
     """pg_dump (custom format) + sha256 manifest. Needs pg_dump on PATH."""
     dest_path = Path(dest_path)
     if dest_path.exists() and not overwrite:
@@ -1136,8 +1377,12 @@ def backup_postgres(database_url, dest_path, *, overwrite=False):
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     if not shutil.which("pg_dump"):
         raise InfraError("pg_dump not found on PATH; install postgresql-client")
-    subprocess.run(["pg_dump", "--format=custom", "--file", str(dest_path),
-                    database_url], check=True)
+    try:
+        subprocess.run(["pg_dump", "--format=custom", "--file",
+                        str(dest_path), database_url],
+                       check=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise InfraError(f"pg_dump timed out after {timeout}s") from exc
     manifest = {"kind": "postgres", "backup": str(dest_path),
                 "created_at": _iso(), "sha256": _sha256_file(dest_path),
                 "size_bytes": dest_path.stat().st_size}
@@ -1146,8 +1391,14 @@ def backup_postgres(database_url, dest_path, *, overwrite=False):
     return manifest
 
 
-def restore_postgres(backup_path, database_url, *, clean=False):
-    """Verify checksum vs manifest, then pg_restore."""
+def restore_postgres(backup_path, database_url, *, clean=False,
+                     timeout=600):
+    """Verify checksum vs manifest, then pg_restore.
+
+    With clean=True existing objects are dropped first (--if-exists, so a
+    partially-restored database can be restored again). Stop the app /
+    close its connections first: open connections block the DROP locks
+    and the restore will time out instead of hanging forever."""
     backup_path = Path(backup_path)
     manifest_path = Path(str(backup_path) + ".manifest.json")
     if manifest_path.is_file():
@@ -1158,8 +1409,36 @@ def restore_postgres(backup_path, database_url, *, clean=False):
         raise InfraError("pg_restore not found on PATH; install postgresql-client")
     command = ["pg_restore", "--dbname", database_url, "--no-owner"]
     if clean:
-        command.append("--clean")
+        command += ["--clean", "--if-exists"]
     command.append(str(backup_path))
-    subprocess.run(command, check=True)
+    try:
+        subprocess.run(command, check=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise InfraError(
+            f"pg_restore timed out after {timeout}s; close application "
+            "connections to the database and retry") from exc
     return {"backup": str(backup_path), "sha256": _sha256_file(backup_path),
             "restored": True}
+
+
+def _looks_like_postgres_url(value):
+    return isinstance(value, str) and value.strip().lower().startswith(
+        ("postgres://", "postgresql://"))
+
+
+def backup_database(source, dest_path=None, *, overwrite=False):
+    """Backup dispatch: PostgreSQL URL -> pg_dump, SQLite path -> online
+    backup. Both write a sha256 manifest beside the backup."""
+    if _looks_like_postgres_url(str(source)):
+        if dest_path is None:
+            stamp = _now().strftime("%Y%m%dT%H%M%SZ")
+            dest_path = Path(f"thesys-backup-{stamp}.dump")
+        return backup_postgres(str(source), dest_path, overwrite=overwrite)
+    return backup_sqlite(source, dest_path, overwrite=overwrite)
+
+
+def restore_database(backup_path, target, *, overwrite=False, clean=False):
+    """Restore dispatch mirroring backup_database (checksum verified)."""
+    if _looks_like_postgres_url(str(target)):
+        return restore_postgres(backup_path, str(target), clean=clean)
+    return restore_sqlite(backup_path, target, overwrite=overwrite)

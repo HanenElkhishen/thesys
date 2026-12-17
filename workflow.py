@@ -21,6 +21,8 @@ from pipeline import _excel_bytes, escape_formula, record_reference, structure_r
 from registry import Source
 from schemas import CATEGORIES, category_schema
 from store import is_amendment
+import quality_pipeline as qp
+import usage as usage_mod
 
 MODES = ("website", "single", "upload")
 
@@ -50,13 +52,14 @@ def ensure_tables(store):
     store.connection.commit()
 
 
-def create_job(store, category, mode, input_ref, provider="", model=""):
+def create_job(store, category, mode, input_ref, provider="", model="", user=None):
     ensure_tables(store)
     job_id = uuid.uuid4().hex[:16]
     store.connection.execute(
         "INSERT INTO workflow_jobs (job_id,category,mode,input_ref,status,provider,model,"
-        "created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
-        (job_id, category, mode, input_ref, "queued", provider, model, _now(), _now()))
+        "created_by,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (job_id, category, mode, input_ref, "queued", provider, model,
+         str((user or {}).get("id") or (user or {}).get("username") or ""), _now(), _now()))
     store.connection.commit()
     return job_id
 
@@ -126,7 +129,7 @@ def list_jobs(store, category=None, limit=20):
             for r in store.connection.execute(query, params)]
 
 
-def _ocr_callable(store, primary, fallback):
+def _ocr_callable(store, primary, fallback, *, user=None, job_id=None, category=''):
     if not primary or not primary.get("api_key"):
         return None
     try:
@@ -136,11 +139,22 @@ def _ocr_callable(store, primary, fallback):
         return lambda image, mime: ocr_image(
             image, mime, provider=primary["provider"], api_key=primary["api_key"])
 
+    gateway = usage_mod.AIGateway(store.connection)
     def ocr(image, mime):
-        text, _meta = recognize_with_fallback(
-            image, mime, primary=primary, fallback=fallback,
-            conn=store.connection)
-        return text
+        # Rule-based first / smart filter is applied by callers; AI only
+        # for image understanding, cached by content fingerprint, budget
+        # checked, usage logged per request (no key/content in log).
+        def _call():
+            text, meta = recognize_with_fallback(
+                image, mime, primary=primary, fallback=fallback,
+                conn=store.connection)
+            return text, {"provider": meta.get("provider"), "model": meta.get("model"),
+                          "cached": meta.get("cached")}
+        result = gateway.call(
+            _call, provider=primary.get("provider",""), model=primary.get("model",""),
+            purpose="ocr", user=user, job_id=job_id, category=category,
+            content=image, stage="ocr")
+        return result
     return ocr
 
 
@@ -196,13 +210,16 @@ def _enrich(category, record, row, source):
     return row
 
 
-def _process_records(store, job_id, category, records, source, *, ocr_used=False):
+def _process_records(store, job_id, category, records, source, *, ocr_used=False, user=None):
     """Structure -> decide -> store each record; per-item outcomes saved."""
     schema = category_schema(category)
     store.upsert_source(source)
     for record in records:
         try:
             raw_id = store.add_raw(category, source.id, record)
+            qp.record_raw_evidence(store.connection, category, source.id,
+                record.url or source.url, record.text or record.title,
+                metadata={"adapter": source.adapter, "job_id": job_id})
             row = _enrich(category, record, structure_record(category, record, source), source)
             org_col = schema["organization"]
             if row.get(org_col):
@@ -210,6 +227,24 @@ def _process_records(store, job_id, category, records, source, *, ocr_used=False
             decision = decide(category, row, source=source,
                               needs_ocr=record.needs_ocr,
                               ocr_verified=ocr_used and not record.needs_ocr)
+            # Field provenance first (supporting snippet from source text),
+            # then explainable quality gate; mandatory failures cannot be
+            # overridden by score. NeedsReview = auto-held, never a task.
+            provenance = []
+            for field, value in row.items():
+                if value in (None, ""):
+                    continue
+                snippet = qp.find_supporting_snippet(
+                    f"{record.title} {record.text or ''}", value)
+                provenance.append({"field": field, "value": value,
+                    "supporting_text": snippet,
+                    "state": "Valid" if snippet else "Unverified"})
+            qgate = qp.gate(category, row, source=source, provenance=provenance)
+            decision["quality"] = qgate
+            if qgate["decision"] != "Accepted" and decision["status"] == "auto_approved":
+                decision["status"] = "auto_held"
+                decision["reasons"] = decision["reasons"] + [
+                    f"quality_gate:{qgate['decision']}:score={qgate['score']}"] + qgate.get("reasons", [])
             opp_id, action = store.upsert_opportunity(
                 category, row, source=source, raw_id=raw_id,
                 reference=record_reference(record),
@@ -217,6 +252,15 @@ def _process_records(store, job_id, category, records, source, *, ocr_used=False
                 status=decision["status"],
                 provenance={"source_url": record.url or source.url,
                             "adapter": source.adapter})
+            for prov in provenance:
+                qp.record_field_provenance(
+                    store.connection, opp_id, category, prov["field"], prov["value"],
+                    source_url=record.url or source.url,
+                    supporting_text=prov["supporting_text"],
+                    extraction_method=source.adapter, state=prov["state"])
+            qp.record_opportunity_source_ref(
+                store.connection, opp_id, category, source.id,
+                record.url or source.url, authority=qp.authority_level(source))
             if action == "duplicate":
                 status, reasons = "duplicate", ["duplicate:already_in_store"]
             else:
@@ -245,13 +289,13 @@ def _add_item(store, job_id, record, row, schema, status, reasons, opp_id,
 
 
 def run_job(store, job_id, *, url="", files=None, primary=None, fallback=None,
-            registry_sources=None, fetcher=None):
+            registry_sources=None, fetcher=None, user=None):
     """Execute a workflow job end to end. Keys live only in arguments."""
     ensure_tables(store)
     job = job_snapshot(store, job_id, with_items=False)
     category, mode = job["category"], job["mode"]
     fetcher = fetcher or Fetcher()
-    ocr = _ocr_callable(store, primary, fallback)
+    ocr = _ocr_callable(store, primary, fallback, user=user, job_id=job_id, category=category)
     _update_job(store, job_id, status="running", progress=5,
                 message="بدأ الفحص…")
     try:
@@ -266,6 +310,15 @@ def run_job(store, job_id, *, url="", files=None, primary=None, fallback=None,
                 category, url, fetcher, ocr=ocr,
                 registry_source=source if not source.id.startswith("adhoc") else None,
                 max_items=100, detail_limit=25, progress=progress)
+            coverage = qp.CrawlCoverage(
+                discovered=report.get("discovered", len(records)),
+                processed=len(records), failed=len(report.get("errors", [])),
+                skipped=report.get("other_category_skipped", 0) + report.get("robots_skipped", 0),
+                pagination_pages_discovered=report.get("pages_visited", 0),
+                pagination_pages_processed=report.get("pages_visited", 0))
+            report["coverage"] = coverage.to_dict() if hasattr(coverage, "to_dict") else qp.coverage_dict(
+                discovered=coverage.discovered, processed=coverage.processed,
+                failed=coverage.failed, skipped=coverage.skipped)
             _update_job(store, job_id, discovered=len(records), progress=85,
                         report_json=json.dumps(report, ensure_ascii=False),
                         message="معالجة الإعلانات المكتشفة…")
@@ -275,13 +328,13 @@ def run_job(store, job_id, *, url="", files=None, primary=None, fallback=None,
                                     "تأكد من الرابط أو جرّب رابط قسم الإعلانات مباشرة.")
                 return job_snapshot(store, job_id)
             _process_records(store, job_id, category, records, source,
-                             ocr_used=bool(ocr))
+                             ocr_used=bool(ocr), user=user)
         elif mode == "single":
             source = _source_for(category, url, registry_sources)
             records = extract_single_url(category, url, fetcher, ocr=ocr)
             _update_job(store, job_id, discovered=len(records), progress=70)
             _process_records(store, job_id, category, records, source,
-                             ocr_used=bool(ocr))
+                             ocr_used=bool(ocr), user=user)
         elif mode == "upload":
             source = _source_for(category, "", registry_sources)
             total = max(1, len(files or []))
@@ -351,7 +404,7 @@ def retry_failed(store, job_id, *, primary=None, fallback=None, fetcher=None):
             else:
                 raise ValueError("لا توجد بيانات كافية لإعادة المحاولة.")
             _process_records(store, job_id, category, records, source,
-                             ocr_used=bool(ocr))
+                             ocr_used=bool(ocr), user=user)
         except Exception as error:
             record = RawRecord(title=item["title"], url=item["url"])
             _add_item(store, job_id, record, {}, category_schema(category),

@@ -15,7 +15,7 @@ from threading import Event, Thread
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import requests
-from flask import Flask, Response, jsonify, render_template, request, send_file, session
+from flask import Flask, Response, jsonify, redirect, render_template, request, send_file, session
 from waitress import serve
 from werkzeug.exceptions import RequestEntityTooLarge
 
@@ -37,11 +37,13 @@ from schemas import CATEGORIES
 from store import Store
 import workflow as workflow_engine
 import infra
+import quality_pipeline as qp
+import usage as usage_mod
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8192
 app.secret_key = os.getenv("THE_SYSTEM_SECRET_KEY", "dev-only-change-me")
-app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+infra.configure_session(app)
 REPORT_LIMIT = 16 * 1024 * 1024
 MAX_FALLBACKS = 3
 SCAN_HEARTBEAT_SECONDS = 10
@@ -537,7 +539,11 @@ def sync_registry(store):
 def opportunities_store():
     global _store
     if _store is None:
-        _store = Store(app.config.get("OPPORTUNITIES_DB") or os.getenv("OPPORTUNITIES_DB", "opportunities.db"))
+        # PostgreSQL runtime via DATABASE_URL (her local Postgres);
+        # SQLite only when explicitly configured for dev/test.
+        db_target = (app.config.get("DATABASE_URL") or os.getenv("DATABASE_URL")
+                     or app.config.get("OPPORTUNITIES_DB") or os.getenv("OPPORTUNITIES_DB"))
+        _store = Store(db_target) if db_target else Store()
         sync_registry(_store)  # startup sync; GET endpoints stay read-only
     return _store
 
@@ -559,12 +565,16 @@ def _category_or_404(category):
 
 @app.get("/dashboard")
 def dashboard_page():
+    guard = _page_guard("opportunities:read")
+    if guard: return guard
     return render_template("workflow.html", category="tenders",
                            schema=CATEGORIES["tenders"], categories=CATEGORIES)
 
 
 @app.get("/sections/<category>")
 def section_page(category):
+    guard = _page_guard("opportunities:read")
+    if guard: return guard
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
     return render_template("workflow.html", category=category,
@@ -773,7 +783,25 @@ def _current_user():
     user_id = session.get("user_id")
     if not user_id:
         return None
-    return infra.get_user(_infra_conn(), user_id)
+    conn = _infra_conn()
+    user = infra.get_user(conn, user_id)
+    if user:
+        user = dict(user)
+        user["roles"] = infra.user_roles(conn, user_id)
+        user["permissions"] = sorted(infra.user_permissions(conn, user_id))
+    return user
+
+
+def _page_guard(permission=None):
+    """Redirect to /login when users exist and nobody is signed in."""
+    conn = _infra_conn()
+    if not infra.needs_bootstrap(conn) and _current_user() is None:
+        return redirect("/login?next=" + request.path)
+    if permission and not infra.needs_bootstrap(conn):
+        user = _current_user()
+        if user and not infra.has_permission(conn, user["id"], permission):
+            return {"error": "صلاحياتك لا تسمح بهذه الصفحة."}, 403
+    return None
 
 
 def require_permission(permission):
@@ -910,11 +938,11 @@ def workflow_create_job(category):
     job_id = workflow_engine.create_job(
         store, category, mode, url or ", ".join(f[0] for f in files or []),
         provider=(primary or {}).get("provider", ""),
-        model=(primary or {}).get("model", ""))
+        model=(primary or {}).get("model", ""), user=_current_user())
     # Keys live only in this closure; never persisted or logged.
     _workflow_pool.submit(workflow_engine.run_job, store, job_id, url=url,
                           files=files, primary=primary, fallback=fallback,
-                          registry_sources=sources)
+                          registry_sources=sources, user=_current_user())
     return jsonify({"job_id": job_id, "status": "queued",
                     "poll": f"/api/workflow/jobs/{job_id}"}), 202
 
@@ -975,6 +1003,213 @@ def workflow_review(job_id):
         io.BytesIO(workflow_engine.review_report_excel(store, job_id)),
         mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         as_attachment=True, download_name=f"review-{job_id}.xlsx")
+
+
+
+# -- login UI / admin users / usage dashboard / quality -------------------
+@app.get("/login")
+def login_page():
+    conn = _infra_conn()
+    return render_template("login.html", error=request.args.get("error", ""),
+                           bootstrap_needed=infra.needs_bootstrap(conn),
+                           next=request.args.get("next", "/dashboard"))
+
+
+@app.post("/login")
+def login_submit():
+    data = request.form
+    user = infra.authenticate(_infra_conn(), data.get("username", ""),
+                              data.get("password", ""),
+                              ip_address=request.remote_addr or "")
+    if user is None:
+        return render_template("login.html", error="اسم المستخدم أو كلمة المرور غير صحيحة.",
+                               bootstrap_needed=False, next="/dashboard"), 401
+    conn = _infra_conn()
+    user = dict(user); user["roles"] = infra.user_roles(conn, user["id"])
+    infra.login_user_session(user)
+    nxt = data.get("next") or "/dashboard"
+    return redirect(nxt if nxt.startswith("/") else "/dashboard")
+
+
+@app.post("/logout")
+def logout_submit():
+    infra.logout_user_session()
+    return redirect("/login")
+
+
+@app.get("/admin/users")
+def admin_users_page():
+    guard = _page_guard("users:manage")
+    if guard: return guard
+    return render_template("admin_users.html")
+
+
+@app.get("/api/admin/users")
+@require_permission("users:manage")
+def admin_users_list():
+    conn = _infra_conn()
+    users = []
+    for user in infra.list_users(conn):
+        user = dict(user); user["roles"] = infra.user_roles(conn, user["id"])
+        users.append(user)
+    return jsonify({"users": users})
+
+
+@app.post("/api/admin/users")
+@require_permission("users:manage")
+def admin_users_create():
+    data = request.get_json(silent=True) or {}
+    conn = _infra_conn()
+    try:
+        user = infra.create_user(conn, data.get("username", ""), data.get("password", ""),
+                                 email=data.get("email"), display_name=data.get("display_name", ""))
+        for role in data.get("roles") or ["viewer"]:
+            infra.assign_role(conn, user["id"], role, actor_user_id=(_current_user() or {}).get("id"))
+    except Exception as error:
+        return {"error": str(error)}, 400
+    user = dict(user); user["roles"] = infra.user_roles(conn, user["id"])
+    return jsonify({"user": user}), 201
+
+
+@app.post("/api/admin/users/<int:user_id>/activate")
+@require_permission("users:manage")
+def admin_users_activate(user_id):
+    data = request.get_json(silent=True) or {}
+    infra.set_user_active(_infra_conn(), user_id, bool(data.get("active", True)),
+                          actor_user_id=(_current_user() or {}).get("id"))
+    return jsonify({"ok": True})
+
+
+@app.post("/api/admin/users/<int:user_id>/roles")
+@require_permission("roles:manage")
+def admin_users_role(user_id):
+    data = request.get_json(silent=True) or {}
+    infra.assign_role(_infra_conn(), user_id, data.get("role", "viewer"),
+                      actor_user_id=(_current_user() or {}).get("id"))
+    return jsonify({"ok": True})
+
+
+@app.delete("/api/admin/users/<int:user_id>/roles")
+@require_permission("roles:manage")
+def admin_users_role_revoke(user_id):
+    data = request.get_json(silent=True) or {}
+    infra.revoke_role(_infra_conn(), user_id, data.get("role", ""),
+                      actor_user_id=(_current_user() or {}).get("id"))
+    return jsonify({"ok": True})
+
+
+def _usage_scope():
+    user = _current_user()
+    admin = bool(user and ("admin" in user.get("roles", [])
+                           or "usage:read_all" in user.get("permissions", [])))
+    return user, admin
+
+
+@app.get("/usage")
+def usage_page():
+    guard = _page_guard("usage:read")
+    if guard: return guard
+    return render_template("usage.html")
+
+
+@app.get("/api/usage/overview")
+@require_permission("usage:read")
+def usage_overview():
+    user, admin = _usage_scope()
+    return jsonify(usage_mod.overview(opportunities_store().connection, user=user, admin=admin))
+
+
+@app.get("/api/usage/breakdown")
+@require_permission("usage:read")
+def usage_breakdown():
+    user, admin = _usage_scope()
+    try:
+        return jsonify({"rows": usage_mod.breakdown(
+            opportunities_store().connection, request.args.get("dim", "provider"),
+            user=user, admin=admin)})
+    except Exception as error:
+        return {"error": str(error)}, 400
+
+
+@app.get("/api/usage/timeseries")
+@require_permission("usage:read")
+def usage_timeseries():
+    user, admin = _usage_scope()
+    return jsonify({"rows": usage_mod.timeseries(
+        opportunities_store().connection, request.args.get("period", "daily"),
+        user=user, admin=admin)})
+
+
+@app.get("/api/usage/jobs/<job_id>")
+@require_permission("usage:read")
+def usage_job(job_id):
+    user, admin = _usage_scope()
+    return jsonify(usage_mod.job_usage(opportunities_store().connection, job_id,
+                                       user=user, admin=admin))
+
+
+@app.route("/api/usage/budgets", methods=["GET", "POST"])
+@require_permission("usage:read")
+def usage_budgets():
+    conn = opportunities_store().connection
+    user, admin = _usage_scope()
+    if request.method == "POST":
+        if not admin and "usage:manage" not in (user or {}).get("permissions", []):
+            # Before bootstrap (no users) local mode may set budgets.
+            if not infra.needs_bootstrap(_infra_conn()):
+                return {"error": "إدارة الميزانيات للمدير فقط."}, 403
+        data = request.get_json(silent=True) or {}
+        try:
+            usage_mod.set_budget(conn, data.get("scope_type", "system"),
+                                 data.get("scope_id", ""), period=data.get("period", "monthly"),
+                                 limit_cost=data.get("limit_cost"),
+                                 limit_tokens=data.get("limit_tokens"),
+                                 action=data.get("action", "pause"),
+                                 updated_by=(user or {}).get("username", ""))
+        except Exception as error:
+            return {"error": str(error)}, 400
+    return jsonify({"budgets": usage_mod.budget_status(conn, user=user)})
+
+
+@app.get("/api/usage/export.xlsx")
+@require_permission("usage:read")
+def usage_export():
+    user, admin = _usage_scope()
+    content = usage_mod.export_usage_excel(opportunities_store().connection,
+                                           user=user, admin=admin)
+    return send_file(io.BytesIO(content),
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                     as_attachment=True, download_name="ai-usage-report.xlsx")
+
+
+@app.get("/api/quality/registry")
+@require_permission("sources:read")
+def quality_registry():
+    sources, error = registry_state()
+    health = {f"{r['category']}/{r['source_id']}": r
+              for r in opportunities_store().list_sources()}
+    entries = [qp.source_registry_entry(s, health.get(f"{s.category}/{s.id}"))
+               for s in sources]
+    return jsonify({"sources": entries, "stats": qp.registry_stats(sources),
+                    "registry_error": error})
+
+
+@app.get("/api/opportunities/<int:opp_id>/provenance")
+@require_permission("opportunities:read")
+def opportunity_provenance(opp_id):
+    conn = opportunities_store().connection
+    return jsonify({"opportunity_id": opp_id,
+                    "provenance": qp.get_provenance(conn, opp_id),
+                    "source_refs": qp.get_source_refs(conn, opp_id),
+                    "field_history": qp.get_field_history(conn, opp_id)})
+
+
+@app.get("/api/quality/report")
+@require_permission("sources:read")
+def quality_report_api():
+    sources, _ = registry_state()
+    return jsonify({"registry": qp.registry_stats(sources),
+                    "golden": qp.evaluate_golden()})
 
 
 

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>تسجيل الدخول | نظام ذكاء الفرص — The System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5; --surface: #ffffff; --surface-muted: #eef3f0;
+      --text: #17251e; --muted: #5c6f65; --border: #d9e3dc;
+      --accent: #0e7a4f; --accent-dark: #0a5f3d; --accent-soft: #e2f2e9;
+      --danger: #b3261e; --danger-soft: #fdecea; --warn-soft: #fdf3d7;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(23,37,30,.07), 0 8px 24px rgba(23,37,30,.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 1.5rem 1rem; background: var(--bg); color: var(--text);
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; line-height: 1.6;
+    }
+    .card {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 2rem 1.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.25rem; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+    .brand strong { display: block; font-size: 1.15rem; line-height: 1.3; }
+    .brand small { color: var(--muted); }
+    h1 { font-size: 1.35rem; margin: 0 0 .35rem; }
+    .hint { color: var(--muted); margin: 0 0 1.25rem; }
+    .alert {
+      border-radius: 10px; padding: .7rem .9rem; margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .alert-error { background: var(--danger-soft); color: var(--danger); }
+    .alert-warn { background: var(--warn-soft); color: #7a5b00; }
+    .alert-ok { background: var(--accent-soft); color: var(--accent-dark); }
+    label { display: block; font-weight: 700; margin-bottom: .35rem; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: .65rem .8rem; margin-bottom: 1rem;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--text); font: inherit;
+    }
+    input:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(14,122,79,.45); outline-offset: 2px;
+    }
+    .btn {
+      display: inline-block; width: 100%; padding: .7rem 1rem; border: 0;
+      border-radius: 10px; background: var(--accent); color: #fff;
+      font: inherit; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn[disabled] { opacity: .6; cursor: wait; }
+    details.bootstrap {
+      margin-top: 1.25rem; border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    details.bootstrap summary { cursor: pointer; font-weight: 700; color: var(--accent-dark); }
+    .bootstrap p { color: var(--muted); }
+    .foot { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="login-title">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <strong>نظام ذكاء الفرص</strong>
+        <small dir="ltr">The System</small>
+      </span>
+    </div>
+
+    <h1 id="login-title">تسجيل الدخول</h1>
+    <p class="hint">ادخل باسم المستخدم وكلمة المرور اللي أنشأها لك مدير النظام.</p>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+    {% if message %}
+    <div class="alert alert-ok" role="status">{{ message }}</div>
+    {% endif %}
+
+    {% set show_bootstrap = bootstrap_needed|default(false) or needs_bootstrap|default(false) or no_admin|default(false) %}
+    {% if show_bootstrap %}
+    <div class="alert alert-warn" role="status">
+      لسه ما فيش أي مستخدم في النظام. أنشئ حساب المدير الأول من قسم
+      «إنشاء حساب المدير الأول» تحت، وبعدها سجّل الدخول بيه.
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login" autocomplete="on">
+      {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <label for="username">اسم المستخدم</label>
+      <input id="username" name="username" type="text" required
+             autocomplete="username" value="{{ username|default('') }}"
+             dir="ltr" style="text-align:left">
+      <label for="password">كلمة المرور</label>
+      <input id="password" name="password" type="password" required
+             autocomplete="current-password" dir="ltr" style="text-align:left">
+      <button class="btn" type="submit">دخول</button>
+    </form>
+
+    {% if show_bootstrap %}
+    <details class="bootstrap" open>
+      <summary>إنشاء حساب المدير الأول</summary>
+      <p>بيتعمل مرة واحدة بس، أول ما النظام يشتغل ولسه ما فيش مستخدمين.
+         كلمة المرور ٨ حروف على الأقل.</p>
+      <div id="bootstrap-alert" class="alert alert-error" role="alert" hidden></div>
+      <form id="bootstrap-form">
+        <label for="bootstrap-username">اسم مستخدم المدير</label>
+        <input id="bootstrap-username" name="username" type="text" required
+               autocomplete="username" dir="ltr" style="text-align:left">
+        <label for="bootstrap-password">كلمة المرور</label>
+        <input id="bootstrap-password" name="password" type="password" required
+               minlength="8" autocomplete="new-password" dir="ltr" style="text-align:left">
+        <button class="btn" type="submit">إنشاء حساب المدير</button>
+      </form>
+    </details>
+    <script>
+      document.getElementById('bootstrap-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const alertBox = document.getElementById('bootstrap-alert');
+        const button = form.querySelector('button[type="submit"]');
+        alertBox.hidden = true;
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/auth/bootstrap', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              username: form.username.value.trim(),
+              password: form.password.value,
+            }),
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || 'تعذر إنشاء حساب المدير. جرّب تاني.');
+          }
+          window.location.href = '/';
+        } catch (error) {
+          alertBox.textContent = error.message;
+          alertBox.hidden = false;
+          button.disabled = false;
+        }
+      });
+    </script>
+    {% endif %}
+
+    <p class="foot">أداة داخلية للشركة — الدخول للمستخدمين المصرح لهم بس.</p>
+  </main>
+</body>
+</html>
