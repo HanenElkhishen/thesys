@@ -154,7 +154,7 @@ function updateScanSelection() {
   startingPage.disabled = pageCount.disabled = !byPages || submit.disabled;
   dateHint.textContent = publicationDate.value
     ? `${formattedDate(publicationDate.value)} · توقيت القاهرة`
-    : "اختاري تاريخ النشر بتوقيت القاهرة.";
+    : "اختار تاريخ النشر بتوقيت القاهرة.";
 }
 
 function formattedDate(day) {
@@ -171,7 +171,7 @@ function changeDateSelection() {
   cancelArchiveRequest();
   if (archiveDate !== publicationDate.value) {
     archiveDate = undefined;
-    selectedNotice.replaceChildren(new Option("اختاري إعلان من اليوم", ""));
+    selectedNotice.replaceChildren(new Option("اختار إعلان من اليوم", ""));
     archive.hidden = true;
   }
   updateScanSelection();
@@ -240,7 +240,7 @@ function renderArchive(day, notices, chosenUrl = archiveDate === day ? selectedN
   archive.open = Boolean(notices.length);
   if (notices.length) emptyState.hidden = true;
   archiveDate = day;
-  selectedNotice.replaceChildren(new Option(notices.length ? "اختاري إعلان من اليوم" : "مفيش إعلانات في اليوم ده", ""),
+  selectedNotice.replaceChildren(new Option(notices.length ? "اختار إعلان من اليوم" : "مفيش إعلانات في اليوم ده", ""),
     ...notices.map(notice => new Option(notice.title, notice.article_url)));
   selectedNotice.value = notices.some(notice => notice.article_url === chosenUrl) ? chosenUrl : "";
   updateScanSelection();
@@ -279,7 +279,7 @@ async function loadDateNotices(manual = false) {
     else updateStatus(emptyDateMessage(day));
   } catch (error) {
     if (archiveRequest === request) {
-      updateStatus(error instanceof ScanRequestError && error.message ? error.message : "تعذّر جلب إعلانات التاريخ. جرّبي تاني.", true);
+      updateStatus(error instanceof ScanRequestError && error.message ? error.message : "تعذّر جلب إعلانات التاريخ. جرّب تاني.", true);
     }
   } finally {
     clearTimeout(timeout);
@@ -771,7 +771,7 @@ form.addEventListener("submit", (event) => {
   if (scanBy.value === "url") selection = {direct_url: directUrl.value.trim()};
   if (selection.publication_date && dateScope.value === "notice") {
     if (archiveDate !== publicationDate.value || !selectedNotice.value) {
-      updateStatus("اختاري إعلان من قائمة إعلانات اليوم الأول.", true);
+      updateStatus("اختار إعلان من قائمة إعلانات اليوم الأول.", true);
       return;
     }
     selection.notice_url = selectedNotice.value;
@@ -817,7 +817,7 @@ stopScan.addEventListener("click", async () => {
     if (scanJob === job && report.status === "interrupted" && !submit.disabled) followScan();
     else if (scanJob === job && report.status === "running") updateStatus("جاري إيقاف الفحص…");
   } catch {
-    if (scanJob === job && !stopScan.hidden) updateStatus("تعذّر إرسال طلب الإيقاف. جرّبي تاني.", true);
+    if (scanJob === job && !stopScan.hidden) updateStatus("تعذّر إرسال طلب الإيقاف. جرّب تاني.", true);
   } finally {
     stopScan.disabled = false;
   }

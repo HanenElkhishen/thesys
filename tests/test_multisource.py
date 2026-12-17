@@ -421,3 +421,147 @@ class AppendOnlyExportTests(unittest.TestCase):
         opp_id, _ = self.store.upsert_opportunity(
             "tenders", self.good_row(deadline="2020-01-01"), source=self.source)
         self.assertEqual(self.store.expire_past_deadlines("2026-12-17"), 1)
+
+
+class HtmlListingPrecisionTests(unittest.TestCase):
+    def test_generic_listing_excludes_navigation(self):
+        html = """<html><body>
+        <nav><ul><li><a href="/about">About the university and its history</a></li>
+        <li><a href="/tenders">Tenders and procurement announcements</a></li></ul></nav>
+        <header><a href="/login">Login to your account portal</a></header>
+        <main>
+          <article><h3><a href="/tenders/101">مناقصة عامة لتوريد أجهزة حاسب آلي للجامعة</a></h3>
+          <span class="date">2026-12-10</span></article>
+          <article><h3><a href="/news/55">University president meets delegation from ministry</a></h3>
+          <span class="date">2026-12-09</span></article>
+          <div class="pagination"><a href="/tenders?page=2">Next page of tenders listing</a></div>
+        </main>
+        <footer><a href="https://facebook.com/example">Follow our tenders on Facebook page</a></footer>
+        </body></html>"""
+        records = parse_html_listing(html, "https://example.edu.eg/tenders")
+        titles = [r.title for r in records]
+        self.assertIn("مناقصة عامة لتوريد أجهزة حاسب آلي للجامعة", titles)
+        self.assertNotIn("About the university and its history", titles)
+        self.assertNotIn("Login to your account portal", titles)
+        self.assertFalse(any("facebook" in r.url for r in records))
+        tender = [r for r in records if r.url.endswith("/tenders/101")][0]
+        self.assertEqual(tender.published_at, "2026-12-10")
+
+    def test_item_selector_config_with_dates_and_filters(self):
+        html = """<div class="notice"><a class="t" href="/n/1">Supply of medical equipment tender</a>
+        <span class="pub">2026-12-01</span><span class="dl">2027-01-15</span></div>
+        <div class="notice"><a class="t" href="/ads/2">Supply of office furniture tender</a>
+        <span class="pub">2026-12-02</span><span class="dl">2027-01-20</span></div>"""
+        config = {"item_selector": ".notice", "link_selector": "a.t",
+                  "date_selector": ".pub", "deadline_selector": ".dl",
+                  "link_include": r"/n/"}
+        records = parse_html_listing(html, "https://example.org/list", config)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].published_at, "2026-12-01")
+        self.assertEqual(records[0].fields["Deadline"], "2027-01-15")
+
+    def test_deadline_label_extracted_from_item_text(self):
+        html = """<article><a href="/tenders/7">Tender for road maintenance works in the city</a>
+        <p>Closing date: 2027-02-01</p></article>"""
+        records = parse_html_listing(html, "https://example.org/tenders")
+        self.assertEqual(records[0].fields["Deadline"], "2027-02-01")
+
+    def test_pagination_url_template(self):
+        from extractors import discover
+        pages = {
+            "https://example.org/tenders": """<article><a href="/t/1">Tender one for supply of vehicles</a>
+                <span class="date">2026-12-01</span></article>""",
+            "https://example.org/tenders?page=2": """<article><a href="/t/2">Tender two for supply of generators</a>
+                <span class="date">2026-12-02</span></article>""",
+        }
+
+        class Response:
+            status_code = 200; ok = True; headers = {"Content-Type": "text/html"}
+            def __init__(self, url): self.url = url; self.content = pages[url].encode()
+
+        class Session:
+            def get(self, url, timeout=None, verify=True): return Response(url)
+
+        source = make_source(adapter="html_listing", url="https://example.org/tenders",
+                             config={"pagination": {"url_template": "https://example.org/tenders?page={page}",
+                                                    "max_pages": 2}})
+        records = discover(source, Fetcher(session=Session(), min_interval=0, sleep=lambda s: None))
+        self.assertEqual([r.url for r in records],
+                         ["https://example.org/t/1", "https://example.org/t/2"])
+
+
+class HotInformationAdapterTests(unittest.TestCase):
+    def test_wordpress_featured_media_image_and_ocr_flag(self):
+        payload = [{"id": 9, "date": "2026-12-17T10:07:59", "link": "https://hotinformation.news/x/",
+                    "title": {"rendered": "حي شرق شبرا الخيمة"},
+                    "content": {"rendered": "<p>مناقصة عامة عن جريدة الجمهورية</p>"},
+                    "excerpt": {"rendered": ""}, "categories": [27], "featured_media": 192506,
+                    "_embedded": {"wp:featuredmedia": [
+                        {"source_url": "https://hotinformation.news/wp-content/uploads/2026/12/n.jpg"}]}}]
+        records = parse_wordpress_posts(payload)
+        self.assertEqual(records[0].raw["images"],
+                         ["https://hotinformation.news/wp-content/uploads/2026/12/n.jpg"])
+        self.assertTrue(records[0].needs_ocr)
+
+    def test_hot_information_discover_builds_wp_endpoint(self):
+        import json as _json
+        from extractors import discover
+        seen = {}
+
+        class Response:
+            status_code = 200; ok = True; url = "https://hotinformation.news/wp-json/wp/v2/posts"
+            headers = {"Content-Type": "application/json"}
+            content = _json.dumps([{"id": 1, "date": "2026-12-17T10:00:00",
+                                    "link": "https://hotinformation.news/a/",
+                                    "title": {"rendered": "جهة"}, "content": {"rendered": "<p>مناقصة</p>"},
+                                    "excerpt": {"rendered": ""}, "categories": [27]}]).encode()
+
+        class Session:
+            def get(self, url, timeout=None, verify=True):
+                seen["url"] = url
+                return Response()
+
+        source = make_source(adapter="hot_information", url="https://hotinformation.news/",
+                             config={"wordpress_categories": [27, 28, 93], "per_page": 100})
+        records = discover(source, Fetcher(session=Session(), min_interval=0, sleep=lambda s: None))
+        self.assertIn("categories=27%2C28%2C93", seen["url"])
+        self.assertEqual(len(records), 1)
+        self.assertTrue(records[0].needs_ocr)
+
+
+class AdapterConfigTests(unittest.TestCase):
+    def test_title_include_exclude_filters(self):
+        html = """<article class="edgt-cl-item"><a href="/d/1">مناقصة عامة لتوريد أجهزة معامل الجامعة 2026-12-01</a></article>
+        <article class="edgt-cl-item"><a href="/d/2">امر مباشر لتوريد أجهزة معامل الجامعة 2026-12-01</a></article>
+        <article class="edgt-cl-item"><a href="/d/3">نتيجة البت في مناقصة توريد الأجهزة 2026-12-01</a></article>"""
+        config = {"item_selector": "article.edgt-cl-item",
+                  "title_include": r"^(مناقص[ةه]|ممارس[ةه])",
+                  "title_exclude": r"نتيجة البت|امر مباشر"}
+        records = parse_html_listing(html, "https://zu.edu.eg/Contents/Section/15", config)
+        self.assertEqual(len(records), 1)
+        self.assertIn("مناقصة عامة", records[0].title)
+
+    def test_json_api_post_config(self):
+        import json as _json
+        from extractors import discover
+        seen = {}
+
+        class Response:
+            status_code = 200; ok = True; url = "https://redsea.gov.eg/api/TenderAuction/GetTenderAuctionList"
+            headers = {"Content-Type": "application/json"}
+            content = _json.dumps({"data": [{"id": 25, "title": "مناقصة عامة لصيانة الطرق",
+                                             "date": "2026-12-01"}]}).encode()
+
+        class Session:
+            def request(self, method, url, timeout=None, verify=True, json=None, headers=None):
+                seen.update(method=method, url=url, json=json)
+                return Response()
+
+        source = make_source(adapter="json_api", url="https://www.redsea.gov.eg/tenderAuction",
+                             config={"method": "POST",
+                                     "endpoint": "https://redsea.gov.eg/api/TenderAuction/GetTenderAuctionList",
+                                     "json_body": {}, "items_path": "data",
+                                     "field_map": {"title": "title", "published_at": "date"}})
+        records = discover(source, Fetcher(session=Session(), min_interval=0, sleep=lambda s: None))
+        self.assertEqual(seen["method"], "POST")
+        self.assertEqual(records[0].title, "مناقصة عامة لصيانة الطرق")

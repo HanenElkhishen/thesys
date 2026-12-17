@@ -72,14 +72,20 @@ class Fetcher:
     and login/CAPTCHA/subscription walls are never bypassed.
     """
 
+    DEFAULT_USER_AGENT = "TheSystem/1.0 (+internal data pipeline)"
+    DEFAULT_MAX_BYTES = 25 * 1024 * 1024
+
     def __init__(self, session=None, *, timeout=(10, 90), retries=2,
-                 min_interval=1.0, sleep=time.sleep, clock=time.monotonic):
+                 min_interval=1.0, sleep=time.sleep, clock=time.monotonic,
+                 max_bytes=DEFAULT_MAX_BYTES, user_agent=DEFAULT_USER_AGENT):
         self.session = session or requests.Session()
         self.timeout = timeout
         self.retries = retries
         self.min_interval = min_interval
         self.sleep = sleep
         self.clock = clock
+        self.max_bytes = max_bytes
+        self.user_agent = user_agent
         self._last_request = {}
 
     def _pace(self, host):
@@ -90,19 +96,19 @@ class Fetcher:
                 self.sleep(wait)
         self._last_request[host] = self.clock()
 
-    def fetch(self, url, *, tls_warning_verified=False):
+    def fetch(self, url, *, tls_warning_verified=False, method="GET", json_body=None, headers=None):
         host = (urlsplit(url).hostname or "").lower()
         last_error = None
         for attempt in range(self.retries + 1):
             self._pace(host)
             try:
-                response = self.session.get(url, timeout=self.timeout)
+                response = self._request(method, url, json_body, headers)
             except requests.exceptions.SSLError as error:
                 if tls_warning_verified and urlsplit(url).scheme == "https":
                     # Verified official domain with a certificate-only
                     # warning: read-only retry for this host only.
                     self._pace(host)
-                    response = self.session.get(url, timeout=self.timeout, verify=False)
+                    response = self._request(method, url, json_body, headers, verify=False)
                     return self._result(response, tls_warning=True)
                 raise FetchError(f"TLS error for {host}: {error}") from None
             except requests.RequestException as error:
@@ -112,19 +118,75 @@ class Fetcher:
                     continue
                 raise FetchError(f"Could not fetch {url}: {error}") from None
             if response.status_code == 429:
+                self._close(response)
                 raise RateLimited(f"Source {host} asked to slow down (HTTP 429).")
             if response.status_code in {408, 500, 502, 503, 504} and attempt < self.retries:
+                self._close(response)
                 self.sleep(2 * (attempt + 1))
                 continue
             if not response.ok:
-                raise FetchError(f"HTTP {response.status_code} for {url}")
+                status = response.status_code
+                self._close(response)
+                raise FetchError(f"HTTP {status} for {url}")
             return self._result(response)
         raise FetchError(f"Could not fetch {url}: {last_error}")
 
+    def _request(self, method, url, json_body, headers, verify=True):
+        merged = {"User-Agent": self.user_agent, **(headers or {})}
+        if hasattr(self.session, "request"):
+            try:
+                return self.session.request(method, url, timeout=self.timeout,
+                                            json=json_body, headers=merged,
+                                            verify=verify, stream=True)
+            except TypeError:  # minimal test doubles without stream/headers
+                return self.session.request(method, url, timeout=self.timeout,
+                                            json=json_body, headers=merged, verify=verify)
+        try:
+            return self.session.get(url, timeout=self.timeout, verify=verify,
+                                    headers=merged, stream=True)
+        except TypeError:
+            return self.session.get(url, timeout=self.timeout, verify=verify)
+
     @staticmethod
-    def _result(response, tls_warning=False):
+    def _close(response):
+        close = getattr(response, "close", None)
+        if callable(close):
+            close()
+
+    def _read_capped(self, response, url):
+        declared = response.headers.get("Content-Length") if hasattr(response, "headers") else None
+        if declared is not None:
+            try:
+                if int(declared) > self.max_bytes:
+                    raise FetchError(
+                        f"Response from {url} exceeds size cap "
+                        f"({declared} > {self.max_bytes} bytes).")
+            except (TypeError, ValueError):
+                pass
+        if hasattr(response, "iter_content"):
+            chunks, total = [], 0
+            for chunk in response.iter_content(chunk_size=65536):
+                if not chunk:
+                    continue
+                total += len(chunk)
+                if total > self.max_bytes:
+                    raise FetchError(
+                        f"Response from {url} exceeds size cap ({self.max_bytes} bytes).")
+                chunks.append(chunk)
+            return b"".join(chunks)
+        content = response.content or b""
+        if len(content) > self.max_bytes:
+            raise FetchError(
+                f"Response from {url} exceeds size cap ({self.max_bytes} bytes).")
+        return content
+
+    def _result(self, response, tls_warning=False):
+        try:
+            content = self._read_capped(response, response.url)
+        finally:
+            self._close(response)
         return FetchResult(
-            content=response.content,
+            content=content,
             url=response.url,
             content_type=(response.headers.get("Content-Type", "").partition(";")[0].lower()),
             headers=dict(response.headers),
@@ -152,57 +214,191 @@ def _document_links(soup, base_url):
     return list(dict.fromkeys(docs)), list(dict.fromkeys(images))
 
 
+_NAV_RE = re.compile(r"(nav|menu|footer|header|sidebar|social|pagination|breadcrumb|cookie|toolbar|topbar)", re.I)
+_EXCLUDE_HREF_RE = re.compile(r"(login|logout|register|sign[-_ ]?in|sign[-_ ]?up|cart|checkout|search|wp-admin|feed|rss|#)", re.I)
+_GENERIC_TITLES = {"home", "about", "about us", "contact", "contact us", "read more", "more",
+                   "click here", "details", "view", "next", "previous", "prev", "الرئيسية",
+                   "اتصل بنا", "من نحن", "المزيد", "التفاصيل", "التالي", "السابق"}
+_OPP_KEYWORDS = ("tender", "procurement", "notice", "announcement", "opportunit", "grant",
+                 "event", "program", "competition", "call for", "rfp", "rfq", "bid",
+                 "مناقص", "ممارس", "إعلان", "اعلان", "عطاء", "فرص", "منح", "مسابق",
+                 "فعالي", "برنامج", "دعوة", "توريد", "مزايد")
+_DATE_RE = re.compile(r"(20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]20\d{2})")
+_DEADLINE_LABEL_RE = re.compile(
+    r"(deadline|closing date|submission date|آخر موعد|الموعد النهائي|تاريخ الإغلاق|موعد التقديم)"
+    r"[^0-9]{0,30}(20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]20\d{2})", re.I)
+
+
+def _in_chrome(node):
+    """True if node sits inside nav/header/footer/aside/form or chrome-classed ancestor."""
+    for parent in node.parents:
+        if getattr(parent, "name", None) in {"nav", "header", "footer", "aside", "form"}:
+            return True
+        ident = " ".join(parent.get("class", []) + [parent.get("id", "")]) if hasattr(parent, "get") else ""
+        if ident and _NAV_RE.search(ident):
+            return True
+    return False
+
+
+def _link_allowed(url, title, config):
+    if not url or url.startswith(("javascript:", "mailto:", "tel:")):
+        return False
+    include = config.get("link_include")
+    if include and not re.search(include, url, re.I):
+        return False
+    exclude = config.get("link_exclude")
+    if exclude and re.search(exclude, url, re.I):
+        return False
+    if title.strip().lower() in _GENERIC_TITLES:
+        return False
+    return True
+
+
+def _score_link(url, title, context_text):
+    score = 0
+    haystack = (url + " " + title).lower()
+    if any(k in haystack for k in _OPP_KEYWORDS):
+        score += 3
+    if len(title) >= 20:
+        score += 2
+    elif len(title) >= 12:
+        score += 1
+    if len(title.split()) >= 3:
+        score += 1
+    if _DATE_RE.search(context_text or ""):
+        score += 2
+    if re.search(r"/(20\d{2}|\d{3,})(/|$|[-_])", urlsplit(url).path):
+        score += 1
+    return score
+
+
+def _extract_dates(item, config):
+    published = deadline = ""
+    for key, attr in (("date_selector", "published"), ("deadline_selector", "deadline")):
+        selector = config.get(key)
+        if selector:
+            node = item.select_one(selector)
+            if node is not None:
+                value = node.get("datetime") or _clean_text(node)
+                if attr == "published":
+                    published = value
+                else:
+                    deadline = value
+    if not published:
+        node = item.select_one("time[datetime], .date, .published, .post-date")
+        if node is not None:
+            published = node.get("datetime") or _clean_text(node)
+    text = _clean_text(item)
+    if not deadline:
+        match = _DEADLINE_LABEL_RE.search(text)
+        if match:
+            deadline = match.group(2)
+    return published, deadline
+
+
 def parse_html_listing(html, base_url, config=None):
-    """Listing page -> records. Handles HTML tables (header-mapped rows)
-    and link lists/cards. Config may set item_selector/link_selector."""
+    """Listing page -> records with precision filtering.
+
+    Config (per source, in sources.json): item_selector, link_selector,
+    title_selector, date_selector, deadline_selector, link_include /
+    link_exclude (regex on URL), min_title_length, max_items,
+    min_link_score (generic fallback threshold, default 4).
+    Without item_selector, links are scored (opportunity keywords, title
+    length, nearby date) and nav/header/footer/social/pagination chrome
+    is excluded, so generic extraction no longer returns site navigation.
+    """
     config = config or {}
     soup = BeautifulSoup(html, "html.parser")
-    records = []
+    records, seen = [], set()
+    min_title = int(config.get("min_title_length", 8))
+    max_items = int(config.get("max_items", 500))
 
-    for table in soup.select("table"):
+    def add(title, url, text, fields=None, published="", deadline=""):
+        title = " ".join((title or "").split())
+        key = (url.rstrip("/"), title.lower())
+        if not title or len(title) < min_title or key in seen:
+            return
+        if url and url.rstrip("/") == base_url.rstrip("/"):
+            return
+        if not _link_allowed(url, title, config):
+            return
+        if config.get("title_include") and not re.search(config["title_include"], title, re.I):
+            return
+        if config.get("title_exclude") and re.search(config["title_exclude"], title, re.I):
+            return
+        seen.add(key)
+        merged = dict(fields or {})
+        if deadline:
+            merged.setdefault("Deadline", deadline)
+        records.append(RawRecord(
+            title=title, url=url, published_at=published, text=text,
+            fields=merged, raw={"listing_html_text": text}))
+
+    # 1) Tables with real data rows (skip 1-column layout tables).
+    table_selector = config.get("table_selector") or "table"
+    for table in soup.select(table_selector):
+        if not config.get("table_selector") and _in_chrome(table):
+            continue
         headers = [_clean_text(th) for th in table.select("tr th")]
-        for row in table.select("tr"):
-            cells = row.find_all("td")
-            if not cells:
+        rows = table.select(":scope > tbody > tr, :scope > tr") or table.select("tr")
+        for row in rows:
+            cells = row.find_all("td", recursive=False) or row.find_all("td")
+            if len(cells) < 2:
                 continue
             values = [_clean_text(c) for c in cells]
             anchor = row.find("a", href=True)
             fields = {}
             if headers and len(headers) == len(values):
                 fields = {h: v for h, v in zip(headers, values) if h}
-            title = _clean_text(anchor) if anchor else (values[0] if values else "")
-            if not title and not any(values):
-                continue
-            records.append(RawRecord(
-                title=title,
-                url=urljoin(base_url, anchor["href"]) if anchor else "",
-                text=" | ".join(v for v in values if v),
-                fields=fields,
-                raw={"table_row": values, "headers": headers},
-            ))
-    if records:
-        return records
+            title = _clean_text(anchor) if anchor else max(values, key=len, default="")
+            url = urljoin(base_url, anchor["href"]) if anchor else ""
+            deadline = ""
+            for header, value in fields.items():
+                if re.search(r"deadline|closing|إغلاق|نهائي", header, re.I):
+                    deadline = value
+            add(title, url, " | ".join(v for v in values if v), fields, deadline=deadline)
+    if records and not config.get("item_selector"):
+        return records[:max_items]
 
-    selector = config.get("item_selector") or "article, li, .card, .item, .post, tr"
-    seen = set()
-    for item in soup.select(selector):
-        anchor = item.select_one(config.get("link_selector") or "a[href]")
-        if not anchor:
+    # 2) Explicit item selector: trust it, still apply link filters.
+    if config.get("item_selector"):
+        for item in soup.select(config["item_selector"]):
+            anchor = item.select_one(config.get("link_selector") or "a[href]")
+            if anchor is None or not anchor.get("href"):
+                continue
+            url = urljoin(base_url, anchor["href"])
+            title_node = item.select_one(config["title_selector"]) if config.get("title_selector") else None
+            title = _clean_text(title_node) or _clean_text(anchor) or _clean_text(item.select_one("h1,h2,h3,h4"))
+            published, deadline = _extract_dates(item, config)
+            add(title, url, _clean_text(item), published=published, deadline=deadline)
+        return records[:max_items]
+
+    # 3) Generic scored-link fallback.
+    min_score = int(config.get("min_link_score", 4))
+    for anchor in soup.select("a[href]"):
+        if _in_chrome(anchor):
             continue
-        url = urljoin(base_url, anchor["href"])
-        title = _clean_text(anchor) or _clean_text(item.select_one("h1,h2,h3,h4"))
-        if not title or url in seen or url.rstrip("/") == base_url.rstrip("/"):
+        href = anchor["href"].strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        seen.add(url)
-        date_node = item.select_one("time[datetime], .date, .published")
-        published = ""
-        if date_node is not None:
-            published = date_node.get("datetime") or _clean_text(date_node)
-        records.append(RawRecord(
-            title=title, url=url, published_at=published,
-            text=_clean_text(item), raw={"listing_html_text": _clean_text(item)},
-        ))
-    return records
+        url = urljoin(base_url, href)
+        if _EXCLUDE_HREF_RE.search(urlsplit(url).path + "?" + urlsplit(url).query):
+            continue
+        if urlsplit(url).netloc and urlsplit(base_url).netloc and \
+                urlsplit(url).netloc != urlsplit(base_url).netloc:
+            # Cross-domain links are usually social/partners; keep only
+            # document links or explicitly included ones.
+            if not urlsplit(url).path.lower().endswith(DOCUMENT_EXTENSIONS) \
+                    and not config.get("link_include"):
+                continue
+        title = _clean_text(anchor) or anchor.get("title", "")
+        container = anchor.find_parent(["article", "li", "div", "tr"]) or anchor
+        context = _clean_text(container)[:400]
+        if _score_link(url, title, context) < min_score:
+            continue
+        published, deadline = _extract_dates(container, config)
+        add(title, url, context, published=published, deadline=deadline)
+    return records[:max_items]
 
 
 def parse_html_detail(html, url, config=None):
@@ -249,12 +445,22 @@ def parse_wordpress_posts(payload, base_url=""):
         documents, images = [], []
         if content:
             documents, images = _document_links(BeautifulSoup(content, "html.parser"), post.get("link", base_url))
+        # Featured media (notice image often lives only there, e.g. Hot
+        # Information: 0/20 posts carry uploads images in content).
+        embedded = ((post.get("_embedded") or {}).get("wp:featuredmedia") or [])
+        for media in embedded:
+            if isinstance(media, dict) and media.get("source_url"):
+                images.append(media["source_url"])
+        images = list(dict.fromkeys(images))
+        text = _strip_html(content) or _strip_html(excerpt)
         records.append(RawRecord(
             title=title, url=post.get("link", ""), published_at=post.get("date", ""),
-            text=_strip_html(content) or _strip_html(excerpt),
+            text=text,
             documents=documents,
-            raw={"wp_id": post.get("id"), "images": images, "slug": post.get("slug")},
-            needs_ocr=bool(images) and not _strip_html(content),
+            raw={"wp_id": post.get("id"), "images": images, "slug": post.get("slug"),
+                 "categories": post.get("categories"),
+                 "featured_media": post.get("featured_media")},
+            needs_ocr=bool(images) and len(text) < 200,
         ))
     return records
 
@@ -436,7 +642,7 @@ def extract_document(content, url, content_type="", config=None, *, ocr=None):
 
 ADAPTERS = (
     "html_listing", "html_detail", "wordpress_api", "json_api", "rss",
-    "pdf", "spreadsheet", "docx", "image_ocr",
+    "pdf", "spreadsheet", "docx", "image_ocr", "hot_information",
 )
 
 
@@ -447,8 +653,37 @@ def discover(source, fetcher, *, ocr=None, detail_limit=50):
     as detail pages/documents, so listing-only titles gain full text.
     """
     config = source.config or {}
-    result = fetcher.fetch(source.url, tls_warning_verified=source.tls_warning_verified)
     adapter = source.adapter
+    if adapter in {"hot_information", "wordpress_api"} and config.get("wordpress_categories"):
+        # Build the WP REST endpoint from config instead of fetching the
+        # site homepage (registry URL) verbatim.
+        from urllib.parse import urlencode
+        endpoint = config.get("discovery_endpoint") or (
+            source.url.rstrip("/") + "/wp-json/wp/v2/posts")
+        params = {"categories": ",".join(str(c) for c in config["wordpress_categories"]),
+                  "per_page": int(config.get("per_page", 100)),
+                  "_embed": "wp:featuredmedia"}
+        for key in ("after", "before", "search"):
+            if config.get(key):
+                params[key] = config[key]
+        result = fetcher.fetch(endpoint + "?" + urlencode(params),
+                               tls_warning_verified=source.tls_warning_verified)
+        records = parse_wordpress_posts(json.loads(result.text), source.url)
+        if adapter == "hot_information":
+            for record in records:
+                # Deadline/details exist only inside the notice image.
+                record.needs_ocr = True
+                record.raw["hot_information"] = True
+        return records
+    if adapter == "json_api" and (config.get("method") or config.get("headers")):
+        result = fetcher.fetch(config.get("endpoint") or source.url,
+                               tls_warning_verified=source.tls_warning_verified,
+                               method=config.get("method", "GET"),
+                               json_body=config.get("json_body"),
+                               headers=config.get("headers"))
+        return parse_json_api(json.loads(result.text), config)
+    result = fetcher.fetch(source.url, tls_warning_verified=source.tls_warning_verified,
+                           headers=config.get("headers"))
     if adapter == "wordpress_api":
         records = parse_wordpress_posts(json.loads(result.text), source.url)
     elif adapter == "json_api":
@@ -461,8 +696,26 @@ def discover(source, fetcher, *, ocr=None, detail_limit=50):
         records = [parse_html_detail(result.text, result.url, config)]
     else:  # html_listing
         records = parse_html_listing(result.text, result.url, config)
+        pagination = config.get("pagination") or {}
+        template = pagination.get("url_template")
+        if template:
+            seen_urls = {r.url for r in records}
+            for page in range(int(pagination.get("start_page", 2)),
+                              int(pagination.get("max_pages", 3)) + 1):
+                page_url = template.replace("{page}", str(page))
+                try:
+                    page_result = fetcher.fetch(
+                        page_url, tls_warning_verified=source.tls_warning_verified)
+                except FetchError:
+                    break
+                page_records = parse_html_listing(page_result.text, page_result.url, config)
+                fresh = [r for r in page_records if r.url not in seen_urls]
+                if not fresh:
+                    break
+                seen_urls.update(r.url for r in fresh)
+                records.extend(fresh)
 
-    if config.get("follow_detail"):
+    if config.get("follow_detail") or config.get("detail_fetch"):
         enriched = []
         for record in records[:detail_limit]:
             if not record.url:

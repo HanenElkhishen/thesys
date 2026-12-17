@@ -11,3 +11,8 @@ hot-information-tenders-*.json
 opportunity-import-tender-*.json
 
 .scanner-venv/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+opportunities.db*

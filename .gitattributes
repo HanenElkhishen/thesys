@@ -1,0 +1,3 @@
+# Evaluation evidence: provenance data, not source code. Kept in-repo for
+# auditability; consider Git LFS or a release asset if size grows.
+docs/source-evaluation/** binary linguist-generated=true

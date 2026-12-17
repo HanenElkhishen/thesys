@@ -10,6 +10,8 @@ import hashlib
 import json
 import re
 import sqlite3
+import threading
+import uuid
 import unicodedata
 from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -76,10 +78,50 @@ def _now():
 
 
 class Store:
+    """Thread-safe store: one SQLite connection per thread.
+
+    File databases use WAL + busy_timeout so concurrent waitress threads
+    can read while one writes. ``:memory:`` uses a uniquely named shared
+    in-memory database so every thread sees the same data through its own
+    connection. No connection is ever shared across threads.
+    """
+
     def __init__(self, path="opportunities.db"):
-        self.connection = sqlite3.connect(path, check_same_thread=False)
-        self.connection.row_factory = sqlite3.Row
+        self._path = str(path)
+        self._local = threading.local()
+        self._memory_uri = None
+        self._anchor = None
+        if self._path == ":memory:":
+            self._memory_uri = f"file:the-system-{uuid.uuid4().hex}?mode=memory&cache=shared"
+            # Anchor keeps the shared in-memory DB alive for the Store's life.
+            self._anchor = self._connect()
         self._migrate()
+
+    def _connect(self):
+        if self._memory_uri:
+            conn = sqlite3.connect(self._memory_uri, uri=True, timeout=30)
+        else:
+            conn = sqlite3.connect(self._path, timeout=30)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout=30000")
+        if not self._memory_uri:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+        return conn
+
+    @property
+    def connection(self):
+        conn = getattr(self._local, "connection", None)
+        if conn is None:
+            conn = self._connect()
+            self._local.connection = conn
+        return conn
+
+    def close(self):
+        conn = getattr(self._local, "connection", None)
+        if conn is not None:
+            conn.close()
+            self._local.connection = None
 
     def _migrate(self):
         self.connection.executescript("""
@@ -335,6 +377,8 @@ class Store:
     def search(self, query="", *, category=None, sector=None, organization_type=None,
                country=None, city=None, deadline_from=None, deadline_to=None,
                status="ready", limit=50, offset=0):
+        limit = max(1, min(int(limit), 200))
+        offset = max(0, int(offset))
         clauses, params = ["o.status=?"], [status]
         if category:
             clauses.append("o.category=?"); params.append(category)

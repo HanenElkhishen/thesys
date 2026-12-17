@@ -1,8 +1,13 @@
+import functools
+import hmac
 import io
 import json
 import logging
 import os
 import re
+import threading
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 from queue import Empty, Full, Queue
@@ -36,13 +41,49 @@ REPORT_LIMIT = 16 * 1024 * 1024
 MAX_FALLBACKS = 3
 SCAN_HEARTBEAT_SECONDS = 10
 scan_jobs = ScanJobs()
-PROJECT_FILES = (
-    "app.py", "scanner.py", "scan_jobs.py", "notice_upload.py", "ocr.py", "tender_import.py", "tender_excel.py", "tender_scope.py", "amendments.py",
-    "organization_reference.py", "organization_reference.json", "organization_links.py", "organization_directory.json",
-    "applicant_eligibility.py", "tender_sectors.py", "tender_description.py", "requirements.txt", "README.md",
-    "templates/index.html", "static/app.css", "static/app.js", "Run-Scanner.bat", "run_local.py",
-    "schemas.py", "extractors.py", "registry.py", "store.py", "pipeline.py", "quality.py", "templates/sections.html",
-)
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+
+def project_files():
+    """Runtime files for /source.zip, discovered so new modules/data files
+    (e.g. sources.json) can never be silently left out of the download."""
+    files = []
+    for pattern in ("*.py", "*.json", "templates/*", "static/*"):
+        for path in sorted(PROJECT_ROOT.glob(pattern)):
+            if path.is_file() and not path.name.startswith("test_"):
+                files.append(path.relative_to(PROJECT_ROOT).as_posix())
+    for extra in ("requirements.txt", "README.md", "Run-Scanner.bat", ".gitignore"):
+        if (PROJECT_ROOT / extra).exists() and extra not in files:
+            files.append(extra)
+    return tuple(files)
+
+
+PROJECT_FILES = project_files()
+
+
+def api_token():
+    return app.config.get("THE_SYSTEM_API_TOKEN") or os.getenv("THE_SYSTEM_API_TOKEN", "")
+
+
+def require_api_token(view):
+    """Bearer-token guard for mutating/export endpoints.
+
+    Inactive while THE_SYSTEM_API_TOKEN is unset (local 127.0.0.1 use);
+    once set, every guarded endpoint needs Authorization: Bearer <token>
+    (or X-API-Token). Set it before binding to a non-loopback HOST.
+    """
+    @functools.wraps(view)
+    def wrapped(*args, **kwargs):
+        token = api_token()
+        if token:
+            supplied = request.headers.get("X-API-Token", "")
+            auth = request.headers.get("Authorization", "")
+            if auth.lower().startswith("bearer "):
+                supplied = auth[7:].strip()
+            if not hmac.compare_digest(supplied, token):
+                return {"error": "غير مصرح. مطلوب رمز API صالح."}, 401
+        return view(*args, **kwargs)
+    return wrapped
 
 
 @app.get("/")
@@ -59,10 +100,10 @@ def home():
 def download_source():
     archive = io.BytesIO()
     with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
-        for filename in PROJECT_FILES:
-            bundle.write(Path(__file__).resolve().parent / filename, f"hot-information-scanner/{filename}")
+        for filename in project_files():
+            bundle.write(PROJECT_ROOT / filename, f"the-system/{filename}")
     archive.seek(0)
-    return send_file(archive, mimetype="application/zip", as_attachment=True, download_name="hot-information-scanner.zip")
+    return send_file(archive, mimetype="application/zip", as_attachment=True, download_name="the-system.zip")
 
 
 def json_download(data, filename):
@@ -115,6 +156,7 @@ def import_rows(records, *, amendments_only=False):
 
 
 @app.post("/results.json")
+@require_api_token
 def download_results():
     try:
         report = read_export_payload()
@@ -131,11 +173,13 @@ def download_results():
 
 
 @app.post("/results.xlsx")
+@require_api_token
 def download_excel():
     return excel_download()
 
 
 @app.post("/results-amendments.xlsx")
+@require_api_token
 def download_amendments():
     return excel_download(amendments_only=True)
 
@@ -209,9 +253,9 @@ def parse_publication_date(value):
             raise ValueError
         day = date.fromisoformat(value)
     except ValueError:
-        raise ValueError("اختاري تاريخ نشر صالح من التقويم.") from None
+        raise ValueError("اختار تاريخ نشر صالح من التقويم.") from None
     if day > datetime.now(SOURCE_TIMEZONE).date():
-        raise ValueError("اختاري تاريخ النهارده أو يوم قبله.")
+        raise ValueError("اختار تاريخ النهارده أو يوم قبله.")
     return day
 
 
@@ -251,16 +295,16 @@ def scan_events(data, *, cancelled=None, upload=None):
     provider, key = credentials[0]
     if upload is not None or "direct_url" in data:
         if any(field in data for field in ("publication_date", "notice_url", "start_page", "page_count")):
-            raise ValueError("اختاري طريقة فحص واحدة.")
+            raise ValueError("اختار طريقة فحص واحدة.")
         if upload is not None:
             if "direct_url" in data:
-                raise ValueError("اختاري رفع ملف أو رابط إعلان.")
+                raise ValueError("اختار رفع ملف أو رابط إعلان.")
             return scan(key, 1, 1, provider, mode, credentials[1:], upload=upload, cancelled=cancelled)
         selected = data["direct_url"]
         if (not isinstance(selected, str) or len(selected) > 2048
                 or not selected.startswith(("https://", "http://"))
                 or not (direct_url := source_url(CATEGORY_URL, selected))):
-            raise ValueError("حطي رابط صفحة إعلان من Hot Information.")
+            raise ValueError("حط رابط صفحة إعلان من Hot Information.")
         return scan(key, 1, 1, provider, mode, credentials[1:], direct_url=direct_url, cancelled=cancelled)
 
     publication_date = data.get("publication_date")
@@ -268,11 +312,11 @@ def scan_events(data, *, cancelled=None, upload=None):
     if "notice_url" in data:
         selected = data["notice_url"]
         if publication_date is None:
-            raise ValueError("اختاري تاريخ النشر قبل فحص إعلان واحد.")
+            raise ValueError("اختار تاريخ النشر قبل فحص إعلان واحد.")
         if (not isinstance(selected, str) or len(selected) > 2048
                 or not selected.startswith("https://")
                 or not (notice_url := source_url(CATEGORY_URL, selected))):
-            raise ValueError("اختاري إعلان صالح من قائمة إعلانات التاريخ.")
+            raise ValueError("اختار إعلان صالح من قائمة إعلانات التاريخ.")
     if publication_date is not None:
         day = parse_publication_date(publication_date)
         return scan(key, 1, 1, provider, mode, credentials[1:], publication_date=day,
@@ -295,7 +339,7 @@ def read_scan_request(*, cancelled=None):
     request.max_content_length = UPLOAD_LIMIT + 32 * 1024
     file = request.files.get("notice_file")
     if not file:
-        raise ValueError("اختاري ملف الإعلان الأول.")
+        raise ValueError("اختار ملف الإعلان الأول.")
     try:
         data = json.loads(request.form.get("settings", ""))
     except (ValueError, RecursionError):
@@ -310,6 +354,7 @@ def request_too_large(_error):
 
 
 @app.post("/api/scan")
+@require_api_token
 def start_scan():
     try:
         events, _ = read_scan_request()
@@ -346,6 +391,13 @@ def list_notices():
 
 @app.route("/api/scan-jobs/<job_id>", methods=("GET", "POST", "DELETE"))
 def scan_job(job_id):
+    if request.method != "GET" and api_token():
+        supplied = request.headers.get("X-API-Token", "")
+        auth = request.headers.get("Authorization", "")
+        if auth.lower().startswith("bearer "):
+            supplied = auth[7:].strip()
+        if not hmac.compare_digest(supplied, api_token()):
+            return scan_job_response({"error": "غير مصرح. مطلوب رمز API صالح."}, 401)
     if not re.fullmatch(r"[0-9a-f]{32}", job_id):
         return scan_job_response({"error": "معرّف الفحص مش صالح."}, 404)
     if request.method == "POST":
@@ -373,6 +425,7 @@ def scan_job(job_id):
 
 
 @app.post("/api/scan-jobs/<job_id>/retry")
+@require_api_token
 def retry_job(job_id):
     if not re.fullmatch(r"[0-9a-f]{32}", job_id):
         return scan_job_response({"error": "معرّف الفحص مش صالح."}, 404)
@@ -395,7 +448,7 @@ def retry_job(job_id):
     message = {
         404: "انتهت صلاحية جلسة الفحص السابقة.",
         409: "مفيش أخطاء جاهزة لإعادة الفحص. لو الفحص لسه شغّال استني لحد ما يخلص.",
-        503: "خدمة الفحص مشغولة حاليًا. جرّبي بعد شوية.",
+        503: "خدمة الفحص مشغولة حاليًا. جرّب بعد شوية.",
     }[status]
     return scan_job_response({"error": message}, status)
 
@@ -405,18 +458,50 @@ def retry_job(job_id):
 _store = None
 
 
+def registry_state():
+    """(sources, error). A missing/broken registry is an explicit error
+    state surfaced by the API, never a silent empty list."""
+    path = app.config.get("SOURCE_REGISTRY") or os.getenv("SOURCE_REGISTRY", "sources.json")
+    if not Path(path).exists():
+        error = f"source registry not found: {path}"
+        app.logger.error("Registry error: %s", error)
+        return [], error
+    try:
+        return load_registry(path), None
+    except Exception as error:  # invalid JSON / failed validation
+        message = f"source registry invalid: {error}"
+        app.logger.error("Registry error: %s", message)
+        return [], message
+
+
+def registry_sources():
+    return registry_state()[0]
+
+
+def sync_registry(store):
+    sources, error = registry_state()
+    for source in sources:
+        store.upsert_source(source)
+    return len(sources), error
+
+
 def opportunities_store():
     global _store
     if _store is None:
         _store = Store(app.config.get("OPPORTUNITIES_DB") or os.getenv("OPPORTUNITIES_DB", "opportunities.db"))
+        sync_registry(_store)  # startup sync; GET endpoints stay read-only
     return _store
 
 
-def registry_sources():
-    path = app.config.get("SOURCE_REGISTRY") or os.getenv("SOURCE_REGISTRY", "sources.json")
-    if not Path(path).exists():
-        return []
-    return load_registry(path)
+def parse_pagination(args):
+    """limit clamped to 1..200, offset >= 0; non-numeric -> ValueError.
+    (SQLite LIMIT -1 means unlimited, so negatives must never pass.)"""
+    try:
+        limit = int(args.get("limit", 50))
+        offset = int(args.get("offset", 0))
+    except (TypeError, ValueError):
+        raise ValueError("limit وoffset لازم يكونوا أرقام صحيحة.") from None
+    return max(1, min(limit, 200)), max(0, offset)
 
 
 def _category_or_404(category):
@@ -436,12 +521,15 @@ def section_opportunities(category):
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
     args = request.args
+    try:
+        limit, offset = parse_pagination(args)
+    except ValueError as error:
+        return {"error": str(error)}, 400
     results = opportunities_store().search(
         args.get("q", ""), category=category, sector=args.get("sector"),
         organization_type=args.get("organization_type"), country=args.get("country"),
         city=args.get("city"), deadline_from=args.get("deadline_from"),
-        deadline_to=args.get("deadline_to"),
-        limit=min(int(args.get("limit", 50)), 200), offset=int(args.get("offset", 0)),
+        deadline_to=args.get("deadline_to"), limit=limit, offset=offset,
     )
     return jsonify({"category": category, "columns": CATEGORIES[category]["columns"],
                     "results": results})
@@ -449,18 +537,52 @@ def section_opportunities(category):
 
 @app.get("/api/sources")
 def sources_health():
+    # Read-only: registry sync happens at startup or via POST /api/sources/sync.
     store = opportunities_store()
-    for source in registry_sources():
-        store.upsert_source(source)
+    _, registry_error = registry_state()
     return jsonify({"sources": store.list_sources(request.args.get("category")),
-                    "counts": store.counts()})
+                    "counts": store.counts(), "registry_error": registry_error})
+
+
+@app.post("/api/sources/sync")
+@require_api_token
+def sources_sync():
+    count, registry_error = sync_registry(opportunities_store())
+    if registry_error:
+        return {"error": registry_error, "synced": 0}, 503
+    return jsonify({"synced": count, "registry_error": None})
+
+
+_source_scan_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="source-scan")
+_source_scan_jobs = {}
+_source_scan_inflight = set()
+_source_scan_lock = threading.Lock()
+
+
+def _run_source_job(job_id, source, provider, api_key):
+    # api_key lives only in this closure; never stored in the job record.
+    try:
+        stats = run_source(source, opportunities_store(), provider=provider, api_key=api_key)
+        update = {"status": "done", "stats": stats, "error": None}
+    except Exception as error:
+        app.logger.error("Source scan failed (%s)", type(error).__name__)
+        update = {"status": "error", "stats": None, "error": str(error)}
+    with _source_scan_lock:
+        _source_scan_jobs[job_id].update(update)
+        _source_scan_inflight.discard((source.category, source.id))
 
 
 @app.post("/api/sources/<category>/<source_id>/scan")
+@require_api_token
 def scan_source(category, source_id):
+    """Queue a source scan in the background: 202 + job_id, poll the job.
+    A second scan of the same source while one is in flight gets 409."""
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
-    source = next((s for s in registry_sources()
+    sources, registry_error = registry_state()
+    if registry_error:
+        return {"error": registry_error}, 503
+    source = next((s for s in sources
                    if s.category == category and s.id == source_id), None)
     if source is None:
         return {"error": "المصدر مش موجود في سجل المصادر."}, 404
@@ -469,8 +591,27 @@ def scan_source(category, source_id):
     api_key = data.get("api_key")  # request-scoped only; never stored or logged
     if provider and provider not in PROVIDERS:
         return {"error": "مزوّد OCR غير معروف."}, 400
-    stats = run_source(source, opportunities_store(), provider=provider, api_key=api_key)
-    return jsonify(stats)
+    with _source_scan_lock:
+        if (category, source_id) in _source_scan_inflight:
+            return {"error": "فحص المصدر ده شغال بالفعل."}, 409
+        job_id = uuid.uuid4().hex
+        _source_scan_inflight.add((category, source_id))
+        _source_scan_jobs[job_id] = {
+            "job_id": job_id, "category": category, "source_id": source_id,
+            "status": "queued", "stats": None, "error": None}
+    _source_scan_pool.submit(_run_source_job, job_id, source, provider, api_key)
+    return jsonify({"job_id": job_id, "status": "queued",
+                    "poll": f"/api/source-scan-jobs/{job_id}"}), 202
+
+
+@app.get("/api/source-scan-jobs/<job_id>")
+def source_scan_job(job_id):
+    with _source_scan_lock:
+        job = _source_scan_jobs.get(job_id)
+        snapshot = dict(job) if job else None
+    if snapshot is None:
+        return {"error": "مهمة الفحص مش موجودة."}, 404
+    return jsonify(snapshot)
 
 
 @app.get("/api/review")
@@ -479,6 +620,7 @@ def review_queue():
 
 
 @app.post("/api/review/<int:opp_id>")
+@require_api_token
 def review_decision(opp_id):
     data = request.get_json(silent=True) or {}
     try:
@@ -489,6 +631,7 @@ def review_decision(opp_id):
 
 
 @app.get("/api/sections/<category>/export.json")
+@require_api_token
 def section_export_json(category):
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
@@ -500,6 +643,7 @@ def section_export_json(category):
 
 
 @app.get("/api/sections/<category>/export.xlsx")
+@require_api_token
 def section_export_excel(category):
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
@@ -509,6 +653,7 @@ def section_export_excel(category):
 
 
 @app.post("/api/sections/<category>/export-batch")
+@require_api_token
 def section_export_batch(category):
     """Incremental append-only export batch (Excel by default)."""
     if not _category_or_404(category):
@@ -544,6 +689,7 @@ def manual_alerts():
 
 
 @app.post("/api/manual-alerts/<int:alert_id>/resolve")
+@require_api_token
 def resolve_manual_alert(alert_id):
     opportunities_store().resolve_alert(alert_id)
     return jsonify({"ok": True})
@@ -551,4 +697,10 @@ def resolve_manual_alert(alert_id):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    serve(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "3000")), threads=6)
+    host = os.getenv("HOST", "127.0.0.1")
+    if host not in {"127.0.0.1", "localhost", "::1"} and not api_token():
+        app.logger.warning(
+            "SECURITY: HOST=%s exposes scan/export/review endpoints to the "
+            "network with NO authentication. Set THE_SYSTEM_API_TOKEN before "
+            "binding to a non-loopback address.", host)
+    serve(app, host=host, port=int(os.getenv("PORT", "3000")), threads=6)
