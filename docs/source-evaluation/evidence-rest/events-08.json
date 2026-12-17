@@ -1,0 +1,77 @@
+{
+  "batch": "events-08",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-304",
+      "source_name": "YLY Union (Ministry of Youth and Sports) — Employment Fair",
+      "original_url": "https://www.ylyunion.com/employment-fair",
+      "actual_urls": [
+        "https://www.ylyunion.com/employment-fair",
+        "https://www.ylyunion.com/news",
+        "https://yly-backend-mu.vercel.app/api/events/?all=1",
+        "https://yly-backend-mu.vercel.app/api/news/?all=1"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-21",
+      "latest_title": "ملتقى توظيف شباب مصر (Youth of Egypt Employment Fair)",
+      "latest_url": "https://www.ylyunion.com/employment-fair",
+      "count_month": 1,
+      "exclusions": "Scope preserved as listed (employment fair portal, not all YLY activity). Excluded: company/partner registration form id 9 created 2026-11-28 (component/duplicate of the same fair, not a separate event); Zayed Charity Marathon registration id 10 created 2026-12-01 (genuine event but outside this source's listed employment-fair scope - if scope were broadened to all YLY events, monthly/annual-minimum would be 2 and latest 2026-12-01); all 107 news items (2026-10-11..2026-12-16) are past-event recaps in past tense (ينفذ/شارك/نظم), including Oct 2026 employment-fair participation recaps ids 59 and 93, not new announcements; duplicate news ids 106/109.",
+      "methods": "Opened supplied URL (200, Arabic RTL Next.js; single closed registration page: fair Sat 28/11, 10am, all governorates, registration closed, no publication date shown). Followed nav to /news (الأخبار والفعاليات, جدول الفعاليات) which loads client-side; inspected JS chunks to find public API base yly-backend-mu.vercel.app/api. Queried /api/events/?all=1 (3 records, ids 8-10, with created_at listing timestamps) and /api/news/?all=1 (107 records with published_at). Checked individual event ids 1-7 (all 404). Web search corroborated fair held 2026-11-28 across governorates. Publication date = API created_at of the fair listing (2026-11-21T17:23+02), never event date 2026-11-28.",
+      "archive_urls": [
+        "https://www.ylyunion.com/news",
+        "https://yly-backend-mu.vercel.app/api/events/?all=1",
+        "https://yly-backend-mu.vercel.app/api/news/?all=1"
+      ],
+      "limitations": "Annual frequency Unknown: accessible archive only reaches back to 2026-10-11 (news) and events API returns only 3 current records (ids 8-10); ids 1-7 return 404 (deleted/test), so qualifying fairs in 2025-12-17..2026-10-10 cannot be verified or ruled out - observed annual minimum 1 could change band. Monthly window 2026-11-16..2026-12-16 is fully covered by events+news APIs, so count_month=1 exact. Latest date is latest verified within accessible records.",
+      "monthly_evidence": [
+        {
+          "title": "ملتقى توظيف شباب مصر",
+          "date": "2026-11-21",
+          "url": "https://www.ylyunion.com/employment-fair",
+          "reference": "API event id 8, event_type=job_fair, created_at 2026-11-21T17:23:21+02:00, event_date 2026-11-28, location جميع المحافظات; reproducible via https://yly-backend-mu.vercel.app/api/events/?all=1"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors (all 200, valid TLS). Supplied URL is an evergreen/closed registration page with no archive or publication date; real announcements data is the /news page backed by the public events/news API above. Event ids 1-7: 404 No Event matches the given query.",
+      "document_issues": "None; no PDFs/documents. Mock data file /js/data.js contains sample 2026-06..09 events - ignored as mock, not published announcements.",
+      "alternative_url_suggestion": "https://www.ylyunion.com/news (events schedule) with API https://yly-backend-mu.vercel.app/api/events/?all=1 for extraction; keep /employment-fair as the fair landing/registration URL.",
+      "extraction_notes": "Format: Next.js SPA + public JSON API (Django-style) - excellent extractability, no OCR. API fields: title, description, event_date, location, cover_image, registration_deadline (null), max_attendees (null), event_type, governorate, created_at. Schema completeness vs 32-col event template: event date/time text, location (all governorates, no city/venue), registration link (the page itself) present; price, sector, attendance, deadline usually missing. Egypt relevance: very high (Ministry of Youth and Sports, all governorates, youth employment). Duplication risk: medium (fair also covered by ministry/news outlets; company-registration component must dedupe). Maintenance risk: high - new platform (archive from Oct 2026), records deleted (ids 1-7 gone), evergreen page overwritten per edition, API on vercel.app subdomain may change. Weak as recurring source: essentially one annual fair; useful only as official registration link."
+    },
+    {
+      "source_id": "SRC-266",
+      "source_name": "Zewail City of Science, Technology and Innovation — Events",
+      "original_url": "https://www.zewailcity.edu.eg/events",
+      "actual_urls": [
+        "https://www.zewailcity.edu.eg/events",
+        "https://www.zewailcity.edu.eg/ar/events",
+        "https://zcadminpanel.zewailcity.edu.eg/api/events?pagination[pageSize]=100&sort=publishedAt:desc"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-10-21",
+      "latest_title": "Career Action Day 2026",
+      "latest_url": "https://www.zewailcity.edu.eg/events/221",
+      "count_month": 0,
+      "exclusions": "Of 30 English records published 2025-12-17..2026-12-16, 29 excluded: bulk backfills on 2026-10-26 (16), 2026-12-07 (2) and 2026-12-12 (11) are past-event recaps/news (past-tense hosted/welcomed/brought together, event dates weeks-months before publication), including invitation-copy posts first listed only after the event had ended (Meet Zewail City at BYF Summit 2026 event 2026-11-21 listed 2026-12-12; Planning Your Future event 2026-11-15 listed 2026-12-12; ZoneED Cairo University Fair event 2026-11-16/17 listed 2026-12-07; Highlights from Day 1 at ZoneED duplicate of ZoneED). Arabic locale has the same 30 items (ids 238-280, e.g. Career Action Day ar id 238 published 2026-10-27) - duplicates counted once. Competitions/courses/field trips/orientations within recaps also excluded.",
+      "methods": "Opened supplied URL (200, Next.js, client-side Loading with search box). Identified Strapi backend zcadminpanel.zewailcity.edu.eg from page preconnect; queried public /api/events with pagination (185 en / 83 ar / 268 all), sort=publishedAt:desc and publishedAt date filters for annual and monthly windows (30 en in annual window). Read title+description+date+publishedAt for every annual-window record in both locales and classified announcement vs recap; publication date = Strapi publishedAt, never event date field. Verified detail URL pattern /events/221 returns 200.",
+      "archive_urls": [
+        "https://www.zewailcity.edu.eg/events",
+        "https://zcadminpanel.zewailcity.edu.eg/api/events?pagination[pageSize]=100&sort=publishedAt:desc&filters[publishedAt][$gte]=2025-12-17T00:00:00Z&filters[publishedAt][$lte]=2026-12-16T23:59:59Z"
+      ],
+      "limitations": "Complete accessible review of the events collection in both locales. Caveat: source bulk-backfills social-media-style posts long after events, so publishedAt reflects listing date on this source (per methodology) and genuine advance announcements are rare; events announced only on social media before backfill are not captured as announcements here.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of 2026-11-16..2026-12-16: 13 English records published in window (2026-12-07 x2, 2026-12-12 x11; Arabic equivalents 2026-11-27 x2, 2026-12-12 x11) - all are past-event recaps or invitation-copy posts first listed after their event dates (BYF Summit 2026-11-21, ZoneED 2026-11-16/17, school visit 2026-11-15), plus one ZoneED duplicate. No genuinely new event announcement was first published in the window, so count_month=0. Latest genuine announcement is Career Action Day 2026 published 2026-10-21 for event 2026-11-02.",
+      "errors_and_alternatives": "No access errors. /api/event (singular) 404; correct collection is /api/events. Frontend listing requires JS; API is the reliable route.",
+      "document_issues": "None; no PDFs. Some records have wrong placeholder event dates (e.g. 2026-01-10, 2026-09-10) inconsistent with description dates - flagged, not used as publication dates.",
+      "alternative_url_suggestion": "Keep https://www.zewailcity.edu.eg/events; for extraction use Strapi API https://zcadminpanel.zewailcity.edu.eg/api/events (locale=en, sort=publishedAt:desc).",
+      "extraction_notes": "Format: Next.js + public Strapi JSON API - excellent extractability, no OCR, stable ids, en/ar locales. Fields: title, description, date/endDate, location (often null), images, divisions/categories, ApplyLink (usually null), contact email/phone (often null), publishedAt/createdAt. Schema completeness vs 32-col event template: title/description/event date good; location/city, registration link/deadline, price, attendance mostly missing and must be inferred from description text. Egypt relevance: high (Giza campus, Egyptian students/graduates) but mostly internal campus/student-life content. Duplication risk: high (ar/en pairs, same event multiple posts e.g. ZoneED x3, BYF x2). Maintenance risk: medium - bulk backfill publishing pattern makes it poor for timely opportunity discovery despite rich archive; only 1 genuine advance announcement in the year. Not recommended as a primary events source; monitor API and filter publishedAt < event date."
+    }
+  ]
+}

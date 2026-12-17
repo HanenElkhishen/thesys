@@ -1,0 +1,191 @@
+{
+  "batch": "competitions-01",
+  "category": "competitions",
+  "sources": [
+    {
+      "source_id": "SRC-271",
+      "source_name": "Exits MENA Xmatch",
+      "original_url": "https://exits.me/",
+      "actual_urls": [
+        "https://www.exits.me/",
+        "https://xmatch.exits.me/home.html",
+        "https://xmatchdemoday2024.exits.me/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Naqla investment-readiness program and Innovation Blueprint webinars (programs/events, not competitions); advisory/marketplace services; news items. Xmatch Demo Day itself is a pitch/demo-day selection, but its page is evergreen and undated.",
+      "methods": "Opened homepage (browser fetch; direct script requests to exits.me/www/xmatch subdomains failed via proxy, retried), inspected Upcoming Programs section, XMatch subdomain and 2024 edition subdomain, and searched web (EN) for Xmatch 2025/2026 calls.",
+      "archive_urls": [
+        "https://xmatch.exits.me/home.html"
+      ],
+      "limitations": "No dated announcements archive/news listing for Xmatch on the site; homepage lists Xmatch under 'Upcoming Programs' with no edition, date, deadline or publish date. Last identifiable edition was 23-24 Nov 2024 (event date, not publish date, and outside windows). Cannot prove whether an undated call was posted in annual or monthly window, so Frequency and Count/Month are Unknown and no latest date is entered (event dates never substituted).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Scripted HTTPS requests to exits.me, www.exits.me, xmatch.exits.me and exits.me/sitemap.xml failed with proxy connection resets; page text was verified via browser fetch of https://www.exits.me/ and search-indexed xmatch.exits.me/home.html. No login/CAPTCHA encountered.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://xmatch.exits.me/home.html (dedicated XMatch page; still evergreen/undated)",
+      "extraction_notes": "Format: static HTML marketing pages, no API/RSS/dates, no OCR need. Access easy when reachable but scripted fetching hit proxy resets (maintenance/reliability risk). Schema completeness poor: no prize amount/status, deadline, criteria, winners or eligibility dates on page; only top-20 selection and MENA startups/SMEs. Egypt relevance high (Cairo-based, MENA) but volume unverifiable and apparently episodic (2023, 2024 editions found; none dated 2025/2026). Duplication risk low. Weak candidate unless organizer provides dated calls; monitor manually/social."
+    },
+    {
+      "source_id": "SRC-276",
+      "source_name": "RiseUp Summit",
+      "original_url": "https://riseupsummit.com/",
+      "actual_urls": [
+        "https://riseupsummit.com/",
+        "https://riseupsummit.com/egypt-summit-2026/",
+        "https://riseupsummit.com/egypt-summit-2026/partners",
+        "https://riseupsummit.com/egypt-summit-2026/workshops"
+      ],
+      "status": "SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Summit exhibition/startup register-interest, speaker/partner/volunteer calls, workshops and agenda (events/programs, not competition calls); winner/result coverage of A Ventures x RiseUp Pitch Competition excluded.",
+      "methods": "Opened homepage and all linked sections (about, partners, Egypt Summit 2026, workshops, careers; Next.js site, no sitemap/WP API - both 404), site: search for pitch competition, and web search for RiseUp Summit 2026 pitch competition.",
+      "archive_urls": [],
+      "limitations": "No competition section, archive, news listing or dated announcements on the official site. A 2026 A Ventures x RiseUp Summit Pitch Competition (up to $500,000, deadline reported 2026-01-25, summit 5-7 Feb 2026 at Grand Egyptian Museum) is documented only by third parties/social, with no dated call on riseupsummit.com; therefore annual count, latest publish date and exact 2026-11-16..2026-12-16 count cannot be established from this source (a call could have been posted and removed). All three fields Unknown/blank rather than zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "sitemap.xml and wp-json returned 404 (not WordPress). No access barrier on main pages.",
+      "document_issues": "",
+      "alternative_url_suggestion": "None on official domain; competition calls appear via social/Typeform links, not a stable official listing URL.",
+      "extraction_notes": "Format: Next.js HTML, easy scrape, no OCR, but no structured competition data/dates at all. Schema fields (prize, deadline, eligibility, criteria) only from third-party/social coverage, not the source. Egypt relevance very high and prize large, but as a source it is a once-a-year summit with calls off-site; high maintenance/manual monitoring, duplication with social aggregators. Weak as an automated source; valuable as a manually tracked annual edition."
+    },
+    {
+      "source_id": "SRC-277",
+      "source_name": "Techne Summit",
+      "original_url": "https://technesummit2026.sched.com/list/descriptions/",
+      "actual_urls": [
+        "https://technesummit2026.sched.com/list/descriptions/",
+        "https://technesummit.com/2027/compete",
+        "https://technesummit.com/sitemap.xml"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "SANAD ElevateHer Regional Competition (closed-cohort Phase 1 final, explicitly not an open call); summit sessions/panels/workshops/pitching talks; winner announcements. Mission Zero Competition and Money Made Simple Competition appear only as Sched agenda sessions with no open-call details, so not counted in the verified minimum.",
+      "methods": "Opened supplied Sched 2026 schedule (Sep 26-Oct 5, 2026, Cairo/Alexandria), located official competitions page technesummit.com/2027/compete listing Techne Summit 2026 competitions, checked sitemap, and searched web/social for call dates/deadlines.",
+      "archive_urls": [
+        "https://technesummit.com/2027/compete"
+      ],
+      "limitations": "Verified minimum 3 open competition calls in the 2026 edition: V-Lab AI & Deep Tech Challenge (EGP 50,000 x3, deadline 13 Sep 2026), Startup World Cup Regional Competition (place at $1,000,000 grand finale), Techne AI Startup Competition powered by Swedish Embassy (Stockholm trip x2, applications closed 15 Aug 2026), all pitched 4 Oct 2026 in Alexandria. Official pages show deadlines/event dates but no publication dates, and additional competition sessions (Mission Zero, Money Made Simple) may or may not have had open calls, so annual total could cross the Occasional/Quarterly boundary: Frequency Unknown, annual_count=3 is a minimum. Latest publish date left blank (deadline/event dates never substituted; social reminders 2026-07-15/2026-08-18 are not proven original announcements).",
+      "monthly_evidence": [],
+      "zero_reason": "Count/Month 0: complete review of the official competitions page on 2026-12-17 shows only the retrospective Techne Summit 2026 list, all applications closed with Aug/Sep 2026 deadlines and 3-5 Oct 2026 competition days; no 2027 or other new call is listed, and no qualifying announcement dated 2026-11-16..2026-12-16 exists in the retained competitions section.",
+      "errors_and_alternatives": "Supplied Sched URL is an agenda, not a call archive; official alternative technesummit.com/2027/compete located via search and verified. Sched link to www.TechneSummit.ocm is a typo in source data.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://technesummit.com/2027/compete (official competitions page; update year slug per edition)",
+      "extraction_notes": "Format: server-rendered HTML competitions page + Sched agenda HTML; easy scrape, Arabic version via ?lang=ar, no OCR. Schema completeness good: prize amount/type, location (Bibliotheca Alexandrina, Alexandria, Egypt), eligibility/stage (AI/DeepTech, MVP+), criteria and deadlines stated; winners/city present post-event; only publish date missing. Egypt relevance very high. Volume: a cluster of partner competitions once a year (at least 3 open calls). Duplication risk moderate (partner pages e.g. AUC V-Lab, Swedish Embassy, Startup World Cup). Maintenance: year-slug URL changes. Strong Egypt candidate if publish-date is taken from first social/partner announcement or monitored live."
+    },
+    {
+      "source_id": "SRC-227",
+      "source_name": "Bootstrap Directory competitions",
+      "original_url": "https://bootstrapdirectory.com/competitions",
+      "actual_urls": [
+        "https://bootstrapdirectory.com/competitions",
+        "https://bootstrapdirectory.com/search?funding_category=COMPETITION",
+        "https://bootstrapdirectory.com/methodology",
+        "https://bootstrapdirectory.com/funders/rice-alliance-business-plan-competition"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Grants, accelerators, loans, tax credits and training listings in the wider directory; only COMPETITION category considered. Featured list mixes rolling/evergreen university and corporate competitions, many restricted to students/alumni of specific institutions.",
+      "methods": "Opened competitions landing page (12 featured listings), search page (results load client-side), methodology page, a funder detail page, state competition pages and sitemap.",
+      "archive_urls": [
+        "https://bootstrapdirectory.com/competitions",
+        "https://bootstrapdirectory.com/search?funding_category=COMPETITION"
+      ],
+      "limitations": "Listings show 'Verified <date>' (e.g. Dec 14/12, Nov 28, 2026) which is directory verification, not original publication, and funder pages show only 'On Bootstrap Directory since <month year>'; no publish/announcement dates, no dated archive or pagination of new listings. Exact annual and 2026-11-16..2026-12-16 counts and latest publish date therefore cannot be established: Unknown/blank. Verified dates inside the monthly window were not counted as publications.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Search results render in browser (no server-side listing/API found in HTML); no login wall for public pages.",
+      "document_issues": "",
+      "alternative_url_suggestion": "None; use search URL with funding_category=COMPETITION for discovery only, then trace organizer official page.",
+      "extraction_notes": "Format: Next.js HTML with JSON-LD ItemList (12 featured), state landing pages; scrapeable, no OCR. Schema completeness moderate: prize amount, status (Open/Rolling), organizer, eligibility tags (students only etc.) present; deadline often 'Rolling', winners/criteria/city-country incomplete and mostly US. Egypt relevance low (US-centric; Egyptians generally ineligible for student/institution-restricted listings). High duplication risk vs official organizer pages and other aggregators; directory appears newly built (listings since mid-2026) so maintenance/continuity risk. Useful only as discovery lead source, not a countable primary source."
+    },
+    {
+      "source_id": "SRC-228",
+      "source_name": "D-Prize",
+      "original_url": "https://d-prize.org/",
+      "actual_urls": [
+        "https://d-prize.org/",
+        "https://d-prize.org/extension",
+        "https://d-prize.org/faqs",
+        "https://d-prize.org/sitemap.xml"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-14",
+      "latest_title": "D-Prize Global Competition launches (September 2026 round)",
+      "latest_url": "https://d-prize.org/",
+      "count_month": 0,
+      "exclusions": "Winner/entrepreneur profiles, individual intervention challenge tracks counted as part of one competition edition (not separate editions), extension-deadline reminder (6 Dec 2026) and early/regular deadlines excluded as non-new announcements.",
+      "methods": "Opened homepage (24 dated intervention challenge items: 2026-02-01 x1, 2026-03-20 x16, 2026-04-03/05/06 x6, 2026-09-11 x1; timeline now reads 'launches in spring 2027'), extension page (regular deadline 15 Nov 2026, extension 6 Dec 2026), FAQs ('run global prizes twice per year'), sitemap; corroborated edition launch dates quoted from the official timeline by multiple independent listings (7 Apr 2026 and 14 Sep 2026) and official LinkedIn launch post 2026-04-07.",
+      "archive_urls": [
+        "https://d-prize.org/",
+        "https://d-prize.org/faqs"
+      ],
+      "limitations": "Counting unit is the competition edition/call: spring round launched 2026-04-07 (deadlines 17 May/7 Jun/28 Jun 2026) and fall round launched 2026-09-14 (deadlines 25 Oct/15 Nov/6 Dec 2026) = 2 in annual window. Official homepage timeline has rolled over to spring 2027, so exact launch dates are corroborated from contemporaneous quotations of the official timeline plus official extension/FAQ/challenge dates on d-prize.org. Note: 24 dated challenge-track pages were published in the window; if BDI schema treats each track as a separate row, track-level volume is 24, but edition-level frequency is Occasional.",
+      "monthly_evidence": [],
+      "zero_reason": "Count/Month 0: no new edition launched 2026-11-16..2026-12-16; fall edition launched 2026-09-14, its extension deadline 2026-12-06 is a deadline not a new call, latest challenge item is 2026-09-11, and homepage timeline states next launch spring 2027.",
+      "errors_and_alternatives": "None; Squarespace site fully public. French version exists (d-prize.org/francais) - same editions, deduplicated.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://d-prize.org/ remains correct; monitor timeline block for launch dates each round.",
+      "extraction_notes": "Format: Squarespace HTML, dated challenge collection items, downloadable challenge PDFs/application packet; easy scrape, PDF text extraction, no OCR expected. Schema completeness excellent: prize up to $20,000, deadlines, eligibility (new/early-stage orgs, proven intervention, developing world incl. Egypt), criteria/process, winners profiles. Global/Egypt-eligible. Low duplication (official), very stable twice-yearly cadence, low maintenance. Strong candidate despite Occasional edition frequency; each edition yields many challenge-track rows if desired."
+    },
+    {
+      "source_id": "SRC-226",
+      "source_name": "Global Student Entrepreneur Awards (GSEA)",
+      "original_url": "https://eonetwork.org/gsea/apply/",
+      "actual_urls": [
+        "https://eonetwork.org/gsea/apply/",
+        "https://eonetwork.org/gsea/",
+        "https://eonetwork.org/gsea/faqs/",
+        "https://eonetwork.org/newsroom/",
+        "https://eonetwork.org/blog/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Finalist/winner stories, EO membership/accelerator programs, local chapter calls published on chapter/social/third-party sites (not on this source), December deadline reminders.",
+      "methods": "Opened apply page (evergreen; 'Upcoming Competitions August 2026 through 2027', deadlines vary by location), GSEA overview ($100,000 prize pool), FAQs (eligibility), newsroom and blog; searched web for 2026-27 GSEA application opening.",
+      "archive_urls": [
+        "https://eonetwork.org/gsea/apply/"
+      ],
+      "limitations": "Official apply page carries no publication/announcement date or dated archive; the 2026-27 season is presented as an evergreen application portal with many local competitions and varying deadlines (several in Dec 2026). Whether/when a new edition or local call was first published on this source in the annual or 2026-11-16..2026-12-16 window cannot be verified, so Frequency and Count/Month are Unknown and latest date blank (season/deadline dates never substituted).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "wp-json search redirected to member.eonetwork.org and 404; site is not WordPress-public-API based. No login needed for GSEA pages.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://eonetwork.org/gsea/ (overview) with /gsea/apply/ for application; no dated listing exists.",
+      "extraction_notes": "Format: static HTML evergreen pages, easy scrape, no OCR, no dates/API. Schema completeness good except publish date: prize share of $100,000, eligibility (18-30, enrolled student, business >=6 months, $500 revenue or $1,000 investment), stage and process in FAQs; deadlines/city vary by chapter and are only shown inside application flow. Egypt relevance: global, 'Other - My Country/City is not listed' route exists, but no Egypt chapter call verified. One global season per year with many local rounds; duplication risk high across chapter sites. Weak as dated source; track manually once per season."
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "batch": "events-02",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-216",
+      "source_name": "EventsEye",
+      "original_url": "https://www.eventseye.com/fairs/c1_trade-shows_egypt.html",
+      "actual_urls": [
+        "https://www.eventseye.com/fairs/c1_trade-shows_egypt.html",
+        "https://www.eventseye.com/fairs/f-food-africa-25930-1.html"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once.",
+      "methods": "Opened Egypt listing (61 trade shows, sorted by event date, e.g. FOOD AFRICA 12/07/2026, AIRTECH 12/17/2026) and FOOD AFRICA detail page; searched site:eventseye.com Egypt. Detail shows event dates, venue, organizers and '(Last update: March 08th 2026)' only.",
+      "archive_urls": [
+        "https://www.eventseye.com/fairs/c1_trade-shows_egypt.html"
+      ],
+      "limitations": "No listing/announcement publication date on listing or detail; 'Last update' is a modification date, not original listing date, and no dated archive exists. Therefore annual 2025-12-17..2026-12-16 count, latest date and exact 2026-11-16..2026-12-16 count are Unknown (not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; page crawled 2026-12-15 in fetch.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML table, very easy scrape, no OCR. Fields: title, cycle, venue/city, event date/duration, organizer on detail; no price, registration link/deadline, attendance, sector taxonomy weak. Egypt relevance high (Egypt-filtered). High duplication vs other fair aggregators (same EIEC shows). Maintenance: stable URL pattern, low. Good discovery source, poor for publish-date/freshness; use snapshot diffing to detect new listings."
+    },
+    {
+      "source_id": "SRC-220",
+      "source_name": "Exhibitions For you",
+      "original_url": "https://exhibitionsforyou.com/",
+      "actual_urls": [
+        "https://exhibitionsforyou.com/",
+        "https://exhibitionsforyou.com/events/intersolar-energy-storage-north-america-2027/",
+        "https://exhibitionsforyou.com/venue/egypt-international-exhibition-center/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. Homepage is global, not Egypt-filtered; non-Egypt events excluded from Egypt scope assessment.",
+      "methods": "Opened homepage (global upcoming events Feb-Mar 2027, event dates only), an event detail page, and searched site:exhibitionsforyou.com Egypt Cairo (found Airtech Expo 2026, Food Africa Cairo 2026, Cairo ICT 2026, EIEC venue page with 54 tradeshows). Detail pages show event dates/timings/fees/organizer/venue, no posted/listing date.",
+      "archive_urls": [
+        "https://exhibitionsforyou.com/venue/egypt-international-exhibition-center/"
+      ],
+      "limitations": "WordPress-style /events/ slugs but no visible publication date or dated archive; image upload paths (e.g. /wp-content/uploads/2026/05/) are not verified listing dates. Exact monthly/annual counts and latest date Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; homepage scope mismatch (global).",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://exhibitionsforyou.com/venue/egypt-international-exhibition-center/ (Egypt venue-filtered list; still undated)",
+      "extraction_notes": "HTML/WordPress, easy scrape, no OCR; possible WP REST/sitemap lastmod could aid change detection but not original publish date without verification. Fields richer: event dates, timings, entry fees/price, event type, exhibitors/visitors estimates, organizer, venue/city, categories; registration link inconsistent. Egypt relevance medium (needs venue/country filter). High duplication, some stale/wrong edition data. Maintenance medium."
+    },
+    {
+      "source_id": "SRC-221",
+      "source_name": "Expoassist",
+      "original_url": "https://expoassist.net/en/events",
+      "actual_urls": [
+        "https://expoassist.net/en/events",
+        "https://expoassist.net/event/mactech-egypt-expo",
+        "https://www.expoassist.net/events/region/africa"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. Global list; non-Egypt events out of Egypt scope.",
+      "methods": "Opened global events list (794 listed, sorted by event date; MacTech/Handling Expo Cairo 17-20.12.2026), MacTech detail, and searched site:expoassist.net Egypt (Africa calendar, Egypt fairs calendar referenced). Pages show 'last updated 17.12.2026' page-level only.",
+      "archive_urls": [
+        "https://www.expoassist.net/events/region/africa"
+      ],
+      "limitations": "No per-event listing/publication date; page last-updated date is modification, not announcement. No dated archive. Annual/monthly/latest Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error. Login/Add Event present but not used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML, easy scrape, no OCR. Fields: event dates, venue/city/country, sector/product groups very detailed, organizer sometimes; price/registration/attendance largely absent. Egypt relevance medium-low unless Egypt calendar filter used; Turkish/global focus. High duplication. Maintenance medium; supplier-services upsell noise."
+    },
+    {
+      "source_id": "SRC-213",
+      "source_name": "ExpoRoad",
+      "original_url": "https://www.exhibitionstand.contractors/en/event/egypt",
+      "actual_urls": [
+        "https://www.exhibitionstand.contractors/en/event/egypt",
+        "https://www.exhibitionstand.contractors/en/event/list/1/2026/12"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. Evergreen /en/news/ pages reused across editions (same ID, title year changed) excluded as new announcements without a new publish date.",
+      "methods": "Opened supplied Egypt URL (rendered only breadcrumb 'Exhibition Calendar » Egypt Exhibitions', no listings in text), then December 2026 event list (Pacprocess Egypt 7 Dec, Mactech Egypt 17 Dec - event start dates) and searched site:exhibitionstand.contractors Egypt. Detail pages are evergreen news IDs (e.g. Cairo ICT ID 504 reused 2025/2026; Automech published 2019-01-14 in metadata).",
+      "archive_urls": [
+        "https://www.exhibitionstand.contractors/en/event/list/1/2026/12",
+        "https://www.exhibitionstand.contractors/en/event/list/1/2026/11"
+      ],
+      "limitations": "Listing is by event month, not publication; detail publish dates are old/original page creation and pages are updated in place for new editions, so new-announcement dates cannot be established. Annual/monthly/latest Unknown. Supplied Egypt page content did not render listings in text fetch.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Supplied URL returned near-empty text (JS/rendering); alternative month-list URLs worked via search.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML, moderate scrape (JS/render issues on Egypt page), no OCR. Fields: event date (often 'Probably...'), venue, website, description; price/registration/attendance absent, sector weak. Egypt relevance medium. Very high duplication/staleness risk, outdated copy. Maintenance high; weak candidate."
+    },
+    {
+      "source_id": "SRC-219",
+      "source_name": "Luminik",
+      "original_url": "https://www.luminik.io/events/directory/",
+      "actual_urls": [
+        "https://www.luminik.io/events/directory/",
+        "https://www.luminik.io/events/country/egypt/",
+        "https://www.luminik.io/events/mactech-egypt-cairo/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. Near-duplicate listings (e.g. Agri Expo / Agri Expo 2027, EGYPS / Egypt Energy Show / EGYPES) would need deduplication.",
+      "methods": "Opened global directory (17,597 upcoming), located Egypt page via search (57 upcoming Egypt events, AIRTECH/Handling/MACTECH Dec 17-20 2026) and MACTECH detail (dates, venue, organizer, register link, 'Updated November 13, 2026').",
+      "archive_urls": [
+        "https://www.luminik.io/events/country/egypt/",
+        "https://www.luminik.io/events/city/cairo/"
+      ],
+      "limitations": "Only 'Updated' modification date on detail, no original listing/publication date or dated archive; cannot assign announcements to annual/monthly windows or establish latest publish date. Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; supplied URL is global, Egypt filter found.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.luminik.io/events/country/egypt/",
+      "extraction_notes": "Clean HTML, very easy scrape, no OCR. Fields strong: event dates, venue/address/city, organizer, industry/sector, website/agenda, registration link, ticket price sometimes (AIRTECH from $395); attendance absent. Egypt relevance high with country filter (57 events). Duplication risk high (duplicate variants of same show) and vs other aggregators. Maintenance low-medium; good candidate with snapshot-diff for newness."
+    },
+    {
+      "source_id": "SRC-314",
+      "source_name": "Meetup — Cairo, Egypt Events",
+      "original_url": "https://www.meetup.com/en-AU/find/eg--cairo/",
+      "actual_urls": [
+        "https://www.meetup.com/en-AU/find/eg--cairo/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. Social/leisure meetups (camps, board games) excluded from qualifying professional events; recurring identical meetups would count once per genuinely new announcement only if dated.",
+      "methods": "Opened Cairo find page (upcoming events with When/Where only: DevFest Cairo 2026-12-19, Egypt Azure Community 2026-12-18, plus many social events) and searched site:meetup.com Cairo DevFest/Egypt Azure; group/event pages show event date, host, attendees, RSVP link, no created/posted date in public text.",
+      "archive_urls": [
+        "https://www.meetup.com/en-AU/find/eg--cairo/"
+      ],
+      "limitations": "No public announcement/creation date and no dated archive of past announcements in fetched text; cannot count 2026-11-16..2026-12-16 or annual window or latest publish date. Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; no login used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML/JS-heavy, moderate scrape, no OCR; structured When/Where present. Fields: event date/time, venue/city, host/organizer, attendees count, RSVP/registration link; price/sector/type inconsistent, many non-qualifying social events need filtering. Egypt relevance high for Cairo community/tech workshops, unique vs fair aggregators (low duplication for meetups). Maintenance medium-high (JS, anti-bot, recurring duplicates)."
+    },
+    {
+      "source_id": "SRC-317",
+      "source_name": "New Soul Advertising — Egypt Exhibitions Calendar",
+      "original_url": "https://newsouladv.com/exhibitions-calendar.html",
+      "actual_urls": [
+        "https://newsouladv.com/exhibitions-calendar.html",
+        "https://newsouladv.com/exhibitions-guide-egypt.html",
+        "https://newsouladv.com/exhibitions-news-egypt.html"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once. News/recap/booth-portfolio items and general news (e.g. 23 Nov 2026 visa news) excluded; single evergreen guide/calendar page updates are not per-event announcements.",
+      "methods": "Opened calendar (41 confirmed upcoming Egypt exhibitions, 101 total in guide, updated continuously), full guide (Published 2026-07-15, Updated 2026-10-08 in metadata) and news page (Published 2026-09-10, Updated 2026-11-30; 'latest additions' list undated). Arabic content reviewed.",
+      "archive_urls": [
+        "https://newsouladv.com/exhibitions-guide-egypt.html",
+        "https://newsouladv.com/exhibitions-news-egypt.html"
+      ],
+      "limitations": "Per-event listing/publication dates absent; page Published/Updated dates are for the evergreen guide/news page, not each event announcement. Cannot establish exact monthly/annual counts or latest event-announcement date. Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML Arabic, easy scrape, no OCR. Fields: event dates, venue (EIEC/CICC), sector classification, organizer in guide details; registration/price/attendance largely absent. Egypt relevance very high, Arabic, confirmed-dates curation (41 confirmed + 60 unconfirmed). Duplication vs fair aggregators high for major shows but adds Arabic/local curation. Maintenance low; snapshot-diff needed for newness. Strong Egypt candidate."
+    },
+    {
+      "source_id": "SRC-214",
+      "source_name": "TradeFairDate",
+      "original_url": "https://www.tradefairdates.com/Fairs-Egypt-Z63-S1.html",
+      "actual_urls": [
+        "https://www.tradefairdates.com/Fairs-Egypt-Z63-S1.html",
+        "https://www.tradefairdates.com/Handling+Expo-M1849/Cairo.html"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once.",
+      "methods": "Opened Egypt list (54 trade fairs from Dec 2026 sorted by exhibition date) and Handling Expo detail (17-20 Dec 2026, EIEC Cairo, organizer International Fairs Group, audience, cycle, product groups, past editions). No listing date anywhere.",
+      "archive_urls": [
+        "https://www.tradefairdates.com/Fairs-Egypt-Z63-S1.html"
+      ],
+      "limitations": "No announcement/listing publication date or dated archive; past-edition dates are event dates. Annual/monthly/latest Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML, easy scrape, no OCR. Fields strong: event dates, venue/address/city, organizer with contact, audience/attendance type, cycle, product groups/sector, co-located events, past editions with exhibitor/visitor stats sometimes; price/registration deadline absent. Egypt relevance high (Egypt-filtered, 54 fairs). High duplication vs EventsEye/Luminik. Maintenance low. Good candidate with snapshot-diff."
+    },
+    {
+      "source_id": "SRC-217",
+      "source_name": "TradeShow",
+      "original_url": "https://tradeshowradar.com/",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Event start dates, deadlines, last-update/modification dates, search-index/crawl dates and past-edition dates excluded as publication dates; duplicates/co-located reposts would count once.",
+      "methods": "Opened supplied URL: HTTP 403 access denied. Searched TradeShowRadar tradeshowradar.com Egypt - no indexed pages from this domain returned (results were other aggregators). No bypass attempted.",
+      "archive_urls": [],
+      "limitations": "Source inaccessible via public fetch (403) and no verifiable indexed Egypt listing found; activity cannot be determined. Inaccessible is not zero: frequency, latest date and count/month Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTP 403 on https://tradeshowradar.com/ (browser.open upstream_access_rejected). Search found no tradeshowradar.com pages. Do not retry/bypass per access-denial handling; needs live-browser check by parent if pursued.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Unknown format/fields due to 403. Egypt relevance unverifiable; name suggests trade-show aggregator likely duplicative. Maintenance/access risk high. Weakest candidate unless live browser shows accessible Egypt listings with dates."
+    }
+  ]
+}

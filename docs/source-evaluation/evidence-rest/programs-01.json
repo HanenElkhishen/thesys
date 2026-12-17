@@ -1,0 +1,286 @@
+{
+  "batch": "programs-01",
+  "category": "programs",
+  "sources": [
+    {
+      "source_id": "SRC-246",
+      "source_name": "Innoventures — Startup Reactor",
+      "original_url": "https://vc4a.com/innoventures/",
+      "actual_urls": [
+        "https://vc4a.com/innoventures/",
+        "https://vc4a.com/innoventures/startup-reactor-cycle-9/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen org profile; past programs Startup Reactor #3-#7 and Cycle #9 (deadline 7 Jan 2021); articles/mentorship news excluded. Reactor X13 rolling calls in 2026 appear on reactor.ws/LinkedIn (Cultiv), not on this VC4A source, so not counted here.",
+      "methods": "Opened VC4A org page, enumerated all linked programs/events/articles; opened Cycle #9 page; web search for Innoventures/Reactor 2025-2026 calls.",
+      "archive_urls": [
+        "https://vc4a.com/innoventures/"
+      ],
+      "limitations": "VC4A listing is stale (newest program Cycle #9, 2021); publication date of Cycle #9 not shown (only deadline), so latest_date left empty rather than substituting deadline.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete VC4A program list reviewed: no qualifying announcement 2025-12-17..2026-12-16 nor 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://reactor.ws/ (current Reactor X13 venture-building program, rolling applications via LinkedIn/reactor.ws) - verify as replacement source; VC4A page not maintained.",
+      "extraction_notes": "HTML org profile, easy scrape, no OCR. Schema fields on old program pages rich (duration 5-6mo, seed up to EGP350k, eligibility age<35/Egypt/<3yrs, cohort sizes) but obsolete. Egypt relevance high historically; duplication/maintenance risk: source dead on VC4A, program moved - do not select VC4A URL; evaluate reactor.ws separately."
+    },
+    {
+      "source_id": "SRC-262",
+      "source_name": "AASTMT Entrepreneurship Center (Youth, Tourism, Supply Chain & Rally Incubators)",
+      "original_url": "https://ec.aast.edu/",
+      "actual_urls": [
+        "https://ec.aast.edu/",
+        "https://aast.edu/en/news/index.php?unit_id=482"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-06-29",
+      "latest_title": "AASTEC Launches “Greener” Program to Empower Youth in Sustainable Innovation and Green Entrepreneurship",
+      "latest_url": "https://aast.edu/en/news/news-details.php?language=1&view=1&unit_id=482&news_id=486106901&event_type_id=1",
+      "count_month": 0,
+      "exclusions": "Excluded: Rally Egypt/Digital Entrepreneurship competitions and finalists/semi-finals, festivals, partner/MoU news, alumni stories, bootcamp conclusions, Greener 16 Jul 2026 'Join' reminder (duplicate of 29 Jun launch). Counted: Rally Accelerate call 22 Feb 2026 (deadline 10 Mar 2026), VENTARA fellowship launch/applications open 15 Jun 2026 (deadline 30 Jun 2026), Greener launch/apply 29 Jun 2026.",
+      "methods": "Opened EC site and incubator/accelerator pages; paginated official AASTMT news archive for unit_id=482 via its ajax_news.php endpoint from Sep 2026 back past Dec 2025; opened detail pages for Greener/VENTARA/Rally Accelerate to verify apply links/deadlines; social search cross-check.",
+      "archive_urls": [
+        "https://aast.edu/en/news/index.php?unit_id=482",
+        "https://ec.aast.edu/contenttemp.php?page_id=48200347"
+      ],
+      "limitations": "News archive newest item 10 Sep 2026; some calls also promoted on social media only (Rally Egypt competition), excluded as competition. Arabic mirror not separately counted (dedupe).",
+      "monthly_evidence": [],
+      "zero_reason": "Archive reviewed through monthly window: newest EC news 2026-09-10, nothing published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://aast.edu/en/news/index.php?unit_id=482 (dated EC news archive; ec.aast.edu homepage itself is evergreen)",
+      "extraction_notes": "Server-rendered HTML news list with explicit dates + AJAX pagination (POST ajax_news.php unit_id=482,count=N), easy extraction, no OCR. Detail pages give program type/eligibility/deadline sometimes; duration/fund/cohort often missing. Egypt relevance very high (student/youth, national). Duplication risk moderate (competitions vs programs overlap, social duplicates). Maintenance: active 2026, good candidate."
+    },
+    {
+      "source_id": "SRC-261",
+      "source_name": "Acasia Group & Dar Ventures — DarE Incubator",
+      "original_url": "https://acasia.group/",
+      "actual_urls": [
+        "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-09-24",
+      "latest_title": "DarE Program — Applications Open (12-week AEC/built-environment accelerator, Dar Ventures powered by Plug and Play)",
+      "latest_url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+      "count_month": 0,
+      "exclusions": "Excluded Cohort III graduation/showcase Nov 2025 and Cycle 4 call (deadline 1 Sep 2025, before annual window). Operator changed: Acasia ran earlier cohorts; 2026 cohort powered by Plug and Play.",
+      "methods": "acasia.group failed repeatedly (proxy/connection closed); located official current DarE program page (Plug and Play) with timeline Applications Open 24 Sep, Close 23/24 Oct 2026, kick-off Nov 2026; corroborated via MSME Africa/African Startups call articles; search for other 2026 DarE cohorts found none.",
+      "archive_urls": [
+        "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program"
+      ],
+      "limitations": "Original acasia.group inaccessible from this environment, so annual completeness on that domain cannot be certified: frequency Unknown with verified minimum 1. Monthly window verified closed/no new call on program page (Applications Closed, Oct deadline).",
+      "monthly_evidence": [],
+      "zero_reason": "2026 cohort applications closed 23/24 Oct 2026; no new DarE call 2026-11-16..2026-12-16 on official program page or in search.",
+      "errors_and_alternatives": "https://acasia.group/ - repeated ProxyError/RemoteDisconnected on 3 attempts. Alternative official program URL above verified 200.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+      "extraction_notes": "Plug and Play page is heavy JS HTML but server text includes timeline/eligibility (Pre-Seed to Pre-Series A, MVP, EMEA+international incl. Egypt), 12-week hybrid, equity-free; fund size/cohort size not stated (earlier Acasia cohorts up to USD50k grant - do not carry over). No OCR. Egypt eligible but not Egypt-only; duplication risk low; maintenance risk: operator/domain churn (Acasia->Plug and Play)."
+    },
+    {
+      "source_id": "SRC-260",
+      "source_name": "Acasia Group — REEFS Business Incubator (UNDP ERSI)",
+      "original_url": "https://www.undp.org/egypt/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs",
+      "actual_urls": [
+        "https://www.undp.org/egypt/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs",
+        "https://www.undp.org/arab-states/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-22",
+      "latest_title": "REEFS Business Incubator launches to back the ventures that protect the Red Sea's coral reefs",
+      "latest_url": "https://www.undp.org/egypt/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs",
+      "count_month": 0,
+      "exclusions": "Excluded Nov 2026 bootcamp/cohort-underway stories and Oct 2026 application reminders (same first round). First application round only; deadline 15 Oct 2026 not used as publication date (dateline Cairo, 22 Sep 2026; launched 21 Sep).",
+      "methods": "Direct fetch got Akamai 403; read same UNDP press release via arab-states mirror and search-indexed Egypt version showing 22 Sep 2026 dateline; cross-checked CSR Egypt 22 Sep 2026 and ERSI cohort updates.",
+      "archive_urls": [
+        "https://www.undp.org/arab-states/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs"
+      ],
+      "limitations": "Single press-release source, no listing/archive; completeness rests on program lifecycle (first cohort bootcamp Nov 2026, showcase Apr 2027, no second round announced). UNDP direct fetch bot-blocked (403) though page readable via mirror/index.",
+      "monthly_evidence": [],
+      "zero_reason": "First round closed 15 Oct 2026 and cohort underway in Nov; no new REEFS call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "undp.org/egypt/... returned 403 Access Denied (Akamai) to scripted fetch; arab-states mirror of same release readable.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Monitor UNDP Egypt press releases + ERSI/Acasia channels for Round 2; no stable REEFS listing page found.",
+      "extraction_notes": "Clean HTML press release, no OCR; fields strong: deadline 15 Oct 2026, 3-month incubation, grant up to USD20,000, eligibility Egypt startups/SMEs reef-positive, application via Tally form. Cohort size not in release (later 10 places). Egypt relevance very high, niche sector. Duplication risk: also appears under Acasia/ERSI. Maintenance: one-off program page, low frequency."
+    },
+    {
+      "source_id": "SRC-264",
+      "source_name": "Ain Shams University — Innovation & Entrepreneurship Center (ASU-iHub)",
+      "original_url": "https://www.asu.edu.eg/ihub/",
+      "actual_urls": [
+        "https://www.asu.edu.eg/ihub/",
+        "https://www.asu.edu.eg/ihub/news",
+        "https://www.asu.edu.eg/ihub/announcements",
+        "https://www.asu.edu.eg/ihub/events"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "News archive newest 6 Feb 2025 (Innovation Team launch), Jan 2025 funded-project services/director/ASU Innovates jury items; events all Feb 2023; single undated announcement (TU Berlin partnership). No dated cohort/application call in archive; ASU Innovates is a competition, excluded.",
+      "methods": "Opened homepage, full news list pages 1-2 (12 items, 2023-2025), announcements (1 item) and events lists.",
+      "archive_urls": [
+        "https://www.asu.edu.eg/ihub/news",
+        "https://www.asu.edu.eg/ihub/announcements"
+      ],
+      "limitations": "Site appears dormant since Feb 2025; pagination links leak internal IP (192.168.1.209) but ?page=2 works on public domain. No verified qualifying call ever in archive, so latest_date empty.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated archive reviewed: nothing published in annual or monthly windows.",
+      "errors_and_alternatives": "One transient proxy disconnect on /announcements, succeeded on retry.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.asu.edu.eg/ihub/news (dated archive) if retained at all.",
+      "extraction_notes": "Simple HTML lists with dates, trivial extraction, no OCR; schema fields sparse (no deadline/duration/fund/cohort on news items). Egypt relevance high in principle but source inactive - not recommended."
+    },
+    {
+      "source_id": "SRC-231",
+      "source_name": "AUC Venture Lab — Fintech Accelerator",
+      "original_url": "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+      "actual_urls": [
+        "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+        "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-28",
+      "latest_title": "Cycle 28 applications are now open for our Startup Accelerator and Fintech Accelerator (Fintech Accelerator Spring '27)",
+      "latest_url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+      "count_month": 1,
+      "exclusions": "Excluded 15 Dec 2026 reminder carousel (duplicate), Robo-Advisory Innovation Competition Dec 2026 (competition), Insurtech Challenge, alumni/workshop stories. Cycle 27 (Jul-Aug 2026) was Startup Accelerator only; no Fintech Cycle 27 call verified.",
+      "methods": "Opened evergreen program page (Apply Now -> Gust), V-Lab hub and business news; searched LinkedIn/Instagram/MENA Startup Digest for cycle calls; verified Cycle 28 post published 2026-11-28, deadline 29 Dec 2026, four-month zero-equity.",
+      "archive_urls": [
+        "https://business.aucegypt.edu/research/centers/vlab",
+        "https://gust.com/accelerators/auc-venture-lab"
+      ],
+      "limitations": "No dated announcements archive on AUC site; calls announced via LinkedIn/Instagram/email/Gust, so annual completeness cannot be certified from a listing: frequency Unknown, annual minimum 1. Monthly count exact for this program (one joint Cycle 28 call; Dec reminder deduplicated).",
+      "monthly_evidence": [
+        {
+          "title": "Cycle 28 applications now open - Startup Accelerator and Fintech Accelerator",
+          "date": "2026-11-28",
+          "url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+          "reference": "Deadline 29 Dec 2026; corroborated MENA Startup Digest 2026-11-29 and Instagram 2026-11-28"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "AUC Venture Lab LinkedIn page + Gust listing (website program page is evergreen, no dates).",
+      "extraction_notes": "Evergreen HTML program page: duration 4 months, fintech sectors, eligibility early-stage; deadline/cohort/fund only in social/Gust posts. No OCR. Egypt relevance very high. Duplication risk high vs SRC-230 (joint announcements) - deduplicate across sources in product. Maintenance: active, ~annual fintech cycle; extraction needs social/Gust monitoring, not just AUC site."
+    },
+    {
+      "source_id": "SRC-230",
+      "source_name": "AUC Venture Lab — Startup Accelerator",
+      "original_url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+      "actual_urls": [
+        "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+        "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-28",
+      "latest_title": "Cycle 28 applications are now open for our Startup Accelerator and Fintech Accelerator",
+      "latest_url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+      "count_month": 1,
+      "exclusions": "Excluded reminders (30 Jul/5-6 Aug 2026 Cycle 27 closing posts, 15 Dec 2026 Cycle 28 carousel), bootcamp/retreat/alumni stories, Robo-Advisory competition. Counted Cycle 27 call (applications open Jul 2026, promoted 14/30 Jul, closing Aug 2026) and Cycle 28 call 28 Nov 2026.",
+      "methods": "Opened evergreen program page (Apply Now -> Gust), V-Lab hub, business news; searched LinkedIn/Instagram/Mailchimp/MENA Startup Digest; verified Cycle 28 published 2026-11-28 deadline 29 Dec 2026; Cycle 27 open-call email + Jul 2026 posts.",
+      "archive_urls": [
+        "https://business.aucegypt.edu/research/centers/vlab",
+        "https://gust.com/accelerators/auc-venture-lab"
+      ],
+      "limitations": "No dated archive on AUC site; exact first-publication day of Cycle 27 call not pinned (July 2026) and annual completeness via social search only: frequency Unknown, annual minimum 2 (consistent with 2 cycles/year). Monthly count exact (Cycle 28 only).",
+      "monthly_evidence": [
+        {
+          "title": "Cycle 28 applications now open - Startup Accelerator and Fintech Accelerator",
+          "date": "2026-11-28",
+          "url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+          "reference": "Deadline 29 Dec 2026; MENA Startup Digest 2026-11-29; Instagram 2026-11-28"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "AUC Venture Lab LinkedIn page + Gust listing.",
+      "extraction_notes": "Evergreen HTML: 4-month, sector-agnostic tech startups, zero equity (per announcement), eligibility MVP/early-stage; deadline/cohort in social/Gust only. No OCR. Egypt relevance very high, flagship source but extraction must monitor LinkedIn/Gust/email; duplication vs SRC-231 joint posts. Maintenance active and predictable (2 cycles/yr)."
+    },
+    {
+      "source_id": "SRC-253",
+      "source_name": "Banque Misr — TEQDAR Fintech Accelerator",
+      "original_url": "https://www.banquemisr.com/Home/Pages/TEQDAR",
+      "actual_urls": [
+        "https://www.banquemisr.com/Home/Pages/TEQDAR",
+        "https://www.banquemisr.com/ar-EG/Home/ABOUT-US/News/Teqdar-Program?sc_lang=en"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2024-12-15",
+      "latest_title": "TEQDAR GO Green — Banque Misr's first green accelerator Programme (application window 15 Dec 2024-14 Jan 2025)",
+      "latest_url": "https://app.babele.co/application-definition/327",
+      "count_month": 0,
+      "exclusions": "Excluded Sep 2025 TEQDAR Go Green cohort graduation/conclusion stories and CSR/PRB report mentions. Previous TEQDAR cycle 3 call published 25 Jun 2024 (deadline 4 Jul 2024). No 2025-2026 new cycle found.",
+      "methods": "Opened TEQDAR evergreen page (JOIN TEQDAR Go Green -> Babele), BM News TEQDAR article dated 25 Jun 2024, Babele application pages (Go Green window 15 Dec-14 Jan 2025; cycle 3 window 9 Jun-4 Jul 2024); searched banquemisr.com and web for 2025/2026 TEQDAR launches.",
+      "archive_urls": [
+        "https://www.banquemisr.com/en/ABOUT-US/News"
+      ],
+      "limitations": "BM News archive not fully paginated/filterable in this review, so annual frequency Unknown despite zero verified 2026 calls; monthly zero based on evergreen page still pointing to closed Go Green Babele form + no Nov/Dec 2026 launch found. Latest date is applications-open date from Babele; BM launch article ~19 Dec 2024 in press coverage.",
+      "monthly_evidence": [],
+      "zero_reason": "No TEQDAR call published 2026-11-16..2026-12-16; page still links closed 2024-25 Go Green application.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Banque Misr News section filtered for TEQDAR + Babele application definitions.",
+      "extraction_notes": "Sitecore HTML evergreen page + Babele JS application pages (text via index); fields: 6-month, pre-seed/seed fintech (Go Green: green SMEs >2yrs), financing up to USD125k (cycle 3), eligibility/documents in FAQ; cohort ~9-11. No OCR. Egypt relevance high but cadence irregular/dormant since 2024 call - monitor only."
+    },
+    {
+      "source_id": "SRC-265",
+      "source_name": "BUE — Business Incubator & Science and Innovation Park",
+      "original_url": "https://www.bue.edu.eg/learning-business-centres/business-incubator-bue",
+      "actual_urls": [
+        "https://www.bue.edu.eg/learning-business-centres/business-incubator-bue",
+        "https://www.bue.edu.eg/events"
+      ],
+      "status": "SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen incubator/SIP/TICO description pages; university news items (partnerships, rankings, summits) excluded; job posting for incubator staff excluded. No dated incubator cohort/application call located.",
+      "methods": "Opened incubator page, SIP and TICO pages, News & Events list (newest 15 Jun 2026; ?page=2 returned same first page - pagination not working via query param); web searches site:bue.edu.eg incubator call/applications 2025-2026 found no call.",
+      "archive_urls": [
+        "https://www.bue.edu.eg/events"
+      ],
+      "limitations": "No announcements section for the incubator; news pagination broken and archive cannot be fully reviewed, so annual and monthly counts Unknown (not zero). PitchBook lists incubator status Inactive (profile updated Mar 2026) - unverified.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "News pagination: /events?page=2 identical to page 1.",
+      "document_issues": "",
+      "alternative_url_suggestion": "None verified; contact page lists B.INC@BUE.EDU.EG - no public call listing.",
+      "extraction_notes": "Static HTML evergreen text, easy scrape but no dated opportunities, no deadline/duration/fund/cohort/eligibility call fields. Egypt relevance nominal; likely dormant - not recommended without a real announcements channel."
+    }
+  ]
+}

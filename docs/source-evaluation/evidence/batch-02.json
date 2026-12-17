@@ -1,0 +1,472 @@
+{
+  "batch": "batch-02",
+  "sources": [
+    {
+      "actual_procurement_urls": [
+        "http://www.alamiria.com/Sec/Tenders.aspx"
+      ],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None counted; procurement listing behind login.",
+      "methods": "Opened supplied URL (redirects to alamiria.com/Sec/Home), followed official المناقصات menu link to /Sec/Tenders.aspx which redirects to /Sec/Login. Tried https://www.alamiria.gov.eg/ (same redirect), http://alamiria.com/Sec/Tenders.aspx and /Sec/Tenders (login), https://alamiria.com/Sec/Tenders.aspx (connection closed). Site search for tenders found only publication-rules pages mentioning tenders in الوقائع المصرية, no dated tender listing.",
+      "archive_urls": [
+        "http://www.alamiria.com/Sec/Home"
+      ],
+      "limitations": "Tender section requires account/login; not bypassed per methodology. Annual/monthly/latest cannot be established; inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Tenders.aspx -> 302 to /Sec/Login on http variants; https variant RemoteDisconnected. No public alternative listing found.",
+      "document_issues": "",
+      "alternative_url_suggestion": "http://www.alamiria.com/Sec/Tenders.aspx (official, but login-gated)",
+      "extraction_notes": "ASP.NET site; tenders login-gated, no public HTML/API. Poor extractability without account; high maintenance/access risk. Note: entity is publisher of الوقائع المصرية where other bodies' tender ads appear, but no public archive listing was accessible.",
+      "source_id": "SRC-008",
+      "source_name": "Amiri Press official gazette",
+      "original_url": "http://www.alamiria.gov.eg/",
+      "status": "ACCESS FAILED",
+      "frequency": "Unknown"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.aoi.org.eg/ar/ads",
+        "https://supplier.aoi.org.eg/"
+      ],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "News about winning contracts/awards and supplier registration excluded; no qualifying tender verified.",
+      "methods": "Opened homepage; followed إعلانات (/ar/ads -> /ads) and English /en/ads: both render 'Result not found / 403 Forbidden'. Checked نشرات (/ar/announcements, statistical bulletins only, also embedded 403), news archive (dated news to 2026-12-16, no tender invitations), supplier platform supplier.aoi.org.eg (login/registration only, no public opportunities). Site search found only award/contract-signing news.",
+      "archive_urls": [
+        "https://www.aoi.org.eg/news",
+        "https://www.aoi.org.eg/ar/announcements"
+      ],
+      "limitations": "Actual ads/procurement section returns embedded 403; supplier portal login-gated. Counts/latest Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "/ar/ads, /ads, /en/ads all 200 shell with embedded '403 Forbidden - You don't have permission to access this resource'. No alternative public procurement listing found.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.aoi.org.eg/ar/ads (official ads section, currently 403)",
+      "extraction_notes": "Laravel-style HTML site; news is dated HTML but procurement ads broken/403 and supplier portal requires account. Poor extractability currently; revisit if ads section restored.",
+      "source_id": "SRC-009",
+      "source_name": "Arab Organization for Industrialization (AOI)",
+      "original_url": "https://www.aoi.org.eg/",
+      "status": "ACCESS FAILED",
+      "frequency": "Unknown"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://aswu.edu.eg/category/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/",
+        "https://aswu.edu.eg/issuing-a-tender-2/",
+        "https://aswu.edu.eg/issuing-a-tender/"
+      ],
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "latest_date": "2026-11-04",
+      "latest_title": "طرح مناقصة (خدمات الأمن والحراسة + خدمات شئون بيئية/النظافة)",
+      "latest_url": "https://aswu.edu.eg/issuing-a-tender-2/",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "1 auction announcement (إعلان مزادات, 2026-10-22) excluded; older category items excluded as non-qualifying/outside window: technical-committee announcement 2021-01-14, postponement 2020-11-22, award إعلان ترسية 2019-03-20. Food tender 2026-10-22 counted once despite 3 groups/lots.",
+      "methods": "WP REST API: category مناقصات id=15 (14 posts, newest 2022-08-03) plus full-site post search مناقصة/مناقصات/ممارسة/كراسة الشروط for annual window found 2 tender posts outside the category (2026-10-22: 1 tender; 2026-11-04: 2 tenders in one post) and 1 auction post. Listed all posts 2026-11-16..2026-12-16 via API (none procurement).",
+      "archive_urls": [
+        "https://aswu.edu.eg/wp-json/wp/v2/posts?categories=15&per_page=100"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "No qualifying tender/practice published 2026-11-16..2026-12-16; latest qualifying 2026-11-04 (before window); all posts in window reviewed via API and are news/events/competitions.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress with public REST API, dated HTML posts; very easy extraction, no OCR needed. Caveat: recent tenders posted under news category, not مناقصات category, so keyword/API search needed; low volume (3/year).",
+      "source_id": "SRC-337",
+      "source_name": "Aswan University",
+      "original_url": "https://aswu.edu.eg/category/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/",
+      "status": "COMPLETE REVIEW",
+      "frequency": "Occasional"
+    },
+    {
+      "actual_procurement_urls": [],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None counted; site unreachable.",
+      "methods": "Tried https://fact144.momp.gov.eg, http://fact144.momp.gov.eg/, https://www.fact144.momp.gov.eg/ with generous timeouts and retries: all 'Remote end closed connection without response'. Site: search returned no indexed pages; general search found only ministry news mentions, no official tender listing.",
+      "archive_urls": [],
+      "limitations": "Host unreachable; annual/monthly/latest Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "RemoteDisconnected on all http/https/www variants, repeated. No verified alternative official procurement URL located.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Unknown format; host currently down/unreachable. Not usable until restored; high maintenance risk.",
+      "source_id": "SRC-010",
+      "source_name": "Banha Electronics Industries",
+      "original_url": "https://fact144.momp.gov.eg",
+      "status": "ACCESS FAILED",
+      "frequency": "Unknown"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.banquemisr.com/en/CAPITAL-MARKETS/Auctions-and-Bids",
+        "https://www.banquemisr.com/-/media/Tenders/Mazadat.ashx"
+      ],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Page 2 of current PDF is supplier/contractor registration (فتح باب القيد بسجل الموردين والمقاولين والمكاتب الاستشارية للعام المالى 2026) - excluded. No auctions in current file despite Mazadat filename.",
+      "methods": "Opened Auctions and Bids page (EN/AR): only a Download link to a single PDF (/-/media/Tenders/Mazadat.ashx). Downloaded and visually read both scanned pages: p1 one public tender 'اعتماد القائمة الموحدة لأداء خدمات التراخيص لفروع البنك على مستوى الجمهورية', bid opening Mon 2026-12-28, booklet EGP 3,000, initial insurance EGP 20,000; no publication date printed. PDF metadata creation 2026-12-13 is not a verified publication date. No archive/pagination/date filter exists; file appears overwritten in place, so earlier announcements in annual/monthly windows cannot be recovered. Site search found no dated tender archive.",
+      "archive_urls": [],
+      "limitations": "Single undated, overwritten PDF; no archive. Exact monthly and annual counts and latest publication date cannot be reliably established (1 undated current tender observed, opening 2026-12-28). Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "Mazadat.ashx is a 2-page scanned-image PDF (5.6MB, no extractable text; OCR/visual read required); no publication date in document.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Sitecore HTML shell + one scanned PDF requiring OCR; no dates/archive, file overwritten. Very poor extractability for history; would need frequent polling + OCR + dedupe by title/opening date. Low priority.",
+      "source_id": "SRC-253",
+      "source_name": "Banque Misr",
+      "original_url": "https://www.banquemisr.com/en/CAPITAL-MARKETS/Auctions-and-Bids",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "frequency": "Unknown"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://bedc.gov.eg/tenders/",
+        "https://bedc.gov.eg/tenders/feed/"
+      ],
+      "annual_count": 72,
+      "annual_count_is_minimum": false,
+      "latest_date": "2026-12-10",
+      "latest_title": "تعلن شركة البحيرة عن عدد من المناقصات من رقم 60/2026/2027 حتى 72/2026/2027",
+      "latest_url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+      "count_month": 13,
+      "tender_count_month": 13,
+      "practice_count_month": 0,
+      "exclusions": "Auction مزاد رقم 1/2025/2026 (scrap sale, posted 2026-11-21) and May 2026 scrap auction post excluded. 2026-11-21 'مناقصة عامة' tenders-type entry excluded as duplicate: it reuses July 2026 image of tenders 1-5/2026/2027 (openings 11-12/7/2026). 2026-11-02 batch 53-59 counted once although duplicated in tenders post type. No practices found (ممارسة search empty).",
+      "methods": "WordPress: tenders custom post type archive + RSS feed (pubDates) + sitemap + REST API post search (مناقصات/مناقصة/ممارسة/مزاد) for annual window. Tender batches are scanned table images; visually read each: 2026-07-01 refs1-5 (5), 2026-08-02 refs6-28 (23), 2026-08-15 refs29-31 (3), 2026-09-28 refs32-50 (19), 2026-10-13 refs51-52 (2), 2026-11-02 refs53-59 (7), 2026-12-10 refs60-72 (13) = 72 sequential unique tenders. No tender posts Dec2025-Jun2026.",
+      "archive_urls": [
+        "https://bedc.gov.eg/tenders/feed/",
+        "https://bedc.gov.eg/wp-sitemap-posts-tenders-1.xml"
+      ],
+      "limitations": "",
+      "monthly_evidence": [
+        {
+          "title": "توريد مولدات ديزل محملة على سيارة",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "60/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "التعاقد مع استشاري متخصص بأنظمة تأمين الكاميرات والمراقبة",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "61/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "التعاقد مع استشاري مسجل في مكافحة الحريق والإنذار الآلي ومعتمد من الإدارة العامة للحماية المدنية ونقابة المهندسين",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "62/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "تأمين لوحات التوزيع بالهندسات بنظام القمر الكلي",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "63/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد مجموعة بطاريات كاملة بالمحلول وتوريد أعمدة ببطاريات",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "64/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد ونش تليسكوبي",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "65/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد أجهزة حاسب آلي وطابعات كمبيوتر",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "66/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد محولات زيتية",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "67/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد موزع جهد 24 ك.ف",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "68/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد كابلات جهد متوسط",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "69/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد لوحات ربط حلقي",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "70/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "إنشاء استراحات للعاملين بالعلمين (أعمال مدنية)",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "71/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "إنشاء استراحات للعاملين بسيدي عبد الرحمن (أعمال مدنية)",
+          "date": "2026-12-10",
+          "url": "https://bedc.gov.eg/tenders/%d8%aa%d8%b9%d9%84%d9%86-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9-%d8%b9%d9%86-%d8%b9%d8%af%d8%af-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d9%85/",
+          "reference": "72/2026/2027",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress; listing/feed/API give dates but tender details only in scanned Arabic table images (JPG) - OCR required (like Hot Information model). High volume (72/year, 13 in window), sequential refs aid dedupe. Strong candidate; watch duplicate re-posting between news posts and tenders post type.",
+      "source_id": "SRC-011",
+      "source_name": "Beheira Electricity Distribution Company",
+      "original_url": "https://bedc.gov.eg/tenders/",
+      "status": "COMPLETE REVIEW",
+      "frequency": "Weekly or more"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/"
+      ],
+      "annual_count": 45,
+      "annual_count_is_minimum": false,
+      "latest_date": "2026-12-16",
+      "latest_title": "إحلال وتجديد خط طرد رافع رشيد",
+      "latest_url": "https://bwadc.com.eg/ws/ar/bid/%d8%a5%d8%ad%d9%84%d8%a7%d9%86-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ae%d8%b7-%d8%b7%d8%b1%d8%af-%d8%b1%d8%a7%d9%81%d8%b9-%d8%b1%d8%b4%d9%8a%d8%af/",
+      "count_month": 14,
+      "tender_count_month": 10,
+      "practice_count_month": 4,
+      "exclusions": "49 listing entries Aug-Dec 2026 minus: 2 auctions (مزايدة هدم مبانى منشية الحرية 2026-09-27 and its 2026-10-06 session-amendment), 1 tender session-amendment (تشغيل وصيانة محطات تحلية ref18, 2026-10-06, original 2026-09-14), 1 exact duplicate (consultancy ref17 posted twice 2026-09-13). Dec16 post also contains an amendment notice for tender 28 (session moved to 2027-01-05) not counted separately; its main tender 32 is a genuine reissue (new number) of Dec1 tender 25 scope, counted. Same-scope reissues in new fiscal year/numbers counted (e.g. كوم حمادة Aug vs Dec). Two distinct Dec14 tenders both printed ref 30 counted as 2 (different scopes).",
+      "methods": "Read all 6 pagination pages of المناقصات archive (49 entries, 2026-08-10..2026-12-16; archive ends Aug 2026, no earlier annual entries), classified each by excerpt (مناقصة/ممارسة/مزايدة, ref, fiscal year) and verified Dec16 detail page. REST API not exposed (404); HTML listing has title+date+excerpt with ref/fees/opening.",
+      "archive_urls": [
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/2/",
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/3/",
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/4/",
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/5/",
+        "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/6/"
+      ],
+      "limitations": "Note Dec1 tender25 detail URL slug collides with Dec16 tender32 (same slug now resolves to Dec16 post); Dec1 evidence is listing page 2. Archive only goes back to Aug 2026, which fully covers annual window entries present on site.",
+      "monthly_evidence": [
+        {
+          "title": "إحلال وتجديد خط طرد رافع رشيد",
+          "date": "2026-12-16",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a5%d8%ad%d9%84%d8%a7%d9%86-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ae%d8%b7-%d8%b7%d8%b1%d8%af-%d8%b1%d8%a7%d9%81%d8%b9-%d8%b1%d8%b4%d9%8a%d8%af/",
+          "reference": "32",
+          "type": "tender"
+        },
+        {
+          "title": "إحلال وتجديد جزء من خط طرد ادفينا أمام عنبر الطلمبات مركز رشيد",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a5%d8%ad%d9%84%d8%a7%d9%84-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ac%d8%b2%d8%a1-%d9%85%d9%86-%d8%ae%d8%b7-%d8%b7%d8%b1%d8%af-%d8%a7%d8%af%d9%81%d9%8a%d9%86%d8%a7-%d8%a3%d9%85%d8%a7%d9%85-%d8%b9/",
+          "reference": "30 مقاولات",
+          "type": "tender"
+        },
+        {
+          "title": "تطوير مركز خدمة العملاء بمركز كوم حمادة",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-%d9%85%d8%b1%d9%83%d8%b2-%d8%ae%d8%af%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%a1-%d8%a8%d9%85%d8%b1%d9%83%d8%b2-%d9%83%d9%88%d9%85-%d8%ad%d9%85%d8%a7%d8%af/",
+          "reference": "30 مقاولات (ref as printed; distinct scope)",
+          "type": "tender"
+        },
+        {
+          "title": "تقديم الخدمات الاستشارية لدراسة وتقييم ووضع الحلول الفنية لإعادة تأهيل وتطوير الخطوط الرئيسية أمام المركز الرئيسي",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%82%d8%af%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%b4%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d8%a7%d8%b9%d8%a7%d8%af%d8%a9-%d8%aa%d8%a7%d9%87%d9%8a/",
+          "reference": "31 مقاولات",
+          "type": "tender"
+        },
+        {
+          "title": "توريد أجهزة لاسلكى مستعملة وبطاريات وشواحن لأجهزة اللاسلكى اليدوية",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%84%d8%a7%d8%b3%d9%84%d9%83%d9%89-%d9%85%d8%b3%d8%aa%d8%b9%d9%85%d9%84%d8%a9-%d9%88%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88/",
+          "reference": "11 توريدات",
+          "type": "tender"
+        },
+        {
+          "title": "توريد عدد 2 سيرفر استعمال خارج لمنظومة برامج شركة هيروكومب",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%b9%d8%af%d8%af-2-%d8%b3%d9%8a%d8%b1%d9%81%d8%b1-%d8%a7%d8%b3%d8%aa%d8%b9%d9%85%d8%a7%d9%84-%d8%ae%d8%a7%d8%b1%d8%ac-%d9%84%d9%85%d9%86%d8%b8%d9%88%d9%85%d8%a9-%d8%a8/",
+          "reference": "6 توريدات",
+          "type": "practice"
+        },
+        {
+          "title": "توريد بطاريات سعات مختلفة",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d8%b3%d8%b9%d8%a7%d8%aa-%d9%85%d8%ae%d8%aa%d9%84%d9%81%d8%a9/",
+          "reference": "7 توريدات",
+          "type": "practice"
+        },
+        {
+          "title": "توريد زهر ماكينات رمادى خردة خالى من الصرف الصحى",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%b2%d9%87%d8%b1-%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a7%d8%aa-%d8%b1%d9%85%d8%a7%d8%af%d9%89-%d8%ae%d8%b1%d8%af%d8%a9-%d8%ae%d8%a7%d9%84%d9%89-%d9%85%d9%86-%d8%a7%d9%84/",
+          "reference": "8 توريدات",
+          "type": "practice"
+        },
+        {
+          "title": "توريد فحم كوك فوق 90 مم",
+          "date": "2026-12-14",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%81%d8%ad%d9%85-%d9%83%d9%88%d9%83-%d9%81%d9%88%d9%82-90-%d9%85%d9%85/",
+          "reference": "9 توريدات",
+          "type": "practice"
+        },
+        {
+          "title": "تقديم الخدمات الاستشارية لاعادة تاهيل وتطوير محطتي معالجة الصرف الصحي بالوفائية والضهرية ومحطتي رفع المسين ونكلا العنب واعادة تاهيل ورفع كفاءة محطة مياه غرب ايتاي البارود",
+          "date": "2026-12-01",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%82%d8%af%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%b4%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d8%a7%d8%b9%d8%a7%d8%af%d8%a9-%d8%aa%d8%a7%d9%87%d9%8a/",
+          "reference": "28",
+          "type": "tender"
+        },
+        {
+          "title": "تقديم الخدمات الاستشارية لاعمال دراسة وتقييم ملاحظات الاستلام الابتدائي بمحطة معالجة مياه الصرف الصحي بمنشأة ناصر مركز بدر",
+          "date": "2026-12-01",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%aa%d9%82%d8%af%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%b4%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d8%a7%d8%b9%d9%85%d8%a7%d9%84-%d8%af%d8%b1%d8%a7%d8%b3/",
+          "reference": "27",
+          "type": "tender"
+        },
+        {
+          "title": "احلال وتجديد خط مياه الشرب بطريق النجاح مركز جنوب التحرير",
+          "date": "2026-12-01",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a7%d8%ad%d9%84%d8%a7%d9%84-%d9%88%d8%aa%d8%ac%d8%af%d9%8a%d8%af-%d8%ae%d8%b7-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%a8-%d8%a8%d8%b7%d8%b1%d9%8a%d9%82-%d8%a7%d9%84%d9%86%d8%ac%d8%a7/",
+          "reference": "26",
+          "type": "tender"
+        },
+        {
+          "title": "احلال وتجديد خط طرد رافع رشيد",
+          "date": "2026-12-01",
+          "url": "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/2/",
+          "reference": "25",
+          "type": "tender"
+        },
+        {
+          "title": "التأمين على ممتلكات الشركة للعام المالى 2027/2026",
+          "date": "2026-11-16",
+          "url": "https://bwadc.com.eg/ws/ar/bid/%d8%a7%d9%84%d8%aa%d8%a3%d9%85%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d9%85%d9%85%d8%aa%d9%84%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9-%d9%84%d9%84%d8%b9%d8%a7%d9%85-%d8%a7%d9%84%d9%85%d8%a7/",
+          "reference": "24",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML, structured excerpts (type/ref/title/fees/opening) - easy scraping, no OCR. Strong candidate: 45/year, 14 in window incl. practices. Watch slug collisions, duplicate posts, amendment notices appended to new posts, ref typos.",
+      "source_id": "SRC-012",
+      "source_name": "Beheira Water and Wastewater Company",
+      "original_url": "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/",
+      "status": "COMPLETE REVIEW",
+      "frequency": "Monthly"
+    },
+    {
+      "actual_procurement_urls": [
+        "https://bu.edu.eg/univ_info/main_Announcements.php",
+        "https://bu.edu.eg/portal/index.php?act=79&kw=8891-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9"
+      ],
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "latest_date": "2019-02-21",
+      "latest_title": "طرح مناقصة عامة لتوريد أجهزة كهربائية",
+      "latest_url": "https://bu.edu.eg/BUNews/22983",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Auction طرح مزايدة علنية لتأجير مكتبات وكافتيريات الكليات (2017-09-06) excluded from latest/annual. All other listing items predate annual window.",
+      "methods": "Supplied مناقصات وممارسات page is frozen at 2017 (newest 2017-11-06, 3 tenders in one post). Followed internal keyword archive kw=مناقصة: newest items BUNews/22983 2019-02-21, 22980/22978 2019-02-19. Site search for 2026 tenders found no tender posts (news/competitions only).",
+      "archive_urls": [
+        "https://bu.edu.eg/portal/index.php?act=79&kw=8891-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "No qualifying publications in annual or monthly window; procurement listing/keyword archive last updated 2019, site search confirms no recent tender posts.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Legacy PHP HTML with dated news IDs; easy to scrape but source dormant since 2019. Not a useful source.",
+      "source_id": "SRC-289",
+      "source_name": "Benha University",
+      "original_url": "https://bu.edu.eg/univ_info/main_Announcements.php",
+      "status": "COMPLETE REVIEW",
+      "frequency": "None observed"
+    },
+    {
+      "actual_procurement_urls": [
+        "http://www.benisuef.gov.eg/New_Portal/tenders/tender.aspx"
+      ],
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "All 6 listing entries excluded: 2022-09-27 advertising-usufruct auctions, 2022-02-13 cafeteria/kiosk auctions (2), 2021-04-04 Monufia advertising auction (titled إعلان مناقصة but مزايدة in body), 2020-07-31 governor news, 2020-02-02 housing shops auction. No qualifying tender/practice in listing at all, so latest date blank.",
+      "methods": "Opened مناقصات ومزايدات listing (6 entries, 2020-2022) and read every detail page (ids 13453,12298,12299,10603,9438,8560). No pagination beyond 6; portal otherwise news/services, link to etenders.gov.eg noted but that is a different source.",
+      "archive_urls": [
+        "http://www.benisuef.gov.eg/New_Portal/tenders/tender.aspx"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Complete listing reviewed; only auctions/news, newest 2022-09-27; nothing in annual/monthly windows.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Legacy ASP.NET HTML, dated detail pages; easy scrape but dormant/auction-only since 2022. Not useful.",
+      "source_id": "SRC-366",
+      "source_name": "Beni Suef Governorate",
+      "original_url": "http://www.benisuef.gov.eg/New_Portal/tenders/tender.aspx",
+      "status": "COMPLETE REVIEW",
+      "frequency": "None observed"
+    }
+  ]
+}

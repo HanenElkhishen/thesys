@@ -1,0 +1,186 @@
+{
+  "batch": "grants-10",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-145",
+      "source_name": "UNESCO International Fund for Cultural Diversity (IFCD)",
+      "original_url": "https://www.unesco.org/creativity/en/ifcd/apply",
+      "actual_urls": [
+        "https://www.unesco.org/creativity/en/ifcd/apply",
+        "https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-03-23",
+      "latest_title": "The 2026 Call for Funding Requests to the International Fund for Cultural Diversity is now open!",
+      "latest_url": "https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open",
+      "count_month": 0,
+      "exclusions": "Funded-project/results pages, evergreen apply page and brochure duplicates excluded; single annual call counted once.",
+      "methods": "Opened apply page (2026 call closed, brochure PDF dated 2026/03) and linked dated article: published 23 March 2026, call opens 23 March, deadline 6 May 2026 noon Paris.",
+      "archive_urls": [
+        "https://www.unesco.org/creativity/en/ifcd/apply"
+      ],
+      "limitations": "Annual single-call fund; no other IFCD call in annual window on apply/article pages.",
+      "monthly_evidence": [],
+      "zero_reason": "Only 2026 call was March-May 2026; no qualifying announcement 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML + PDF brochure/eligible-countries list, easy scrape, no OCR normally. Provides amount (max USD 100,000), deadline, eligible countries/applicants (public institutions/NGOs in eligible developing 2005 Convention parties incl. Egypt per directory, INGOs), sector, application platform link. Strong Egypt relevance but only 1/year; low maintenance, monitor March."
+    },
+    {
+      "source_id": "SRC-171",
+      "source_name": "United Nations Democracy Fund (UNDEF)",
+      "original_url": "https://www.un.org/democracyfund/en/apply-for-funding",
+      "actual_urls": [
+        "https://www.un.org/democracyfund/en/apply-for-funding",
+        "https://www.un.org/democracyfund/en/content/when-apply-and-who-can-apply",
+        "https://www.un.org/democracyfund/en/news"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-02-01",
+      "latest_title": "UNDEF annual proposal window 1-28 February 2025",
+      "latest_url": "https://www.un.org/democracyfund/en/apply-for-funding",
+      "count_month": 0,
+      "exclusions": "2026 news stories (project features, awards, round tables) excluded; no 2026 call announcement found.",
+      "methods": "Apply page still states annual window 1-28 Feb 2025; When-to-Apply page says 'Details of the 2026 call will be available here' with no dates; reviewed dated news list through 8 Dec 2026 (no call). External search corroborated no open 2026 call (discovery only).",
+      "archive_urls": [
+        "https://www.un.org/democracyfund/en/news"
+      ],
+      "limitations": "2026 call apparently not launched by 2026-12-16; if announced only via OPPS portal without public page it would be missed, but official pages indicate pending.",
+      "monthly_evidence": [],
+      "zero_reason": "No qualifying call in monthly window; latest news items are project stories.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML, easy. Provides amount USD 100k-200k, 2-year duration, eligible CSOs/NGOs globally incl. Egypt/MENA, thematic areas, online OPPS application (only during window). Historically annual but dormant in window; low volume, check Feb window; stale pages = maintenance risk."
+    },
+    {
+      "source_id": "SRC-164",
+      "source_name": "Urgent Action Fund for Feminist Activism",
+      "original_url": "https://urgentactionfund.org/our-grants/",
+      "actual_urls": [
+        "https://urgentactionfund.org/our-grants/",
+        "https://urgentactionfund.org/our-grants/security-grant/",
+        "https://urgentactionfund.org/our-grants/opportunity-grant/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen rolling Security/Opportunity grant pages, grantee stories, podcasts and advocacy posts excluded; no dated new call.",
+      "methods": "Opened grants page: rolling applications via portal, amounts up to USD 8,000; WP REST posts 2025-12-17..2026-12-16 (18 posts) reviewed - none is a new grant call (Nov-Dec 2026 posts are podcast/grantee/advocacy).",
+      "archive_urls": [
+        "https://urgentactionfund.org/wp-json/wp/v2/posts?per_page=100&after=2025-12-16T00:00:00&before=2026-12-17T00:00:00"
+      ],
+      "limitations": "Rolling fund has no dated call cycle; latest dated call cannot be established (application form PDFs updated Mar-May 2025 are forms, not calls).",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly-window posts (16,25,29 Nov; 10 Dec 2026) are advocacy/grantee/podcast, no new call.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML + WP API, easy, application PDFs in EN/AR/RU (text). Provides amount, period, eligible regions (Canada, Central Asia, Europe, Southwest Asia incl. Iraq/Jordan/Lebanon/Palestine, Balkans, Caucasus, US), portal link; no deadline (rolling). Egypt is NOT covered by this fund - referred to Urgent Action Fund-Africa sister fund; flag scope. Evergreen listing only, deduplicate as one rolling opportunity if used."
+    },
+    {
+      "source_id": "SRC-177",
+      "source_name": "Wellcome Research Funding",
+      "original_url": "https://wellcome.org/research-funding/schemes",
+      "actual_urls": [
+        "https://wellcome.org/research-funding/schemes",
+        "https://wellcome.org/research-funding/schemes/climate-impacts-awards-unlocking-urgent-climate-action-making-health-2",
+        "https://wellcome.org/research-funding/schemes/wellcome-accelerator-awards",
+        "https://wellcome.org/research-funding/schemes/mental-health-award-transforming-early-intervention"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 5,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Apply-anytime evergreen schemes (Early-Career, Career Development, Discovery) excluded; Mental Health Award foundation phase opened w/c 28 Jul 2025 (before annual window), impact phase invite-only Feb 2027 excluded; award decisions/news excluded.",
+      "methods": "Schemes listing shows 9 schemes. Dated rounds in annual window: Climate Impacts Awards 2026 opened 20 Jan 2026 (deadline 8 Apr 2026); Accelerator Awards opened 6 May 2026 (deadline 25 Aug 2026, UK-only); externally administered listed schemes: Springboard spring 2026 round (AMS launch early Mar 2026), Starter Grants Jan-Mar and Jul-Sep 2026 rounds (AMS). PhD Fellowships programmes recruit annually via individual UK programmes with no central dates.",
+      "archive_urls": [
+        "https://wellcome.org/research-funding/schemes"
+      ],
+      "limitations": "Exact annual count/latest date unverifiable: Springboard/Starter/PhD rounds are administered externally (Academy of Medical Sciences / individual programmes) with month-only or no opening dates on Wellcome; Starter July 2026 round is later than last exact-dated opening (Accelerator 2026-05-06) but exact opening day not on official pages, so latest_date left blank. Frequency Unknown because PhD programme-level recruitment could change band; verified minimum 5 rounds.",
+      "monthly_evidence": [],
+      "zero_reason": "No scheme opened 2026-11-16..2026-12-16: listing shows apply-anytime or closed schemes; next rounds spring/Jan 2027.",
+      "errors_and_alternatives": "Wellcome pages render key dates via JS ('Calculating next key date') but timeline dates present in HTML text.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Structured HTML scheme pages, easy scrape, no OCR. Excellent schema completeness: amount, duration, deadline/opening, administering-organisation location (UK or LMIC in Africa/South/South-East Asia for main awards - Egypt potentially eligible as African LMIC, verify per scheme; Accelerator/Springboard/Starter/PhD are UK-only), career stage, sector/programme, application link. High value but low frequency; filter UK-only schemes for Egypt audience."
+    },
+    {
+      "source_id": "SRC-142",
+      "source_name": "Women's Peace and Humanitarian Fund (WPHF)",
+      "original_url": "https://wphfund.org/regular-funding-cycle/",
+      "actual_urls": [
+        "https://wphfund.org/regular-funding-cycle/",
+        "https://wphfund.org/call-for-proposals-in-the-philippines-3/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 8,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-11-09",
+      "latest_title": "Philippines Call for Proposals - Round 3",
+      "latest_url": "https://wphfund.org/call-for-proposals-in-the-philippines-3/",
+      "count_month": 0,
+      "exclusions": "Excluded: Global Women's Peace Forum RFP 2026-04-02 (event co-creation services, procurement-like), Forced Displacement initiative evergreen page 2026-09-11 (Palestine call under it counted separately), steering-committee call for interest, Rapid Response Window/WHRD rolling windows (separate from Regular Funding Cycle source), news/award stories.",
+      "methods": "Regular Funding Cycle listing (open + past calls in reverse order) cross-checked with WP REST pages API dates. Annual qualifying Regular Cycle calls: Syria R3 2026-01-15, Ethiopia R3 2026-03-19, Palestine R3 opened 2026-05-12 (call PDF 'Call Opens: 12 May 2026', deadline 21 Jun 2026), Burundi R6 (announced Sep 2026, deadline 2 Oct 2026 per aggregator/social; official page reuses 2023 slug), Sudan R5 2026-10-01, Haiti R5 2026-10-05, Burkina Faso R1 2026-10-13, Philippines R3 2026-11-09 (deadline 31 Dec 2026).",
+      "archive_urls": [
+        "https://wphfund.org/regular-funding-cycle/",
+        "https://wphfund.org/wp-json/wp/v2/pages?per_page=100&after=2025-12-16T00:00:00&before=2026-12-17T00:00:00"
+      ],
+      "limitations": "Burundi R6 exact official publication date unverifiable (reused old page, content not updated; date inferred Sep 2026 from WPHF social post 2026-09-02 and 2 Oct deadline) - annual count/band unaffected. Palestine call pages now show generic 'now closed' text; opening date from official call PDF. Intermittent 403 bot response on direct fetch; WP API and retries succeeded.",
+      "monthly_evidence": [],
+      "zero_reason": "Latest call Philippines R3 published 2026-11-09, before monthly window; no new Regular Cycle call 2026-11-16..2026-12-16 (only news post 10 Dec).",
+      "errors_and_alternatives": "Direct HTML fetch intermittently returned stripped 5.6KB page/403; used WP REST API + browser text fetch + call PDFs.",
+      "document_issues": "Closed call pages overwritten with generic closed notice, losing original text; PDFs retain details.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML + WP API + call PDFs (text, multilingual EN/FR/ES/AR), easy-moderate, no OCR normally. Excellent completeness: programmatic USD 30k-250k / institutional USD 2.5k-30k, deadline, eligible country + local women-led CSOs, outcome areas, online form + templates. Egypt not a Regular Cycle country in window; MENA relevance via Palestine/Syria/Lebanon/Iraq/Yemen/Jordan rounds. Strong source: ~8 country calls/year, monitor listing; dedupe language versions."
+    },
+    {
+      "source_id": "SRC-139",
+      "source_name": "World Diabetes Foundation",
+      "original_url": "https://worlddiabetesfoundation.org/how-to-apply/",
+      "actual_urls": [
+        "https://worlddiabetesfoundation.org/how-to-apply/",
+        "https://worlddiabetesfoundation.org/how-to-apply/what-we-fund/",
+        "https://www.worlddiabetesfoundation.org/news"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen concept-note process, funded-project/award news (e.g. 'WDF funds 7 new projects in H1 2026', 9 Jul 2026), fundraiser and partnership news excluded.",
+      "methods": "How-to-apply page: concept notes may be submitted throughout the year via Submittable, invited full application after review - no dated call cycle. News search reviewed: project/award announcements only, no grant call in annual or monthly window.",
+      "archive_urls": [
+        "https://www.worlddiabetesfoundation.org/news"
+      ],
+      "limitations": "News listing is JS-loaded (titles via search index); no dated call mechanism exists on apply pages, so latest dated call cannot be established.",
+      "monthly_evidence": [],
+      "zero_reason": "No dated qualifying call published 2026-11-16..2026-12-16; rolling concept-note intake only.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML + Submittable portal, easy. Provides sector (diabetes/NCD in LMICs incl. eligible MENA), eligibility/what-we-fund criteria, application link; amount/deadline not stated (rolling, project-based). Evergreen single listing if used; low maintenance, Egypt eligibility to confirm per concept note."
+    }
+  ]
+}

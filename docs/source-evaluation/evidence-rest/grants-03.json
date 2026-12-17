@@ -1,0 +1,981 @@
+{
+  "batch": "grants-03",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-191",
+      "source_name": "For9a",
+      "original_url": "https://www.for9a.com/opportunity/category/%D9%85%D9%86%D8%AD-%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+      "actual_urls": [
+        "https://www.for9a.com/opportunity/category/%D9%85%D9%86%D8%AD-%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+        "https://lara.for9a.com/graphql"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 36,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-16",
+      "latest_title": "منح مالية تصل إلى 40,000 يورو لدعم إنتاج الأفلام الوثائقية لعام 2027",
+      "latest_url": "https://www.for9a.com/opportunity/منحة-إنتاج-مشترك-وثائقي-idfa",
+      "count_month": "Unknown",
+      "exclusions": "Monthly open list had 11 items published 2026-11-16..2026-12-16; excluded 1 bachelor scholarship (Qatar Foundation/Carnegie Mellon). Annual open list: excluded student scholarships/support, art residencies, incubator and investment items from the 44 open items with publish_date in the annual window, leaving at least 36 qualifying.",
+      "methods": "Opened category page (81 open opportunities, 15/page); paginated all 6 pages via the site's own public GraphQL opportunities query (landing_filter type=منح-مالية) and read publish_date/deadline per item. Sorted descending by publish_date; monthly items are the first 11.",
+      "archive_urls": [
+        "https://www.for9a.com/opportunity/category/%D9%85%D9%86%D8%AD-%D9%85%D8%A7%D9%84%D9%8A%D8%A9"
+      ],
+      "limitations": "Listing shows OPEN opportunities only; the page states expired items are deleted daily. Items published in the monthly/annual windows whose deadline passed before 2026-12-17 are absent, so exact Count/Month and annual frequency (Monthly vs Weekly or more; at least 36 verified annual) cannot be established. Count/Month Unknown with at least 10 verified (listed).",
+      "monthly_evidence": [
+        {
+          "title": "منح مالية تصل إلى 40,000 يورو لدعم إنتاج الأفلام الوثائقية لعام 2027",
+          "date": "2026-12-16",
+          "url": "https://www.for9a.com/opportunity/منحة-إنتاج-مشترك-وثائقي-idfa",
+          "reference": "For9a opportunity id 33320, publish_date epoch 1797405736"
+        },
+        {
+          "title": "منحة القاسمي البحثية لطلاب الدكتوراه في الإمارات دورة 2027",
+          "date": "2026-12-14",
+          "url": "https://www.for9a.com/opportunity/منحة-القاسمي-بحث-دكتوراه-الإمارات",
+          "reference": "For9a opportunity id 33294, publish_date epoch 1797231193"
+        },
+        {
+          "title": "منح بحثية من جامعة نورثويسترن في قطر بقيمة تصل إلى 30,000 دولار",
+          "date": "2026-12-13",
+          "url": "https://www.for9a.com/opportunity/منحة-نورث-وسترن-بحث-الجنوب-العالمي",
+          "reference": "For9a opportunity id 33288, publish_date epoch 1797167606"
+        },
+        {
+          "title": "منح تمويل مشاريع تصل إلى 50,000 دولار في مجالات التكنولوجيا والذكاء الاصطناعي",
+          "date": "2026-12-08",
+          "url": "https://www.for9a.com/opportunity/منح-تمويل-مشاريع-مجالات-التكنولوجيا-والذكاء-الاصطناعي",
+          "reference": "For9a opportunity id 33250, publish_date epoch 1796728126"
+        },
+        {
+          "title": "فرصة ممولة للشباب العرب في مجال الذكاء الاصطناعي مع دعم مالي بقيمة 1,200 يورو",
+          "date": "2026-12-07",
+          "url": "https://www.for9a.com/opportunity/برنامج-صناع-التغيير-الذكاء-الاصطناعي",
+          "reference": "For9a opportunity id 33237, publish_date epoch 1796644173"
+        },
+        {
+          "title": "منحة دعم تصل إلى 50 ألف يورو للشركات الناشئة في مصر ضمن برنامج تدوير 2026",
+          "date": "2026-11-30",
+          "url": "https://www.for9a.com/opportunity/منحة-تدوير-الشركات-مصر",
+          "reference": "For9a opportunity id 33173, publish_date epoch 1796025070"
+        },
+        {
+          "title": "منحة رواة فلسطين لدعم القصص والمبادرات الثقافية والفنية حتى 5000 دولار",
+          "date": "2026-11-30",
+          "url": "https://www.for9a.com/opportunity/منحة-رواة-فلسطين-ثقافية",
+          "reference": "For9a opportunity id 33169, publish_date epoch 1796022318"
+        },
+        {
+          "title": "منح مالية للصحفيين من مركز بوليتزر لدعم التحقيقات الصحفية باستخدام الذكاء الاصطناعي",
+          "date": "2026-11-30",
+          "url": "https://www.for9a.com/opportunity/منح-بوليتزر-صحافة-تعلم-الآلة",
+          "reference": "For9a opportunity id 33164, publish_date epoch 1796018539"
+        },
+        {
+          "title": "منحة لتمويل المؤتمرات وورش العمل البحثية في قطر بقيمة تصل إلى 30 ألف دولار",
+          "date": "2026-11-25",
+          "url": "https://www.for9a.com/opportunity/منحة-مؤتمرات-نورث-وسترن-قطر",
+          "reference": "For9a opportunity id 33120, publish_date epoch 1795600520"
+        },
+        {
+          "title": "منح مؤسسة القاسمي في الإمارات لدعم المشاريع المجتمعية للأفراد بقيمة تصل إلى 5,000 درهم",
+          "date": "2026-11-24",
+          "url": "https://www.for9a.com/opportunity/منح-الأثر-المجتمعي-القاسمي",
+          "reference": "For9a opportunity id 33125, publish_date epoch 1795506112"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Arabic structured cards + GraphQL JSON (id,title,url,publish_date,deadline,organization,category); no OCR. Detail pages give amount, deadline, eligibility, official application link - good fit for funding schema (organization, amount, deadline, eligible countries/applicants, sector often present). Strong Egypt/MENA relevance (Arabic, Egypt filter, 7 Egypt items in category at review). Duplication risk vs official funder pages and vs other aggregators; evergreen no-deadline items retained for years, so publish_date filtering essential. Maintenance: GraphQL schema may change."
+    },
+    {
+      "source_id": "SRC-189",
+      "source_name": "fundsforNGOs",
+      "original_url": "https://www.fundsforngos.org/",
+      "actual_urls": [
+        "https://www.fundsforngos.org/",
+        "https://www.fundsforngos.org/category/how-to-apply/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Open Call: Realization of Feature Film and Long Animated Film Grant (Netherlands)",
+      "latest_url": "https://www.fundsforngos.org/how-to-apply/open-call-realization-of-feature-film-and-long-animated-film-grant-netherlands/",
+      "count_month": 39,
+      "exclusions": "Reviewed all 78 posts in grant-listing category 'How to Apply' (id 24526) in window; excluded 39: SEO advice/roundup articles (sample proposals and proposal tips are in separate categories and were not counted), fellowships, residencies, awards/prizes, contests/quiz, consultancy, festival programme proposals, delegation/programme-without-grant items, and 2 duplicate Canadian Annual Activity/New Initiative reposts (2026-12-03) of the 2026-12-07 calls. Grant competitions run as NGO grant calls were counted.",
+      "methods": "WordPress REST API: posts?categories=24526&after=2026-11-16&before=2026-12-17 (78 posts), title-by-title classification. Annual: monthly 39 plus Oct 1-Nov 15 2026 category review (90 posts, dozens of grant calls e.g. Canada Fund, Circular Industry Support for Egyptian SMEs 2026-11-05) conclusively exceeds 52; stopped at verified minimum 52.",
+      "archive_urls": [
+        "https://www.fundsforngos.org/category/how-to-apply/",
+        "https://www.fundsforngos.org/category/developing-countries-2/egypt/"
+      ],
+      "limitations": "Homepage is mixed content; grant listings currently filed under 'How to Apply' category (created 2026-09) alongside SEO articles, so category alone overcounts - title classification required. Intermittent connection resets via proxy; retries succeeded. Global scope preserved; most monthly calls are country-specific outside Egypt/MENA (Syria reconstruction call is MENA-relevant).",
+      "monthly_evidence": [
+        {
+          "title": "Open Call: Realization of Feature Film and Long Animated Film Grant (Netherlands)",
+          "date": "2026-12-16",
+          "url": "https://www.fundsforngos.org/how-to-apply/open-call-realization-of-feature-film-and-long-animated-film-grant-netherlands/",
+          "reference": "WP post 304104, category How to Apply (24526)"
+        },
+        {
+          "title": "Request for Applications: Rural Action Fund (United Kingdom)",
+          "date": "2026-12-15",
+          "url": "https://www.fundsforngos.org/how-to-apply/request-for-applications-rural-action-fund-united-kingdom/",
+          "reference": "WP post 304099, category How to Apply (24526)"
+        },
+        {
+          "title": "CFAs: Women IDPs Voice, Participation, Recovery Grant Competition (Ukraine)",
+          "date": "2026-12-15",
+          "url": "https://www.fundsforngos.org/how-to-apply/cfas-women-idps-voice-participation-recovery-grant-competition-ukraine/",
+          "reference": "WP post 304101, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply now for Social Cohesion Communities that Support, Remember and Recover Grant (Ukraine)",
+          "date": "2026-12-15",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-now-for-social-cohesion-communities-that-support-remember-and-recover-grant-ukraine/",
+          "reference": "WP post 304102, category How to Apply (24526)"
+        },
+        {
+          "title": "CFAs: Securing Gains and Securing Rights by Advancing Women’s Participation in Governance, Peace and Security (Zimbabwe)",
+          "date": "2026-12-14",
+          "url": "https://www.fundsforngos.org/how-to-apply/cfas-securing-gains-and-securing-rights-by-advancing-womens-participation-in-governance-peace-and-security-zimbabwe/",
+          "reference": "WP post 304098, category How to Apply (24526)"
+        },
+        {
+          "title": "Applications Open for NEI Center Core Grant for Vision Research (United States)",
+          "date": "2026-12-09",
+          "url": "https://www.fundsforngos.org/how-to-apply/applications-open-for-nei-center-core-grant-for-vision-research-united-states/",
+          "reference": "WP post 304086, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Applications: Care Futurity Fund (United Kingdom)",
+          "date": "2026-12-09",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-applications-care-futurity-fund-united-kingdom/",
+          "reference": "WP post 304087, category How to Apply (24526)"
+        },
+        {
+          "title": "CFAs: Feasibility Studies to Inform the Design of Future Clinical Trials (United States)",
+          "date": "2026-12-09",
+          "url": "https://www.fundsforngos.org/how-to-apply/cfas-feasibility-studies-to-inform-the-design-of-future-clinical-trials-united-states/",
+          "reference": "WP post 304088, category How to Apply (24526)"
+        },
+        {
+          "title": "Submit Applications for Annual Activity Grant (Canada)",
+          "date": "2026-12-07",
+          "url": "https://www.fundsforngos.org/how-to-apply/submit-applications-for-annual-activity-grant-canada/",
+          "reference": "WP post 304041, category How to Apply (24526)"
+        },
+        {
+          "title": "Open Call for Hosting Grant Program (Canada)",
+          "date": "2026-12-07",
+          "url": "https://www.fundsforngos.org/how-to-apply/open-call-for-hosting-grant-program-canada/",
+          "reference": "WP post 304042, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Applications: New Initiative Grant (Canada)",
+          "date": "2026-12-07",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-applications-new-initiative-grant-canada/",
+          "reference": "WP post 304043, category How to Apply (24526)"
+        },
+        {
+          "title": "IJ4EU Grants for Cross-Border Investigative Journalism in Europe",
+          "date": "2026-12-04",
+          "url": "https://www.fundsforngos.org/how-to-apply/ij4eu-grants-for-cross-border-investigative-journalism-in-europe/",
+          "reference": "WP post 304038, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Proposals: Strengthening Civil Society Engagement, Advocacy and Women’s Rights Movement Building under SIARP 2.0",
+          "date": "2026-12-04",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-proposals-strengthening-civil-society-engagement-advocacy-and-womens-rights-movement-building-under-siarp-2-0/",
+          "reference": "WP post 304039, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Proposals: Science Communication Professional Grants",
+          "date": "2026-12-04",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-proposals-science-communication-professional-grants/",
+          "reference": "WP post 304040, category How to Apply (24526)"
+        },
+        {
+          "title": "CFAs: Severn Waste Services Community Action Fund (United Kingdom)",
+          "date": "2026-12-03",
+          "url": "https://www.fundsforngos.org/how-to-apply/cfas-severn-waste-services-community-action-fund-united-kingdom/",
+          "reference": "WP post 304033, category How to Apply (24526)"
+        },
+        {
+          "title": "Open Call: Gambling Harms Research and Innovation Partnerships: Phase Two (United Kingdom)",
+          "date": "2026-12-02",
+          "url": "https://www.fundsforngos.org/how-to-apply/open-call-gambling-harms-research-and-innovation-partnerships-phase-two-united-kingdom/",
+          "reference": "WP post 304015, category How to Apply (24526)"
+        },
+        {
+          "title": "NOFO: Jean Monnet Network on external policy EU-Canada",
+          "date": "2026-12-01",
+          "url": "https://www.fundsforngos.org/how-to-apply/nofo-jean-monnet-network-on-external-policy-eu-canada/",
+          "reference": "WP post 303986, category How to Apply (24526)"
+        },
+        {
+          "title": "RFAs: Jean Monnet Network on Internal Policy – The Role of Education and Culture for Integration and Cooperation",
+          "date": "2026-12-01",
+          "url": "https://www.fundsforngos.org/how-to-apply/rfas-jean-monnet-network-on-internal-policy-the-role-of-education-and-culture-for-integration-and-cooperation/",
+          "reference": "WP post 303987, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply for Jean Monnet Actions for Other Fields of Education and Training – Teacher Training",
+          "date": "2026-12-01",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-for-jean-monnet-actions-for-other-fields-of-education-and-training-teacher-training/",
+          "reference": "WP post 303988, category How to Apply (24526)"
+        },
+        {
+          "title": "Applications Open for Steno National Collaborative Grant (Denmark)",
+          "date": "2026-11-30",
+          "url": "https://www.fundsforngos.org/how-to-apply/applications-open-for-steno-national-collaborative-grant-denmark/",
+          "reference": "WP post 303965, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Proposals: Tied Financial Donations for the Reconstruction (Syria)",
+          "date": "2026-11-30",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-proposals-tied-financial-donations-for-the-reconstruction-syria/",
+          "reference": "WP post 303966, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply Now: Disaster Risk Reduction for Resilience Program",
+          "date": "2026-11-30",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-now-disaster-risk-reduction-for-resilience-program/",
+          "reference": "WP post 303967, category How to Apply (24526)"
+        },
+        {
+          "title": "Open Call: International Cooperation in AI Innovation Grant",
+          "date": "2026-11-27",
+          "url": "https://www.fundsforngos.org/how-to-apply/open-call-international-cooperation-in-ai-innovation-grant/",
+          "reference": "WP post 303552, category How to Apply (24526)"
+        },
+        {
+          "title": "Supporting New Art and Health Projects in Sweden",
+          "date": "2026-11-26",
+          "url": "https://www.fundsforngos.org/how-to-apply/supporting-new-art-and-health-projects-in-sweden/",
+          "reference": "WP post 303356, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply for Event Sponsorship for Toronto Creative Industries (Canada)",
+          "date": "2026-11-25",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-for-event-sponsorship-for-toronto-creative-industries-canada/",
+          "reference": "WP post 303213, category How to Apply (24526)"
+        },
+        {
+          "title": "RFAs: College and Community Social Innovation Fund Grant (Canada)",
+          "date": "2026-11-24",
+          "url": "https://www.fundsforngos.org/how-to-apply/rfas-college-and-community-social-innovation-fund-grant-canada/",
+          "reference": "WP post 303116, category How to Apply (24526)"
+        },
+        {
+          "title": "RFAs: GROW Project Business Plan Competition Grant (Uganda)",
+          "date": "2026-11-24",
+          "url": "https://www.fundsforngos.org/how-to-apply/rfas-grow-project-business-plan-competition-grant-uganda/",
+          "reference": "WP post 303117, category How to Apply (24526)"
+        },
+        {
+          "title": "Advancing Patient-Centered Comparative Effectiveness Research (US)",
+          "date": "2026-11-23",
+          "url": "https://www.fundsforngos.org/how-to-apply/advancing-patient-centered-comparative-effectiveness-research-us/",
+          "reference": "WP post 303021, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Proposals: Foreign Qualification Recognition Funding (Canada)",
+          "date": "2026-11-20",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-proposals-foreign-qualification-recognition-funding-canada/",
+          "reference": "WP post 302989, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Proposals: Women’s Economic Empowerment through Small Business Development (Albania)",
+          "date": "2026-11-20",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-proposals-womens-economic-empowerment-through-small-business-development-albania/",
+          "reference": "WP post 302991, category How to Apply (24526)"
+        },
+        {
+          "title": "Request for Applications: Vilcek Foundation Grants (United States)",
+          "date": "2026-11-20",
+          "url": "https://www.fundsforngos.org/how-to-apply/request-for-applications-vilcek-foundation-grants-united-states/",
+          "reference": "WP post 302987, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply now for Congestion Relief Competitive Grant Program (United States)",
+          "date": "2026-11-20",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-now-for-congestion-relief-competitive-grant-program-united-states/",
+          "reference": "WP post 302988, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply for Celebrate Urban Birds Mini-Grants for Environmental Education",
+          "date": "2026-11-19",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-for-celebrate-urban-birds-mini-grants-for-environmental-education/",
+          "reference": "WP post 302962, category How to Apply (24526)"
+        },
+        {
+          "title": "RFAs: International Community Access to Child Health Grant",
+          "date": "2026-11-19",
+          "url": "https://www.fundsforngos.org/how-to-apply/rfas-international-community-access-to-child-health-grant/",
+          "reference": "WP post 302963, category How to Apply (24526)"
+        },
+        {
+          "title": "Open Call: Contemporary Use of Crafts (Netherlands)",
+          "date": "2026-11-19",
+          "url": "https://www.fundsforngos.org/how-to-apply/open-call-contemporary-use-of-crafts-netherlands/",
+          "reference": "WP post 302964, category How to Apply (24526)"
+        },
+        {
+          "title": "Submit Applications for Ukraine Agricultural Support Program",
+          "date": "2026-11-17",
+          "url": "https://www.fundsforngos.org/how-to-apply/submit-applications-for-ukraine-agricultural-support-program/",
+          "reference": "WP post 302917, category How to Apply (24526)"
+        },
+        {
+          "title": "Broad Agency Announcement for Oceanic and Atmospheric Research (US)",
+          "date": "2026-11-17",
+          "url": "https://www.fundsforngos.org/how-to-apply/broad-agency-announcement-for-oceanic-and-atmospheric-research-us/",
+          "reference": "WP post 302918, category How to Apply (24526)"
+        },
+        {
+          "title": "Apply Now: Community Growing Fund for Mid Suffolk Communities (United Kingdom)",
+          "date": "2026-11-16",
+          "url": "https://www.fundsforngos.org/how-to-apply/apply-now-community-growing-fund-for-mid-suffolk-communities-united-kingdom/",
+          "reference": "WP post 302883, category How to Apply (24526)"
+        },
+        {
+          "title": "Call for Applications: ADG Community Grants Program (Australia)",
+          "date": "2026-11-16",
+          "url": "https://www.fundsforngos.org/how-to-apply/call-for-applications-adg-community-grants-program-australia/",
+          "reference": "WP post 302885, category How to Apply (24526)"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Initial homepage fetch failed (proxy RemoteDisconnected); WP REST endpoints succeeded on retry.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.fundsforngos.org/category/how-to-apply/ (current grant-listing category); Egypt filter: https://www.fundsforngos.org/category/developing-countries-2/egypt/",
+      "extraction_notes": "WordPress HTML/REST, dated posts with funder, deadline, eligibility and official link usually in body - good schema completeness (amount often, deadline, eligible countries/applicants, sector). No OCR. High volume but heavy SEO/sample-proposal noise and duplication with other aggregators; Egypt relevance low in global feed, use Egypt category (1744 posts) for MENA filtering. Maintenance risk: category taxonomy changed recently."
+    },
+    {
+      "source_id": "SRC-155",
+      "source_name": "Global South Opportunities, Funding",
+      "original_url": "https://www.globalsouthopportunities.com/category/funding/",
+      "actual_urls": [
+        "https://www.globalsouthopportunities.com/category/funding/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Spiral Grant Programme 2026: Get $100,000 to Build Open-Source Artificial Intelligence Remotely",
+      "latest_url": "https://www.globalsouthopportunities.com/2026/12/16/spiral/",
+      "count_month": 21,
+      "exclusions": "50 Funding-category posts in window; excluded 29: scholarships/bursaries, fellowships, prizes/challenges/competitions, training/residency, deadline-extension notice, guide/how-to and unrelated items, plus 3 duplicate reposts of same calls (Conservation Food & Health Foundation 2026-12-10, ACT Foundation 2026-12-02, Biswas Fast Grants 2026-11-16).",
+      "methods": "WordPress REST: posts?categories=26 (Funding)&after=2026-11-16&before=2026-12-17 = 50 posts, title-by-title classification with duplicate check. Annual category total 602 posts in window, 372 with grant/fund/funding in title - far above 52; verified minimum 52 recorded.",
+      "archive_urls": [
+        "https://www.globalsouthopportunities.com/category/funding/"
+      ],
+      "limitations": "Funding category mixes grants with scholarships/fellowships/prizes; classification by title/excerpt. Global South scope preserved; several monthly calls Africa-eligible (Egypt eligibility must be checked per call).",
+      "monthly_evidence": [
+        {
+          "title": "Spiral Grant Programme 2026: Get $100,000 to Build Open-Source Artificial Intelligence Remotely",
+          "date": "2026-12-16",
+          "url": "https://www.globalsouthopportunities.com/2026/12/16/spiral/",
+          "reference": "WP post 51190"
+        },
+        {
+          "title": "Call for Applications: Ireland Emigrant Support Programme 2027/2028",
+          "date": "2026-12-15",
+          "url": "https://www.globalsouthopportunities.com/2026/12/15/ireland-15/",
+          "reference": "WP post 51132"
+        },
+        {
+          "title": "Conservation, Food Security and Public Health Grants 2027: Funding of US$25,000–US$50,000 for Projects in Africa and Other Developing Regions",
+          "date": "2026-12-15",
+          "url": "https://www.globalsouthopportunities.com/2026/12/15/conservation-9/",
+          "reference": "WP post 51115"
+        },
+        {
+          "title": "ACT Foundation 2027 Grants for African Nonprofits and Social Enterprises – Scale-Up Funding",
+          "date": "2026-12-14",
+          "url": "https://www.globalsouthopportunities.com/2026/12/14/act-6/",
+          "reference": "WP post 51046"
+        },
+        {
+          "title": "EU Intra-Africa Academic Mobility Scheme 2026: €24.75 Million in Funding for African Universities and Academic Partnerships",
+          "date": "2026-12-10",
+          "url": "https://www.globalsouthopportunities.com/2026/12/10/academic-5/",
+          "reference": "WP post 50807"
+        },
+        {
+          "title": "BWF Career Guidance for Trainees 2027: Grants of $15,000–$25,000 for Career Development Initiatives in the United States and Canada",
+          "date": "2026-12-08",
+          "url": "https://www.globalsouthopportunities.com/2026/12/08/bwf/",
+          "reference": "WP post 47976"
+        },
+        {
+          "title": "Erasmus+ 2027 Opportunities for Zimbabwe and Sub-Saharan Africa: New Funding Calls  for Organisations and Institutions",
+          "date": "2026-12-05",
+          "url": "https://www.globalsouthopportunities.com/2026/12/05/organisations-2/",
+          "reference": "WP post 50454"
+        },
+        {
+          "title": "Biswas Family Foundation Fast Grants 2026: AI and Health Research Funding up to $100,000 for Innovative Scientists",
+          "date": "2026-12-03",
+          "url": "https://www.globalsouthopportunities.com/2026/12/03/grants-17/",
+          "reference": "WP post 50338"
+        },
+        {
+          "title": "Oxford Martin School Research Funding 2027: University of Oxford Opens Call for Expressions of Interest",
+          "date": "2026-12-01",
+          "url": "https://www.globalsouthopportunities.com/2026/12/01/oxford-25/",
+          "reference": "WP post 50101"
+        },
+        {
+          "title": "The Pollination Project: Micro Grants for Social Change(anyone worldwide can apply)",
+          "date": "2026-11-29",
+          "url": "https://www.globalsouthopportunities.com/2026/11/29/grant-2/",
+          "reference": "WP post 5597"
+        },
+        {
+          "title": "Africa–EU Space Partnership Programme (AESPP) 2027: Apply for €20,000 in Funding for African Earth Observation Businesses",
+          "date": "2026-11-29",
+          "url": "https://www.globalsouthopportunities.com/2026/11/29/africa-166/",
+          "reference": "WP post 49903"
+        },
+        {
+          "title": "William T. Grant Foundation Research Grants 2027: Funding of Up to US$1 Million for Research on Improving the Use of Research Evidence",
+          "date": "2026-11-26",
+          "url": "https://www.globalsouthopportunities.com/2026/11/26/foundation-98/",
+          "reference": "WP post 49591"
+        },
+        {
+          "title": "GYCAF Microgrants 2026: Funding for Young Climate Leaders and Grassroots Environmental Projects Worldwide",
+          "date": "2026-11-23",
+          "url": "https://www.globalsouthopportunities.com/2026/11/23/gycaf/",
+          "reference": "WP post 49375"
+        },
+        {
+          "title": "Together in Purpose Grant 2027 – $500,000 to $1 Million in Funding for Community-Led Organisations in the United States",
+          "date": "2026-11-23",
+          "url": "https://www.globalsouthopportunities.com/2026/11/23/together/",
+          "reference": "WP post 49344"
+        },
+        {
+          "title": "Climate Intervention Environmental Impact Fund 2026: Apply for $75,000 Research Grants Worldwide",
+          "date": "2026-11-21",
+          "url": "https://www.globalsouthopportunities.com/2026/11/21/climate-106/",
+          "reference": "WP post 49303"
+        },
+        {
+          "title": "Oneness Revival Team NGO Grant 2026: Apply for Funding of $25,000–$50,000 for Non-Profit Organisations Worldwide",
+          "date": "2026-11-21",
+          "url": "https://www.globalsouthopportunities.com/2026/11/21/grant-30/",
+          "reference": "WP post 49300"
+        },
+        {
+          "title": "University of Cambridge Africa Climate Collaborative Research Fund 2026/27: Research Grants of Up to £80,000 Available for African Universities",
+          "date": "2026-11-20",
+          "url": "https://www.globalsouthopportunities.com/2026/11/20/africa-162/",
+          "reference": "WP post 49186"
+        },
+        {
+          "title": "Earth Journalism Network Story Grants 2026: Up to US$2,000 for Environmental, Mining and Human Rights Journalism in Africa",
+          "date": "2026-11-18",
+          "url": "https://www.globalsouthopportunities.com/2026/11/18/environmental-12/",
+          "reference": "WP post 49001"
+        },
+        {
+          "title": "AI and the Workforce Research Grants 2027: Funding Opportunity for Academic Researchers – Up to $20,000",
+          "date": "2026-11-17",
+          "url": "https://www.globalsouthopportunities.com/2026/11/17/funding-20/",
+          "reference": "WP post 48897"
+        },
+        {
+          "title": "The Awesome Foundation Conservation and Climate Grants 2026–2027: Micro-Grants for Innovative Environmental Projects",
+          "date": "2026-11-17",
+          "url": "https://www.globalsouthopportunities.com/2026/11/17/climate-105/",
+          "reference": "WP post 48894"
+        },
+        {
+          "title": "JIF Circularity Call 2027: Funding and Business Partnership Opportunities for African Circular Economy Enterprises",
+          "date": "2026-11-16",
+          "url": "https://www.globalsouthopportunities.com/2026/11/16/business-16/",
+          "reference": "WP post 48780"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress REST/HTML, dated; posts usually state amount, deadline, eligibility, official link - good schema fit, no OCR. High duplication risk (same calls as Opportunity Desk/Opportunities for Youth, sometimes posted twice on this site). Egypt/MENA relevance moderate (Africa/Global South focus)."
+    },
+    {
+      "source_id": "SRC-157",
+      "source_name": "naturefunding.org, Middle East",
+      "original_url": "https://naturefunding.org/",
+      "actual_urls": [
+        "https://naturefunding.org/regions/middle-east/",
+        "https://naturefunding.org/countries/egypt/",
+        "https://naturefunding.org/data.json"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 17,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Middle East scope preserved (83 programmes on region page). Dated call openings in annual window: 19, excluding 1 award and 1 fellowship = 17 qualifying dated openings (latest observed opening 2026-11-15 IKI Small Grants 8th Call). No dated openings fell in 2026-11-16..2026-12-16.",
+      "methods": "Opened homepage, Middle East region page (83 programmes) and Egypt country page (91); downloaded open-data data.json (1077 programmes, generated 2026-12-17) and inspected calls[].opens/status for the 83 Middle East programme ids.",
+      "archive_urls": [
+        "https://naturefunding.org/regions/middle-east/",
+        "https://naturefunding.org/data.json",
+        "https://naturefunding.org/data.csv"
+      ],
+      "limitations": "Directory of programmes, not a dated announcement archive: no added/publication date per programme; calls[].opens is the funder call opening date and is null for most Middle East calls (58 of 82 calls), 10 programmes have no call record, and only current/next call per programme is retained. Exact monthly count and annual frequency therefore Unknown (monthly dated openings = 0 but null-open calls could have opened in window); latest publication date not reliably established.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://naturefunding.org/regions/middle-east/ (listed scope) and https://naturefunding.org/countries/egypt/",
+      "extraction_notes": "Excellent structured open data (JSON/CSV/feed): funder, amount/currency, deadline, eligibility rules with verbatim evidence, geography incl. Egypt, applicant types, official URL - best schema completeness in batch, no OCR, easy extraction. Egypt relevance: Egypt page lists 91 programmes. Duplication low. Maintenance: new site, checked_at dates per programme; use opens/deadline fields rather than publication dates."
+    },
+    {
+      "source_id": "SRC-185",
+      "source_name": "NGO Base",
+      "original_url": "https://ngobase.org/grant_advance_search_post?work_area_id=&sub_work_area_id=&grant_status_open=0&grant_status_open=1&grant_status_opening_soon=0&grant_status_opening_soon=1&grant_status_closed=0&grant_status_closed=1&min_grant_value=&financial_model_id=&grant_type_id=&grant_country_id=EG&grant_state_id=&grant_applicant_type_id=&agency_country_id=&agency_state_id=&action=search",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "",
+      "methods": "Opened supplied Egypt-filtered grant search URL, homepage, www/http variants, /grant and /sitemap.xml with browser UA and 60s timeouts.",
+      "archive_urls": [],
+      "limitations": "Every path returned a JavaScript bot-verification interstitial ('One moment, please... Please wait while your request is being verified'); no listing content accessible. Bot/CAPTCHA bypass not attempted. All three fields Unknown; inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTP 200 bot-check page (~13.4KB) on all variants. Web search confirms site is a live grants directory with Egypt grant search and freemium model (premium grant alerts), but snippets are not count evidence.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Egypt-filtered grant search (grant_country_id=EG) would be highly Egypt-relevant; search snippets indicate fields include funder, deadline, maximum amount, eligible countries/applicant types, RFP link - good schema fit if accessible. Access ease poor for automation (bot wall, freemium); extraction would need browser session and possibly subscription - high maintenance/access risk."
+    },
+    {
+      "source_id": "SRC-183",
+      "source_name": "NGO Funds, grant calls",
+      "original_url": "https://ngosfunds.org/en/grants/",
+      "actual_urls": [
+        "https://ngosfunds.org/en/grants/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "44 open/forecast calls listed at review (EU 12, USA 23, Organisations 9), incl. non-grant items (job fair, volunteering, quality label/partnership certificate, forecast APS). MENA items present: Tunisia APS FY2027, Morocco job fair, Jordan Syrian-refugees skills + Jordan Private Sector Innovation Fund, Bahrain small grants APS, Egypt Annual Program Statement (no deadline).",
+      "methods": "Opened grants listing in full; cards show title, donor, reference, country, deadline/countdown and direct official-notice link. Page footer: updated 13 December 2026.",
+      "archive_urls": [
+        "https://ngosfunds.org/en/grants/"
+      ],
+      "limitations": "No publication/opening dates anywhere in listing and no archive of closed calls (open/forecast only, sorted by deadline). Exact monthly count, annual frequency and latest publication date cannot be established - all Unknown/blank, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean HTML cards linking directly to official notices (EU Funding & Tenders, grants.gov etc.); amount/eligibility/sector must be taken from official notice - moderate schema completeness, no OCR. Egypt/MENA relevance good (Egypt APS listed). Duplication risk vs official portals high by design. Weekly newsletter suggests regular updates but is not count evidence."
+    },
+    {
+      "source_id": "SRC-154",
+      "source_name": "Opportunities for Youth",
+      "original_url": "https://opportunitiesforyouth.org/",
+      "actual_urls": [
+        "https://opportunitiesforyouth.org/category/grants/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "W.K. Kellogg Foundation Grants 2027: Open Grant Opportunities for Nonprofit Organizations Advancing Children, Families and Community Development",
+      "latest_url": "https://opportunitiesforyouth.org/2026/12/16/w-k-kellogg-foundation-grants-2027-open-grant-opportunities-for-nonprofit-organizations-advancing-children-families-and-community-development/",
+      "count_month": 38,
+      "exclusions": "53 Grants-category posts in window; excluded 15: call for experts/consultancy, internship, incubator/accelerator without grant, fellowship, programme-guide/overview posts (Erasmus+ guide and Erasmus+ UK), award/challenge items, steering-group/capacity programme without funding, EOI for future funding, and 1 duplicate develoPPP Ventures repost (2026-12-01 vs 2026-12-02 same cohort).",
+      "methods": "Homepage is mixed; located Grants category (id 5). WordPress REST posts?categories=5&after=2026-11-16&before=2026-12-17 = 53 posts, title/excerpt classification and duplicate check. Annual category total 743 posts (610 grant/fund titles) - verified minimum 52 recorded.",
+      "archive_urls": [
+        "https://opportunitiesforyouth.org/category/grants/"
+      ],
+      "limitations": "Global scope preserved; many calls country-restricted outside MENA, some Africa/MENA-eligible (GSMA, Sanofi Africa, IKI, JIF). AI-generated style posts - verify amount/deadline/eligibility on official link.",
+      "monthly_evidence": [
+        {
+          "title": "W.K. Kellogg Foundation Grants 2027: Open Grant Opportunities for Nonprofit Organizations Advancing Children, Families and Community Development",
+          "date": "2026-12-16",
+          "url": "https://opportunitiesforyouth.org/2026/12/16/w-k-kellogg-foundation-grants-2027-open-grant-opportunities-for-nonprofit-organizations-advancing-children-families-and-community-development/",
+          "reference": "WP post 99629"
+        },
+        {
+          "title": "EU STREAMING Innovation Transfer Grant 2027: Apply for Up to €50,000 in Funding for Sustainable Food Innovation and EU-Africa Cooperation",
+          "date": "2026-12-16",
+          "url": "https://opportunitiesforyouth.org/2026/12/16/eu-streaming-innovation-transfer-grant-2027-apply-for-up-to-e50000-in-funding-for-sustainable-food-innovation-and-eu-africa-cooperation/",
+          "reference": "WP post 99551"
+        },
+        {
+          "title": "Tinker Foundation 2027 Institutional Grants: Apply for Funding to Support Education and Democratic Governance Projects in Latin America",
+          "date": "2026-12-16",
+          "url": "https://opportunitiesforyouth.org/2026/12/16/tinker-foundation-2027-institutional-grants-apply-for-funding-to-support-education-and-democratic-governance-projects-in-latin-america/",
+          "reference": "WP post 99542"
+        },
+        {
+          "title": "Vilcek Foundation Grants 2027: Apply for Funding to Support Arts, Sciences and Humanities Nonprofit Organisations",
+          "date": "2026-12-16",
+          "url": "https://opportunitiesforyouth.org/2026/12/16/vilcek-foundation-grants-2027-apply-for-funding-to-support-arts-sciences-and-humanities-nonprofit-organisations/",
+          "reference": "WP post 99528"
+        },
+        {
+          "title": "OpenAlex Global Health Research Funding Opportunity 2027: Earn $25,000 USD to Conduct a Worldwide Health Research Funding Study",
+          "date": "2026-12-16",
+          "url": "https://opportunitiesforyouth.org/2026/12/16/openalex-global-health-research-funding-opportunity-2027-earn-25000-usd-to-conduct-a-worldwide-health-research-funding-study/",
+          "reference": "WP post 99522"
+        },
+        {
+          "title": "Gender Justice Organizing Fund 2026: Apply for $10,000 Bread & Roses Community Fund Grants for Community Organizing Groups",
+          "date": "2026-12-15",
+          "url": "https://opportunitiesforyouth.org/2026/12/15/gender-justice-organizing-fund-2026-apply-for-10000-bread-roses-community-fund-grants-for-community-organizing-groups/",
+          "reference": "WP post 98372"
+        },
+        {
+          "title": "Australian Cultural Diplomacy Grants Program 2026–27: Apply for Funding to Strengthen International Cultural Partnerships and Creative Industries",
+          "date": "2026-12-15",
+          "url": "https://opportunitiesforyouth.org/2026/12/15/australian-cultural-diplomacy-grants-program-2026-27-apply-for-funding-to-strengthen-international-cultural-partnerships-and-creative-industries/",
+          "reference": "WP post 99396"
+        },
+        {
+          "title": "Kye’s Climate Action Fund 2027 Grants: Apply for Up to $10,000 in Funding for Young Climate Scientists, Policy Advocates and Changemakers in the United States",
+          "date": "2026-12-14",
+          "url": "https://opportunitiesforyouth.org/2026/12/14/kyes-climate-action-fund-2027-grants-apply-for-up-to-10000-in-funding-for-young-climate-scientists-policy-advocates-and-changemakers-in-the-united-states/",
+          "reference": "WP post 99379"
+        },
+        {
+          "title": "The Dana Foundation Funding Opportunity: Supporting Locally Led Development Initiatives to Address Poverty and Strengthen Communities",
+          "date": "2026-12-12",
+          "url": "https://opportunitiesforyouth.org/2026/12/12/the-dana-foundation-funding-opportunity-supporting-locally-led-development-initiatives-to-address-poverty-and-strengthen-communities/",
+          "reference": "WP post 99304"
+        },
+        {
+          "title": "UNAOC Generation Dialogue 2027: Apply for Peacebuilding Training, Regional Networking and Grants of Up to US$7,000 for African Youth and Youth-Led Organisations",
+          "date": "2026-12-11",
+          "url": "https://opportunitiesforyouth.org/2026/12/11/unaoc-generation-dialogue-2027-apply-for-peacebuilding-training-regional-networking-and-grants-of-up-to-us7000-for-african-youth-and-youth-led-organisations/",
+          "reference": "WP post 99183"
+        },
+        {
+          "title": "Youth Climate Grants 2026: Get Up to $1,000 for Your Climate Action Project",
+          "date": "2026-12-11",
+          "url": "https://opportunitiesforyouth.org/2026/12/11/youth-climate-grants-2026-get-up-to-1000-for-your-climate-action-project/",
+          "reference": "WP post 99193"
+        },
+        {
+          "title": "UNCCD Land Heroes 2027–2028: Global Call for Applications – USD 1,000 Grant, International Recognition and Leadership Opportunities for Young People",
+          "date": "2026-12-11",
+          "url": "https://opportunitiesforyouth.org/2026/12/11/unccd-land-heroes-2027-2028-global-call-for-applications-usd-1000-grant-international-recognition-and-leadership-opportunities-for-young-people/",
+          "reference": "WP post 99207"
+        },
+        {
+          "title": "ViiV Healthcare Positive Action Fund 2027: Momentum Paediatrics Grants of Up to £300,000 for Community-Based HIV Programmes in Africa",
+          "date": "2026-12-10",
+          "url": "https://opportunitiesforyouth.org/2026/12/10/viiv-healthcare-positive-action-fund-2027-momentum-paediatrics-grants-of-up-to-300000-for-community-based-hiv-programmes-in-africa/",
+          "reference": "WP post 99135"
+        },
+        {
+          "title": "NSF AccelPhD Funding Opportunity 2027: Up to $6 Million in Grants to Transform STEM Education Through Accelerated Bachelor’s-to-PhD Programmes",
+          "date": "2026-12-10",
+          "url": "https://opportunitiesforyouth.org/2026/12/10/nsf-accelphd-funding-opportunity-2027-up-to-6-million-in-grants-to-transform-stem-education-through-accelerated-bachelors-to-phd-programmes/",
+          "reference": "WP post 99120"
+        },
+        {
+          "title": "The Smart Family Fund Grants 2027: Funding of $25,000–$100,000 for Early-Stage Nonprofits Driving Scalable Social Impact",
+          "date": "2026-12-09",
+          "url": "https://opportunitiesforyouth.org/2026/12/09/the-smart-family-fund-grants-2027-funding-of-25000-100000-for-early-stage-nonprofits-driving-scalable-social-impact/",
+          "reference": "WP post 99006"
+        },
+        {
+          "title": "Joint Innovation Facility (JIF) Circularity Call 2027: €100,000–€200,000 in Grant Funding for Africa–Europe Circular Economy Partnerships",
+          "date": "2026-12-09",
+          "url": "https://opportunitiesforyouth.org/2026/12/09/joint-innovation-facility-jif-circularity-call-2027-e100000-e200000-in-grant-funding-for-africa-europe-circular-economy-partnerships/",
+          "reference": "WP post 98645"
+        },
+        {
+          "title": "Washington Center for Equitable Growth Announces $30,000 Research Grants for Early Career Scholars – Apply by January 25, 2027",
+          "date": "2026-12-03",
+          "url": "https://opportunitiesforyouth.org/2026/12/03/washington-center-for-equitable-growth-announces-30000-research-grants-for-early-career-scholars-apply-by-january-25-2027/",
+          "reference": "WP post 98455"
+        },
+        {
+          "title": "Airbnb and American Farmland Trust Launch $10,000 Farm to Stay Grant: Funding for Farmers to Expand Agritourism and Farm-Based Tourism",
+          "date": "2026-12-02",
+          "url": "https://opportunitiesforyouth.org/2026/12/02/airbnb-and-american-farmland-trust-launch-10000-farm-to-stay-grant-funding-for-farmers-to-expand-agritourism-and-farm-based-tourism/",
+          "reference": "WP post 98399"
+        },
+        {
+          "title": "Research Grant Opportunity: US$10,000 Funding and Professional Development for Female Early-Career Researchers in Early Childhood Development and the Future of Work in Africa",
+          "date": "2026-12-02",
+          "url": "https://opportunitiesforyouth.org/2026/12/02/research-grant-opportunity-us10000-funding-and-professional-development-for-female-early-career-researchers-in-early-childhood-development-and-the-future-of-work-in-africa/",
+          "reference": "WP post 98219"
+        },
+        {
+          "title": "develoPPP Ventures 2027: Apply for €100,000 in Startup Growth Funding in Kenya, Rwanda, South Africa and Tanzania",
+          "date": "2026-12-02",
+          "url": "https://opportunitiesforyouth.org/2026/12/02/developpp-ventures-2027-apply-for-e100000-in-startup-growth-funding-in-kenya-rwanda-south-africa-and-tanzania/",
+          "reference": "WP post 98356"
+        },
+        {
+          "title": "Amex Shop Small Grants UK Programme 2027: Apply for a £10,000 Small Business Grant to Grow, Innovate and Support Local Communities",
+          "date": "2026-12-02",
+          "url": "https://opportunitiesforyouth.org/2026/12/02/amex-shop-small-grants-uk-programme-2027-apply-for-a-10000-small-business-grant-to-grow-innovate-and-support-local-communities/",
+          "reference": "WP post 98315"
+        },
+        {
+          "title": "Intra-Africa Academic Mobility Scheme 2026: €24.75 Million EU Funding Call for African Universities and Higher Education Partnerships",
+          "date": "2026-12-01",
+          "url": "https://opportunitiesforyouth.org/2026/12/01/intra-africa-academic-mobility-scheme-2026-e24-75-million-eu-funding-call-for-african-universities-and-higher-education-partnerships/",
+          "reference": "WP post 98221"
+        },
+        {
+          "title": "Cambridge Africa Climate Collaborative Research Fund 2026/27: Apply for Up to £80,000 in Collaborative Climate Research Funding",
+          "date": "2026-12-01",
+          "url": "https://opportunitiesforyouth.org/2026/12/01/cambridge-africa-climate-collaborative-research-fund-2026-27-apply-for-up-to-80000-in-collaborative-climate-research-funding/",
+          "reference": "WP post 98070"
+        },
+        {
+          "title": "Sage Impact Entrepreneurship Europe 2027: Grants of Up to US$50,000, Mentorship and Business Support for Impact-Driven Startups",
+          "date": "2026-11-30",
+          "url": "https://opportunitiesforyouth.org/2026/11/30/sage-impact-entrepreneurship-europe-2027-grants-of-up-to-us50000-mentorship-and-business-support-for-impact-driven-startups/",
+          "reference": "WP post 98047"
+        },
+        {
+          "title": "ClimaFii Alliance Southeast Asia Program 2027: USD 20,000 Grants and Up to USD 50,000 Catalytic Loans for Climate-Focused SMEs",
+          "date": "2026-11-29",
+          "url": "https://opportunitiesforyouth.org/2026/11/29/climafii-alliance-southeast-asia-program-2027-usd-20000-grants-and-up-to-usd-50000-catalytic-loans-for-climate-focused-smes/",
+          "reference": "WP post 98021"
+        },
+        {
+          "title": "Pulitzer Center Gender Equality Grant 2026: Funding for Investigative Journalism Projects Promoting Women’s Rights and Gender Empowerment Worldwide",
+          "date": "2026-11-27",
+          "url": "https://opportunitiesforyouth.org/2026/11/27/pulitzer-center-gender-equality-grant-2026-funding-for-investigative-journalism-projects-promoting-womens-rights-and-gender-empowerment-worldwide/",
+          "reference": "WP post 97897"
+        },
+        {
+          "title": "Commonwealth Fund Grants: Funding Opportunities to Advance Equitable, High-Quality Health Care",
+          "date": "2026-11-26",
+          "url": "https://opportunitiesforyouth.org/2026/11/26/commonwealth-fund-grants-funding-opportunities-to-advance-equitable-high-quality-health-care/",
+          "reference": "WP post 97814"
+        },
+        {
+          "title": "Santander Research Grants 2026-2027: Apply for One of 50 £1,000 Awards for UK Postgraduate Students and University Staff",
+          "date": "2026-11-25",
+          "url": "https://opportunitiesforyouth.org/2026/11/25/santander-research-grants-2026-2027-apply-for-one-of-50-1000-awards-for-uk-postgraduate-students-and-university-staff/",
+          "reference": "WP post 97726"
+        },
+        {
+          "title": "Africa–EU Space Partnership Business Innovation Programme 2027 (Cohort 2): €20,000 Funding, Expert Mentorship and Business Growth Opportunities for African Earth Observation Startups and SMEs",
+          "date": "2026-11-25",
+          "url": "https://opportunitiesforyouth.org/2026/11/25/africa-eu-space-partnership-business-innovation-programme-2027-cohort-2-e20000-funding-expert-mentorship-and-business-growth-opportunities-for-african-earth-observation-startups-and-smes/",
+          "reference": "WP post 97672"
+        },
+        {
+          "title": "GSMA Innovation Fund for AI-Enabled Financial Health 2026: Grant Funding and Venture-Building Support for AI Startups in Africa and Asia",
+          "date": "2026-11-24",
+          "url": "https://opportunitiesforyouth.org/2026/11/24/gsma-innovation-fund-for-ai-enabled-financial-health-2026-grant-funding-and-venture-building-support-for-ai-startups-in-africa-and-asia/",
+          "reference": "WP post 97601"
+        },
+        {
+          "title": "Sanofi Foundation Climate Action and Youth Resilience Grant 2026: Apply for €50,000–€100,000 Funding for Youth-Led Climate and Health Projects in Africa",
+          "date": "2026-11-23",
+          "url": "https://opportunitiesforyouth.org/2026/11/23/sanofi-foundation-climate-action-and-youth-resilience-grant-2026-apply-for-e50000-e100000-funding-for-youth-led-climate-and-health-projects-in-africa/",
+          "reference": "WP post 97514"
+        },
+        {
+          "title": "University of Toronto India Foundation Research Catalyst Grants 2027–2028: Apply for Up to INR 15 Lakhs to Advance Urban Sustainability and Climate Resilience in Indian Cities",
+          "date": "2026-11-22",
+          "url": "https://opportunitiesforyouth.org/2026/11/22/university-of-toronto-india-foundation-research-catalyst-grants-2027-2028-apply-for-up-to-inr-15-lakhs-to-advance-urban-sustainability-and-climate-resilience-in-indian-cities/",
+          "reference": "WP post 97481"
+        },
+        {
+          "title": "Afield Nature Communities Fund 2026: Apply for Up to £60,000 to Lead a Two-Year Community-Led Nature Project in London",
+          "date": "2026-11-20",
+          "url": "https://opportunitiesforyouth.org/2026/11/20/afield-nature-communities-fund-2026-apply-for-up-to-60000-to-lead-a-two-year-community-led-nature-project-in-london/",
+          "reference": "WP post 97375"
+        },
+        {
+          "title": "North Star Fund Grants 2026: Funding for Grassroots Organizations in New York City and Hudson Valley",
+          "date": "2026-11-19",
+          "url": "https://opportunitiesforyouth.org/2026/11/19/north-star-fund-grants-2026-funding-for-grassroots-organizations-in-new-york-city-and-hudson-valley/",
+          "reference": "WP post 97321"
+        },
+        {
+          "title": "Together in Purpose Initiative 2026–2027: $26 Million in Grants for Community-Led Organisations Across the United States and U.S. Territories",
+          "date": "2026-11-19",
+          "url": "https://opportunitiesforyouth.org/2026/11/19/together-in-purpose-initiative-2026-2027-26-million-in-grants-for-community-led-organisations-across-the-united-states-and-u-s-territories/",
+          "reference": "WP post 97314"
+        },
+        {
+          "title": "Ocean Culture Storytelling Grants 2027: Apply for Up to £5,000 to Fund Film, Photography, Writing and Ocean Conservation Stories Worldwide",
+          "date": "2026-11-18",
+          "url": "https://opportunitiesforyouth.org/2026/11/18/ocean-culture-storytelling-grants-2027-apply-for-up-to-5000-to-fund-film-photography-writing-and-ocean-conservation-stories-worldwide/",
+          "reference": "WP post 97240"
+        },
+        {
+          "title": "CitizensNYC Community Leaders Grants 2027: Apply for Up to $5,000 in Funding for Community Development Projects in New York City.",
+          "date": "2026-11-17",
+          "url": "https://opportunitiesforyouth.org/2026/11/17/citizensnyc-community-leaders-grants-2027-apply-for-up-to-5000-in-funding-for-community-development-projects-in-new-york-city/",
+          "reference": "WP post 97149"
+        },
+        {
+          "title": "IKI Small Grants 2027: Apply for Up to €200,000 in International Climate and Biodiversity Funding – 8th Call for Proposals Now Open",
+          "date": "2026-11-17",
+          "url": "https://opportunitiesforyouth.org/2026/11/17/iki-small-grants-7th-call-for-proposals-2025-2026-eur-60000-200000-funding-available-for-local-climate-and-biodiversity-projects/",
+          "reference": "WP post 67115"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://opportunitiesforyouth.org/category/grants/ instead of homepage",
+      "extraction_notes": "WordPress REST/HTML dated posts, usually amount/deadline/eligibility/official link in body - good schema fit, no OCR. Very high volume; duplication risk high vs GSO/Opportunity Desk and within site. Egypt relevance: use Middle East category intersection."
+    },
+    {
+      "source_id": "SRC-153",
+      "source_name": "Opportunity Desk, Grants",
+      "original_url": "https://opportunitydesk.org/category/grants/",
+      "actual_urls": [
+        "https://opportunitydesk.org/category/grants/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-15",
+      "latest_title": "ETH for Development (ETH4D) Faculty Exchange Visiting Scientist Grant 2027 (up to 10,000 CHF)",
+      "latest_url": "https://opportunitydesk.org/2026/12/15/eth4d-faculty-exchange-visiting-scientist-grant-2027/",
+      "count_month": 11,
+      "exclusions": "16 Grants-category posts in window; excluded 5: 2 OD Impact Challenge reminder/final-call posts (competition + reminder), 1 research prize, 2 roundup/list posts.",
+      "methods": "WordPress REST posts?categories=30 (Grants)&after=2026-11-16&before=2026-12-17 = 16 posts, title classification. Annual category total 233 posts (199 grant/fund titles) - verified minimum 52 recorded.",
+      "archive_urls": [
+        "https://opportunitydesk.org/category/grants/"
+      ],
+      "limitations": "Global scope preserved; monthly calls mostly non-MENA (Sri Lanka/Maldives, NYC, Africa-wide EJN/GSMA/Cambridge Africa).",
+      "monthly_evidence": [
+        {
+          "title": "ETH for Development (ETH4D) Faculty Exchange Visiting Scientist Grant 2027 (up to 10,000 CHF)",
+          "date": "2026-12-15",
+          "url": "https://opportunitydesk.org/2026/12/15/eth4d-faculty-exchange-visiting-scientist-grant-2027/",
+          "reference": "WP post 181019"
+        },
+        {
+          "title": "Canada Fund for Local Initiatives – Sri Lanka and Maldives 2027",
+          "date": "2026-12-15",
+          "url": "https://opportunitydesk.org/2026/12/15/canada-fund-for-local-initiatives-sri-lanka-and-maldives-2027/",
+          "reference": "WP post 181018"
+        },
+        {
+          "title": "ETH4D Faculty Exchange Teaching Stay Grants 2027 (up to 5,000 CHF)",
+          "date": "2026-12-14",
+          "url": "https://opportunitydesk.org/2026/12/14/eth4d-faculty-exchange-teaching-stay-grants-2027/",
+          "reference": "WP post 181025"
+        },
+        {
+          "title": "Aspire Coronation Trust Foundation Grant Cycle 2027",
+          "date": "2026-12-02",
+          "url": "https://opportunitydesk.org/2026/12/02/aspire-coronation-trust-foundation-grant-cycle-2027/",
+          "reference": "WP post 180639"
+        },
+        {
+          "title": "GSMA Innovation Fund for AI-Enabled Financial Health 2027 (up to £250,000)",
+          "date": "2026-11-25",
+          "url": "https://opportunitydesk.org/2026/11/25/gsma-innovation-fund-for-ai-enabled-financial-health-2027/",
+          "reference": "WP post 180491"
+        },
+        {
+          "title": "Cambridge Africa Climate Collaborative Research Fund 2026/2027",
+          "date": "2026-11-20",
+          "url": "https://opportunitydesk.org/2026/11/20/cambridge-africa-climate-collaborative-research-fund-2026-2027/",
+          "reference": "WP post 180398"
+        },
+        {
+          "title": "NIVEA CONNECT Gen Z Research Grant Program 2026 (up to €30,000)",
+          "date": "2026-11-20",
+          "url": "https://opportunitydesk.org/2026/11/20/nivea-connect-gen-z-research-grant-program-2026/",
+          "reference": "WP post 180407"
+        },
+        {
+          "title": "CitizensNYC Neighborhood Business Grant 2027 (up to $5,000)",
+          "date": "2026-11-17",
+          "url": "https://opportunitydesk.org/2026/11/17/citizensnyc-neighborhood-business-grant-2027/",
+          "reference": "WP post 180298"
+        },
+        {
+          "title": "CitizensNYC Community Leaders Grant 2027 (up to $5,000)",
+          "date": "2026-11-17",
+          "url": "https://opportunitydesk.org/2026/11/17/citizensnyc-community-leaders-grant-2027/",
+          "reference": "WP post 180297"
+        },
+        {
+          "title": "EJN Story Grants to Report on Mining, Environment and Human Rights in Africa 2027 (up to $2,000)",
+          "date": "2026-11-17",
+          "url": "https://opportunitydesk.org/2026/11/17/ejn-story-grants-to-report-on-mining-environment-and-human-rights-in-africa-2027/",
+          "reference": "WP post 180286"
+        },
+        {
+          "title": "Zoom AI Launchpad Startup Grants 2027",
+          "date": "2026-11-16",
+          "url": "https://opportunitydesk.org/2026/11/16/zoom-ai-launchpad-startup-grants-2027/",
+          "reference": "WP post 180276"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress REST/HTML dated posts with amount in title, deadline/eligibility/official link in body - good schema fit, no OCR. Cleaner grants category than peers; duplication vs OFY/GSO still high."
+    },
+    {
+      "source_id": "SRC-184",
+      "source_name": "SME Support Centre",
+      "original_url": "https://sme-supportcentre.com/funding-opportunities/",
+      "actual_urls": [
+        "https://sme-supportcentre.com/funding-opportunities/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Funding table contains 210 rows (funder, update/description, sector, countries, link, application deadline); includes challenges/awards/programmes and many rolling/evergreen entries; 7 rows mention Egypt in countries. Deadlines range past/rolling to 2027.",
+      "methods": "Opened funding page (Ninja Tables table 8625, AJAX-loaded); retrieved all 210 rows via site's public admin-ajax get-all-data endpoint; checked WP REST posts/pages (latest post 2020, funding page modified 2026-02-20) and funding-news page.",
+      "archive_urls": [
+        "https://sme-supportcentre.com/funding-opportunities/",
+        "https://sme-supportcentre.com/funding-news/"
+      ],
+      "limitations": "No publication/added date per row - only application deadline (often 'Rolling'/'Open'). Exact monthly count, annual frequency and latest publication date cannot be established - Unknown/blank, not zero. Page claims weekly updates, not count evidence.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Structured table (funder, sector, countries, official link, deadline) easy to extract via AJAX JSON, no OCR; amount and eligible-applicant details usually absent - partial schema completeness. Africa scope, Egypt appears in 7 rows. Duplication vs other aggregators; stale/evergreen rows and old WP content = maintenance risk."
+    }
+  ]
+}

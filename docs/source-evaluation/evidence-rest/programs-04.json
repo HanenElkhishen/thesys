@@ -1,0 +1,295 @@
+{
+  "batch": "programs-04",
+  "category": "programs",
+  "sources": [
+    {
+      "actual_urls": [
+        "https://flat6labs.com/Location/egypt/",
+        "https://flat6labs.com/category/news/",
+        "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/"
+      ],
+      "archive_urls": [
+        "https://flat6labs.com/Location/egypt/",
+        "https://flat6labs.com/category/news/"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "develoPPP Ventures launched in Egypt with Flat6Labs - €100,000 non-dilutive matching funding plus technical/business support, applications to 2026-12-31",
+          "date": "2026-12-13",
+          "url": "https://startupsbank.co/developpp-and-flat6labs-open-e100000-matched-funding-in-egypt/",
+          "reference": "Launch announced in Cairo 13 Dec 2026, reported 14 Dec; applications opened 2026-11-15 per develoPPP/MENA Startup Digest"
+        }
+      ],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-232",
+      "source_name": "Flat6Labs Egypt (Accelerator & Ecosystem Programs)",
+      "original_url": "https://flat6labs.com/Location/egypt/",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 5,
+      "annual_count_is_minimum": true,
+      "frequency": "Quarterly",
+      "latest_date": "2026-12-13",
+      "latest_title": "develoPPP Ventures Egypt launch with Flat6Labs (€100,000 matching funding + support)",
+      "latest_url": "https://startupsbank.co/developpp-and-flat6labs-open-e100000-matched-funding-in-egypt/",
+      "count_month": 1,
+      "exclusions": "Evergreen/not-active program pages (InvestIT 2024-25, Shell Intilaaqah, DICE, StartEgypt, Ebda'y, Themar, Makers, CFA, 1864) with no dated 2026 call; non-Egypt Flat6Labs news; reminders/closing-soon posts deduplicated to original call.",
+      "methods": "Opened Egypt location listing (14 programs, Active: Tadweer + GGJAP only) and Flat6Labs news archive; direct curl blocked by Imunify360 bot-protection (403) so verified via text-fetch of official pages plus official partner pages (NSWMP) and dated announcements. Annual verified: GGJAP Cohort 5 applications open Mar 2026 (deadline 2026-04-16), Egypt PropTech Challenge 3rd edition launch 2026-05-10 (official news, deadline 2026-09-03), Tadweer applications-open 2026-09-13 (NSWMP, deadline 2026-09-15), GGJAP Cohort 6 applications open 2026-09-16 (deadline 2026-10-15), develoPPP Ventures Egypt launch announced 2026-12-13 (applications opened 2026-11-15 on develoPPP site, deadline 2026-12-31).",
+      "limitations": "Program pages are evergreen and undated; several calls announced only via social/partner channels, so annual count is a verified minimum. A third-party post promoted a 'Flat6Labs Cairo Acceleration Program' deadline 2026-12-11 but no official page/announcement date could be verified, so it was not counted. develoPPP counted in monthly window by its 2026-12-13 Egypt launch announcement; its applications technically opened 2026-11-15 (one day before window) - if applications-open date is used instead, Count/Month would be 0 and latest 2026-09-16.",
+      "errors_and_alternatives": "Direct scripted access: Imunify360 bot-protection 403 / remote disconnect; official pages read via text-fetch service instead. No login/CAPTCHA bypass attempted.",
+      "extraction_notes": "HTML program listing + news; no dates/deadlines on most program pages (deadline, duration, cohort size often missing; eligibility/stage usually present, fund size only for grant-type programs). Egypt relevance very high. Duplication risk high: same calls appear on partner sites (NSWMP, UNDP, GIZ, Cityscape) and aggregators. Maintenance risk medium-high: bot protection blocks scrapers, calls announced on social media first; monitor Egypt listing + news + social."
+    },
+    {
+      "actual_urls": [
+        "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+        "https://nswmp.net/news/"
+      ],
+      "archive_urls": [
+        "https://nswmp.net/news/",
+        "https://flat6labs.com/Location/egypt/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Single-program source: only Cycle 1 call (Sep 2026, deadline 2026-09-15); program page and partner news show no new cycle/call published 2026-11-16..2026-12-16.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-233",
+      "source_name": "Flat6Labs Egypt — Circular Industry Support Program (Tadweer)",
+      "original_url": "http://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-13",
+      "latest_title": "Applications open for Tadweer circular industry support",
+      "latest_url": "https://nswmp.net/news/",
+      "count_month": 0,
+      "exclusions": "Closing-soon reminders 2026-09-13 (Facebook/Instagram/LinkedIn) deduplicated; aggregator listings with wrong dates (e.g. deadline 2026-12-30) rejected against official partner announcement.",
+      "methods": "Read official Flat6Labs program page (grant up to €50,000, eligibility: revenue-generating, registered in Egypt; no dates on page; Egypt listing shows Cycle 1 01 Sep 2026 - 15 Dec 2026) and NSWMP official news archive: 'Applications open for Tadweer' dated 13 September 2026, apply by 15 September 2026. No Cycle 2 call found on Flat6Labs listing or NSWMP news through 2026-12-16.",
+      "limitations": "Flat6Labs page itself is undated; announcement date taken from official programme partner NSWMP (MoLDE/GIZ EU Green). The 13 Sep announcement may be a late reminder of an earlier opening, but it is the only verified dated call announcement and falls in the annual window either way; monthly window unaffected.",
+      "errors_and_alternatives": "http URL redirects to https; direct curl blocked by Imunify360, page read via text-fetch.",
+      "extraction_notes": "Single evergreen HTML page; fund size (€50,000) and eligibility present, deadline/duration/cohort size absent on page (deadline only in partner/social posts). Egypt-only SMEs/startups, high relevance. Duplication with NSWMP/GIZ/aggregators. Low maintenance if monitored via NSWMP news + Flat6Labs Egypt listing for Cycle 2."
+    },
+    {
+      "actual_urls": [
+        "https://gesr.net/",
+        "https://gesr.net/incubation-program/",
+        "https://gesr.net/contact-apply/"
+      ],
+      "archive_urls": [
+        "https://gesr.net/wp-json/wp/v2/gesr_news?per_page=100",
+        "https://gesr.net/incubation-program/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-258",
+      "source_name": "GESR Misr El Kheir Business Incubator",
+      "original_url": "https://gesr.net/",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-08",
+      "latest_title": "Applications open for the Al-Rowad Program for inclusive entrepreneurship support (GIZ Egypt / EGC with GESR MEK)",
+      "latest_url": "https://www.linkedin.com/posts/gizegypt_developpp-developppventures-egypt-activity-7525097504032538624-V-Y5",
+      "count_month": "Unknown",
+      "exclusions": "All 13 gesr_news items on rebuilt site (bulk-dated 2026-12-05/06: charter accreditation, summits, workshops, panels, closing ceremonies, camp) are news/events, not new calls; evergreen incubation page (13 cycles, undated); STEM Social Challenge Aug 2026 treated as competition/challenge, not counted as program.",
+      "methods": "WordPress REST API: gesr_opportunity CPT empty, event CPT empty in window, gesr_news 13 items all bulk-dated 2026-12-05/06 (site rebuild/migration, content describes earlier 2026 events). Incubation program page lists cycles 1-8/Torath/Green Forward/Ecoscale without call dates. External search found off-site official calls: Green Forward BSO call 2026-07-22 (GESR Facebook) and Al-Rowad open call 2026-11-08 (GIZ Egypt LinkedIn).",
+      "limitations": "Website was rebuilt in 2026 and carries no dated call archive; real calls are announced on social media/partner channels, so annual activity and exact monthly count cannot be reliably established from the source site. Frequency Unknown; annual_count=2 is a verified off-site minimum only. No qualifying call was found in the monthly window, but social-channel coverage is incomplete, hence Count/Month Unknown rather than 0.",
+      "errors_and_alternatives": "No access errors; WP API public. Alternative monitoring: GESR Facebook/LinkedIn + partner (GIZ/SPARK) channels.",
+      "extraction_notes": "WordPress HTML + public WP REST API (easy extraction, no OCR), but schema fields poor: no deadline/duration/fund/cohort on evergreen pages (Ecoscale page mentions up to €100,000 funding track). Egypt relevance high (social/green startups, SMEs, BSOs). Duplication with GIZ/SPARK/EU programme pages. Maintenance risk high due to site rebuild, bulk-dated news and social-first announcements."
+    },
+    {
+      "actual_urls": [
+        "https://privatesector.moic.gov.eg/en",
+        "https://privatesector.moic.gov.eg/en/opportunities",
+        "https://privatesector.moic.gov.eg/en/news",
+        "https://privatesector.moic.gov.eg/en/business-support",
+        "https://privatesector.moic.gov.eg/en/financing"
+      ],
+      "archive_urls": [],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-190",
+      "source_name": "Hafiz, private sector portal",
+      "original_url": "https://privatesector.moic.gov.eg/en",
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Homepage marketing content only; no listings accessible to exclude/count.",
+      "methods": "Homepage loads publicly (Next.js) but every section - opportunities, news, business-support, financing, publications, deals, about-us - redirects to /en/login?redirect=... with 'Browsing funding, tenders and tailored services is for members only.' No account created and no login bypass attempted, per instructions. External search confirms platform aggregates 90+ services/1000+ opportunities from development partners and promotes 'new calls, tenders, financing and programs' with daily updates, but no dated program listings are publicly verifiable.",
+      "limitations": "Login-walled aggregator: annual count, frequency, latest date and monthly count all Unknown. Inaccessible is not zero - platform is reportedly active with daily-updated opportunities.",
+      "errors_and_alternatives": "Login wall on all content sections (not a certificate/CAPTCHA issue). Alternatives attempted: public homepage, section URLs, external search; none expose dated listings. Would require a registered member account or an official public feed/API from MOIC.",
+      "extraction_notes": "Next.js app, structured listings presumably behind auth; extraction impossible publicly. If access granted, likely rich schema fields (deadline, eligibility, partner) but high duplication risk as it aggregates partner calls also published by owners. Egypt relevance very high. Maintenance/access risk very high for public scraping; recommend partnership/API or manual member monitoring."
+    },
+    {
+      "actual_urls": [
+        "https://icealex.com/programs/",
+        "https://icealex.com/news/",
+        "https://icealex.com/programs/egypt-cities-hackathon",
+        "https://icealex.com/programs/craft-makers"
+      ],
+      "archive_urls": [
+        "https://icealex.com/news/",
+        "https://icealex.com/programs/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-249",
+      "source_name": "icealex — Egypt Cities Hackathon & Craft Makers",
+      "original_url": "https://icealex.com/programs/",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "News items 2026-12-12 and 2026-12-15 are Egypt Cities Hackathon closing/demo-day stories (standalone event news, grants to winners), not new calls; legacy programmes (iceTech 2022-24, DICE 2021, Safir 2021-22, Heya Raeda, SCSH, SwitchMed) excluded as past/evergreen.",
+      "methods": "Read programmes listing (5 current: Startups of Africa, Ladies Startups League Aug 2026 cycle, Egypt Cities Hackathon 2026 editions, Sustainability Innovation Award 2026, Craft Makers 2026 cohort) and news archive (only 2 items, both Dec 2026 hackathon closings). No programme page carries a call announcement/opening date or deadline; applications run on icealex.untap.us portal. External search found no dated 2026 call announcements.",
+      "limitations": "Site appears rebuilt in 2026 with evergreen programme pages and a near-empty news archive; 2026 cohorts clearly ran, but without announcement dates annual count/frequency/latest cannot be established and monthly exact count cannot be verified (untap portal not dated/publicly archived). Hence Unknowns, not zero.",
+      "errors_and_alternatives": "Initial 406 Mod_Security responses resolved with full browser headers; sitemap blocked by Mod_Security. Alternative: monitor icealex.untap.us programme listings + social channels.",
+      "extraction_notes": "Static HTML, easy scraping, no OCR; fields partial: duration (6 months), location, eligibility present; deadline/fund/cohort size usually absent. Egypt/Alexandria relevance high, some continental scope. Duplication low-medium (aggregators mirror calls). Maintenance risk medium: undated evergreen pages require change-detection + portal monitoring."
+    },
+    {
+      "actual_urls": [
+        "https://icealex.com/programs/ladies-startups-league/",
+        "https://icealex.com/news/"
+      ],
+      "archive_urls": [
+        "https://icealex.com/news/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "No new LSL cohort/call published in monthly window; current cycle began Aug 2026 and news archive has no LSL announcement in window.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-248",
+      "source_name": "icealex — Ladies Startups League",
+      "original_url": "https://icealex.com/programs/ladies-startups-league/",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Award news (PlanBornefonden International Girls Award 2026) and alumni/legacy content excluded; no dated call on page.",
+      "methods": "Programme page: 'Cycle August 2026 under way', 6 months, in-person Alexandria/Egypt, eligibility female entrepreneurs Egyptian nationals/residents, fully funded; no announcement/opening date or deadline. News archive (2 items, Dec 2026) contains no LSL call. External search found only undated aggregator listings.",
+      "limitations": "2026 cycle exists but its call announcement date is unverifiable, so annual count/frequency/latest are Unknown. Monthly 0 is based on complete review of programme page + news archive showing the Aug 2026 cycle already under way and no new call in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "406 resolved with browser headers.",
+      "extraction_notes": "Static HTML; duration/location/eligibility/cost (free) present, deadline/fund/cohort absent. Egypt women founders, high relevance. Low duplication. Monitor page status badge + untap portal (icealex.untap.us/programs/lsl)."
+    },
+    {
+      "actual_urls": [
+        "https://icealex.com/programs/startups-of-africa/",
+        "https://icealex.com/news/"
+      ],
+      "archive_urls": [
+        "https://icealex.com/news/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "No new cohort/call in 2026-11-16..2026-12-16; page states 'Stay tuned for the next cycle announcement'.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-247",
+      "source_name": "icealex — Startups of Africa",
+      "original_url": "https://icealex.com/programs/startups-of-africa/",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Programme start date 01 May 2026 is not a publication date and was not counted as one; rebrand/alumni content excluded.",
+      "methods": "Programme page: 2026 Continental Cycle, 6 months hybrid, starts 01 May 2026, 'Stay tuned for the next cycle announcement', eligibility early-stage Egypt/North Africa/Mediterranean/sub-Saharan Africa. No call announcement/opening date or deadline. News archive has no Startups of Africa call.",
+      "limitations": "Call date for the 2026 cycle unverifiable (must predate 1 May 2026 start), so annual/frequency/latest Unknown. Monthly 0: page explicitly says next cycle not yet announced and news archive shows no call in window.",
+      "errors_and_alternatives": "406 resolved with browser headers.",
+      "extraction_notes": "Static HTML; duration/location/format/eligibility present, deadline/fund/cohort absent. Egypt-based but continental eligibility - filter for Egypt relevance. Low duplication. Monitor page + untap portal."
+    },
+    {
+      "actual_urls": [
+        "https://invest.imc-egypt.org/locald/",
+        "https://invest.imc-egypt.org/news/",
+        "https://www.imc-egypt.org/ar/news-ar24.html"
+      ],
+      "archive_urls": [
+        "https://www.imc-egypt.org/ar/news-ar24.html",
+        "https://www.imc-egypt.org/ar/news-ar24.html?start=10",
+        "https://www.imc-egypt.org/ar/news-ar24.html?start=20",
+        "https://www.imc-egypt.org/ar/news-ar24.html?start=30"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Complete annual + monthly review of IMC news archive found no genuinely new program cohort/application call; only news, protocols and events.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-269",
+      "source_name": "Industrial Modernization Centre (IMC) — Local & Supplier Development",
+      "original_url": "https://invest.imc-egypt.org/locald/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "All annual news items excluded as non-calls: protocol signings (2026-06-20 supplier development phase 2 with Hassan Allam, export quality-certificates support with Export Development Fund, smart manufacturing initiative, NERIC railway supplier qualification), workshops/seminars, meetings, exhibitions, appointments. None published an open application/cohort call with eligibility/deadline. Evergreen local-manufacturing page and 152 investment opportunities are not program calls.",
+      "methods": "Read supplied evergreen page; invest.imc-egypt.org news archive is stale (latest Jun 2024). Reviewed main IMC media centre archive pages start=0,10,20,30 covering 2025-12-22..2026-12-10 (40 dated items, Arabic) item by item; site search for باب التقديم/فتح باب returned no results. Monthly window items (16 Nov protocol, 21/24/26 Nov meetings, 10 Dec trainee honouring) contain no qualifying call.",
+      "limitations": "Scope kept to IMC local/supplier-development programme activity as listed; IMC delivers support via protocols/branches rather than public open calls, so zero reflects publication practice, not absence of activity. A Dec 2026 press report mentions a future local-brands programme with electronic application via IMC platform, but no call was published on IMC site by 2026-12-16.",
+      "errors_and_alternatives": "Supplied invest subdomain is outdated (news to 2024); alternative verified archive is www.imc-egypt.org/ar/news-ar24.html.",
+      "extraction_notes": "Joomla HTML Arabic news with clear dates, easy extraction, no OCR; but no structured call fields (deadline/eligibility/fund) because calls are not published. Egypt industrial SMEs relevance high if calls appear. Duplication low. Maintenance low; monitor media centre for باب التقديم announcements, especially local-brands programme."
+    },
+    {
+      "actual_urls": [
+        "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+        "https://itida.gov.eg/english/programs/eme-accelerator-deeptech-program/pages/default.aspx",
+        "https://itida.gov.eg/Arabic/Programs/Export-IT/pages/default.aspx"
+      ],
+      "archive_urls": [
+        "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "Export-IT 2025 export support programme - registration and document submission opens 1/12/2026, closes 14/01/2027",
+          "date": "2026-12-01",
+          "url": "https://itida.gov.eg/Arabic/Programs/Export-IT/pages/default.aspx",
+          "reference": "Official ITIDA Arabic programme page: تاريخ البدء 1/12/2026, تاريخ الانتهاء 14/01/2027, info session 8/12/2026"
+        }
+      ],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-043",
+      "source_name": "Information Technology Industry Development Agency (ITIDA) programs",
+      "original_url": "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-01",
+      "latest_title": "Export-IT 2025 - registration/document submission opens (برنامج المساندة التصديرية Export-IT 2025)",
+      "latest_url": "https://itida.gov.eg/Arabic/Programs/Export-IT/pages/default.aspx",
+      "count_month": 1,
+      "exclusions": "TEA accelerator page evergreen (twice yearly, 14th round, no dated 2026 call); Impact Hackathon excluded as hackathon/competition; TIEC Creativa Cohort 5 (announced 2026-11-09) and CyberPlus incubation (applications open 2026-11-15) are ITIDA/TIEC programmes outside the three supplied programme pages - noted but not counted in supplied scope; both fall before the monthly window in any case.",
+      "methods": "Read all three supplied programme pages on official site (direct curl timed out; read via text-fetch). EME Accelerator: Open Applications Mar 18 - Apr 20, 2026, deadline 2026-04-20, Seed/Series A, registered in Egypt, 6-month acceleration Jun-Nov 2026. Export-IT 2025: new cycle announced, registration start 1/12/2026, end 14/01/2027, info session 8/12/2026, support caps EGP 1M/2M/3.5M by company size, >50% Egyptian ownership, revenue cap EGP 200M. TEA: no dates.",
+      "limitations": "Annual count is a minimum for supplied scope: TEA rounds are undated and broader ITIDA/TIEC programme calls (Creativa, CyberPlus, Start IT rolling) sit outside supplied URLs, so Frequency is Unknown rather than Occasional. Monthly count 1 is exact within supplied scope and unaffected by the noted out-of-scope items (both pre-window). Export-IT counted by applications/registration opening 2026-12-01; page carries no separate publication date.",
+      "errors_and_alternatives": "itida.gov.eg very slow: scripted requests timed out (60-90s); pages verified via text-fetch service. Recommend long timeouts/retries and Arabic+English page pairs.",
+      "extraction_notes": "SharePoint HTML, Arabic/English versions, no OCR; schema completeness good for Export-IT (deadline, fund caps/currency, eligibility, stage/size) and EME (deadline, duration, stage, eligibility; fund/cohort absent), poor for TEA. Egypt ICT relevance very high. Duplication medium (TIEC/EgyptInnovate/partner mirrors). Maintenance risk medium-high: slow site, evergreen pages updated in place without publication dates - needs change detection."
+    }
+  ]
+}

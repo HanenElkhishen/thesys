@@ -1,0 +1,330 @@
+{
+  "batch": "events-06",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-291",
+      "source_name": "Future University in Egypt (FUE) — Conferences and Workshops",
+      "original_url": "https://www.fue.edu.eg/conferences_and_workshops",
+      "actual_urls": [
+        "https://www.fue.edu.eg/conferences_and_workshops",
+        "https://www.fue.edu.eg/icci2026/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Past-conference entries (FICAC 5-6 Nov 2025, ROGE 11-12 Aug 2025 and earlier) are inventory/recap entries with event dates only; news articles (e.g. ROGE-2025 report, article:published_time 2025-08-18) are post-event recaps, excluded. ICCI26 paper-submission deadline (20 Oct 2026) is not a publication date.",
+      "methods": "Opened supplied listing (200); parsed Upcoming/Past inventory by faculty/year; opened ICCI26 conference site and a linked news article to check for publication metadata; checked FUE sitemap/news section.",
+      "archive_urls": [
+        "https://www.fue.edu.eg/conferences_and_workshops"
+      ],
+      "limitations": "Listing shows only event dates, no announcement/listing dates. The single upcoming edition (7th ICCI, event 19-20 Dec 2026) was clearly announced on/before 2026-12-16, but when it was first published cannot be verified (ICCI26 page carries a stale template article:published_time of 2015-09-17, not credible), so annual band, exact monthly count and latest publish date are all Unknown rather than inferred from the event date.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "FUE News.aspx archive request failed once via proxy disconnect; /news/ and article pages loaded. No certificate warning encountered.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep supplied listing URL; pair with https://www.fue.edu.eg/icci2026/ for the current edition.",
+      "extraction_notes": "Clean structured HTML inventory (type, faculty/sector, event dates, edition series, outbound conference-site links); easy scrape, no OCR. Schema completeness: event dates/type/sector good; location, registration link/deadline, price, attendance only on each edition's own site. Egypt relevance high (Cairo university, international conferences). Very low volume (about 1-2 editions/year by event date) and publish-date detection will need change-monitoring/snapshotting. Low duplication, low maintenance."
+    },
+    {
+      "source_id": "SRC-290",
+      "source_name": "German University in Cairo (GUC) — Conferences & Symposiums",
+      "original_url": "https://www.guc.edu.eg/en/research/conferences/icas/symposium_program.aspx",
+      "actual_urls": [
+        "https://www.guc.edu.eg/en/home/events/",
+        "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=382",
+        "https://www.guc.edu.eg/Conference/GIW/2026/",
+        "https://www.guc.edu.eg/en/research/humboldt2025/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Scholarship-award items in the events listing (eventID 354, 368, 371) excluded as non-events; orientation session (366, Jan 2024) outside windows; GUC news items are overwhelmingly post-event recaps (e.g. IEEE FISTS Mar 2026, aviation-law conference Jan 2026) and were not counted as announcements.",
+      "methods": "Opened supplied URL: it is the frozen 26-27 Nov 2013 ICAS symposium program. Located the real GUC Events listing (/en/home/events/, 10 items) and fetched every event_details page, which carries an explicit 'post date'. Checked Humboldt Kolleg 2025 site, GUC news listing, and standalone conference sites found via search (GIW 2026).",
+      "archive_urls": [
+        "https://www.guc.edu.eg/en/home/events/",
+        "https://www.guc.edu.eg/en/home/news/"
+      ],
+      "limitations": "Events listing post dates verified: ICCAUA2027 post date 10/7/2026 (2026-10-07, MM/DD/YYYY; event 5-7 May 2027) is the only qualifying announcement posted in the annual window; ICACU 2026 was posted 11/24/2025, before the annual window; Humboldt Kolleg posted 5/29/2025. However the listing is demonstrably incomplete: the 2nd Geospatial Innovations Week (14-17 Dec 2026, GUC Cairo) has a standalone site not in the listing and no verifiable publication date, and other hosted conferences appear only as news recaps. That unverifiable announcement could fall in the monthly window and change the annual band, so frequency and count_month are Unknown and no latest date is asserted (observed latest post: 2026-10-07 ICCAUA2027).",
+      "monthly_evidence": [
+        {
+          "title": "GUC Hosts the 10th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA2027) - observed annual-window post, outside monthly window",
+          "date": "2026-10-07",
+          "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=382",
+          "reference": "post date: 10/7/2026 on detail page; event 5-7 May 2027"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Supplied URL is a 2013 evergreen program page, not a listing. /en/research/conferences/ returned 403 (directory); /en/news/ 404; correct sections are /en/home/events/ and /en/home/news/. One proxy disconnect on a guessed news URL, retried successfully via listing.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Replace supplied URL with https://www.guc.edu.eg/en/home/events/ (post-dated announcements); monitor standalone conference sites (e.g. /Conference/GIW/) separately.",
+      "extraction_notes": "ASP.NET HTML; detail pages give post date, event dates, category, campus location, description and sometimes registration link/deadline - good schema completeness except price/attendance usually absent. Easy scrape, no OCR. Egypt relevance high. Volume low in listing (1 verified annual post) but real conference activity higher via standalone sites/news, so extraction must combine listing + news + conference subdomains; duplication risk moderate (same conference in events, news recap and own site). Maintenance moderate."
+    },
+    {
+      "source_id": "SRC-306",
+      "source_name": "German-Arab Chamber of Industry and Commerce (AHK Egypt) — Events",
+      "original_url": "https://aegypten.ahk.de/en/membership2/events-activities/ahk-exclusive-special-events",
+      "actual_urls": [
+        "https://aegypten.ahk.de/en/events",
+        "https://aegypten.ahk.de/en/membership2/events-activities/ahk-exclusive-special-events"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Supplied 'AHK Exclusive & Special Events' page is a recap narrative of past events (Jun/May/Jan 2026, Nov/Sep 2025, 2025 galas) - excluded as recaps. General Assembly/governance items and pure delegation trips in the calendar were not treated as qualifying public event announcements for counting purposes; trade-fair listings are qualifying fairs but undated by publication.",
+      "methods": "Opened supplied recap page, then located the real events calendar /en/events (7 pages, 12 listings/page) and crawled pages 1,2,3,7 in full plus link inventories of all 7; opened a detail page (German-Egyptian Conference on Sustainable Construction Machinery) checking for publication metadata; checked sitemap.",
+      "archive_urls": [
+        "https://aegypten.ahk.de/en/events",
+        "https://aegypten.ahk.de/en/events?page=2",
+        "https://aegypten.ahk.de/en/events?page=7"
+      ],
+      "limitations": "Calendar and detail pages show only event dates (detail header date 22/09/2026 = event date) and registration deadlines; no listing/publication dates anywhere, and pagination ordering is not chronological by publication. Dozens of events with 2026 event dates exist, and several fall in the monthly window by event date (see monthly_evidence, NOT counted), but exact publication-window counts cannot be established, so frequency, count_month and latest publish date are Unknown.",
+      "monthly_evidence": [
+        {
+          "title": "Valve World Expo Trade Fair (event 1-3 Dec 2026, Dusseldorf) - event date in monthly window, publication date unverifiable, not counted",
+          "date": "",
+          "url": "https://aegypten.ahk.de/en/events?page=1",
+          "reference": "calendar listing"
+        },
+        {
+          "title": "3rd D-A-CH Networking Event - Christmas Edition (event 30 Nov 2026) - not counted",
+          "date": "",
+          "url": "https://aegypten.ahk.de/en/events?page=1",
+          "reference": "calendar listing"
+        },
+        {
+          "title": "Bavaria Meets Egypt: Smart City Business Conference (event 8 Dec 2026, Marriott Cairo) - not counted",
+          "date": "",
+          "url": "https://aegypten.ahk.de/en/events?page=7",
+          "reference": "calendar listing"
+        },
+        {
+          "title": "E-Fuels for Maritime and Aviation Pathways to Decarbonising Transport (event 9 Dec 2026) - not counted",
+          "date": "",
+          "url": "https://aegypten.ahk.de/en/events?page=7",
+          "reference": "calendar listing"
+        },
+        {
+          "title": "Young Leaders Workshop (event 15 Dec 2026) - not counted",
+          "date": "",
+          "url": "https://aegypten.ahk.de/en/events?page=7",
+          "reference": "calendar listing"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Supplied URL is a recap page, not the calendar. No access errors; all pages 200.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use https://aegypten.ahk.de/en/events as the source URL instead of the exclusive-events recap page.",
+      "extraction_notes": "TYPO3-style structured HTML calendar with category tags (AHK Event/Member Event/Trade Fairs/Delegation), event dates, venue/city, registration deadline and contact on detail pages; price/attendance usually absent. Very easy scrape, no OCR; publish-date detection needs snapshot diffing. Egypt relevance high for Cairo/Alexandria member events, lower for German/international trade fairs (filter by venue/category). High real volume (weekly-scale calendar) makes it a strong candidate if first-seen dating is acceptable. Duplication low; maintenance low."
+    },
+    {
+      "source_id": "SRC-043",
+      "source_name": "ITIDA — Calendar and Events",
+      "original_url": "https://itida.gov.eg/English/MediaCenter/Events/Pages/default.aspx",
+      "actual_urls": [
+        "https://itida.gov.eg/English/MediaCenter/Events/Pages/default.aspx",
+        "https://itida.gov.eg/English/MediaCenter/Events/Pages/webinar-why-ai-fails-in-your-domain.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Program/training-course listings (e.g. DevOps Foundation course, InnovEgypt camps) and program graduation/expo items are borderline programs rather than pure event announcements; employment fairs, webinars, workshops and conferences qualify. No item was counted because publication dates are absent.",
+      "methods": "Direct scripted requests to itida.gov.eg/www/http variants repeatedly failed (proxy remote disconnect, incl. TLS-off retry). Retrieved the supplied Calendar and Events page and one detail page via text-fetch (crawled 2026-12-17); used web search for discovery of 2026 event pages (employment fairs Feb/Sep 2026, SECC workshops Sep 2026, DevOpsDays 26 Sep 2026, Software Testing Day 11 May 2026) - search results used for discovery only, not counts.",
+      "archive_urls": [
+        "https://itida.gov.eg/English/MediaCenter/Events/Pages/default.aspx"
+      ],
+      "limitations": "Listing shows only Start/End (event) dates - latest listed event 9 Nov 2026, then 26/19/13/7 Oct and 30 Sep 2026 - with no publication dates and no visible pagination/archive in fetched text; detail page likewise shows event date, location, category, cost and registration link but no publish date. Direct access from this environment fails, preventing full archive traversal. Frequency, exact monthly count and latest publish date are therefore Unknown; activity is clearly frequent in 2026 but that is not a verified publication count.",
+      "monthly_evidence": [
+        {
+          "title": "Why AI Fails in Your Domain webinar (event 9 Nov 2026, before monthly window; latest listed) - not counted",
+          "date": "",
+          "url": "https://itida.gov.eg/English/MediaCenter/Events/Pages/webinar-why-ai-fails-in-your-domain.aspx",
+          "reference": "detail page: Start Date 9/11/2026, Online, Category Webinar, complimentary, GoToWebinar registration"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTPSConnectionPool ProxyError 'Remote end closed connection without response' on every direct attempt (https/http, www/non-www, TLS-off). Text-fetch crawler succeeded. No login/CAPTCHA encountered.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep supplied URL; also monitor https://itida.gov.eg/English/MediaCenter/Announcements/ where some event announcements are cross-posted.",
+      "extraction_notes": "SharePoint-style HTML; detail pages are schema-rich (event dates/times, location/online, category/type, cost, registration link, speaker, sector ICT). No OCR needed if reachable; access ease is the problem - government site drops scripted connections, may need browser-based fetching, retries and rate limiting. Egypt relevance very high, volume high (webinars/workshops/fairs throughout 2026). Duplication risk with Announcements cross-posts. Maintenance risk medium-high due to access instability."
+    },
+    {
+      "source_id": "SRC-301",
+      "source_name": "National Radio Science Conference (NRSC / ASRT)",
+      "original_url": "https://nrsc2025.aast.edu/",
+      "actual_urls": [
+        "https://nrsc2026.horus.edu.eg/conference-information/",
+        "https://nrsc2026.horus.edu.eg/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Award/competition sub-pages (WIRS thesis award, student paper/poster awards), paper-submission and registration pages are components of the single conference, not separate event announcements; the 'test'/'tewt' pages are junk. Horus University news recaps/preparatory-meeting posts excluded.",
+      "methods": "Supplied nrsc2025.aast.edu unreachable (proxy disconnect; SSL EOF on WP-API retry, TLS-off also failed). Located the successor 43rd NRSC 2026 site (nrsc2026.horus.edu.eg, event 5-7 May 2026, New Damietta) via search and audited its full WordPress REST inventory: 35 pages, 0 posts, with created/modified dates.",
+      "archive_urls": [
+        "https://nrsc2026.horus.edu.eg/wp-json/wp/v2/pages?per_page=100"
+      ],
+      "limitations": "The 2026 edition site is a cloned template: core pages were created in 2023-2024 and merely modified Jan-May 2026, so the first publication date of the 2026 edition announcement cannot be verified (modification dates must not be substituted); annual frequency and latest publish date are Unknown. For the monthly window the complete WP inventory shows no page/post created or modified 2026-11-16..2026-12-16 (latest activity 2026-08-23 junk 'test' page; latest substantive page 2026-04-20 AI and RF Technologies workshop), supporting count_month 0 for this source; supplied 2025 domain itself remains inaccessible, hence PARTIAL not COMPLETE.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete WordPress page/post inventory of the current edition site contains no qualifying announcement published 2026-11-16..2026-12-16; the annual conference was held 5-7 May 2026 and no 2027 edition announcement exists on the site.",
+      "errors_and_alternatives": "nrsc2025.aast.edu: proxy remote disconnect on https/http and SSLEOFError on wp-json; nrsc2026.aast.edu guess also disconnects. Verified successor is nrsc2026.horus.edu.eg (host university changes yearly).",
+      "document_issues": "",
+      "alternative_url_suggestion": "Track the series via ASRT/NRSC committee and each year's host-university subdomain (2026: https://nrsc2026.horus.edu.eg/); do not hard-code the 2025 AAST domain.",
+      "extraction_notes": "WordPress site with REST API (pages endpoint public) - trivial structured extraction, no OCR. Schema fields: event dates, venue/city, topics/commissions, fees, registration/paper deadlines on dedicated pages; price on Fees page. Egypt relevance high but single annual academic conference = 1 event/year, and the domain/host changes annually (high maintenance, cloned-template dates pollute publish-date fields). Duplication low. Weak as a standalone source; better as a series watchlist entry."
+    },
+    {
+      "source_id": "SRC-299",
+      "source_name": "National Research Centre (NRC) Egypt",
+      "original_url": "https://www.nrc.sci.eg/",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "LinkedIn/Facebook posts about NRC December 2026 conferences (Human Genetics 5-6 Dec, Food Industries 6 Dec, Biotechnology 7-8 Dec 2026) are not publications on the source website and were not counted; they only prove the organisation is active.",
+      "methods": "Attempted supplied homepage and variants (www/non-www, http/https, TLS-off retry) - all proxy remote disconnects. Text-fetch of homepage failed upstream. Web search for site:nrc.sci.eg returned only stale indexed pages (news blog items from Apr 2025 and earlier, staff/projects pages), no 2026 conference listing.",
+      "archive_urls": [
+        "https://www.nrc.sci.eg/news/show/19"
+      ],
+      "limitations": "Source website could not be opened at all from this environment and search index coverage is ~a year stale, so no listing/archive could be reviewed. Inaccessible is not zero: frequency, count_month and latest publish date are Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTPSConnectionPool ProxyError 'Remote end closed connection without response' for www.nrc.sci.eg and nrc.sci.eg on every attempt; browser text-fetch upstream failure. No certificate-only warning to proceed past; no login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Retry https://www.nrc.sci.eg/ from a browser/Egyptian egress; news section pattern appears to be /news/show/<id> and /blog/<id>. Interim monitoring via NRC LinkedIn/Facebook only as discovery, not as the source.",
+      "extraction_notes": "Unknown format while unreachable; indexed pages suggest a custom PHP site with Arabic news blog (title/body, dates in text), likely HTML scrape with Arabic date parsing, possible poster images needing OCR. Egypt relevance very high and real conference volume appears substantial (multiple institute conferences in Dec 2026 alone per social posts), but access reliability is currently zero from this environment - high maintenance/access risk until reachability is proven. Schema completeness cannot be assessed."
+    },
+    {
+      "source_id": "SRC-201",
+      "source_name": "Nile University — Events",
+      "original_url": "https://www.nu.edu.eg/events",
+      "actual_urls": [
+        "https://www.nu.edu.eg/events",
+        "https://www.nu.edu.eg/calendar"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Cooperation-agreement signing item (17 Dec 2024) in the events listing is news, not an event announcement; Research to Impact Competition (calendar) excluded as competition; Horizon Europe proposal session is a workshop-type event but undated by publication.",
+      "methods": "Opened /events listing (200) and a detail page; tested pagination (?page=1..3 return the identical first page despite pager links to page 36); opened /calendar (Events Calendar sidebar lists 2026 events with day/month only, e.g. NILES2026 22 Oct, NileSec 11 Jul, Open House 10 Aug); checked sitemap.xml.",
+      "archive_urls": [
+        "https://www.nu.edu.eg/events",
+        "https://www.nu.edu.eg/calendar"
+      ],
+      "limitations": "Listing dates are event start dates (detail page confirms: Job Action Day 2 Nov 2026 11:00-16:00, Tarek Khalil Garden), not publication dates; no publish metadata exposed. Listing shows only 4 events with 2026 event dates (2 Nov, 30 Sep, 29 Jun, 18 Apr 2026) then jumps to Dec 2024, while the calendar shows many more 2026 events absent from the listing, and pagination does not advance - so neither annual nor monthly publication counts nor latest publish date can be established: all Unknown.",
+      "monthly_evidence": [
+        {
+          "title": "Call For Companies: Be Part of Nile University's Job Action Day (event 2 Nov 2026; latest listed) - publication date unverifiable, not counted",
+          "date": "",
+          "url": "https://www.nu.edu.eg/events/call-companies-be-part-nile-universitys-job-action-day",
+          "reference": "detail page event date/time and venue only"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Pagination ?page=N returns page 1 content repeatedly (possible cache/server bug); no access errors otherwise.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep https://www.nu.edu.eg/events and add https://www.nu.edu.eg/calendar; first-seen snapshot dating needed for publication dates.",
+      "extraction_notes": "Drupal HTML; detail pages give event date/time, venue/room, description - location/type/sector partial, registration/price/attendance usually absent. Easy scrape, no OCR, but broken pagination and listing/calendar inconsistency raise maintenance cost. Egypt relevance high; real volume moderate (talks, summits, open house, conferences across 2026 per calendar). Duplication risk between listing and calendar entries."
+    },
+    {
+      "source_id": "SRC-297",
+      "source_name": "OBGYN Cairo — Annual Conference (Cairo University Dept.)",
+      "original_url": "https://cairoobgynconference.com/",
+      "actual_urls": [
+        "https://cairoobgynconference.com/",
+        "https://cairoobgynconference.com/wp-json/wp/v2/pages?per_page=100"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-06-25",
+      "latest_title": "Assisted Reproduction Workshop (OBGYN Cairo 2025 workshops)",
+      "latest_url": "https://cairoobgynconference.com/assisted-reproduction-workshop/",
+      "count_month": 0,
+      "exclusions": "Home page (created 2021-08-26, modified 2025-06-25) is the conference landing page - modification is not a new publication; 2021 blog posts (dental topics) are unrelated legacy content; about/contact/services pages are not events. The 7 workshop pages are components of the single 2025 conference, counted once as the latest announcement activity, not as 7 separate annual events.",
+      "methods": "Opened homepage (26th Annual Conference, OBGYN Cairo 2025, workshops Sep 2025) and audited the complete WordPress REST inventory: 12 pages, 2 posts (2021). All 7 workshop pages created 2025-06-25; nothing created or modified after 2025-06-25.",
+      "archive_urls": [
+        "https://cairoobgynconference.com/wp-json/wp/v2/pages?per_page=100&_fields=date,modified,slug,title,link"
+      ],
+      "limitations": "Complete inventory reviewed; no 2026 edition announced on the site as of the cutoff. If a 2026/2027 edition is announced elsewhere (social media), it is not published on this source.",
+      "monthly_evidence": [],
+      "zero_reason": "No page or post published in the annual window or the monthly window; latest qualifying publication is the 2025 workshop pages of 2025-06-25, before both windows. Site still presents the Sep 2025 edition.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress with public REST API - easiest possible extraction, exact publish dates, no OCR. Schema fields: workshop dates, venue (Cairo University OB/GYN Dept), registration forms per workshop; price/attendance not shown. Egypt relevance high but single annual medical conference with no 2026 edition on site = currently dormant source. Duplication none; maintenance negligible. Keep on watchlist, not a volume source."
+    },
+    {
+      "source_id": "SRC-292",
+      "source_name": "Pharos University in Alexandria (PUA) — Conference Workshops & Webinars",
+      "original_url": "https://www.pua.edu.eg/ic-ips/conference-workshops/",
+      "actual_urls": [
+        "https://www.pua.edu.eg/ic-ips/conference-workshops/",
+        "https://www.pua.edu.eg/category/news/"
+      ],
+      "status": "SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "PUA general news posts were not counted: broadening from the supplied IC-IPS conference-workshops page to all university conference/workshop news would silently change the source scope. Many such posts are also recaps ('Highlights', 'Concluded', 'Participates') that would need item-by-item classification.",
+      "methods": "Opened supplied page: near-empty 'Conference Workshop' page (Important Dates/Keynote Speakers placeholders), schema datePublished 2022-01-02, dateModified 2022-04-21; site search confirms 'The page is under construction'. WP REST API requires login (401 rest_not_logged_in) - not bypassed. Checked PUA search (?s=conference, ?s=workshop) and news category archive for a successor section.",
+      "archive_urls": [
+        "https://www.pua.edu.eg/category/news/",
+        "https://www.pua.edu.eg/?s=conference"
+      ],
+      "limitations": "The supplied section is dead/under construction since 2022 and contains no announcements, so no qualifying publication can be verified for this source as scoped: frequency, count_month and latest date Unknown (not zero - the university is active elsewhere). PUA news does carry dated conference/workshop posts in the monthly window (e.g. 'Cinema of the Possible' Workshop posted 2026-12-16; Horizon Europe workshop 2026-12-13; Joint International Conference for Tourism and Language 2026-12-09), proving a viable re-scoped source exists.",
+      "monthly_evidence": [
+        {
+          "title": "PUA news (out of supplied scope, not counted): 'Cinema of the Possible' Workshop, Posted On December 16, 2026",
+          "date": "2026-12-16",
+          "url": "https://www.pua.edu.eg/?s=workshop+2026",
+          "reference": "search listing Posted On date"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "WP REST API 401 (login required) on pua.edu.eg - respected, used public HTML search/archives instead. Supplied page itself loads (200) but is empty.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Re-scope this source to https://www.pua.edu.eg/category/news/ filtered to conference/workshop announcements, or drop it; the ic-ips/conference-workshops URL should not be used.",
+      "extraction_notes": "WordPress HTML with explicit 'Posted On' dates in news archive/search (79 news pages) - easy scrape, exact publish dates, no OCR; REST API locked. Schema fields in posts: event/workshop title, description, sometimes venue/date in body; registration/price/attendance inconsistent. Egypt relevance high (Alexandria university) and dated-post volume is high (multiple workshop/conference posts per month), making the re-scoped news source potentially strong, provided recap-vs-announcement classification is applied. Duplication moderate (same event preview + highlights posts)."
+    }
+  ]
+}

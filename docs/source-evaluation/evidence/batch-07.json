@@ -1,0 +1,349 @@
+{
+  "batch": "batch-07",
+  "sources": [
+    {
+      "source_id": "SRC-038",
+      "source_name": "Helwan Engineering Industries",
+      "original_url": "https://fact99.momp.gov.eg/",
+      "actual_procurement_urls": [
+        "https://fact99.momp.gov.eg/99/Tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 161,
+      "annual_count_is_minimum": false,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-11-23",
+      "latest_title": "علب كرتون اوفست ملون (مناقصة محدودة م/20) — one of three tenders published 2026-11-23",
+      "latest_url": "https://fact99.momp.gov.eg/99/Tenders",
+      "count_month": 6,
+      "tender_count_month": 6,
+      "practice_count_month": 0,
+      "exclusions": "Annual window contained 165 dated records (102 مناقصة محدودة + 63 ممارسة محدودة); 4 same-day duplicate postings (same number/title/date: م/6 2026-09-20, م/21 2026-09-08, م/13 2026-08-20, م/71 2026-02-04) deduplicated -> 161. No auctions/mazayadat in annual window. 2 undated old awarded generic records excluded from dated counts. Repeated number/title on later dates with new deadlines treated as genuine reissues (e.g. م/20, م/32, م/37 re-posted 2026-11-23 after earlier deadlines passed).",
+      "methods": "Opened homepage, followed المناقصات ومزايدات to /99/Tenders. Listing embeds full JSON (#tenders-data, 934 records back to ~2010) with id/number/title/type/status/announcement date (تاريخ الإعلان)/deadline/PDF link; parsed all records, filtered annual 2025-12-17..2026-12-16 and monthly 2026-11-16..2026-12-16, classified by type, deduplicated. Verified a monthly PDF endpoint returns the scanned tender document (creation 2026-11-21). Also checked /99/Advertisement (product ads only).",
+      "archive_urls": [
+        "https://fact99.momp.gov.eg/99/Tenders"
+      ],
+      "limitations": "Announcement date is the listing's تاريخ الإعلان field; individual PDFs are scanned images and were not all OCR'd. HTTP/1.1 requests are dropped by the server (empty reply); HTTP/2 works.",
+      "monthly_evidence": [
+        {
+          "title": "كتبات للشركة مقاسات مختلفة",
+          "date": "2026-11-16",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011894",
+          "reference": "م/44",
+          "type": "tender"
+        },
+        {
+          "title": "عدد 1000 فلتر + 1500 صمام مراجعه + 1000 كلبس نص بوصة",
+          "date": "2026-11-16",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011895",
+          "reference": "م/42",
+          "type": "tender"
+        },
+        {
+          "title": "كمية 200 كيلو شحم ايروشيل",
+          "date": "2026-11-17",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011893",
+          "reference": "م/22",
+          "type": "tender"
+        },
+        {
+          "title": "علب كرتون اوفست ملون",
+          "date": "2026-11-23",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011909",
+          "reference": "م/20",
+          "type": "tender"
+        },
+        {
+          "title": "افرخ كرتون مكروفلت",
+          "date": "2026-11-23",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011910",
+          "reference": "م/32",
+          "type": "tender"
+        },
+        {
+          "title": "100متر مكعب غاز هيليوم",
+          "date": "2026-11-23",
+          "url": "https://fact99.momp.gov.eg/99/Tenders/File/22011911",
+          "reference": "م/37",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Direct requests initially failed (ProxyError/empty reply, curl exit 52) over HTTP/1.1 for https/http/www and TLS1.2; HTTP/2 with browser UA succeeded (200). No certificate bypass needed.",
+      "document_issues": "Tender PDFs are scanned images (e.g. File/22011909, HP scan, garbled embedded text) — OCR required for document-level extraction.",
+      "alternative_url_suggestion": "https://fact99.momp.gov.eg/99/Tenders (actual procurement listing; workbook URL is homepage)",
+      "extraction_notes": "Excellent: embedded JSON in HTML with structured fields + PDF per tender; easy polling/diffing by id. PDFs scanned -> OCR for details. Requires HTTP/2 client. High volume (161/yr). Strong source."
+    },
+    {
+      "source_id": "SRC-039",
+      "source_name": "Helwan Foundries",
+      "original_url": "https://fact9.momp.gov.eg/",
+      "actual_procurement_urls": [
+        "https://fact9.momp.gov.eg/9/Tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 22,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-30",
+      "latest_title": "لتوريد : 7 طن ريزن كولد بوكس + 7 طن حامض كولد بوكس + 4 طن كتاليست (مناقصة محدودة)",
+      "latest_url": "https://fact9.momp.gov.eg/9/Tenders",
+      "count_month": 1,
+      "tender_count_month": 1,
+      "practice_count_month": 0,
+      "exclusions": "No auctions/mazayadat in annual window (14 مناقصة محدودة + 8 ممارسة محدودة = 22). No duplicates, no undated records.",
+      "methods": "Homepage -> /9/Tenders; parsed embedded #tenders-data JSON (132 records), filtered annual/monthly windows, classified by type. Checked /9/Advertisement (empty).",
+      "archive_urls": [
+        "https://fact9.momp.gov.eg/9/Tenders"
+      ],
+      "limitations": "Dates are listing تاريخ الإعلان; PDFs not individually OCR'd. HTTP/1.1 dropped; HTTP/2 works.",
+      "monthly_evidence": [
+        {
+          "title": "لتوريد : 7 طن ريزن كولد بوكس + 7 طن حامض كولد بوكس + 4 طن كتاليست",
+          "date": "2026-11-30",
+          "url": "https://fact9.momp.gov.eg/9/Tenders/File/22011949",
+          "reference": "م/2027/2026/133",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Same HTTP/1.1 empty-reply failure as fact99; resolved with HTTP/2. No certificate bypass.",
+      "document_issues": "PDFs expected scanned like sister factory; not sampled.",
+      "alternative_url_suggestion": "https://fact9.momp.gov.eg/9/Tenders",
+      "extraction_notes": "Same embedded-JSON structure as fact99; easy structured extraction, PDF/OCR for details, HTTP/2 required. Moderate volume (22/yr). Good source."
+    },
+    {
+      "source_id": "SRC-282",
+      "source_name": "Helwan Machinery and Equipment tenders",
+      "original_url": "https://fact999.momp.gov.eg/",
+      "actual_procurement_urls": [
+        "https://fact999.momp.gov.eg/999/Tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-05-11",
+      "latest_title": "توريد وتركيب اجزاء ومكونات دائرة الهيدروليك (مناقصة محدودة م/3/2024/2027; second tender same date م/2/2024/2025)",
+      "latest_url": "https://fact999.momp.gov.eg/999/Tenders",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Listing has only 8 records total (2016-2025) incl. 1 مزاد (2017, excluded); none in annual or monthly windows.",
+      "methods": "Homepage -> /999/Tenders; parsed embedded #tenders-data JSON (8 records, latest 2025-05-11); checked /999/Advertisement (empty). Complete archive reviewed.",
+      "archive_urls": [
+        "https://fact999.momp.gov.eg/999/Tenders"
+      ],
+      "limitations": "None material; archive appears dormant since May 2025. HTTP/2 required.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete listing archive (8 records) contains no qualifying announcement dated 2026-11-16..2026-12-16, and none in the annual window; latest is 2025-05-11.",
+      "errors_and_alternatives": "HTTP/1.1 empty reply; HTTP/2 succeeded.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://fact999.momp.gov.eg/999/Tenders",
+      "extraction_notes": "Same structured JSON, but dormant source (0 in annual window); trivial to monitor, low value until activity resumes."
+    },
+    {
+      "source_id": "SRC-040",
+      "source_name": "Holding Company for Water and Wastewater",
+      "original_url": "https://www.hcww.com.eg/category/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA",
+      "actual_procurement_urls": [
+        "https://www.hcww.com.eg/category/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 62,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-09-29",
+      "latest_title": "مناقصة عامة: شركة مياه الشرب والصرف الصحي بالمنيا (image contains tenders 15, 16, 17 FY2026/2027)",
+      "latest_url": "https://www.hcww.com.eg/%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9-%d8%b4%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b4%d8%b1%d8%aa%d8%a9-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84-1569",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Visually inspected announcement images of 13 of 20 annual posts: 62 qualifying rows counted. Excluded inside images: supplier-registration row (Minya 2026-09-29), 2 مزايدة عامة rows (Matrouh 2026-06-07), 1 مزايدة عامة (Asyut 2026-03-31), 1 ممارسة عامة علنية for kiosk exploitation/lease (Luxor 2026-04-01, non-procurement lease), and the 2026-06-06 Matrouh post which duplicates the 2026-06-07 announcement (counted once). Remaining 7 annual posts not row-counted because 62 already conclusively exceeds the 52 Weekly threshold; annual_count is a verified minimum.",
+      "methods": "WordPress REST API: category اخبار المناقصات id=20; queried posts after=2025-12-16 before=2026-12-17 (20 posts, latest 2026-09-29, none 2026-11-16..2026-12-16). Site-wide WP search مناقصة in window returned same 20; ممارسة/مزايدة searches returned 0 (titles all مناقصة عامة; practices/auctions appear only inside images). Downloaded each post's single announcement image and visually counted tender/practice rows for 13 posts until >52 verified.",
+      "archive_urls": [
+        "https://www.hcww.com.eg/wp-json/wp/v2/posts?categories=20"
+      ],
+      "limitations": "Posts contain only a scanned newspaper-style image, no text; row counting requires OCR/vision per image. Annual exact total not established (minimum 62), frequency conclusive. Monthly zero is exact: no posts at all in the window.",
+      "monthly_evidence": [],
+      "zero_reason": "WP API complete category query shows 0 posts published 2026-11-16..2026-12-16; latest post 2026-09-29, so no qualifying announcements in the monthly window.",
+      "errors_and_alternatives": "",
+      "document_issues": "Announcement images are scanned print ads (Arabic tables); OCR/vision needed, multi-tender tables, mixed auctions/registration rows must be filtered row by row.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Easy discovery via WP REST API (dates/titles/image URLs), but content is image-only: OCR pipeline essential, one post = many tenders. High volume, subsidiary-company tenders nationwide. Strong source if OCR row-splitting is built."
+    },
+    {
+      "source_id": "SRC-041",
+      "source_name": "Hydro Power Plants Generation Company",
+      "original_url": "https://www.hpgc.com.eg/",
+      "actual_procurement_urls": [
+        "https://www.hpgc.com.eg/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Excluded: supplier-registration notice (قيد بسجل الموردين 2025/2026-2026/2027) and the postponement memo itself (تأجيل) as standalone; the underlying tender 2 FY2026/2027 counted in annual minimum.",
+      "methods": "Homepage المناقصات والمزايدات section lists 3 tender PDFs + supplier registration; no archive/pagination/dates. Downloaded PDFs: إعادة طرح مناقصة عامة 1 FY2025/2026 (session 2026-04-05, file created 2026-01-24), مناقصة عامة 3 FY2025/2026 (session 2026-04-15, file 2026-02-09), and scanned postponement memo for مناقصة عامة 2 FY2026/2027 (session moved 2026-09-21 -> 2026-10-28, newspaper publication 2026-09-05) — original announcement not on site. Checked اخبار الشركة page (old news, no tenders) and site: search (no results).",
+      "archive_urls": [],
+      "limitations": "No publication dates on site; PDF creation/Last-Modified and session dates only bound publication, so latest publish date cannot be reliably established (observed: tender 2 FY2026/2027 announced before 2026-09-05). Tender numbering implies missing announcements (FY2025/2026 No.2, FY2026/2027 No.1) that may have been removed; no archive, so annual frequency and exact monthly count are Unknown. Annual minimum 3 qualifying tenders fall in the annual window by their session/FY bounds.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Arabic PDF filenames need percent-encoding; then 200.",
+      "document_issues": "Postponement PDF is a scanned memo (no text layer); other two PDFs have Arabic text layer.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static homepage links to PDFs (mixed text/scanned), no dates/archive/API; monitoring = homepage diff + PDF OCR. Low/irregular volume, high maintenance uncertainty. Weak source."
+    },
+    {
+      "source_id": "SRC-042",
+      "source_name": "Industrial Development Authority (IDA)",
+      "original_url": "https://www.ida.gov.eg/ar/news/40",
+      "actual_procurement_urls": [
+        "https://www.ida.gov.eg/ar/news"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 10,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-12-14",
+      "latest_title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (14) للعام المالي 2026/2027",
+      "latest_url": "https://www.ida.gov.eg/ar/news/347",
+      "count_month": 4,
+      "tender_count_month": 2,
+      "practice_count_month": 2,
+      "exclusions": "Excluded in annual window: مزايدة علنية عامة 3 (2026-09-14), مزايدة علنية 2 (2026-08-18), كراسة مزايدة علنية 7 (2026-03-28), مزاد محال الروبيكي (2026-08-01), land/unit offerings and results, jobs/news. Qualifying annual: tenders 14,13,11,10,9,8 FY2026/2027 + practices 3,4,1 FY2026/2027 + practice 8 FY2025/2026 = 10.",
+      "methods": "Supplied URL is a single Dec-2023 news item (5 tenders); located news archive /ar/news and paginated pages 1-8 until dates before 2025-12-17 (72 items, IDs 275-347; missing ID 321 is 404). Classified every title/date; verified detail pages 347, 341, 340 (dates and scope, كراسة links).",
+      "archive_urls": [
+        "https://www.ida.gov.eg/ar/news?page=1",
+        "https://www.ida.gov.eg/ar/news?page=2"
+      ],
+      "limitations": "Tenders announced inside general news stream (no dedicated procurement section); title-based classification verified on monthly detail pages. Sidebar dates on old pages are placeholders, listing/detail dates used.",
+      "monthly_evidence": [
+        {
+          "title": "التنمية الصناعية تعلن عن طرح الممارسة العامة رقم (3) للعام المالي 2026/2027",
+          "date": "2026-11-20",
+          "url": "https://www.ida.gov.eg/ar/news/340",
+          "reference": "ممارسة عامة 3 FY2026/2027",
+          "type": "practice"
+        },
+        {
+          "title": "التنمية الصناعية تعلن عن طرح الممارسة العامة رقم (4) للعام المالي 2026/2027",
+          "date": "2026-11-20",
+          "url": "https://www.ida.gov.eg/ar/news/340",
+          "reference": "ممارسة عامة 4 FY2026/2027",
+          "type": "practice"
+        },
+        {
+          "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (13) للعام المالي 2026/2027",
+          "date": "2026-11-20",
+          "url": "https://www.ida.gov.eg/ar/news/341",
+          "reference": "مناقصة عامة 13 FY2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "التنمية الصناعية تعلن عن طرح المناقصة العامة رقم (14) للعام المالي 2026/2027",
+          "date": "2026-12-14",
+          "url": "https://www.ida.gov.eg/ar/news/347",
+          "reference": "مناقصة عامة 14 FY2026/2027",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ida.gov.eg/ar/news (news archive; supplied URL is one old announcement)",
+      "extraction_notes": "Server-rendered HTML news listing with dates + sequential IDs; easy scraping, keyword filter مناقصة/ممارسة vs مزايدة, detail pages link كراسة الشروط PDF. Moderate-low volume (10/yr) but clean and current. Good source."
+    },
+    {
+      "source_id": "SRC-043",
+      "source_name": "Information Technology Industry Development Agency (ITIDA)",
+      "original_url": "https://www.itida.gov.eg/Arabic/ETenders/Pages/default.aspx",
+      "actual_procurement_urls": [
+        "https://www.itida.gov.eg/Arabic/ETenders/Pages/default.aspx",
+        "https://www.itida.gov.eg/English/ETenders/Pages/default.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Hackathon/competition and program announcements excluded. Verified qualifying: Egypt Offshoring and Investment Promotion Program (EOIPP) RFP, Tender Date 2026-08-19; National Offshoring Strategy 2027-2030 RFP Bid No.012606, RFP release 2026-06-17 (deadline 2026-07-19). ITIDA Gigs Round 2 RFP (deadline 2026-05-31) and Salary Survey RFP 2026 (promoted Nov 2026) seen only via social posts, not verified on itida.gov.eg, so not counted.",
+      "methods": "Opened Arabic and English eTenders listings (SharePoint): both render 'There are no E-Tender to display' (only unexpired items shown, no archive). SharePoint _api/search redirects to login (not bypassed). Discovery via site: search verified EOIPP detail page on itida.gov.eg and National Offshoring RFP PDF under English/ETenders; older indexed tenders are 2018/2019.",
+      "archive_urls": [],
+      "limitations": "Expired tenders disappear from listing and no public archive/API, so annual frequency, exact monthly count, and latest date cannot be established (latest observed 2026-08-19 EOIPP). A Nov-2026 Salary Survey RFP may fall in the monthly window but is unverified on the source, hence Count/Month Unknown rather than 0.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTP/1.1 dropped (BigIP empty reply, curl 52); HTTP/2 succeeded. http:// 302-redirects to https. No certificate bypass; login-gated API not bypassed.",
+      "document_issues": "RFP PDFs are text-based English documents.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "SharePoint HTML detail pages with Tender Date fields, but listing hides expired items — requires frequent polling to catch tenders before expiry, HTTP/2 client. Low volume, high-value RFPs. Medium source with polling risk."
+    },
+    {
+      "source_id": "SRC-044",
+      "source_name": "Internal Trade Development Authority (ITDA)",
+      "original_url": "https://www.itda.gov.eg/tendersland.aspx",
+      "actual_procurement_urls": [
+        "https://www.itda.gov.eg/tendersland.aspx"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "The single listed item (إنشاء مجمع مستودعات استراتيجي - السويس, 25 May 2024, بنظام حق الانتفاع) is a usufruct/investment land offering, excluded as auction-like and outside both windows. External reporting of June-2026 مزايدة علنية land offerings (8 governorates) is likewise excluded and not published on this page.",
+      "methods": "Opened tendersland.aspx (static HTML, one tender card, template comment in source), homepage, news.aspx (news to Apr 2026 on page 1, Nov 2026 on homepage; no tender announcements) and land.aspx (investment opportunities). Site: search returned no tender pages.",
+      "archive_urls": [
+        "https://www.itda.gov.eg/news.aspx"
+      ],
+      "limitations": "Site marked تشغيل تجريبي (trial operation); tenders page appears stale/static since 2024 and may not reflect offline/newspaper announcements — assessment is of this source as published.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of the procurement page and news found no qualifying tender/practice published 2026-11-16..2026-12-16 (or in the annual window); only an excluded May-2024 usufruct offering is listed.",
+      "errors_and_alternatives": "HTTP/1.1 dropped (empty reply); HTTP/2 succeeded (200).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML card page, trivial to scrape but stale; offerings are land usufruct auctions (excluded category). Very weak tender source."
+    },
+    {
+      "source_id": "SRC-336",
+      "source_name": "Kafr El Sheikh University",
+      "original_url": "http://www.kfs.edu.eg/secretary/index_dep.aspx?dep=3197",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Supplied page is the procurement administration profile with FY2024/2025 achievements table listing ~40 past tenders (no publication dates) — not announcements. External aggregators show the university does issue tenders via newspapers/etenders (e.g. مناقصة عامة 1/2026-2027 cleaning, session 2026-07-19; محدودة 12/2026-2027, session 2026-11-04), but these are not published in a locatable section of kfs.edu.eg and were not counted for this source.",
+      "methods": "Opened supplied dep=3197 page (الإدارة العامة للمشتريات والمخازن profile + FY2024/2025 achievements), اخبار القطاع (empty), university homepage/nav (no tenders section), and site: searches (no 2026 tender announcements on kfs.edu.eg).",
+      "archive_urls": [],
+      "limitations": "No procurement announcement section/archive found on the official site; frequency, monthly count and latest date Unknown (inaccessible/unlocated is not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Page loads over http (200); https homepage also works. No alternative official procurement URL located.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "ASP.NET profile/achievements page, no dated announcement feed; not extractable as a tender source. University tenders surface via etenders.gov.eg/newspapers/aggregators instead. Weak/unusable as listed."
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "batch": "grants-07",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-130",
+      "source_name": "Global Fund for Community Foundations (GFCF)",
+      "original_url": "https://globalfundcommunityfoundations.org/what-we-do/grants/who-can-apply/",
+      "actual_urls": [
+        "https://globalfundcommunityfoundations.org/what-we-do/grants/who-can-apply/",
+        "https://globalfundcommunityfoundations.org/what-we-do/grants/share-a-concept-note/",
+        "https://globalfundcommunityfoundations.org/what-we-do/grants/our-grantmaking-process-and-approach/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen rolling concept-note programme excluded as no dated new call; grantee/award pages, consultancy/job calls and news excluded.",
+      "methods": "Direct fetch returned 403; page text retrieved via browser fetch; checked eligibility, concept-note and grantmaking-process pages and site search for dated open calls (latest dated open call found was 2018, deadline 20 Jul 2018).",
+      "archive_urls": [
+        "https://globalfundcommunityfoundations.org/what-we-do/grants/grants-awarded/"
+      ],
+      "limitations": "Rolling/proactive-invitation model with no dated call archive; news archive could not be enumerated completely due to 403 on direct fetch, so annual/monthly exact counts and latest date cannot be reliably established. Unknown is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Forbidden on direct scripted fetch; browser text fetch succeeded for the supplied URL. No login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://globalfundcommunityfoundations.org/what-we-do/grants/share-a-concept-note/",
+      "extraction_notes": "HTML evergreen pages, easy text extraction, no OCR. Provides amount (US$7,000-20,000, 1 year), eligible applicant types and regions incl. Middle East (Egypt/MENA eligible in principle), sector=community philanthropy; no deadline (rolling concept notes), application via online form/email. Low dated-call value for import schema; high duplication risk with aggregators listing it as perpetually open; monitor for rare dated open calls only."
+    },
+    {
+      "source_id": "SRC-197",
+      "source_name": "Global Innovation Fund",
+      "original_url": "https://www.globalinnovation.fund/apply-for-funding",
+      "actual_urls": [
+        "https://www.globalinnovation.fund/apply-for-funding",
+        "https://www.globalinnovation.fund/news"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Investment/grantee announcements, impact reports, strategy and news excluded; grant vs debt/equity distinguished - no application window open in period at all.",
+      "methods": "Opened apply page (states last application window closed 15 Jan 2025, future calls to be published there) and news listing; searched for 2026 call announcements - none on official site.",
+      "archive_urls": [
+        "https://www.globalinnovation.fund/news"
+      ],
+      "limitations": "Opening/publication date of the window that closed 15 Jan 2025 not stated, so latest_date left empty rather than substituting deadline.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review: apply page confirms no window since Jan 2025 closure; no qualifying announcement 2026-11-16..2026-12-16 or in annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML, easy extraction, no OCR. Schema fields when a call opens: funding stages/amounts (pilot to scale), eligible LMICs incl. Egypt in principle (check per call), sector/themes, application link; deadline only per call. Currently dormant - low priority until a new window is announced; aggregator 'rolling' listings are stale/duplicative."
+    },
+    {
+      "source_id": "SRC-198",
+      "source_name": "Grand Challenges Canada",
+      "original_url": "https://www.grandchallenges.ca/apply-for-funding/",
+      "actual_urls": [
+        "https://www.grandchallenges.ca/apply-for-funding/",
+        "https://www.grandchallenges.ca/funding-opportunity-nexa/",
+        "https://www.grandchallenges.ca/funding-opportunity-nexa-lighthouse/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-10-15",
+      "latest_title": "Nexa Lighthouse Funding Opportunity: Asia and the Pacific",
+      "latest_url": "https://www.grandchallenges.ca/funding-opportunity-nexa-lighthouse/",
+      "count_month": 0,
+      "exclusions": "Deadline extension 18 Nov 2026 excluded (not new); consultancy RFPs, grantee news excluded. Annual calls counted: Being Initiative RFP opened 2026-03-03; Nexa Africa/Latin America & Caribbean opened 2026-06-22; Nexa Lighthouse Asia-Pacific opened 2026-10-15 (official RFP PDF).",
+      "methods": "Direct fetch Cloudflare-blocked; browser text fetch of apply page listing current/past opportunities plus official RFP PDFs giving opening dates; verified each call.",
+      "archive_urls": [
+        "https://www.grandchallenges.ca/apply-for-funding/"
+      ],
+      "limitations": "Past-opportunities list on apply page is the archive; only the three 2026 calls listed. Egypt: Being priority countries exclude Egypt (Morocco only in MENA); Nexa Africa call implementation countries in Africa - check Appendix B per call for Egypt; Nexa Lighthouse Asia-Pacific excludes Egypt.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: only the 18 Nov 2026 deadline extension for Nexa Lighthouse, excluded; no new call opened 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "403 Cloudflare on scripted fetch; browser fetch succeeded. Fluxx portal is login-gated for submission only, not bypassed.",
+      "document_issues": "RFP PDFs are text-extractable (duplicated-column rendering in fetch but dates/amounts legible).",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML listing + PDF RFPs, moderate extraction, no OCR needed. Excellent schema completeness: amount ranges, deadline, eligible countries/applicants, sector, Fluxx application link. Egypt relevance low/variable per call. Low duplication, low maintenance; strong source when calls open."
+    },
+    {
+      "source_id": "SRC-199",
+      "source_name": "GSMA Innovation Fund",
+      "original_url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/",
+      "actual_urls": [
+        "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/",
+        "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/announcing-the-launch-of-the-gsma-innovation-fund-for-ai-enabled-financial-health/",
+        "https://www.gsma.com/newsroom/press-release/gsma-launches-innovation-fund-to-accelerate-green-transition-through-mobile-technology/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-09",
+      "latest_title": "Announcing the launch of the GSMA Innovation Fund for AI-Enabled Financial Health",
+      "latest_url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/announcing-the-launch-of-the-gsma-innovation-fund-for-ai-enabled-financial-health/",
+      "count_month": 0,
+      "exclusions": "10 Dec 2026 press release is a reminder/duplicate of the 9 Nov 2026 launch, excluded from monthly count; webinars, grantee announcements, ToR/tenders excluded. Annual: Green Transition for Mobile launched 2026-02-23 (deadline 6 Apr 2026) and AI-Enabled Financial Health launched 2026-11-09 (deadline 17 Dec 2026).",
+      "methods": "Direct fetch Cloudflare challenge; browser text fetch of fund page and dated launch blog (Published 2026-11-09); site search for other 2026 Innovation Fund rounds - only these two.",
+      "archive_urls": [
+        "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/"
+      ],
+      "limitations": "Fund landing page is evergreen; dated launch blogs/press releases are the countable announcements.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window contains only the 10 Dec reminder press release for the call originally published 9 Nov 2026 (before window); no new call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "403 Cloudflare 'Just a moment' on scripted fetch; browser fetch succeeded; no bypass of application portal login.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML blog/press release + PDF T&Cs/FAQ, easy-moderate extraction, no OCR. Excellent schema fields: amount GBP100k-250k, deadline, eligible countries (Egypt listed eligible for AI financial health round), for-profit SME applicants, sector, Fluxx application link, match requirement. High Egypt relevance when Africa rounds open; low duplication if launch blog used as canonical; monitor blog/press releases."
+    },
+    {
+      "source_id": "SRC-168",
+      "source_name": "Honor Frost Foundation",
+      "original_url": "https://honorfrostfoundation.org/grants/",
+      "actual_urls": [
+        "https://honorfrostfoundation.org/grants/",
+        "https://honorfrostfoundation.org/news/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-08-11",
+      "latest_title": "MAGS 2027 Travel Grants",
+      "latest_url": "https://honorfrostfoundation.org/2026/08/11/mags-2027-travel-grants/",
+      "count_month": 0,
+      "exclusions": "Grantee announcements (Spring 2026 Grants awarded 2026-11-10, Winter 2025 grantees), lectures/events, publications, scholarships counted only where bundled with a grant call (Medium Grants). Dated qualifying calls verified: Spring Medium Grants opened 2026-02-18; Small Grant applications open 2026-03-23; MAGS 2027 Travel Grants 2026-08-11.",
+      "methods": "WordPress REST API enumeration of all posts 2025-01-01..2026-12-16 and grant scheme pages; inspected scheme deadlines.",
+      "archive_urls": [
+        "https://honorfrostfoundation.org/news/"
+      ],
+      "limitations": "Several evergreen schemes run recurring rounds without dated announcements (Medium Grants twice yearly Apr 1/Sep 1 deadlines; Training, Archive Fellowship, Open Access, British Academy small grants), so exact annual count cannot be established - at least 3 dated calls, could reach Quarterly band; Frequency therefore Unknown. Monthly window fully covered by dated post archive: no qualifying post 2026-11-16..2026-12-16.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly: posts in window are lectures, publications, fieldwork and agreement news only; Spring 2026 grantee announcement was 2026-11-10 (before window) and is excluded anyway.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML + REST API, very easy extraction, no OCR. Schema fields: amounts by scheme (Small <GBP10k, Medium GBP10k-70k, Large >GBP70k, travel up to GBP2k), deadlines per scheme, eligibility focused on eastern Mediterranean incl. Egypt/Lebanon/Syria/Cyprus, sector maritime archaeology, application portal link. High Egypt relevance but niche sector; deduplicate scheme pages vs news posts; low maintenance via WP API."
+    },
+    {
+      "source_id": "SRC-148",
+      "source_name": "Horowitz Foundation for Social Policy",
+      "original_url": "https://www.horowitz-foundation.org/grants",
+      "actual_urls": [
+        "https://www.horowitz-foundation.org/grants",
+        "https://www.horowitz-foundation.org/apply"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "2027 Horowitz Foundation Awards (dissertation grants)",
+      "latest_url": "https://www.horowitz-foundation.org/apply",
+      "count_month": 0,
+      "exclusions": "Past-recipient pages and 2026 recipients press release excluded (award announcements); Nov 2026 deadline reminders excluded. One annual dissertation-grant round (2027 awards, deadline 1 Dec 2026) counted in annual window.",
+      "methods": "Opened grants and apply pages (Wix): 2027 award flyer and 1 Dec deadline present, winners announced June; checked recipient archive confirming single annual cycle.",
+      "archive_urls": [
+        "https://www.horowitz-foundation.org/2026"
+      ],
+      "limitations": "Official site gives no call opening/publication date, so latest_date left empty (deadline not substituted). Annual count=1 based on the single yearly cycle with 1 Dec 2026 deadline; exact opening date unverifiable on official pages.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window contains only deadline reminders (late Nov) for the round opened earlier; no new round announced 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Wix HTML (heavy JS payload but text extractable) + PDF flyer; no OCR. Schema fields: amount US$10,000 (+special awards), deadline 1 Dec, eligible PhD/DrPH candidates any country incl. Egypt/MENA, sector social policy, Kaleidoscope portal link. Egypt-eligible but global competition; annual cadence predictable - scrape apply page each autumn; aggregator duplication high."
+    },
+    {
+      "source_id": "SRC-133",
+      "source_name": "IKI Small Grants",
+      "original_url": "https://iki-small-grants.de/funding/",
+      "actual_urls": [
+        "https://iki-small-grants.de/funding/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-15",
+      "latest_title": "8th International Call for Proposals",
+      "latest_url": "https://iki-small-grants.de/funding/",
+      "count_month": 0,
+      "exclusions": "Project stories/news, consultations and info sessions excluded; only the 8th International Call counted (opened 15 Nov 2026, closes 8 Jan 2027).",
+      "methods": "Opened funding page with call dates, amounts and documents; WordPress REST enumeration of posts in annual window showed only project stories, no other call.",
+      "archive_urls": [
+        "https://iki-small-grants.de/funding/"
+      ],
+      "limitations": "Call announcement documents uploaded Oct-Nov 2026; opening date 15 Nov 2026 used as publication/opening date - either way before monthly window.",
+      "monthly_evidence": [],
+      "zero_reason": "The single annual call opened 2026-11-15, one day before the monthly window; no new call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML + PDF funding information/guidelines, easy extraction, no OCR. Excellent schema fields: EUR60k-200k, deadline, ODA-eligible countries (Egypt ODA-eligible - verify country list per call), local organisations with EUR60k-500k revenue, climate/biodiversity sector, online application link. Strong Egypt relevance; annual single call, low maintenance, low duplication."
+    },
+    {
+      "source_id": "SRC-195",
+      "source_name": "Illegal Wildlife Trade Challenge Fund",
+      "original_url": "https://iwt.challengefund.org.uk/how-to-apply/extra-applications/?utm_source=chatgpt.com",
+      "actual_urls": [
+        "https://iwt.challengefund.org.uk/how-to-apply/extra-applications/",
+        "https://iwt.challengefund.org.uk/how-to-apply/main-applications/",
+        "https://iwt.challengefund.org.uk/how-to-apply/evidence-applications/",
+        "https://iwt.challengefund.org.uk/news/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-30",
+      "latest_title": "Next funding round has launched! IWT Challenge Fund Round 12",
+      "latest_url": "https://iwt.challengefund.org.uk/news/",
+      "count_month": 0,
+      "exclusions": "24 Sep 2026 'get ready' pre-announcement, expert/chair recruitment, Round 11 award announcements and project stories excluded. Round 12 counted as three distinct grant streams opened 30 Sep 2026: Main (GBP75k-600k), Extra (GBP600k-1.5m), Evidence (GBP20k-150k).",
+      "methods": "Opened all three application stream pages (each states Round 12 opened 30 Sep 2026 with deadlines) and dated news archive 2025-2026 confirming no other round in annual window.",
+      "archive_urls": [
+        "https://iwt.challengefund.org.uk/news/"
+      ],
+      "limitations": "Supplied URL is the Extra stream only; whole fund assessed per description (Main+Extra+Evidence). Egypt eligibility: IWT projects in eligible developing countries - verify country list per round; Egypt relevance limited/niche.",
+      "monthly_evidence": [],
+      "zero_reason": "No news or call announcements in monthly window; latest news item 12 Oct 2026 (expert recruitment, excluded).",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://iwt.challengefund.org.uk/how-to-apply/ (drop utm parameter; cover all three streams)",
+      "extraction_notes": "HTML stream pages + dated news archive, easy extraction, no OCR; application via Flexigrant. Schema fields complete: amount ranges per stream, stage deadlines, eligible applicants/countries, biodiversity/IWT sector, official links. Predictable annual round; deduplicate three streams vs single news launch item."
+    },
+    {
+      "source_id": "SRC-182",
+      "source_name": "Institut français d’Égypte, project calls",
+      "original_url": "https://www.ifegypte.com/en/studies-programs/grants-and-calls-for-projects/",
+      "actual_urls": [
+        "https://www.ifegypte.com/en/studies-programs/grants-and-calls-for-projects/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2024-12-15",
+      "latest_title": "Call for projects for cultural, creative and digital sector professionals in Egypt (2025)",
+      "latest_url": "https://www.ifegypte.com/en/studies-programs/grants-and-calls-for-projects/",
+      "count_month": 0,
+      "exclusions": "Per source scope, scholarships/fellowships (2026/2027 Doctoral, 2027 Postdoctoral, Tahtawi, Eiffel), residencies (Cité internationale des arts, Caméra Libre, Ateliers du Nil), workshops, screening programmes, jobs and procurement tenders excluded. The cultural project-grant call on the page ran 15 Dec 2024-30 Jan 2025 (max EUR3,000/50% budget) - outside annual window; no successor dated call found.",
+      "methods": "Opened grants page (EN; FR twin checked via WP API, modified 2026-11-19 for doctoral/postdoctoral updates) and enumerated all WordPress posts 2025-01-01..2026-12-16; inspected each 2026 call post - none is a cultural project grant.",
+      "archive_urls": [
+        "https://www.ifegypte.com/en/studies-programs/grants-and-calls-for-projects/"
+      ],
+      "limitations": "Evergreen page mixes current and stale calls without publication dates; dated post archive used for completeness. Gender Equality Prize described as annual (early Feb) but no dated 2026 announcement found in post archive; treated as prize/undated, not counted.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window posts are cleaning/electrical/AC tenders and a language-game news item; page update 19 Nov 2026 concerned excluded doctoral fellowships. No qualifying grant call 2026-11-16..2026-12-16, and none in annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML + PDF/DOCX call documents (some OCR may be needed for scanned visuals), moderate extraction; EN/FR/AR duplication risk high. Schema fields when a cultural call runs: amount cap, deadline, Egyptian cultural operators eligibility, sector list, email submission. Very high Egypt relevance but currently no qualifying dated grant activity; monitor post archive and filter out scholarships/residencies/tenders."
+    }
+  ]
+}

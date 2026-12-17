@@ -1,0 +1,282 @@
+{
+  "batch": "batch-04",
+  "sources": [
+    {
+      "source_id": "SRC-020",
+      "source_name": "Development and Reconstruction Studies Organization (DRSO)",
+      "original_url": "https://www.drso.gov.eg/tenders",
+      "actual_procurement_urls": [
+        "http://www.drso.gov.eg/tenders",
+        "http://www.drso.gov.eg/api/api/Tender/GetTendersWithPagination?PageNumber=1&StartDate=&EndDate=&PageSize=100&TitleA="
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 13,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-05",
+      "latest_title": "اعمال الدعم الفنى والاشراف على التنفيذ لمشروع انشاء مبنى الامتداد بمستشفى البنك الاهلى للرعاية المتكاملة بالمعادى القاهرة",
+      "latest_url": "http://www.drso.gov.eg/tenders/details/77",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "None in windows. Archive also holds 10 older items (startDates 2023-06-22..2025-11-25) outside annual window; older descriptions identify them as limited tenders (مناقصة محدودة) for consultancy works. No auctions/amendments found.",
+      "methods": "HTTPS to www.drso.gov.eg failed repeatedly via proxy (connection closed); http://www.drso.gov.eg/tenders returned 200 React SPA shell. Inspected JS bundle, found public Tender API (base https://drso.gov.eg/api + api/Tender/GetTendersWithPagination) and queried it over http with PageSize=100: totalCount=23, totalPages=1, i.e. complete archive in one response. Used startDate as announcement/publication start (createDate same day or within days for 2026 items; endDate is closing). Counted startDate in 2025-12-17..2026-12-16: ids 65-77 = 13 (2026-07-30 x2, 2026-07-29, 2026-09-01, 2026-09-16, 2026-09-22 x2, 2026-09-30, 2026-10-29, 2026-11-05 x3). Latest startDate 2026-11-05 (ids 75,76,77). None in 2026-11-16..2026-12-16.",
+      "archive_urls": [
+        "http://www.drso.gov.eg/tenders",
+        "http://www.drso.gov.eg/api/api/Tender/GetTendersWithPagination?PageNumber=1&StartDate=&EndDate=&PageSize=100&TitleA="
+      ],
+      "limitations": "Titles do not state tender vs practice type for 2026 items; section is مناقصات/منظومة التعاقدات الحكومية and items link to gcs.digitalegypt.gov.eg for submission, so counted as tenders. startDate assumed publication/announcement start; createDate corroborates (e.g. id77 createDate 2026-11-05).",
+      "monthly_evidence": [],
+      "zero_reason": "Complete API archive (23 items) reviewed; most recent item 2026-11-05, before the 2026-11-16..2026-12-16 window; no items in window.",
+      "errors_and_alternatives": "https://www.drso.gov.eg/tenders and https://drso.gov.eg/ failed (proxy connection closed, retried); http://www.drso.gov.eg/tenders worked. No certificate warning encountered; no TLS bypass used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent extractability: public JSON API with id/titleA/startDate/endDate/createDate/description, pagination + date/title filters. No OCR needed. Risk: HTTPS endpoint unreachable from this network (http works), SPA/API path may change; items are consultancy/supervision tenders only, moderate volume (13/year). Strong candidate."
+    },
+    {
+      "source_id": "SRC-368",
+      "source_name": "East Delta Electricity Production Company (EDEPCO)",
+      "original_url": "https://www.edepco.com.eg/ar/info-of-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D9%8A%D8%AF%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/243",
+      "actual_procurement_urls": [
+        "https://www.edepco.com.eg/ar/info-of-المناقصات-والمزايدات-والإعلانات/243"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "1 postponement notice excluded as standalone: تأجيل المناقصة العامة رقم (1) إلى جلسة 12/11/2025 بدلاً من 13/10/2025, published 2025-09-23 (tube bundle / HP heater No.6, Ain Sokhna). Original tender publication date not shown and predates postponement.",
+      "methods": "Opened supplied URL (200) Arabic and English variant; page is a single static info page containing exactly one notice (the 2025-09-23 postponement) plus a PDF/image announcement link. No archive, pagination or search on site. site:edepco.com.eg مناقصة search returned no results; web search for 2026 EDEPCO public tenders found none verifiable on the official site.",
+      "archive_urls": [
+        "https://www.edepco.com.eg/ar/info-of-المناقصات-والمزايدات-والإعلانات/243"
+      ],
+      "limitations": "Single overwritten notice page with no archive: tenders published and later replaced during annual/monthly windows cannot be ruled out, so frequency and Count/Month are Unknown (not zero) and latest qualifying date cannot be established (only a postponement date, which is excluded). Verified annual minimum = 0 qualifying publications observed.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; page loads. English variant /en/info-of-Tenders/243 loads same structure.",
+      "document_issues": "Announcement link points to an uploaded file under /UploadFiles/المناقصات والمزايدات والاعلانات/ (truncated filename in HTML); not needed as page text already gives postponement details.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Poor source: static HTML single-notice page, no dates archive, no API; extraction would be HTML scraping + possible PDF/image OCR, but content appears stale (Sep 2025) and overwritten. High maintenance/low yield; weak candidate."
+    },
+    {
+      "source_id": "SRC-021",
+      "source_name": "Egypt Government Contracts Portal",
+      "original_url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders",
+      "actual_procurement_urls": [
+        "https://gcs.digitalegypt.gov.eg/Landing/Tenders"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Cannot assess; portal also carries direct agreements/awards which would need exclusion announcement-by-announcement.",
+      "methods": "Attempted supplied URL multiple times over https and http and site root, with 90s timeouts: all failed with proxy connection closed (RemoteDisconnected) before any HTTP response; text-fetch also failed with network error. Verified identity/scope via official Ministry of Finance release and tender documents referencing https://gcs.digitalegypt.gov.eg as منظومة التعاقدات الحكومية (new e-contracting system for entities relocated to New Administrative Capital, operating since July 2023 alongside etenders.gov.eg). DRSO tender items (SRC-020) and MCIT Nov-2026 public practices reference this system for registration/submission, proving live activity, but no listing on the portal itself could be opened to count or date announcements.",
+      "archive_urls": [],
+      "limitations": "Portal unreachable from this network (possibly geo/IP-restricted; etenders.gov.eg likewise unreachable). No verified count, latest date or exact monthly count can be established; Unknown is not zero. This is plausibly the highest-volume source in the batch (all NAC-relocated government entities) but unproven here.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "ProxyError: Unable to connect to proxy / Remote end closed connection without response on https://gcs.digitalegypt.gov.eg/Landing/Tenders, http variant and root (retried). No certificate warning seen; no bypass attempted. Alternative official portal etenders.gov.eg also unreachable from this network.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Potentially strongest source by volume/scope (structured government e-procurement system, likely HTML/API with dates and documents, no OCR) IF access from Egypt / registered supplier account works. Access ease currently zero from this network; needs live-browser/Egypt-egress verification before selection. High value, high access risk."
+    },
+    {
+      "source_id": "SRC-022",
+      "source_name": "Egypt University of Informatics",
+      "original_url": "https://www.eui.edu.eg/tenders2025",
+      "actual_procurement_urls": [
+        "https://www.eui.edu.eg/tenders2025",
+        "https://www.eui.edu.eg/ar/tenders2025"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "No auctions. 3 qualifying items on page, all pre-annual-window: (1) Limited practice (ممارسة محدودة, AR) / Limited Tender (EN) specialized lab equipment & IT FY2025-2026, clarification 2025-10-16, deadline 2025-10-30; (2) Limited tender transportation company 2025-2026, inquiries 2025-09-22, deadline 2025-10-01; (3) Limited tender laboratory & IT equipment 2025-2026, inquiries 2025-08-20, deadline 2025-08-31. Arabic/English versions deduplicated.",
+      "methods": "Opened EN and AR tenders2025 pages (200): single page listing exactly 3 items with full invitation text and Google Drive terms links, no publication dates. Checked /tenders2026 and /tenders2024 and /tenders (all 404), news page (Dec 2026 news, no tenders), sitemap.xml (only tender URLs are tenders2025 EN/AR, lastmod 2025-10-12), and site search for 2026 tenders (none). All 3 items' deadlines are Aug-Oct 2025, so publication necessarily predates annual window start 2025-12-17.",
+      "archive_urls": [
+        "https://www.eui.edu.eg/tenders2025",
+        "https://www.eui.edu.eg/sitemap.xml"
+      ],
+      "limitations": "Exact publication dates of the 3 items are not stated (only inquiry/deadline dates, which must not be substituted), so Last Tender Publish Date is left blank despite observed pre-window items. Annual/monthly zero rests on complete sitemap + page review showing no newer tender page/item.",
+      "monthly_evidence": [],
+      "zero_reason": "Only tender page (tenders2025, sitemap lastmod 2025-10-12) contains 3 items with deadlines Aug-Oct 2025; no tenders2026 page (404), no tender items in news/sitemap; therefore none published 2026-11-16..2026-12-16 and none in annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "Terms documents are Google Drive links; not needed for dating as deadlines already place items pre-window.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Easy HTML extraction (Drupal page, full text inline) but very low volume, no dates, manual yearly page naming, documents on Google Drive. Weak candidate unless university resumes posting; OCR not needed."
+    },
+    {
+      "source_id": "SRC-023",
+      "source_name": "Egypt Upstream Gateway (EUG)",
+      "original_url": "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp_6_.jsp",
+      "actual_procurement_urls": [
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp_6_.jsp",
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp_5_.jsp",
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/ganope_nov.jsp",
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp.jsp"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "3 upstream licensing bid rounds excluded as مزايدات/auctions (granting exploration/concession rights, not procurement of goods/services/works): EGPC International Bid Round 6 blocks and EGAS International Bid Round 8 blocks, opened 2026-08-11 (ministry Arabic caption: مزايدة عالمية), deadlines extended to 2027-01-27 / 2027-02-15; GANOPE OBLP blocks E. Zeit Bay, E. Shadwan, E. Geisum opened 2026-11-12, Abu Marwa added 2026-11-15 (amendment), deadline extended 2026-12-14 to 2027-01-25. Awarded Blocks and OBLP standing offer also excluded. Extensions not counted standalone.",
+      "methods": "Opened supplied EGPC page, EGAS page, OBLP page and Media page (200; GANOPE page one transient proxy failure). Bid-round details are popup images (egas_egpc_pop_up.jpg, ganope_12nov.jpg) which were downloaded and read visually/OCR: open/close dates as above, both stamped EXTENDED. Corroborated launch/extension dates via Ministry of Petroleum/SIS/Egypt Oil & Gas reporting (EGPC+EGAS launched 2026-08-11/12; GANOPE opened 2026-11-12, Abu Marwa added 2026-11-15, extended 2026-12-14). No procurement tenders/practices section exists on site; navigation is About/Opportunities/Active Bidding/Premium Products/Media.",
+      "archive_urls": [
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp.jsp",
+        "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_media.jsp"
+      ],
+      "limitations": "Classification judgement: if BDI instead treats upstream bid rounds as qualifying tenders, figures would be annual=3 (Occasional), latest=2026-11-12 (GANOPE), Count/Month=0 (GANOPE opened before 2026-11-16; Abu Marwa addition 2026-11-15 and extensions are amendments). Under Prompt 2 exclusion of مزايدات/auctions they are excluded, hence None observed/0 and blank latest date.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of Active Bidding/OBLP/Media sections: only licensing bid rounds (excluded auctions) in annual and monthly windows; no qualifying tenders/practices published 2026-11-16..2026-12-16 (Dec activity was a deadline extension).",
+      "errors_and_alternatives": "GANOPE page fetch failed once via proxy; its popup image and corroborating reports were obtained. No certificate issues.",
+      "document_issues": "Key dates are only in JPG popup images (image OCR/visual read required); HTML text contains no announcement dates.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Poor fit for tender schema: image-based announcements, login for data rooms/premium products, licensing rounds not procurement. Extraction needs image OCR; low frequency (few rounds/year). Weak candidate for tenders; possibly relevant only if BDI adds a licensing/auction category."
+    },
+    {
+      "source_id": "SRC-024",
+      "source_name": "Egyptian Ambulance Organization",
+      "original_url": "https://eao.gov.eg/tenders",
+      "actual_procurement_urls": [
+        "https://eao.gov.eg/tenders"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Cannot assess on source page (no listings).",
+      "methods": "Direct fetch failed via proxy; text-fetch of supplied URL (crawled 2026-12-16) shows مناقصات هيئة الإسعاف المصرية page with NO tender listings: it states submission for all authority tenders is through بوابة التعاقدات العامة (Public Procurement Portal) with a general description of that portal. Web search confirms the authority is actively tendering via newspapers/portal (e.g. public practice for HQ/branch insurance, session 2026-11-29; three public tenders for wireless-communications maintenance reported in Al-Gomhoria 2026-12-06; three public tenders Sep 2026), but none of these are published as listings on eao.gov.eg/tenders and the portal itself was unreachable, so source publication counts/dates cannot be verified.",
+      "archive_urls": [
+        "https://eao.gov.eg/tenders"
+      ],
+      "limitations": "Source page is a referral page, not a listing/archive. Actual procurement section is the Public Procurement Portal (separate source, inaccessible here). Frequency/Count/Month/latest therefore Unknown, not zero, despite zero listings visible on the page itself.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Proxy connection closed on direct fetch (retried); text-fetch succeeded. Portal etenders.gov.eg unreachable from this network.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://etenders.gov.eg/ (بوابة التعاقدات العامة, named on the EAO tenders page as submission channel) - unverified/inaccessible from this network",
+      "extraction_notes": "Weak as standalone source: no listings, no dates, no documents on official page; value only via central portal/newspaper aggregators. HTML page easy to scrape but contains nothing to extract. Not a strong candidate."
+    },
+    {
+      "source_id": "SRC-334",
+      "source_name": "Egyptian Authority for Unified Procurement (UPA)",
+      "original_url": "https://sc.upa.gov.eg/",
+      "actual_procurement_urls": [
+        "https://sc.upa.gov.eg/"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Cannot assess; homepage news/events (Africa Health ExCon 2026 etc.) excluded as non-procurement.",
+      "methods": "Direct fetch failed via proxy (retried, 90s); text-fetch of homepage (crawled 2026-12-16) shows only institutional news (Africa Health ExCon 2026, Eva Pharma working group, stock-rotation notice) and no tender listings. Workbook access = Login: sc.upa.gov.eg is the supply-chain platform; procurement operations are behind supplier login/registration, which must not be bypassed and no account was created. Main site upa.gov.eg/ar/ returned 404; site:upa.gov.eg searches surfaced only news feeds, no public tender archive. Web searches for 2026 UPA مناقصة عامة/ممارسة عامة found no verifiable public announcements with publication dates.",
+      "archive_urls": [],
+      "limitations": "Login-gated platform with no public archive located; annual/monthly counts and latest date cannot be established. Unknown is not zero - UPA is Egypt's central medical procurement authority and likely high volume behind login.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "ProxyError connection closed on direct https fetch; text-fetch homepage succeeded but contains no listings. https://upa.gov.eg/ar/ 404. No login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Potentially high volume (centralised medical procurement) and structured platform data, but access ease is low (supplier registration/login, possibly Egypt-restricted). Needs authorised account/partnership to evaluate; OCR unknown. Strong on volume, weak on access - flag for manual verification."
+    },
+    {
+      "source_id": "SRC-025",
+      "source_name": "Egyptian Electricity Holding Company",
+      "original_url": "https://eehc.gov.eg/CMSEehc/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/",
+      "actual_procurement_urls": [
+        "https://eehc.gov.eg/CMSEehc/المناقصات/",
+        "https://eehc.gov.eg/CMSEehc/المناقصات-الخارجية/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-01-28",
+      "latest_title": "المناقصة العامة رقم (13/2025/2026) جلسة 4/2/2026 بنظام المظروفين (فنى،مالى) بخصوص توريد عدد 280294 عداد ذكى أحادى لشركات التوزيع التابعة للشركة القابضة لكهرباء مصر",
+      "latest_url": "https://eehc.gov.eg/CMSEehc/المناقصات/لمناقصة-العامة-رقم-13-2025-2026-جلسة-4-2-2026-بنظام-المظروفين-فنى-مالى-بخصوص-توريد-عدد-280294-عداد-ذكى-أحادى-لشركات-التوزيع-التابعة-للشركة-القابضة-لكهرباء-مصر/",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "No auctions in windows. Next item before annual window: public tender 7/2025/2026 published 2025-11-22 (session 2025-12-10). External tenders section (مناقصات خارجية) has single item published 2024-12-07 (Consulting Services, Distribution Grid Digitalization Facility), outside windows.",
+      "methods": "Opened supplied مناقصات ومزايدات listing (200): complete dated archive on one page from 2026-01-28 back to 2021, each item with تاريخ النشر and تاريخ الجلسة. Only one publication date falls in annual window (2026-01-28); none in monthly window. Also checked مناقصات خارجية section (latest 2024-12-07).",
+      "archive_urls": [
+        "https://eehc.gov.eg/CMSEehc/المناقصات/",
+        "https://eehc.gov.eg/CMSEehc/المناقصات-الخارجية/"
+      ],
+      "limitations": "Listing titles for older items are generic (issuer name only) but dates are explicit; classification of the single annual item is clear from title (مناقصة عامة).",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated archive reviewed; latest publication 2026-01-28 and previous 2025-11-22, so no publications 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Easy HTML scraping with explicit publish/session dates and detail pages; no OCR likely needed for listing, documents may be scanned images in details. Very low volume (1/year) and stale since Jan 2026. Weak candidate on volume despite clean structure."
+    },
+    {
+      "source_id": "SRC-026",
+      "source_name": "Egyptian Electricity Transmission Company",
+      "original_url": "https://eetc.gov.eg/en/tenders/",
+      "actual_procurement_urls": [
+        "https://eetc.gov.eg/en/tenders/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Cannot assess on source page (no listings/archive). News items in window (clarification statement 2026-12-15, contract signings) excluded as non-tender news/awards.",
+      "methods": "Opened supplied EN tenders page (200, Next.js/Directus): only statement 'If there are any current tenders, they will be announced.' with no listings, archive or dates. Arabic /ar/tenders/ returned Next.js not-found shell. Checked EN news listing (dated items through 2026-12-15/16, no tender invitations; contract-signing news excluded). Web search shows the company actively tenders via newspapers (e.g. limited tender 19/2026/2027 Quweisna GIS substation, bid opening 2026-12-08; limited tender 8/2026-2027 deadline 2026-08-31; public tender 36/2025-2026 North Hurghada extension), but these are not published as listings on eetc.gov.eg/en/tenders, so source counts/dates cannot be verified and expired/removed listings cannot be ruled out.",
+      "archive_urls": [
+        "https://eetc.gov.eg/en/tenders/",
+        "https://eetc.gov.eg/en/news/"
+      ],
+      "limitations": "Current-only empty page with no archive: a tender published in annual/monthly window and later removed, or never posted to site, cannot be detected. Frequency/Count/Month/latest Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Arabic tenders URL and sitemap.xml returned Next.js error/not-found shell; EN page and news load normally.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Weak standalone source: Next.js page with no tender data to extract (Directus-backed news only). Real opportunities appear in newspapers/aggregators. Low extractability value; not a strong candidate."
+    }
+  ]
+}

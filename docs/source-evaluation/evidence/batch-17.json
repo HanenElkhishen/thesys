@@ -1,0 +1,644 @@
+{
+  "batch": "batch-17",
+  "sources": [
+    {
+      "source_id": "SRC-363",
+      "source_name": "Universite Francaise d'Egypte (UFE)",
+      "original_url": "https://ufe.edu.eg/furniture-tenders-ufe-new-campus/",
+      "actual_procurement_urls": [
+        "https://ufe.edu.eg/furniture-tenders-ufe-new-campus/",
+        "https://ufe.edu.eg/appliances-tender-ufe-new-campus/",
+        "https://ufe.edu.eg/it-equipment-tender-ufe-new-campus/",
+        "https://ufe.edu.eg/scientific-laboratory-equipment-tender/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 4,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-04-01",
+      "latest_title": "Scientific Laboratories Equipment Tender - UFE New Campus (IFB AFD-CEG-1096-UFE-001-SLE)",
+      "latest_url": "https://ufe.edu.eg/scientific-laboratory-equipment-tender/",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Job/procurement-specialist vacancy excluded (1). No auctions/amendments found.",
+      "methods": "Opened supplied page; followed linked tender pages; WordPress REST search (pages/posts) for tender/procurement/مناقصة/appel; verified stated Publishing Date on each of 4 tender pages: Furniture 2026-03-22, Appliances 2026-03-26, IT Equipment 2026-03-26, Scientific Laboratory Equipment 2026-04-01. No other tender pages.",
+      "archive_urls": [
+        "https://ufe.edu.eg/wp-json/wp/v2/pages?search=tender&per_page=100"
+      ],
+      "limitations": "No central tender archive; completeness rests on WP search + interlinked tender pages. WP page dates differ slightly from stated Publishing Dates; stated dates used.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review: all 4 qualifying tenders published Mar-Apr 2026, none 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML pages + PDF tender notices; easy HTML extraction, dates/IFB in page text; low volume, project-bound (AFD new campus), maintenance low but sporadic."
+    },
+    {
+      "source_id": "SRC-103",
+      "source_name": "AFD project tenders on dgMarket",
+      "original_url": "https://tenders-afd.dgmarket.com/index.do",
+      "actual_procurement_urls": [
+        "https://tenders-afd.dgmarket.com/index.do"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "EOI/AMI, GPN/pre-information, contract awards, addenda would be excluded; could not apply portal-wide.",
+      "methods": "Direct fetch of supplied URL returned Cloudflare 403 'Attention Required / Sorry, you have been blocked'. Cached index page confirms portal publishes AFD-financed EOI/procurement/award notices with search. Search-indexed sub-buyer pages (e.g. buyerId listings) show Dec 2026 IFBs, but snippets/sub-buyer subsets are not a complete portal-wide dated listing, so no exact count taken.",
+      "archive_urls": [],
+      "limitations": "Portal-wide listing inaccessible due to Cloudflare bot block; observed Dec 2026 IFBs on sub-buyer pages prove activity but not latest/exact count. Latest date left blank.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare block on tenders-afd.dgmarket.com (Ray ID recorded in session). Alternative afd.dgmarket.com buyer pages resolve to other buyers (e.g. IsDB content) and are not the AFD portal scope. No CAPTCHA/login bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://tenders-afd.dgmarket.com/index.do (same; needs browser session that passes Cloudflare)",
+      "extraction_notes": "dgMarket HTML notice tables (type/title/published/deadline) per sub-buyer; high volume, French/English, PDF attachments; bot protection is main extraction risk."
+    },
+    {
+      "source_id": "SRC-104",
+      "source_name": "African Development Bank procurement",
+      "original_url": "https://www.afdb.org/en/projects-and-operations/procurement",
+      "actual_procurement_urls": [
+        "https://www.afdb.org/en/documents/project-related-procurement"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "In cached 2026-12-02 listing page: Contract Awards, AMI/EOI (expressions of interest), AGPM/GPN/PPM plans excluded; IFB/AOI/AAO/SPN counted as qualifying type.",
+      "methods": "Supplied page and project-related-procurement listing repeatedly failed direct fetch (chunked-encoding break, 90s read timeout, empty reply, 403 on a variant). Cached listing (crawled 2026-12-02, 'Displaying 1-20 of 13716', last updated 01-Dec-2026) reviewed: qualifying IFB/AOI/AAO items dated 30-Nov/01-Dec-2026 observed, e.g. AOI Guinée-Bissau and AAO Algérie on 2026-12-01, IFB Mozambique and AOI Tchad on 2026-11-30. Dec 2-16 portion and full pagination inaccessible, so exact month/annual counts not established.",
+      "archive_urls": [
+        "https://www.afdb.org/en/documents/project-related-procurement"
+      ],
+      "limitations": "Cached copy stops 2026-12-01; direct site unreachable from this environment despite retries with generous timeouts. Observed latest qualifying date 2026-12-01 is not established as latest; latest_date left blank.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "InvalidChunkLength/connection broken, read timeout 90s, curl empty reply (52), HTTP 403 on /en/documents/project-related-procurement-notices variant. Search discovery used only to locate official listing.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.afdb.org/en/documents/project-related-procurement",
+      "extraction_notes": "Drupal HTML listing, 20/page, dated titles prefixed by type (IFB/SPN/AOI/AAO/EOI/AMI/GPN/Contract Awards), PDF notices; very high volume and Egypt-relevant, but site slowness/403 risk high; type-prefix parsing easy, OCR rarely needed."
+    },
+    {
+      "source_id": "SRC-105",
+      "source_name": "Asian Development Bank procurement",
+      "original_url": "https://selfservice.adb.org/OA_HTML/OA.jsp?OAFunc=XXCRS_CSRN_HOME_PAGE",
+      "actual_procurement_urls": [
+        "https://www.adb.org/business/project-procurement/business-opportunities"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Procurement plans, advance contracting notices, EOI/consulting recruitment would be excluded; could not apply.",
+      "methods": "Supplied self-service URL (workbook access=Login) returns only an Incapsula bot-check script shell (212 bytes, no content). Public Business Opportunities page located via search (cached copy readable: Goods/Works/Nonconsulting + Consulting sections) but direct fetch timed out (90s) and goods/works sub-link redirect-looped in text fetch, so no dated notice listing could be reviewed. Search-indexed IFB PDFs (e.g. dated 2026-10-13, 2026-09-29) prove activity only.",
+      "archive_urls": [],
+      "limitations": "Login/Incapsula barrier on supplied URL; public listing not retrievable in this session. No counts or latest date established; inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Incapsula resource shell on selfservice.adb.org; read timeout on www.adb.org; redirect loop on goods/works link. No account creation/login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.adb.org/business/project-procurement/business-opportunities",
+      "extraction_notes": "Oracle self-service (login) for consulting recruitment; public notices as PDFs under adb.org/sites/default/files/tenders/; high volume but access/anti-bot friction high, PDF text extraction feasible."
+    },
+    {
+      "source_id": "SRC-106",
+      "source_name": "Asian Infrastructure Investment Bank project procurement",
+      "original_url": "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
+      "actual_procurement_urls": [
+        "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
+        "https://www.aiib.org/en/opportunities/business/project-procurement/_common/ppo-data-all.js"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 27,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-03",
+      "latest_title": "Bukhara Region Water Supply and Sewerage Project - Phase 1: Design and Build of Alat Wastewater Treatment Plant (SPN BWSP-S/RFB/R06-Rebid)",
+      "latest_url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/SPN-Plant_1S2E2L_Alat_WwTP_Eng.pdf",
+      "count_month": 3,
+      "tender_count_month": 3,
+      "practice_count_month": 0,
+      "exclusions": "Month window entries 55 total: excluded 26 Contract Award Notices, 11 Procurement Plans, 7 Addenda to SPN, 1 Addendum to Tender Document, 4 Requests for Expressions of Interest, 2 General Procurement Notices, 1 Market Outreach Notice. REOI/GPN excluded as shortlist/plan stages, consistent across batch. Annual SPN entries 27 (incl. 1 'SPN (Attachment 1)'); even excluding it, 26, still Monthly band.",
+      "methods": "Parsed official JS data file ppo-data-all.js behind the list page (415 dated records, 2025-02-20..2026-12-17; 2026-12-17 award excluded by cutoff). Counted Specific Procurement Notices (invitations to tender) by listed date. Verified month SPNs in documents: Bukhara PDF issued 03.12.2026; Yunnan East (SNZHB-2026-046, 20/11/2026) and West (SNZHB-2026-047, 26/11/2026) are distinct contracts, not duplicates.",
+      "archive_urls": [
+        "https://www.aiib.org/en/opportunities/business/project-procurement/list.html"
+      ],
+      "limitations": "List data file is the complete published list; contract description field often blank, titles are project names; document check needed for contract title/reference.",
+      "monthly_evidence": [
+        {
+          "title": "Bukhara Region Water Supply and Sewerage Project - Phase 1 (Alat WwTP, BWSP-S/RFB/R06-Rebid)",
+          "date": "2026-12-03",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/SPN-Plant_1S2E2L_Alat_WwTP_Eng.pdf",
+          "reference": "BWSP-S/RFB/R06-Rebid",
+          "type": "tender"
+        },
+        {
+          "title": "Yunnan Kunming Changshui Airport Expansion - West Part of Aerodrome Works, Central Station Apron Area",
+          "date": "2026-11-26",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/China/the-SPNrevision.zip",
+          "reference": "SNZHB-2026-047/GXTC-A1-26290802",
+          "type": "tender"
+        },
+        {
+          "title": "Yunnan Kunming Changshui Airport Expansion - East Part of Aerodrome Works, Central Station Apron Area",
+          "date": "2026-11-20",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/China/Draft-Tender-Document-Zhenyu-Zhang-2026-11-19_23320261123092944.zip",
+          "reference": "SNZHB-2026-046/GXTC-A1-26290803",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "SPN documents sometimes ZIP of DOCX (EN+CN) rather than PDF; readable after unzip.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent: single JS data array (date/member/project/type/document URL) + Excel download/RSS on page; documents PDF/DOCX/ZIP/XLSX; easy structured extraction, low maintenance, moderate volume, Asia-focused (low Egypt relevance)."
+    },
+    {
+      "source_id": "SRC-107",
+      "source_name": "EBRD client e-Procurement portal (ECEPP)",
+      "original_url": "https://ecepp.ebrd.com/delta/noticeSearchResults.html",
+      "actual_procurement_urls": [
+        "https://ecepp.ebrd.com/delta/noticeSearchResults.html"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 203,
+      "annual_count_is_minimum": false,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Tunisia: PIU Support Consultant & Works Supervision",
+      "latest_url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=47144524",
+      "count_month": 15,
+      "tender_count_month": 15,
+      "practice_count_month": 0,
+      "exclusions": "Month window 61 notices: excluded 35 Contract Award, 4 General Procurement, 3 Invitation for Prequalification, 3 Addendum, 1 Shortlist. Counted Invitation for Tenders Single (13) + Two Stage (2), incl. genuine re-advertisement/retenders. Annual IFT 203 of 532 notices in window.",
+      "methods": "Supplied search-results page server-renders full table (4,206 notices, 2015-07-27..2026-12-17) with Title/Notice Type/Published/Closing/State and viewNotice links; parsed all rows, filtered by Published date and type, excluded 2026-12-17 items by cutoff. No duplicates among 15 month IFTs.",
+      "archive_urls": [
+        "https://ecepp.ebrd.com/delta/noticeSearchResults.html"
+      ],
+      "limitations": "Registration needed to participate/download full docs, but notice listing/titles/dates public. Prequalification/EOI excluded as non-bid stages; including prequal would make month 18.",
+      "monthly_evidence": [
+        {
+          "title": "Tunisia: PIU Support Consultant & Works Supervision",
+          "date": "2026-12-16",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=47144524",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Tajikistan: Procurement of e-busses",
+          "date": "2026-12-14",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=40754624",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Kyrgyz Republic: PIU Senior Procurement Specialist",
+          "date": "2026-12-10",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48004367",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Bosnia And Herzegovina: Energy Efficiency Works in Tuzla Public Buildings (3 lots - 102 buildings)",
+          "date": "2026-12-09",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48440720",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Georgia: Electromechanical Works at Enguri and Vardnili HPPs Switchyards (Re-advertisement)",
+          "date": "2026-12-08",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48341033",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Tunisia: PP3A Construction supervision Line 6",
+          "date": "2026-12-07",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=44778208",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Croatia: Project Implementation Unit Consultant/ Project Management Consultant",
+          "date": "2026-12-06",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=47080371",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Tajikistan: Construction of e-bus parking bays and power supply infrastructure",
+          "date": "2026-12-04",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=40754883",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Serbia: Development of Energy Efficiency IT Platform (Retender)",
+          "date": "2026-12-03",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48418987",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Mongolia: Project Implementation Support Consultant",
+          "date": "2026-12-02",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=44767567",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Egypt:  ENTERPRISE RESOURCE PROGRAM (ERP) SYSTEM PHASE 1 AT ECM",
+          "date": "2026-11-24",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=39962859",
+          "reference": "Invitation For Tenders Two Stage",
+          "type": "tender"
+        },
+        {
+          "title": "Moldova: Tender # 6 Corporate Development Programme",
+          "date": "2026-11-24",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=37043155",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Serbia: Preparation of Techical and Tender Documentation for Closure and Remediation of Unsanitary Landfills in Three Regions",
+          "date": "2026-11-19",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=47115109",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        },
+        {
+          "title": "Bulgaria: Project 57 - Dismantling and Fragmentation, Characterisation and Packaging of Reactor Internals, Reactor Pressure Vessels and Annular Tanks of Kozloduy Units 1-4",
+          "date": "2026-11-19",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48082208",
+          "reference": "Invitation For Tenders Two Stage",
+          "type": "tender"
+        },
+        {
+          "title": "Kyrgyz Republic: 6.4 RETENDER-Rehabilitation and Extension of Water Supply Systems in Batken Region, Aidarken City",
+          "date": "2026-11-16",
+          "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=48004099",
+          "reference": "Invitation For Tenders Single",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent structured HTML table, one fetch = full archive with published timestamps and stable notice IDs; high volume, includes Egypt notices; documents behind registration; low maintenance."
+    },
+    {
+      "source_id": "SRC-108",
+      "source_name": "EBRD project procurement notices",
+      "original_url": "https://www.ebrd.com/home/work-with-us/project-procurement/procurement-notices.html",
+      "actual_procurement_urls": [
+        "https://www.ebrd.com/home/work-with-us/project-procurement/procurement-notices.html",
+        "https://ecepp.ebrd.com/delta/noticeSearchResults.html"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Of 5 sitemap notice pages: excluded 2 Contract Award (ENR Egypt 2026-07-29, Syunik 2026-05-18), 1 GPN (INRAIL 2026-03-11), 1 prequalified-supplier list/Other (NAK, issue 2025-11-21, before annual window).",
+      "methods": "Page states project procurement now only on ECEPP; non-ECEPP notices published below via JS filter (not rendered in static/text fetch). Official sitemap lists exactly 5 procurement-notices child pages; fetched all 5 and read Issue Date/Notice Type: only qualifying IFT is Moldova Energy Efficiency/Oncological Institute, Issue Date 2026-12-07, ref MEEP/W2/02. JS listing completeness could not be independently confirmed, so exact count/frequency not claimed.",
+      "archive_urls": [
+        "https://www.ebrd.com/content/ebrd_dxp/uk.sitemap.xml"
+      ],
+      "limitations": "JS/AEM listing not retrievable as text; sitemap may omit unlisted/expired notices. Verified minimum 1 in month and annual window; latest observed 2026-12-07 not established as latest, latest_date left blank. Largely superseded by ECEPP (SRC-107) - duplication risk if both used.",
+      "monthly_evidence": [
+        {
+          "title": "Energy Efficiency Improvement and Rehabilitation Works for the Oncological Institute (Moldova)",
+          "date": "2026-12-07",
+          "url": "https://www.ebrd.com/home/work-with-us/project-procurement/procurement-notices/energy-efficiency-improvement-and-rehabilitation-works-for-the-o.html",
+          "reference": "MEEP/W2/02",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://ecepp.ebrd.com/delta/noticeSearchResults.html (primary; this page is residual non-ECEPP notices)",
+      "extraction_notes": "AEM JS-filtered cards + HTML detail pages with Issue Date/ref; residual low volume since ECEPP migration; prefer ECEPP, use this only as supplement."
+    },
+    {
+      "source_id": "SRC-109",
+      "source_name": "Enabel public procurement",
+      "original_url": "https://www.enabel.be/public-procurement/page/2/?in_category%5B0%5D=all&in_country=all&is_status=0",
+      "actual_procurement_urls": [
+        "https://www.enabel.be/public-procurement/",
+        "https://www.enabel.be/wp-json/wp/v2/tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 431,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Acquisition de mobilier pour les infrastructures Santé et Genre de Zorgho, Pouytenga et Ziniaré",
+      "latest_url": "https://www.enabel.be/tenders/acquisition-de-mobilier-pour-les-infrastructures-sante-et-genre-de-zorgho-pouytenga-et-ziniare/",
+      "count_month": 33,
+      "tender_count_month": 33,
+      "practice_count_month": 0,
+      "exclusions": "1 duplicate removed: CONAAG demande de prix posted twice 2026-11-25 (same ref GIN24002-10233, same closing) counted once, so 34 posts -> 33 unique. RELANCE (relaunch) counted as genuine reissue. 2026-12-17 post excluded by cutoff. No awards/auctions in tenders post type.",
+      "methods": "Supplied page/2 URL redirected to an old single tender; located official listing /public-procurement/ and WordPress REST tenders post type. Queried wp-json with after/before for month window (34 posts) and annual window (431 posts, 5 pages x100), ordered by publish date; verified duplicate pair on detail pages (same reference/closing). Annual count is posts before dedupe, hence minimum flag; far above 52 regardless.",
+      "archive_urls": [
+        "https://www.enabel.be/public-procurement/",
+        "https://www.enabel.be/wp-json/wp/v2/tenders?after=2026-11-15T23:59:59&before=2026-12-17T00:00:00&per_page=100"
+      ],
+      "limitations": "WP publish date used as publication date (detail pages show closing/status, no separate publish date). Content/ACF fields empty in REST; reference/country/closing on HTML detail/PDF.",
+      "monthly_evidence": [
+        {
+          "title": "Acquisition de mobilier pour les infrastructures Santé et Genre de Zorgho, Pouytenga et Ziniaré",
+          "date": "2026-12-16",
+          "url": "https://www.enabel.be/tenders/acquisition-de-mobilier-pour-les-infrastructures-sante-et-genre-de-zorgho-pouytenga-et-ziniare/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Production de l’ensemble des contenus audiovisuels de capitalisation du projet FIERE",
+          "date": "2026-12-16",
+          "url": "https://www.enabel.be/tenders/production-de-lensemble-des-contenus-audiovisuels-de-capitalisation-du-projet-fiere/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de service relatif à l’élaboration d’un guide de procédure de poursuites et de recouvrement au profit du personnel de la Direction du Renseignement douanier, des Enquêtes et de la lutte contre la Fraude (DREF)",
+          "date": "2026-12-16",
+          "url": "https://www.enabel.be/tenders/marche-public-de-service-relatif-a-lelaboration-dun-guide-de-procedure-de-poursuites-et-de-recouvrement-au-profit-du-personnel-de-la-direction-du-renseignement-douanier-des-enquetes-et-de/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "2508MOZ-10236-Provision of customs clearance services",
+          "date": "2026-12-11",
+          "url": "https://www.enabel.be/tenders/2508moz-10236-provision-of-customs-clearance-services/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de fournitures relatif à “ Fourniture, livraison et installations des séchoirs solaires et formation des bénéficiaires à la manutention des communes de Sirakorola, Koula, Méguétan et Doumba ”",
+          "date": "2026-12-10",
+          "url": "https://www.enabel.be/tenders/marche-public-de-fournitures-relatif-a-fourniture-livraison-et-installations-des-sechoirs-solaires-et-formation-des-beneficiaires-a-la-manutention-des-communes-de-sirakorola-koula-megueta/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Framework Agreement for Catering Services in Palestine",
+          "date": "2026-12-10",
+          "url": "https://www.enabel.be/tenders/2275pse-10138-framework-agreement-for-catering-services-in-palestine/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Etude sur la fiscalité des Zones Économiques Spéciales en RDC et stratégie d’harmonisation",
+          "date": "2026-12-08",
+          "url": "https://www.enabel.be/tenders/etude-sur-la-fiscalite-des-zones-economiques-speciales-en-rdc-et-strategie-dharmonisation/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Mobilisation d’expertise en soutien à l’écosystème entrepreneurial",
+          "date": "2026-12-07",
+          "url": "https://www.enabel.be/tenders/mobilisation-dexpertise-en-soutien-a-lecosysteme-entrepreneurial-2/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "ACCORD CADRE POUR UN APPUI A L’AGENCE NATIONALE DE PROTECTION SOCIALE _ RELANCE",
+          "date": "2026-12-07",
+          "url": "https://www.enabel.be/tenders/accord-cadre-pour-un-appui-a-lagence-nationale-de-protection-sociale-_-relance/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "MOZ23002-10004-Consultancy for the Operationalisation of the National Climate Change Monitoring and Evaluation System (SNMAMC) and ETF Core Team Capacity Building",
+          "date": "2026-12-07",
+          "url": "https://www.enabel.be/tenders/moz23002-10004-consultancy-for-the-operationalisation-of-the-national-climate-change-monitoring-and-evaluation-system-snmamc-and-etf-core-team-capacity-building/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de services relatif à “ la conclusion d’un accord-cadre avec un seul participant pour le recrutement et la mise à disposition d’agents enquêteurs pour la collecte de données relatives aux valeurs MTR de certains indicateurs des Projets PASPort II et ProPORT“",
+          "date": "2026-12-07",
+          "url": "https://www.enabel.be/tenders/marche-public-de-services-relatif-a-la-conclusion-dun-accord-cadre-avec-un-seul-participant-pour-le-recrutement-et-la-mise-a-disposition-dagents-enqueteurs-pour-la-collecte-de-don/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Public service contract for “the Provision ofExpertise Services for Civil SocietyOrganisations (CSOs)’s monitoring systems(early warning system) on social cohesionin West Africa”",
+          "date": "2026-12-03",
+          "url": "https://www.enabel.be/tenders/public-service-contract-for-the-provision-ofexpertise-services-for-civil-societyorganisations-csoss-monitoring-systemsearly-warning-system-on-social-cohesionin-west-africa/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Red Sea Skills Set (RSSS): Curriculum Development and Accreditation Support",
+          "date": "2026-12-01",
+          "url": "https://www.enabel.be/tenders/red-sea-skills-set-rsss-curriculum-development-and-accreditation-support/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Public Supply Framework Agreement for the Supply, Delivery and Installation of Prefabricated Reinforced-Concrete Primary (Mobile) Shelters in Ukraine",
+          "date": "2026-12-01",
+          "url": "https://www.enabel.be/tenders/public-supply-framework-agreement-for-the-supply-delivery-and-installation-of-prefabricated-reinforced-concrete-primary-mobile-shelters-in-ukraine/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de services relatif à “Facilitation de l’accès au financement des demandeurs de services y compris les personnes migrantes de retour dans les territoires de Abobo, Bouaké, Daloa et Yamoussoukro”",
+          "date": "2026-12-01",
+          "url": "https://www.enabel.be/tenders/marche-public-de-services-relatif-a-facilitation-de-lacces-au-financement-des-demandeurs-de-services-y-compris-les-personnes-migrantes-de-retour-dans-les-territoires-de-abobo-bouake/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Études diagnostiques et techniques et suivi-contrôle des travaux de réhabilitation, d’extension et d’aménagement du Centre d’Éducation Permanente et de Dialogue pour Jeunes (CEPDJ) et des infrastructures de l’École Nationale de Formation Agricole (ENAFA), à Bobo-Dioulasso, région du Guiriko, Burkina Faso”",
+          "date": "2026-11-26",
+          "url": "https://www.enabel.be/tenders/etudes-diagnostiques-et-techniques-et-suivi-controle-des-travaux-de-rehabilitation-dextension-et-damenagement-du-centre-deducation-permanente-et-de-dialogue-pour-jeunes-ce/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Recrutement d’un·e consultant·e ou d’un cabinet pour une Étude intégrée Baseline DSSR Jeunes & État des lieux régional des politiques de gratuité en DSSR",
+          "date": "2026-11-26",
+          "url": "https://www.enabel.be/tenders/recrutement-dun%c2%b7e-consultant%c2%b7e-ou-dun-cabinet-pour-une-etude-integree-baseline-dssr-jeunes-etat-des-lieux-regional-des-politiques-de-gratuite-en-dssr/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Livraison, installation et mise en service des équipements pédagogiques et du mobilier au profit du Lycée National de Bobo-Dioulasso, du Lycée Provincial Mollo Sanou, dans la commune de Bobo-Dioulasso (Guiriko)",
+          "date": "2026-11-26",
+          "url": "https://www.enabel.be/tenders/livraison-installation-et-mise-en-service-des-equipements-pedagogiques-et-du-mobilier-au-profit-du-lycee-national-de-bobo-dioulasso-du-lycee-provincial-mollo-sanou-dans-la-commune-de-bobo-dioulasso/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Supplies of Mobile Boilers for the Verkhovna Rada buildings in Kiev",
+          "date": "2026-11-26",
+          "url": "https://www.enabel.be/tenders/supplies-of-mobile-boilers-for-the-verkhovna-rada-buildings-in-kiev-2/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "RWA23002-10028 – Technical Assistance for Capacity Building and On-site Training of Good Storage and Distribution Practices (GSDP) Inspectors",
+          "date": "2026-11-25",
+          "url": "https://www.enabel.be/tenders/rwa23002-10028-technical-assistance-for-capacity-building-and-on-site-training-of-good-storage-and-distribution-practices-gsdp-inspectors/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Public Procurement Contract for Supply and delivery of Tractor, Disc plough and Trailer for Kakira Vocational Technical Institute",
+          "date": "2026-11-25",
+          "url": "https://www.enabel.be/tenders/public-procurement-contract-for-supply-and-delivery-of-tractor-disc-plough-and-trailer-for-kakira-vocational-technical-institute/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Demande de Prix : Marché de services relatif à : « Appui à la mise en conformité de la CONAAG et à la structuration de partenariats avec les institutions financières »",
+          "date": "2026-11-25",
+          "url": "https://www.enabel.be/tenders/demande-de-prix-marche-de-services-relatif-a-appui-a-la-mise-en-conformite-de-la-conaag-et-a-la-structuration-de-partenariats-avec-les-institutions-financieres-2/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Demande de Prix : Marché de services relatif à la réalisation d’un diagnostic des capacités humaines, organisationnelles, techniques et matériellesdes services techniques communaux en charge de l’assainissementet de la gestion des déchets solides dans les communes du GrandConakry",
+          "date": "2026-11-25",
+          "url": "https://www.enabel.be/tenders/demande-de-prix-marche-de-services-relatif-a-la-realisation-dun-diagnostic-des-capacites-humaines-organisationnelles-techniques-et-materiellesdes-services-techniques-communaux-en-charge-d/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Demande de Prix : Marché de services relatif à la réalisation d’un diagnostic opérationnel de la gestion des déchets solides et l’évaluation de la faisabilité d’un modèle de gestion communautaire dans la commune insulaire de Kassa",
+          "date": "2026-11-25",
+          "url": "https://www.enabel.be/tenders/demande-de-prix-marche-de-services-relatif-a-la-realisation-dun-diagnostic-operationnel-de-la-gestion-des-dechets-solides-et-levaluation-de-la-faisabilite-dun-modele-de-ge/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "MOZ22005-10364-Mainstreaming Gender and Social Inclusion in Mozambique’s Early Warning System",
+          "date": "2026-11-20",
+          "url": "https://www.enabel.be/tenders/moz22005-10364-mainstreaming-gender-and-social-inclusion-in-mozambiques-early-warning-system/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Acquisition of Two (2) Electric Three-Wheeled Vehicles (Tuk-Tuks)",
+          "date": "2026-11-20",
+          "url": "https://www.enabel.be/tenders/acquisition-of-two-2-electric-three-wheeled-vehicles-tuk-tuks/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de fournitures relatif à “Fourniture et livraison d’équipements de production au profit des de MPMEs initiatives agroalimentaires portées par des femmes et des jeunes dans les zones d’intervention du projet SYSALIM”",
+          "date": "2026-11-19",
+          "url": "https://www.enabel.be/tenders/marche-public-de-fournitures-relatif-a-fourniture-et-livraison-dequipements-de-production-au-profit-des-de-mpmes-initiatives-agroalimentaires-portees-par-des-femmes-et-des-jeunes-dan/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Fourniture, livraison, installation, mise en service et, le cas échéant, la formation à l’utilisation des équipements médicaux destinés au Centre Mère-Enfant (CME) de Pouytenga (CSPS Urbain 3 de Pouytenga), au bloc opératoire du CMA de Pouytenga et au CMA du district sanitaire de Zorgho.”",
+          "date": "2026-11-19",
+          "url": "https://www.enabel.be/tenders/fourniture-livraison-installation-mise-en-service-et-le-cas-echeant-la-formation-a-lutilisation-des-equipements-medicaux-destines-au-centre-mere-enfant-cme-de-pouytenga-csps-urbain-3/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "MOZ24001-10004 – Consultancy Services for the Design and Delivery of a National Climate-Responsive PFM Capacity Building and On-the-Job Training Programme (Output 2 of the Action ”Integrating Climate Action into Public Finance Management (PFM) Systems“)",
+          "date": "2026-11-18",
+          "url": "https://www.enabel.be/tenders/moz24001-10004-consultancy-services-for-the-design-and-delivery-of-a-national-climate-responsive-pfm-capacity-building-and-on-the-job-training-programme-output-2-of-the-action-integrating/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "MOZ24001-10003 – Consultancy Services for the Development of Tools and Methodologies for Climate-Responsive Public Financial Management (Output 1 of the Action ”Integrating Climate Action into Public Finance Management (PFM) Systems)",
+          "date": "2026-11-18",
+          "url": "https://www.enabel.be/tenders/moz24001-1003/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Suivi-contrôle des travaux de construction des infrastructures sociaux dans la région du Nakambé et de l’Oubri",
+          "date": "2026-11-17",
+          "url": "https://www.enabel.be/tenders/suivi-controle-des-travaux-de-construction-des-infrastructures-sociaux-dans-la-region-du-nakambe-et-de-loubri/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Construction of a Medical Waste Sterilization Facility and a Carton Waste Recycling Facility for NESE Jerusalem JSC in Abu Dis",
+          "date": "2026-11-16",
+          "url": "https://www.enabel.be/tenders/construction-of-a-medical-waste-sterilization-facility-and-a-carton-waste-recycling-facility-for-nese-jerusalem-jsc-in-abu-dis/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Marché public de fournitures relatif à “Appui de l’OBPE en équipements pour renforcer la surveillance et la conservation du parc national de la Kibira dans le cadre du projet NaturAfrica Nyungwe-Kibira”",
+          "date": "2026-11-16",
+          "url": "https://www.enabel.be/tenders/marche-public-de-fournitures-relatif-a-appui-de-lobpe-en-equipements-pour-renforcer-la-surveillance-et-la-conservation-du-parc-national-de-la-kibira-dans-le-cadre-du-projet-naturafri/",
+          "reference": "",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.enabel.be/public-procurement/",
+      "extraction_notes": "Excellent WordPress REST API (date/title/link) + HTML detail + PDF specs; very high volume, multilingual FR/EN, global (Africa/MENA incl. Palestine/Jordan); easy extraction, occasional duplicate posts need ref-based dedupe."
+    },
+    {
+      "source_id": "SRC-110",
+      "source_name": "European External Action Service (EEAS) tenders",
+      "original_url": "https://www.eeas.europa.eu/eeas/tenders_en",
+      "actual_procurement_urls": [
+        "https://www.eeas.europa.eu/eeas/tenders_en"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "First listing page mixes genuine tenders with Extension, Ex-ante Publicity/EOI, corporate sponsoring, property prospecting notices - all non-qualifying types would be excluded; could not apply across window.",
+      "methods": "Listing accessible initially (36 cards/page, 62 pages, facets: Ongoing 1428/Closed 431/Canceled 22; card date is deadline, not publication). One detail page verified publication date format (Office Furniture, 17.12.2026 - after cutoff, excluded). Pagination requests then returned HTTP 429; per rate-limit rule all further EEAS requests stopped, so dated month/annual review could not be completed.",
+      "archive_urls": [],
+      "limitations": "429 rate limit stopped research; publish dates only on detail pages, requiring many fetches. No exact count, frequency, or latest date established (observed first-page items undated by publication).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTP 429 on ?page=2+ requests; stopped immediately, no retry/bypass. Deadline filter exists but publication-date filter does not on tenders view (site search has created-date fields).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Drupal HTML cards + detail pages (publish date under title, deadline in overview), PDF attachments; very high volume global delegations, but rate-limiting and detail-page date extraction raise maintenance cost; needs slow crawl or search API."
+    }
+  ]
+}

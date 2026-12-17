@@ -1,0 +1,299 @@
+{
+  "batch": "batch-12",
+  "sources": [
+    {
+      "source_id": "SRC-078",
+      "source_name": "Social Housing and Mortgage Finance Fund",
+      "original_url": "https://cservices.shmff.gov.eg/Tenders/",
+      "actual_procurement_urls": [
+        "https://cservices.shmff.gov.eg/Tenders/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "No qualifying announcement was visible on the tenders page; two commented-out legacy PDFs (الممارسة العامة رقم 7, المناقصة العامة رقم 4) are not live listings and were not counted. Newspaper-reported fund tenders (e.g. general tenders 1 and 2 of 2026/2027, July 2026) are not publications on this source and were not counted.",
+      "methods": "Opened supplied URL (200): page titled مناقصات but body empty except HTML-commented old PDF links. Tried https://www.shmff.gov.eg/ and https://shmff.gov.eg/ (connection failed, 000), cservices homepage (200, citizen services, no procurement listing), site: search on shmff.gov.eg and web search for fund tenders 2026.",
+      "archive_urls": [
+        "https://cservices.shmff.gov.eg/Tenders/"
+      ],
+      "limitations": "Main official domain www.shmff.gov.eg was unreachable from this network, so a procurement/news section there could not be reviewed; therefore annual/monthly counts and latest date cannot be established as zero. The fund demonstrably issued tenders in July 2026 via newspapers, so source inactivity cannot be inferred.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "www.shmff.gov.eg and shmff.gov.eg: curl 000/no response on repeated attempts; cservices.shmff.gov.eg/Tenders/ loads but is empty. No certificate warning encountered.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Verify https://www.shmff.gov.eg/ from an Egyptian network and locate its news/procurement section; keep cservices Tenders URL only if it is repopulated.",
+      "extraction_notes": "Static HTML page, currently empty; legacy items were PDF links. If repopulated, HTML+PDF scraping is trivial, but present maintenance risk is very high (stale/empty section, main domain unreachable). Weak source."
+    },
+    {
+      "source_id": "SRC-079",
+      "source_name": "Sohag University",
+      "original_url": "https://www.sohag-univ.edu.eg/ar/category/%D8%A7%D8%AF%D8%A7%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A7%D8%AA/",
+      "actual_procurement_urls": [
+        "https://www.sohag-univ.edu.eg/ar/category/%D8%A7%D8%AF%D8%A7%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A7%D8%AA/",
+        "https://www.sohag-univ.edu.eg/ar/wp-json/wp/v2/posts?categories=345&per_page=100"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 12,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-10-11",
+      "latest_title": "اعلان عن طرح المناقصات العامه و المزايدة العلنية (المناقصة العامة رقم 7 ورقم 8 لسنة 2026/2027)",
+      "latest_url": "https://www.sohag-univ.edu.eg/ar/%d8%a7%d8%b9%d9%84%d8%a7%d9%86-%d8%b9%d9%86-%d8%b7%d8%b1%d8%ad-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d9%87-%d9%88-%d8%a7%d9%84%d9%85%d8%b2%d8%a7%d9%8a/",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Annual window exclusions on the site: 5 public auctions (2026-07-07), limited lemon auction (2026-07-30, duplicate of one of the five), 1 auction inside the 2026-08-08 image announcement, 1 auction inside the 2026-10-11 image announcement, direct-order wood sale (2026-07-08), expression-of-interest for farm development (2026-07-26, not a tender/practice), green-manufacturing news (2026-08-23). Qualifying annual total 12 = 7 tenders (2026-07-08 spare parts/inks; 2026-07-27 chemicals; 2026-08-08 tenders 1,2,3 in scanned image; 2026-10-11 tenders 7,8 in scanned image) + 5 practices/RFQs (2026-07-08 printing supplies, engineering equipment, hearing aids; 2026-07-27 analytical device, advanced hearing aids). The 2026-07-27 hearing-aid post is titled أمر مباشر but its body and slug describe a competitive طلب عروض أسعار/ممارسة عامة, so it was counted as a practice.",
+      "methods": "WordPress REST API: category ادارة التعاقدات id 345 has only 12 posts total (2026-07-07..2026-08-23); fetched all with dates/content. Site-wide WP search in annual window for مناقصة (2), ممارسة, مزايدة (4), إدارة التعاقدات (11), توريد (12), المناقصات (2), اعلان (6) found two qualifying posts outside the category (2026-07-27 analytical-device practice; 2026-10-11 tender announcement). Downloaded and visually read the scanned announcement images for 2026-08-08 and 2026-10-11. External site: search as discovery only.",
+      "archive_urls": [
+        "https://www.sohag-univ.edu.eg/ar/wp-json/wp/v2/posts?categories=345&per_page=100"
+      ],
+      "limitations": "Tender numbering jumps from 3 (2026-08-08) to 7 (2026-10-11): tenders 4-6 were not found anywhere on the website and were presumably published only in newspapers/government portal; they are not publications of this source and were not counted. Category assignment is inconsistent (two qualifying posts are outside the contracts category), so extraction must search site-wide, not only the category.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete WP API review of the contracts category plus site-wide keyword searches found no qualifying post dated 2026-11-16..2026-12-16; latest qualifying post is 2026-10-11.",
+      "errors_and_alternatives": "",
+      "document_issues": "Two key announcements are scanned JPG images with empty post body (2026-08-08, 2026-10-11); each image contains multiple independent tenders plus one auction and requires OCR/visual reading.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress with public REST API (dates, titles, content) - easy extraction; but image-only announcements need OCR and multi-tender splitting, category is unreliable, and posting is sporadic (burst Jul-Oct 2026). Medium maintenance risk."
+    },
+    {
+      "source_id": "SRC-080",
+      "source_name": "South Cairo Electricity Distribution Company",
+      "original_url": "https://scedc.gov.eg/tenders.php",
+      "actual_procurement_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Nothing could be reviewed on the source. Newspaper/aggregator reports of company tenders (e.g. tenders 69-78 of 2026/2027 in Al-Ahram 2026-12-05; tenders 17-25 in Sep 2026; 43-46 in Oct 2026) prove organisational activity but are not verified publications on this website and were not counted.",
+      "methods": "Repeated attempts with generous timeouts: https/http, with/without www, browser user-agent and Accept-Language headers - all returned empty reply/connection closed (curl 52) or RemoteDisconnected. Text-fetch service also failed with network error. site:scedc.gov.eg search returned no results; general web search used for discovery/context only.",
+      "archive_urls": [],
+      "limitations": "Site unreachable from this network (possibly geo/IP filtering or server refusing non-Egyptian traffic). Inaccessible is not zero: frequency, latest date and monthly count are all Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "https://scedc.gov.eg/tenders.php, http://scedc.gov.eg/tenders.php, https://www.scedc.gov.eg/tenders.php: empty reply from server every time. No certificate warning; no login/CAPTCHA encountered because no response was received.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Retry the same official URL from an Egyptian IP/browser; if it loads there, it remains the correct procurement URL.",
+      "extraction_notes": "Unknown format (legacy .php page). Access ease currently nil from this network; high maintenance/access risk despite evidently high tender volume in newspapers. Do not select until reachability is proven."
+    },
+    {
+      "source_id": "SRC-081",
+      "source_name": "South Sinai Governorate",
+      "original_url": "https://southsinai.gov.eg/Advertisement",
+      "actual_procurement_urls": [
+        "https://southsinai.gov.eg/Advertisement"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 17,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-18",
+      "latest_title": "عملية / توريد سيارة دوبل كابينة مجهزة بمعدات مكافحة الافات والبعوض بمدينة رأس سدر (الممارسة العامة)",
+      "latest_url": "https://southsinai.gov.eg/Advertisement/Details/2776",
+      "count_month": 1,
+      "tender_count_month": 0,
+      "practice_count_month": 1,
+      "exclusions": "Annual window: 179 announcements reviewed detail-by-detail. Excluded 47 auctions/usufruct/rental مزايدات, 1 postponement of envelope opening (2026-09-21), 2 direct-agreement operations (2026-09-03, 2026-05-25), and general announcements/notices/jobs/events. Qualifying 17 = tenders: 2025-12-23 computers; 2026-03-10 lighting equipment reissue; 2026-08-01 Ras Sedr vehicles; 2026-08-14 two Sharm El Sheikh tenders (lighting equipment, lighting networks) in one post with 2 auctions; 2026-10-20 vehicle maintenance; 2026-11-09 three Sharm El Sheikh tenders (security, cleaning, civil-protection HQ) in one post; 2026-11-11 fire network. Practices/RFQs: 2026-02-01 air-conditioning maintenance quotations; 2026-06-07 consultancy study; 2026-08-31 camera-storage مقايسة; 2026-09-19 two camera مقايسة posts; 2026-11-01 technological-centre equipment (two-envelope, misworded as مزايدة in body); 2026-11-18 general practice vehicle supply (filed under إعلانات عامة).",
+      "methods": "Single archive page lists all 783 announcements (2021-2026) with category, title, publication date (تاريخ النشر on detail pages) and detail IDs; parsed all, then fetched and classified every one of the 179 detail pages dated in the annual window, and all 16 in the monthly window. Categories are unreliable, so classification used body text (مناقصة/ممارسة/مقايسة/مزايدة/اتفاق مباشر/تأجيل).",
+      "archive_urls": [
+        "https://southsinai.gov.eg/Advertisement"
+      ],
+      "limitations": "Category labels misfile tenders/practices under إعلانات عامة/مزايدات and auctions under مناقصات; some bodies are OCR-degraded scanned text and one session date is mistyped 2029. Multi-operation posts were split per independent operation.",
+      "monthly_evidence": [
+        {
+          "title": "عملية / توريد سيارة دوبل كابينة مجهزة بمعدات مكافحة الافات والبعوض بمدينة رأس سدر - الممارسة العامة للعام المالي 2026/2027",
+          "date": "2026-11-18",
+          "url": "https://southsinai.gov.eg/Advertisement/Details/2776",
+          "reference": "Advertisement/Details/2776",
+          "type": "practice"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Server-rendered HTML archive with stable detail URLs and explicit publication dates - easy scraping; but must classify by body keywords, not category, and split multi-operation posts. Attachments are images/PDFs. Medium-low maintenance risk; good source."
+    },
+    {
+      "source_id": "SRC-340",
+      "source_name": "SRTA-City / Egypt Research Network supplier register",
+      "original_url": "https://srtacity.sci.eg/ar/blog/243",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Supplied URL is a 2025-12-18 news post about joining the Egypt Research Network (ERG); supplier registration for future purchases is mentioned only as one ERG service for startups - supplier registration without opportunities, excluded. All annual-window blog posts are research/news/events. Newspaper-reported SRTA-City tenders (e.g. Feb, Apr, Oct/Nov 2026) are not on this website and were not counted.",
+      "methods": "Opened supplied post; inspected site navigation (no tenders/procurement/supplier section in Arabic or English menus); reviewed blog archive pages 1-5 covering the annual window title-by-title (latest 2026-11-26, back to 2025-12-18 and earlier); site:srtacity.sci.eg search for مناقصة/ممارسة/مزايدة returned no results.",
+      "archive_urls": [
+        "https://srtacity.sci.eg/ar/blog"
+      ],
+      "limitations": "No procurement section exists on the official website as far as navigation, blog archive and site search show; the organisation publishes tenders in newspapers instead. Zero refers to this website source, not to the organisation.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of the annual-window blog archive and site navigation found no qualifying tender/practice publication; monthly window contains only news posts (2026-11-24, 2026-11-26).",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Remove/replace this source, or point it to the government procurement portal/newspaper channel where SRTA-City actually publishes; no official tenders URL was located.",
+      "extraction_notes": "Next.js site with dated blog; easy to scrape but contains no procurement data. Not usable as a tender source; very high selection risk."
+    },
+    {
+      "source_id": "SRC-082",
+      "source_name": "Suez Canal Authority",
+      "original_url": "https://www.suezcanal.gov.eg/English/Services/Pages/Tenders.aspx",
+      "actual_procurement_urls": [
+        "https://www.suezcanal.gov.eg/English/Services/Pages/Tenders.aspx"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "No tender listing could be reviewed. Supplier-registration announcements and tendering manuals found via search are registration/instructions without opportunities and were not counted.",
+      "methods": "Direct requests (https, bare domain, browser headers) returned HTTP 403 Forbidden (WAF) for the tenders page and homepage. A cached text fetch of the supplied URL (crawled 2026-12-05) shows only a service description: 'This service allows Suppliers to view and follow up tenders and bids online.' Official Arabic tendering/registration manuals found via search confirm the e-tendering service requires registered supplier login (commercial/tax documents). Workbook access is already marked Login. No account was created and no access control was bypassed.",
+      "archive_urls": [],
+      "limitations": "Tender listings sit behind supplier login and the site additionally returns 403 to this network; frequency, latest date and monthly count are Unknown, not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Forbidden on https://www.suezcanal.gov.eg/English/Services/Pages/Tenders.aspx, https://www.suezcanal.gov.eg/ and https://suezcanal.gov.eg/ (redirects to www). Arabic equivalent would be under /Arabic/Services/ but same WAF/login applies.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep supplied URL but flag Login + WAF; usable only with a registered supplier account accessed through an approved browser session.",
+      "extraction_notes": "SharePoint-style .aspx portal, login-gated e-tendering for registered suppliers, plus aggressive 403 WAF. Hardest access in this batch; high maintenance risk. Weak candidate unless supplier credentials are available."
+    },
+    {
+      "source_id": "SRC-083",
+      "source_name": "Suez Canal Economic Zone",
+      "original_url": "https://sczone.eg/tenders/",
+      "actual_procurement_urls": [
+        "https://sczone.eg/tenders/",
+        "https://sczone.eg/ar/tenders/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 22,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-16",
+      "latest_title": "الممارسة العامة رقم (8) لسنة 2026/2027 بشأن التعاقد على أعمال مكافحة الآفات والحشرات لمقر الهيئة بالعين السخنة وموانئ المنطقة الجنوبية",
+      "latest_url": "https://sczone.eg/tenders/",
+      "count_month": 3,
+      "tender_count_month": 0,
+      "practice_count_month": 3,
+      "exclusions": "Annual window: 28 announcements on the single archive page; excluded 6 auctions (2026-01-06, 2026-04-06 x2, 2026-05-10 x2, 2026-10-30). Qualifying 22 tenders/practices with explicit تاريخ النشر from 2025-12-30 to 2026-12-16.",
+      "methods": "Initial python request returned 406; retry with full browser user-agent/Accept-Language returned 200 (297KB). Parsed the complete archive page (37 announcements back to 2025-08-25), each with title, deadline/session details, terms PDF link and explicit publication date (تاريخ النشر). Arabic version is the same listing (duplicate, counted once).",
+      "archive_urls": [
+        "https://sczone.eg/tenders/"
+      ],
+      "limitations": "",
+      "monthly_evidence": [
+        {
+          "title": "الممارسة العامة رقم (6) لسنة 2026/2027 بشأن التعاقد مع شركة متخصصة للقيام بأعمال النظافة بميناء غرب بورسعيد",
+          "date": "2026-11-30",
+          "url": "https://sczone.eg/tenders/",
+          "reference": "ممارسة عامة 6/2026-2027",
+          "type": "practice"
+        },
+        {
+          "title": "الممارسة العامة رقم (7) لسنة 2026/2027 بشأن تجديد رخص التشغيل لأجهزة تأمين الشبكات والمعلومات وتوريد أجهزة تأمين الشبكات",
+          "date": "2026-12-16",
+          "url": "https://sczone.eg/tenders/",
+          "reference": "ممارسة عامة 7/2026-2027",
+          "type": "practice"
+        },
+        {
+          "title": "الممارسة العامة رقم (8) لسنة 2026/2027 بشأن التعاقد على أعمال مكافحة الآفات والحشرات لمقر الهيئة بالعين السخنة وموانئ المنطقة الجنوبية",
+          "date": "2026-12-16",
+          "url": "https://sczone.eg/tenders/",
+          "reference": "ممارسة عامة 8/2026-2027",
+          "type": "practice"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress single-page archive, explicit publication dates, terms PDFs in /uplibrary/. Needs browser-like headers (406 otherwise). Easy, reliable extraction; low maintenance risk. Strong source."
+    },
+    {
+      "source_id": "SRC-280",
+      "source_name": "Sugar and Integrated Industries Company tenders",
+      "original_url": "https://www.siicegypt.com/tenders",
+      "actual_procurement_urls": [
+        "https://www.siicegypt.com/tenders"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 40,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Excluded 1 public auction (مزايدة عامة 5/2026, 10,000 tons vinasse, session 2026-10-20) and 2 blank-title entries with broken pdf/ links (session 2026-12-15). Reissues marked r (3772r, 3700r) are genuine reissues but their publication dates are unverifiable like the rest.",
+      "methods": "Parsed all 55 listing entries (title, displayed date, PDF link). Downloaded sample PDFs and rendered page 1: the displayed date is the envelope-opening session date (جلسة فض المظاريف, e.g. hydrochloric-acid tender session 2026-11-23), not publication. PDFs are scanned images with no text layer and no publication date inside. HEAD requests for all 53 PDFs show Last-Modified upload batches (e.g. 12 files on 2026-12-06..09; Nov-session files uploaded 2026-11-01/10), but file modification dates must not be substituted for publication dates, so exact monthly count, latest publication date and frequency band remain Unknown. Annual minimum 40 = named tenders with session dates 2026-09-15..2026-12-16 (excluding auction/blanks), necessarily announced within the annual window; the true annual total could reach/exceed 52 because earlier items are no longer listed and Dec-uploaded Jan-2027-session tenders cannot be dated reliably.",
+      "archive_urls": [
+        "https://www.siicegypt.com/tenders"
+      ],
+      "limitations": "No publication date anywhere: listing shows session date only, PDFs are scanned tender forms stating session date and reference. One entry (5000/3788) shows session 2026-01-18 but was uploaded 2026-12-06, evidently a year typo for 2027. Archive appears truncated to roughly Sep 2026 onward.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "All sampled PDFs are scanned images (iLovePDF producer, no extractable text) requiring OCR; 2 entries have empty title and broken href='pdf/'. Arabic filenames with spaces need URL-encoding.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML listing is easy to scrape and volume is high (55 current entries, batch uploads), but every tender document is a scanned PDF needing OCR and the site provides no publication date - a daily-diff crawler (first-seen date) would be required for dating. Medium-high maintenance risk; strong volume, weak metadata."
+    },
+    {
+      "source_id": "SRC-338",
+      "source_name": "Tanta University",
+      "original_url": "https://tanta.edu.eg/bid.aspx",
+      "actual_procurement_urls": [
+        "https://tanta.edu.eg/bid.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Central bid page lists 21 old items (2020-2021); direct-order items (e.g. 2021-05-24, 2021-03-15) excluded. Latest qualifying item on that page is a local tender dated 2021-01-27. A later faculty tender was verified on eng.tanta.edu.eg (limited tender for stationery, 2025-10-06), proving tenders also appear in faculty news, so neither date can be certified as the source's latest. Newspaper-reported Tanta tenders in Nov-Dec 2026 are not website publications and were not counted.",
+      "methods": "Opened bid.aspx: page states last update 14/2/2022, 21 items linking to News_Details; fetched all 21 detail pages for dates/types. Site search for مناقصة/ممارسة/كراسة الشروط on tanta.edu.eg and faculty subdomains found only pre-annual-window tenders (latest 2025-10-06, Faculty of Engineering) plus thesis-defence noise (مناقشة). Faculty subdomains and the huge news archive could not be exhaustively reviewed.",
+      "archive_urls": [
+        "https://tanta.edu.eg/bid.aspx"
+      ],
+      "limitations": "Central procurement page is stale since 2022 while faculties publish tenders sporadically in their own news sections; complete annual/monthly coverage across all faculty subdomains is not feasible from the supplied URL, so frequency, latest date and monthly count are Unknown rather than zero. Observed latest qualifying website tender: 2025-10-06 (eng.tanta.edu.eg News_Details id=95643).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep bid.aspx as the nominal section but flag stale; a usable source would need monitoring of faculty news subdomains (e.g. eng.tanta.edu.eg) or the government procurement portal.",
+      "extraction_notes": "Legacy ASP.NET pages, no dates on the listing itself (dates only on detail pages), stale central section, scattered faculty postings. Hard to extract reliably; high maintenance risk. Weak source."
+    }
+  ]
+}

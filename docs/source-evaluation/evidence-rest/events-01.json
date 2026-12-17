@@ -1,0 +1,281 @@
+{
+  "batch": "events-01",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-224",
+      "source_name": "10times Egypt finance events",
+      "original_url": "https://10times.com/egypt/finance",
+      "actual_urls": [
+        "https://10times.com/egypt/finance"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Featured/global promo events outside Egypt-finance scope, training courses and duplicates would need exclusion; no item counted without a listing date.",
+      "methods": "Direct fetch 2026-12-17 returned HTTP 403 Cloudflare 'Just a moment...' challenge (not bypassed). Text-fetch crawler copy crawled 2026-09-07 showed Egypt Banking & Finance listing (event dates Sep-Oct 2026, city, type/sector) with 'Sign in to view more events'; no listing/publication dates shown. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://10times.com/egypt/finance"
+      ],
+      "limitations": "Live page bot-blocked and guest browsing limited by sign-in; only stale Sep 2026 crawl available, so Nov-Dec 2026 window and annual volume cannot be verified. Aggregator shows event dates only, no added/listing date field observed.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare challenge on direct fetch; sign-in wall for more events. No login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML aggregator cards (title, event dates, city, type, sector); no OCR needed but access is the blocker (Cloudflare + sign-in). Schema fields: event dates/city/type/sector present, price/registration/attendance only on detail pages. Egypt relevance high for finance scope; duplication risk high vs organizer/Eventbrite/Entasher; maintenance risk high due to bot wall. Weak candidate unless official API/partner feed obtained."
+    },
+    {
+      "source_id": "SRC-316",
+      "source_name": "10times — Egypt International Exhibition Center (EIEC)",
+      "original_url": "https://10times.com/venues/egypt-international-exhibition-center",
+      "actual_urls": [
+        "https://10times.com/venues/egypt-international-exhibition-center"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Non-EIEC and featured global events would be excluded; nothing counted.",
+      "methods": "Direct fetch HTTP 403 Cloudflare challenge; text-fetch copy (crawled 2026-10-15) showed only 'Quick check - you're human, right? Log in to continue' guest limit. No listing content or dates retrievable. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://10times.com/venues/egypt-international-exhibition-center"
+      ],
+      "limitations": "Complete access failure for research purposes; venue listing, archive and any listing dates unverifiable. Inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare + login-to-continue wall; not bypassed, no account created.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use EIEC official venue calendar / Entasher EIEC events as substitute source instead of this 10times venue page.",
+      "extraction_notes": "Venue aggregator HTML; extractability poor due to bot/login wall, no OCR issue. Fields expected: event dates/venue/city/type; price/registration on details. Egypt relevance high (EIEC New Cairo expos) but duplication with Entasher/organizers high and maintenance/access risk very high. Not recommended as primary source."
+    },
+    {
+      "source_id": "SRC-211",
+      "source_name": "Academic World Research",
+      "original_url": "https://academicworldresearch.org/countries/egypt",
+      "actual_urls": [
+        "https://academicworldresearch.org/countries/egypt"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Nothing counted; organizer-submitted conference spam/duplicates would need heavy exclusion if accessible.",
+      "methods": "Direct fetch failed (chunked-encoding break) and curl retry returned HTTP 403 Cloudflare 'Just a moment...' challenge; text-fetch domain blocked by policy. External search used for discovery only and returned no usable listing-date evidence for this domain (snippets are not count evidence). Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://academicworldresearch.org/countries/egypt"
+      ],
+      "limitations": "No page content, archive, pagination or listing dates could be verified; annual/monthly/latest all Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare challenge on retry; connection break on first fetch. CAPTCHA/bot check not bypassed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Conference aggregator (organizer-submitted listings by country); HTML scraping blocked by Cloudflare, no OCR. Expected fields: event dates/city/topic, registration via organizer; price/attendance usually absent. Egypt relevance nominal but quality/duplication risk very high (predatory-conference style aggregator network); maintenance risk high. Not recommended."
+    },
+    {
+      "source_id": "SRC-210",
+      "source_name": "Conference Alerts",
+      "original_url": "https://conferencealerts.co.in/cairo/radiology",
+      "actual_urls": [
+        "https://conferencealerts.co.in/cairo/radiology"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Scope is narrow (Cairo + radiology only); nothing counted.",
+      "methods": "Direct fetch connection break; curl retry HTTP 403 Cloudflare challenge; text-fetch domain blocked by policy. Search discovery found no verifiable listing dates on this domain. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://conferencealerts.co.in/cairo/radiology"
+      ],
+      "limitations": "Listing/archive/dates unverifiable; all three measurements Unknown. Note scope mismatch: single city+specialty page is far narrower than a general Egypt events source.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare challenge; not bypassed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Broaden to a general Egypt/Cairo conferences listing if this aggregator is kept at all; radiology-only page will undercount events severely.",
+      "extraction_notes": "Aggregator HTML blocked by Cloudflare; no OCR. Expected fields: event date/city/topic, organizer link; price/registration/attendance sparse. Egypt relevance narrow, duplication high, data-quality and maintenance risk high. Not recommended."
+    },
+    {
+      "source_id": "SRC-225",
+      "source_name": "Conference Flow",
+      "original_url": "https://conference-flow.com/search?q=&from=&to=&online=false&topic=&country=&kind=&ai=false&page=1",
+      "actual_urls": [
+        "https://conference-flow.com/search?q=&from=&to=&online=false&topic=&country=&kind=&ai=false&page=1",
+        "https://conference-flow.com/search?q=&from=&to=&online=false&topic=&country=Egypt&kind=&ai=false&page=1"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Supplied URL is an unfiltered global search (country empty) despite EG label - scope ambiguity flagged; Egypt-filtered variant also checked. Nothing counted without listing dates.",
+      "methods": "Page fetched HTTP 200 (JS-rendered React app; server HTML contains filters/topics/countries incl. Egypt, 'Searching... Loading...' placeholder, no results or dates in static HTML). No datePublished/listing-date field in page or metadata. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://conference-flow.com/search"
+      ],
+      "limitations": "Results load client-side via backend; no public listing/added date exposed in fetched HTML, so publication-date windows cannot be reconstructed. Annual/monthly/latest Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No HTTP error; JS rendering prevents static verification. Backend API not probed beyond public page assets.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use country=Egypt filtered search URL above as the Egypt-scoped entry point.",
+      "extraction_notes": "Modern JS directory; extraction needs headless rendering or a public API/feed, no OCR. Curated academic/professional conferences with topic/country/date filters - good schema fit for type/sector/city/event dates; price/registration likely on detail/organizer pages. Egypt relevance only with filter; duplication moderate; maintenance risk medium (new platform). Candidate only if listing dates/API confirmed."
+    },
+    {
+      "source_id": "SRC-209",
+      "source_name": "Egypt Education Fairs (EducationFair.net)",
+      "original_url": "https://www.educationfair.net/events/education-fairs-in-egypt/",
+      "actual_urls": [
+        "https://www.educationfair.net/events/education-fairs-in-egypt/",
+        "https://www.educationfair.net/event/international-education-fair-egypt/",
+        "https://www.educationfair.net/event/education-fair-north-africa/",
+        "https://www.educationfair.net/event/undergraduate-fair-egypt/",
+        "https://www.educationfair.net/event/boarding-and-private-school-fair-egypt/",
+        "https://www.educationfair.net/event/online-education-fair-north-africa/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen recurring-fair pages updated for 2027 editions are not new announcements each update; market-report/SEO content excluded. Nothing counted.",
+      "methods": "Listing page HTTP 200: 2027 Egypt schedule (14-16 Apr, 26-29 Apr, 28 Apr x2, 11 May 2027) with city and price. Page metadata datePublished 2023-12-10, dateModified 2026-12-15. All 5 Egypt event detail pages checked: datePublished 2024-06-11/12 (one 2025-10-22), dateModified Nov-Dec 2026 - modifications, not original publications, and must not be substituted. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://www.educationfair.net/events/"
+      ],
+      "limitations": "No new-listing dates for 2026 editions; recurring pages are edited in place, so exact Nov-Dec 2026 and annual new-announcement counts and latest publication cannot be established (observed modifications 2026-11-20..2026-12-15 are not publications).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors; very large HTML pages (~1.5MB).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML, easy scraping, no OCR. Excellent schema completeness for its niche: event dates, city, price in EUR/USD, type, registration link; sector=education, attendance/audience described. Egypt relevance high but narrow (student-recruitment fairs, exhibitor-facing pricing). Duplication low; maintenance low. Good niche source monitored by change-detection (dateModified/sitemap) rather than listing dates."
+    },
+    {
+      "source_id": "SRC-315",
+      "source_name": "Egyptian Universities — Conferences Directory",
+      "original_url": "https://egyptianuniversities.org/conferences/",
+      "actual_urls": [
+        "https://egyptianuniversities.org/conferences/",
+        "https://egyptianuniversities.org/conferences/page/2/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Stale/undated entries (e.g. MEPCON 2022, COP27-era items), duplicate titles (International Conference of Pharmaceutical Sciences listed twice) excluded from any count; nothing counted.",
+      "methods": "Pages 1-2 fetched HTTP 200: alphabetical/static title list with university and 'Egypt', links out to university/organizer sites; no event dates, no listing/publication dates, no date metadata. Page text even references Kuwait (template reuse), indicating stale maintenance. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://egyptianuniversities.org/conferences/",
+        "https://egyptianuniversities.org/conferences/page/2/"
+      ],
+      "limitations": "Undated static directory; cannot place any entry in annual/monthly windows or establish latest publication. All measurements Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML list, trivial to scrape, no OCR - but data is stale/undated with almost no schema fields (title + university only; no dates/city/price/registration/attendance). Egypt relevance nominal, duplication/staleness risk very high, maintenance apparently abandoned. Not recommended except as a seed list of university conference pages."
+    },
+    {
+      "source_id": "SRC-215",
+      "source_name": "Entasher",
+      "original_url": "https://entasher.com/eg/events/industry/Furniture",
+      "actual_urls": [
+        "https://entasher.com/eg/events/industry/Furniture",
+        "https://entasher.com/eg/events"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Supplied scope is Furniture industry only (2 upcoming: Design Show Egypt Jun 2027, Egypt Home Tex Sep-Oct 2027); concerts/festivals/bazaars on the all-events page would be excluded as non-qualifying. Nothing counted without listing dates.",
+      "methods": "Furniture page and all-Egypt events page HTTP 200. Cards show event dates, type, city, description; filters by month/year/industry/type, pagination (7 pages all-events), free PDF schedule. No listing/publication/added date on cards or metadata (no datePublished). Upcoming-only by default ('excluding past events'). Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://entasher.com/eg/events",
+        "https://entasher.com/eg/events/industry/Furniture"
+      ],
+      "limitations": "Aggregator exposes event dates only, no listing dates, and hides past events by default; exact publication-window counts and latest publication unverifiable. All measurements Unknown despite clearly active calendar (124 Egypt events in filter counts).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Broaden entry point to https://entasher.com/eg/events (all industries) - Furniture-only URL misses most Egypt expos/conferences.",
+      "extraction_notes": "Server-rendered HTML + downloadable PDF schedule; easy extraction, OCR only if using PDF. Strong schema fit: event dates, city/venue area, type, industry/sector, description; price/registration/attendance usually absent (RFQ/organizer link instead). Egypt relevance very high, duplication moderate vs 10times/organizers, maintenance low-medium. Strong candidate for forward monitoring with first-seen dating by the crawler, since source itself gives no listing dates."
+    },
+    {
+      "source_id": "SRC-313",
+      "source_name": "Eventbrite — Cairo, Egypt Events",
+      "original_url": "https://www.eventbrite.com/d/egypt--al-qahirah/events/",
+      "actual_urls": [
+        "https://www.eventbrite.com/d/egypt--al-qahirah/events/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Social walks/dinners, film livestreams, courses and non-Cairo/online items in embedded data excluded; duplicate embedded entries (same event repeated) deduplicated. EDUGATE Summer Cairo 2027 published 2026-12-16T23:46Z = 2026-12-17 Africa/Cairo, after cutoff, excluded.",
+      "methods": "Discovery page HTTP 200 with embedded JSON including per-event 'published' timestamps (19 entries incl. duplicates). In-window qualifying observed: 2027 Visions Workshop 2026-11-22, Vulnerable God seminar 2026-12-09 (AI Studio kids-animation class 2026-11-24 borderline training). But discovery lists upcoming events only - events published in-window that already ended, were cancelled, or fall beyond the first discovery page are missing, so exact count/latest cannot be established. Annual window 2025-12-17..2026-12-16 and monthly window 2026-11-16..2026-12-16 assessed independently; event start dates/deadlines never substituted for listing/publication dates; inaccessible/undated is not zero.",
+      "archive_urls": [
+        "https://www.eventbrite.com/d/egypt--al-qahirah/events/"
+      ],
+      "limitations": "Upcoming-only, relevance-ranked discovery with no complete archive/pagination by publication date; exact monthly/annual counts Unknown and latest publication not establishable (latest observed qualifying in-window 2026-12-09 is an observation only, hence latest_date left empty).",
+      "monthly_evidence": [
+        {
+          "title": "2027 VISIONS WORKSHOP",
+          "date": "2026-11-22",
+          "url": "https://www.eventbrite.com/e/2027-visions-workshop-tickets-2004867440484",
+          "reference": "Embedded JSON published=2026-11-22T23:23:49Z; observed in-window qualifying workshop, NOT an exact count"
+        },
+        {
+          "title": "Vulnerable God - A Seminar with Father Kenneth Tanner and the OTC panel",
+          "date": "2026-12-09",
+          "url": "https://www.eventbrite.com/d/egypt--al-qahirah/events/",
+          "reference": "Embedded JSON published=2026-12-09T15:15:43Z; observed in-window seminar, NOT an exact count"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors on discovery page.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Embedded JSON in HTML is highly extractable (name, start/end, venue, published timestamp, URL) - best listing-date data in this batch, no OCR. Schema completeness high: dates, venue/city, registration/ticket link, price on detail pages, type/sector via categories; attendance rarely. Egypt/Cairo relevance high but noisy (social/entertainment mixed with conferences/workshops/fairs - needs category filtering). Duplication moderate; maintenance risk medium (layout/JSON changes, ToS). Strong candidate with category filters + first-seen/published-date capture."
+    }
+  ]
+}

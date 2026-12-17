@@ -1,0 +1,411 @@
+{
+  "batch": "batch-09",
+  "sources": [
+    {
+      "source_id": "SRC-053",
+      "source_name": "Ministry of Civil Aviation",
+      "original_url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/9",
+      "actual_procurement_urls": [
+        "https://web.civilaviation.gov.eg/Moca/Ads",
+        "https://web.civilaviation.gov.eg/Moca/AdsDetails/9"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 18,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2025-12-17",
+      "latest_title": "تعلن وزارة الطيران المدنى عن طرح العمليات (8 مناقصات عامة + 10 ممارسات عامة)",
+      "latest_url": "https://web.civilaviation.gov.eg/Moca/AdsDetails/9",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Ads archive has only 8 notices total. Excluded: Hurghada PPP prequalification results 2026-09-28 (evaluation result), two PPP extension notices 2026-02-13 and 2026-03-12, original PPP prequalification invitation 2025-12-10 (before annual window and prequalification, not tender/practice), 2023/2021 award/grant notices. The single qualifying notice dated 2025-12-17 contains 8 general tenders + 10 general practices counted individually = 18 annual.",
+      "methods": "Opened supplied detail page, followed الإعلانات to full Ads archive (8 notices, no pagination), opened AdsDetails 12/11/10/9/8 and counted individual operations inside the 2025-12-17 notice.",
+      "archive_urls": [
+        "https://web.civilaviation.gov.eg/Moca/Ads"
+      ],
+      "limitations": "Announcement start date (من تاريخ) used as publication date; no separate publish timestamp shown.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete Ads archive reviewed; newest notice 2026-09-28 is a prequalification result, no qualifying tender/practice published 2026-11-16..2026-12-16; latest qualifying is 2025-12-17.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML, easy scrape; notices are HTML text with occasional attachment download; no OCR needed for listing, low volume, low maintenance. Weak source by recency despite 18 in one batch."
+    },
+    {
+      "source_id": "SRC-054",
+      "source_name": "Ministry of Communications and Information Technology",
+      "original_url": "https://mcit.gov.eg/en/Tenders",
+      "actual_procurement_urls": [
+        "https://mcit.gov.eg/en/Tenders",
+        "https://mcit.gov.eg/en/Tenders/5495"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 20,
+      "annual_count_is_minimum": true,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-08",
+      "latest_title": "Invitation to Bid No. 4 of FY 2026–27 for the Procurement of Batteries and Wheels for MCIT Headquarters Vehicles",
+      "latest_url": "https://mcit.gov.eg/en/Tenders/5495",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Land usufruct-rights invitation (Maadi Technology Park plots) treated as auction-like rights disposal and not counted. Arabic/English duplicates not double counted; tender dossier PDFs are attachments of the same announcements.",
+      "methods": "Direct curl/urllib repeatedly dropped (empty reply, curl 52) on http/https/www variants; verified via crawler copy of listing page 1 (crawled 2026-12-17) showing newest items 2026-11-08 x2, 2026-09-17 x2, 2026-05-21, 2026-05-10 x2, 2026-04-24, 2026-04-20, pagination 1-6; opened detail 5495 confirming 08 Nov 2026; site: search verified additional dated FY2025-26 invitations Nos.15,16 (2025-12-31), 17,18 practices (2026-01-06), 19,20,21,24,27,29,33,34,35 in annual window (>=20 verified).",
+      "archive_urls": [
+        "https://mcit.gov.eg/en/Tenders"
+      ],
+      "limitations": "Pagination pages 2-6 not directly fetchable (server drops direct connections; pagination is JS/postback in crawler copy), so exact annual total not established. Monthly band is nevertheless bounded: FY2025-26 numbering reaches No.40 (2026-05-21) and FY2026-27 reaches No.4, capping annual qualifying at <=44, with >=20 verified, i.e. 12-51. Count/Month exact 0 from newest-first page 1: latest 2026-11-08 precedes window and next items are older.",
+      "monthly_evidence": [],
+      "zero_reason": "Newest-first listing page 1 (crawled 2026-12-17) shows latest publications 2026-11-08, before 2026-11-16; no qualifying publication in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "Direct fetch: RemoteDisconnected / curl exit 52 empty reply for https://mcit.gov.eg/en/Tenders, http and www variants. Crawler copy and detail pages accessible. No certificate issue; no bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML listing + PDF tender dossiers (scanned Arabic, OCR needed for dossier fields); listing dates/titles structured and easy if connection works from Egypt/browser; direct datacenter access blocked/dropped = maintenance/access risk. Good volume/quality source."
+    },
+    {
+      "source_id": "SRC-055",
+      "source_name": "Ministry of Electricity and Renewable Energy tender portal",
+      "original_url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+      "actual_procurement_urls": [
+        "http://www.moee.gov.eg/test_new/tender_new.aspx",
+        "http://www.moee.gov.eg/test_new/tender_exp.aspx",
+        "http://www.moee.gov.eg/test_new/tender_mo.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 35,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-05",
+      "latest_title": "توريد مولدات ديزل محملة على سيارة - مناقصة رقم (2025/2026/60) شركة البحيرة لتوزيع الكهرباء (one of 13 published 2026-12-05)",
+      "latest_url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+      "count_month": 19,
+      "tender_count_month": 19,
+      "practice_count_month": 0,
+      "exclusions": "Practices page (tender_mo.aspx), announcements (tender_anno.aspx) and invitations (tender_inv.aspx) all empty at review. No auctions/amendments in current+expired lists; all 19 are general tenders of affiliated electricity companies.",
+      "methods": "Fetched current tenders (15 rows, publish dates 2026-11-21..2026-12-05), expired tenders (20 rows, 2026-09-19..2026-11-21), practices/announcements/invitations pages (empty). Monthly window: 15 current + 4 expired published 2026-11-21 = 19, listed in monthly_evidence. Annual visible = 35 (Sep-Dec 2026).",
+      "archive_urls": [
+        "http://www.moee.gov.eg/test_new/tender_exp.aspx"
+      ],
+      "limitations": "Expired archive shows only 20 most recent expired rows back to 2026-09-19 with no pagination, so Dec2025-Aug2026 annual activity cannot be counted; frequency Unknown despite 35 verified minimum (could exceed 52). Monthly count exact because current+expired lists jointly cover the window (expired list extends well before 2026-11-16 and current list covers unexpired).",
+      "monthly_evidence": [
+        {
+          "title": "عملية تغيير بلاط الكنترول الرئيسي بالكامل بمحطة توليد كهرباء طلخا 750 م.و",
+          "date": "2026-12-02",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2027/2) - شركة وسط الدلتا لإنتاج الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد مولدات ديزل محملة على سيارة",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/60) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "التعاقد مع إستشارى متخصص بأنظمة تأمين الكاميرات و المراقبة",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/61) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "التعاقد مع إستشارى مسجل فى مكافحة الحريق",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/62) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "تأمين لوحات التوزيع بالهندسات بنظام الغمر الكلى",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/63) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد مجموعة بطاريات كاملة بالمحلول وتوريد أعمدة بطاريات",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/64) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد ونش تليسكوبى",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/65) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد أجهزة حاسب ألى و طابعات كمبيوتر",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/66) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد محولات زيتية",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/67) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد موزع جهد 24 ك.ف",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/68) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد كابلات جهد متوسط",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/69) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "توريد لوحات ربط حلقى",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/70) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "إنشاء إستراحات للعاملين بالعلمين",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/71) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "إنشاء إستراحات للعاملين بسيدى عبد الرحمن",
+          "date": "2026-12-05",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2025/2026/72) - شركة البحيرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "عملية تحديث منظومتين القدرة الغير منقطعة UPSبالموديول الأول بمحطة توليد كهرباء المركبة",
+          "date": "2026-11-21",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2027/5) - شركة الوجه القبلي لإنتاج الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "لتوريد كاوتش خارجى وداخلى وطاقية مقاس 14/15/825",
+          "date": "2026-11-21",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2025/224) - شركة شمال القاهرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "للتعاقد السنوى للقيام باعمال النظافة لمبانى الشركة",
+          "date": "2026-11-21",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2025/225) - شركة شمال القاهرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "لتوريد الوح اكريلك شفاف درجة اولى سمك 6مم بطول 200سم×عرض لا يقل عن 130سم",
+          "date": "2026-11-21",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2025/226) - شركة شمال القاهرة لتوزيع الكهرباء",
+          "type": "tender"
+        },
+        {
+          "title": "لتوريد وحدة توليد قدرة350 ك.ف أ بالكابينة العازلة للصوت واللوحات والملحقات",
+          "date": "2026-11-21",
+          "url": "http://www.moee.gov.eg/test_new/tender_new.aspx",
+          "reference": "(2026/2025/227) - شركة شمال القاهرة لتوزيع الكهرباء",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML tables with explicit تاريخ النشر, issuer, reference, dossier price, bond - very extractable, no OCR. HTTP only, legacy ASP.NET, affiliated-company scope (aggregates many electricity companies) = high volume, strong source; archive truncation means must poll frequently."
+    },
+    {
+      "source_id": "SRC-056",
+      "source_name": "Ministry of Interior",
+      "original_url": "https://www.moi.gov.eg/news/alltenderz",
+      "actual_procurement_urls": [
+        "https://www.moi.gov.eg/news/alltenderz"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None assessable; no announcements retrieved.",
+      "methods": "Direct fetch dropped (RemoteDisconnected / curl 52) on https and http; crawler copy (2026-11-12) shows مناقصات وممارسات table headers (رقم/نوع/عنوان/ثمن كراسه الشروط/تاريخ الانشاء) with no rows rendered (JS-loaded). site:moi.gov.eg search found only homepage links to the section, no dated tender detail pages.",
+      "archive_urls": [
+        "https://www.moi.gov.eg/news/alltenderz"
+      ],
+      "limitations": "Table data loads dynamically and direct access is dropped; annual/monthly/latest cannot be established. Inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Empty-reply connection drops on all variants tried; no certificate warning, no login/CAPTCHA encountered. Needs live-browser check from a network the site accepts.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "JS-loaded HTML table with creation-date column - potentially easy API/JSON extraction if endpoint reachable; currently high access risk from datacenter IPs."
+    },
+    {
+      "source_id": "SRC-057",
+      "source_name": "Ministry of Military Production and affiliates",
+      "original_url": "https://www.momp.gov.eg/Tenders/index",
+      "actual_procurement_urls": [
+        "https://www.momp.gov.eg/Tenders/index"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 10,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "All verified items are limited tenders (مناقصة محدودة) of the National Organization for Military Production; no auctions seen. Search snippets used only for discovery/observed dates, not exact counts.",
+      "methods": "Direct fetch dropped (curl 52) https/http/no-www; crawler copy 2026-12-13 shows قائمة المناقصات (0) with 'جاري تحميل المناقصات...' JS loading state. site: search verified dated detail pages (old /Ar/TenderDetials.aspx) in annual window: No.92/2025/2026 pub 2026-01-05, No.96 pub 2026-02-02, No.111 pub 2026-02-19, No.118 pub 2026-03-01, No.120 pub 2026-03-11, No.121/123/124/126 pub 2026-03-04, No.132 pub 2026-03-12 (>=10 verified; numbering to 132 by March indicates far higher volume but 52 distinct dated announcements could not be verified). No Nov/Dec 2026 dated items found in search.",
+      "archive_urls": [
+        "https://www.momp.gov.eg/Tenders/index"
+      ],
+      "limitations": "Listing is JS/API-driven and direct access dropped, so latest date, exact monthly count and 52+ verification could not be established. Observed latest dated item 2026-03-12 (No.132) is not established as latest, so latest_date left blank. Frequency Unknown per methodology despite strong numbering evidence of Weekly-or-more volume.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Empty-reply drops direct; crawler shell only. Needs live-browser/API endpoint discovery.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "New JS frontend + legacy detail pages with structured fields (reference, type, publish date, bond, dossier price) - excellent extraction potential via underlying API once reachable; currently high access risk. Likely very high volume."
+    },
+    {
+      "source_id": "SRC-058",
+      "source_name": "Ministry of Transport",
+      "original_url": "https://mot.gov.eg/Home/Tenders-And-Biddings",
+      "actual_procurement_urls": [
+        "https://mot.gov.eg/Home/Tenders-And-Biddings"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None assessable on-source. External aggregator reports (not counted): ministry general tender No.1 FY2026/2027 tires/batteries opening 2026-12-09 and No.2 stones opening 2026-12-27, indicating likely Nov/Dec 2026 activity that could not be verified on the official site.",
+      "methods": "Direct fetch dropped (RemoteDisconnected); crawler fetch failed network error; site:mot.gov.eg searches returned no indexed tender pages. External search only for discovery.",
+      "archive_urls": [],
+      "limitations": "Official procurement section could not be loaded at all; all three measurements Unknown. Inaccessible is not zero, and external evidence suggests activity exists.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Connection drops / network error on supplied URL; no certificate warning to proceed past, no alternative official URL verified. Needs live-browser retry.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Unknown format due to access failure; retest from browser/Egyptian IP before selecting."
+    },
+    {
+      "source_id": "SRC-059",
+      "source_name": "Minya Water and Wastewater Company",
+      "original_url": "https://miniawater.com/monakasat",
+      "actual_procurement_urls": [
+        "https://miniawater.com/monakasat",
+        "https://miniawater.com/monakasat?page=2"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 43,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-09-27",
+      "latest_title": "مناقصه عامه - مناقصات عامة أرقام 11-14 للعام المالي 2026/2027 (card /monakasat/114)",
+      "latest_url": "https://miniawater.com/monakasat/114",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "No auctions/practices in annual cards; all rows are general tenders. One IWSP2 donor-funded Request for Tenders counted once. Cards are newspaper notice images containing multiple tenders, counted per row: Sep2026 cards 4+1+1+1+2+1=10, Jun/Jul 1+2+1+1+2=7, May card 13 (Nos.59-71), Apr/May cards 1+5+6+1=13; total 43 across 16 cards.",
+      "methods": "Fetched listing pages 1-10 (9 cards/page, timestamps descending to 2021); annual window = 16 cards on pages 1-2 (2026-05-18..2026-09-27, next card 2025-04-29). Downloaded all 16 notice images and visually counted tender rows/references in each.",
+      "archive_urls": [
+        "https://miniawater.com/monakasat?page=2",
+        "https://miniawater.com/monakasat?page=3"
+      ],
+      "limitations": "Card timestamp is website posting date and lags newspaper publication (e.g. Aug newspaper notices posted 2026-09-27); using either date, annual total 43 and monthly 0 are unchanged. Generic card titles; scope only inside images.",
+      "monthly_evidence": [],
+      "zero_reason": "Newest card posted 2026-09-27; complete paginated archive shows no card in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "Notice images are low-resolution newspaper scans; row counting done visually, OCR will be needed and may struggle with small Arabic table text.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML cards (date+image) easy to poll; content is scanned newspaper images requiring OCR/vision per card, multi-tender tables. Good volume (43/yr), moderate extraction cost."
+    },
+    {
+      "source_id": "SRC-060",
+      "source_name": "Misr Petroleum Company",
+      "original_url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html",
+      "actual_procurement_urls": [
+        "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 7,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-10-04",
+      "latest_title": "المناقصة العامة الخاصة بتوريد تكييفات ٣ حصان (م ش 4/21/2026/2027، نشر الأخبار 2026-10-04)",
+      "latest_url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/air-con.pdf",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Excluded: assets auction notice (مناقصات الأصول المملوكة, 2015 newspaper مزايدة), 2012 postponement notice (supply.pdf), 10 internal tenders 2019-2020, and external tenders published before annual window (hoses-pipes 2025-11-27, newcomputer 2025-09-17, computer/light 2024-12, hoses 2024-01, zipper 2023-12, stationery 2023-11).",
+      "methods": "Downloaded all 26 linked PDFs/JPGs, rendered scanned PDFs to images and read fax/publication dates inside documents (newspaper publish dates stated in each fax). Annual qualifying visible: office-supplies 2026-04-17, print/inks 2026-05-20, elec 2026-06-16, computer-supplies 2026-07-08, 5-44-8-2026 plastic caps 2026-07-20, towels 2026-09-30, air-con 2026-10-04 = 7 minimum.",
+      "archive_urls": [
+        "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html"
+      ],
+      "limitations": "Static page with generic reused filenames (computer.pdf, hoses.pdf) suggests files may be overwritten, so annual total is a verified minimum and frequency left Unknown (observed band Quarterly) rather than risk misclassification. Monthly 0: page retains years of notices and newest document is 2026-10-04, none dated in window. Website posting dates not shown; document newspaper-publication dates used.",
+      "monthly_evidence": [],
+      "zero_reason": "All 26 documents on the page dated/inspected; newest qualifying publication 2026-10-04, none in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "All PDFs are scanned fax images with no text layer; dates/references require OCR/vision. Internal-tender JPGs similarly scanned.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML link list, easy polling and change detection by file hash; content scanned PDFs needing OCR; generic filenames = overwrite/dedup risk, hash-based dedup essential. Low-moderate volume."
+    },
+    {
+      "source_id": "SRC-061",
+      "source_name": "National Authority for Tunnels",
+      "original_url": "https://www.nat.gov.eg/TendersAr.aspx",
+      "actual_procurement_urls": [
+        "https://www.nat.gov.eg/TendersAr.aspx"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "External reports (not counted): general tender for printing/office supplies published in Al-Ahram 2026-01-13 and monorail civil-works tender opening 2026-05-05; Aug 2026 scrap auction excluded in principle. None verified on official site.",
+      "methods": "Direct fetch dropped (RemoteDisconnected); crawler fetch failed network error; site:nat.gov.eg search returned only news pages, no tender listing content.",
+      "archive_urls": [],
+      "limitations": "Official tenders page could not be loaded; all measurements Unknown. Inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Connection drops/network error; no certificate warning, no verified alternative official procurement URL. Needs live-browser retry (legacy .aspx page).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Legacy ASP.NET page, format unknown due to access failure; retest before selecting."
+    }
+  ]
+}

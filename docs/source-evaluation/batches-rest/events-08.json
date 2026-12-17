@@ -1,0 +1,38 @@
+[
+  {
+    "SourceID": "SRC-304",
+    "SourceName": "YLY Union (Ministry of Youth and Sports) — Employment Fair",
+    "URL": "https://www.ylyunion.com/employment-fair",
+    "Country": "EG",
+    "PublisherType": "Official",
+    "DataCategory": "Events",
+    "Description": "Official Ministry of Youth and Sports youth-led employment fair portal across Egyptian governorates.",
+    "AccessRequirements": "Public",
+    "Frequency": null,
+    "Last Event Publish Date": null,
+    "Count/Month": null,
+    "MethodCount": 0,
+    "SuccessfulMethods": 0,
+    "ExcelRow": 53,
+    "Category": "events",
+    "Sheet": "Sources_Events"
+  },
+  {
+    "SourceID": "SRC-266",
+    "SourceName": "Zewail City of Science, Technology and Innovation — Events",
+    "URL": "https://www.zewailcity.edu.eg/events",
+    "Country": "EG",
+    "PublisherType": "Official",
+    "DataCategory": "Events",
+    "Description": "Official campus events portal covering Career Action Day, capacity-building workshops, and summits.",
+    "AccessRequirements": "Public",
+    "Frequency": null,
+    "Last Event Publish Date": null,
+    "Count/Month": null,
+    "MethodCount": 0,
+    "SuccessfulMethods": 0,
+    "ExcelRow": 36,
+    "Category": "events",
+    "Sheet": "Sources_Events"
+  }
+]

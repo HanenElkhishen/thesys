@@ -1,0 +1,268 @@
+{
+  "batch": "grants-01",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-205",
+      "source_name": "Academy of Scientific Research and Technology (ASRT)",
+      "original_url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+      "actual_urls": [
+        "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+        "http://www.asrt.sci.eg/open-calls-ar/together-cycle-3/?lang=ar"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 9,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Training (SESAME, JINR school), research positions/jobs, UNESCO challenge/competition, diploma program, prizes excluded. Package counted as independent calls: RESPECT Cycle 3, GROWTH Master's/PhD (one program), NDTC, Green Innovation, PRISM, ICGEB Grants, ICGEB BIO-GUARD, ICGEB CRP (8 on 2026-03-25) + Together (Ma'an) Cycle 3 announced 2026-11-27 = 9 minimum. Golden Egret scholarship not counted in minimum.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened supplied MoHESR package announcement (Published 2026-03-25) with amounts/deadlines and ASRT links; Arabic/English search found Together Cycle 3 funding call announced 2026-11-27 (deadline reported 15 Dec 2026, later reports 15 Jan 2027) and AUC archive listing further ASRT calls (Imhotep, NSFC, PAS bilateral) by deadline only. ASRT own open-calls site could not be fetched, so annual/monthly completeness cannot be established; frequency could cross into Monthly, hence Unknown. Latest observed 2026-11-27 Together Cycle 3, but cannot establish it is the latest, so latest_date left empty.",
+      "archive_urls": [
+        "http://www.asrt.sci.eg/open-calls-ar/together-cycle-3/?lang=ar"
+      ],
+      "limitations": "asrt.sci.eg unreachable via fetch (DNS/timeout on RESPECT and Together URLs); no dated archive accessible. At least 1 qualifying call in monthly window (Together, 2026-11-27) but exact monthly count Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "ASRT links from MoHESR page failed DNS/timeout; used MoHESR announcement + dated Arabic news reports of ASRT announcement as corroboration only.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use ASRT open-calls section (asrt.sci.eg/open-calls-ar) once reachable, not a single MoHESR news item.",
+      "extraction_notes": "HTML news + linked ASRT call pages/forms; amounts (e.g. RESPECT up to EGP 3m), deadlines, sectors usually given; eligibility Egypt researchers/institutions, some international partners. High Egypt relevance, potentially high volume (Quarterly/Monthly band likely) but site reliability/maintenance risk high; duplication with AUC/STDF listings; OCR unlikely needed if HTML reachable."
+    },
+    {
+      "source_id": "SRC-174",
+      "source_name": "American Research Center in Egypt (ARCE), Antiquities Endowment Fund",
+      "original_url": "https://arce.org/grants/",
+      "actual_urls": [
+        "https://arce.org/grants/",
+        "https://arce.org/arce-archaeological-field-research-grant-research-supporting-members/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-15",
+      "latest_title": "ARCE 2027-2028 Antiquities Endowment Fund (AEF) grants - applications open (deadline 2027-02-15)",
+      "latest_url": "https://arce.org/grants/",
+      "count_month": 0,
+      "exclusions": "Fellowships, journal/library, AEF project/award pages, lectures excluded. RSM Archaeological Field Research Grant is a separate scheme announced alongside AEF; not counted for this AEF source (would still be Occasional if counted). Reminders after 2026-11-15 excluded.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened grants page (evergreen AEF description, 1-/3-year grants, categories) and RSM page (2027 guidelines/budget form, Submittable apply link). ARCE official social announcement dated 2026-11-15 opened 2027-2028 AEF+RSM applications, deadline 2027-02-15; corroborated by Brown Joukowsky announcement page. Previous cycle deadline was 2026-02-15 (announced before annual window). Single annual cycle.",
+      "archive_urls": [
+        "https://arce.org/grants/"
+      ],
+      "limitations": "Evergreen page carries no publish date/deadline itself; opening date taken from ARCE's dated official announcement. Amounts only in guidelines PDF/Submittable.",
+      "monthly_evidence": [],
+      "zero_reason": "Only qualifying AEF call in period published 2026-11-15, one day before monthly window; Nov/Dec posts were reminders of same call. No new call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML evergreen + PDF guidelines + Submittable application; deadline/eligibility (Egyptian antiquities >100 years, approvals) clear, amount in guidelines. Egypt-specific heritage niche; low volume (1/yr), easy extraction, monitor social/guidelines for opening date; low duplication."
+    },
+    {
+      "source_id": "SRC-200",
+      "source_name": "AUC Funding Opportunities",
+      "original_url": "https://www.aucegypt.edu/about/sponsored-programs/funding-opportunities",
+      "actual_urls": [
+        "https://www.aucegypt.edu/about/sponsored-programs/funding-opportunities"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Rolling/evergreen sponsor programs, duplicates (e.g. Wellcome Discovery Awards listed twice), awards/prizes and non-grant items in table excluded in principle, but table cannot be date-filtered by publication.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened full page: 'Open Funding Opportunities' table (rolling/multiple deadlines, OSP+sponsor deadlines Oct-Dec 2026) and 'Archived Funding Opportunities' table (deadline, title, sponsor, expected response) running 2023 to Oct 2026, dozens of 2026-deadline entries. No publication/posting date column anywhere; deadlines must not be substituted. Therefore annual count, frequency, latest date and monthly count all Unknown despite clearly high volume.",
+      "archive_urls": [
+        "https://www.aucegypt.edu/about/sponsored-programs/funding-opportunities"
+      ],
+      "limitations": "Aggregator/discovery table only; entries appear stale (active table still lists deadlines already passed by mid-Dec 2026; archive ends Oct 2026). Sponsor pages must be opened individually for amount/eligibility/publication date.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Single HTML table, very easy to scrape (title, sponsor, deadline, outbound official link) but missing amount, eligibility, sector, publish date required by funding schema; Egypt relevance via AUC curation for academic applicants, many global sponsors. High duplication risk with sponsor sources; value is discovery, not a countable primary source unless posting dates added."
+    },
+    {
+      "source_id": "SRC-179",
+      "source_name": "Australian Embassy Cairo, Direct Aid Program",
+      "original_url": "https://egypt.embassy.gov.au/caro/cooperation.html",
+      "actual_urls": [
+        "https://egypt.embassy.gov.au/caro/cooperation.html",
+        "https://dap.smartygrants.com.au/DAPCairo2627"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-08-31",
+      "latest_title": "Direct Aid Program 2026-27 Round - applications open (close 2026-09-22)",
+      "latest_url": "https://egypt.embassy.gov.au/caro/cooperation.html",
+      "count_month": 0,
+      "exclusions": "None; single annual small-grants round.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened embassy page: DAP annual small grants, rounds typically Aug/Sep, 2026-27 round open closing 2026-09-22 16:00 Cairo, SmartyGrants application link (submissions closed Sep 2026). Embassy official announcement dated 2026-08-31. One round in annual window.",
+      "archive_urls": [
+        "https://egypt.embassy.gov.au/caro/cooperation.html"
+      ],
+      "limitations": "Page is overwritten each round and carries no publish date or grant amount; opening date from embassy's dated announcement.",
+      "monthly_evidence": [],
+      "zero_reason": "2026-27 round published Aug 2026 and closed Sep 2026; no new round in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML page + SmartyGrants form/PDF; eligibility (Egypt-registered NGOs, also Sudan/Eritrea), sectors, deadline given; amount not on page (check DFAT guidelines). Egypt-relevant, 1/yr, easy extraction, low duplication, annual monitoring Aug/Sep."
+    },
+    {
+      "source_id": "SRC-208",
+      "source_name": "Bibliotheca Alexandrina, research grants",
+      "original_url": "https://www.bibalex.org/ASRT-BA-Grants/Home/Home.aspx",
+      "actual_urls": [
+        "https://www.bibalex.org/ASRT-BA-Grants/Home/Home.aspx",
+        "https://www.bibalex.org/ASRT-BA-Grants/news/Details.aspx?newsID=4"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2021-08-28",
+      "latest_title": "Joint ASRT-BA Research Grants Program for Young Researchers - Second Call",
+      "latest_url": "https://www.bibalex.org/ASRT-BA-Grants/news/Details.aspx?newsID=4",
+      "count_month": 0,
+      "exclusions": "First-call winner announcement, guidelines/how-to-apply evergreen pages, newsletters repeating 2021 call excluded.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened program home (no current call, quotes only), guidelines, how-to-apply, about (second call, deadline extended 2021-11-30), first-call winners, and dated news items: first call 2017-11-10, second call 2021-08-28. Arabic/English search found no later round. No qualifying call in annual or monthly window.",
+      "archive_urls": [
+        "https://www.bibalex.org/ASRT-BA-Grants/news/Details.aspx?newsID=4",
+        "https://www.bibalex.org/ASRT-BA-Grants/news/Details.aspx?newsID=3"
+      ],
+      "limitations": "Legacy ASP.NET site; program appears dormant since 2021.",
+      "monthly_evidence": [],
+      "zero_reason": "Latest verified call 2021-08-28; complete review of program news/pages shows no new call in monthly window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML, amount up to EGP 250,000, eligibility Egyptian/African postdocs <45, sectors, deadline historically clear. Egypt/Africa relevant but dormant 5+ years; very low priority, annual check only."
+    },
+    {
+      "source_id": "SRC-144",
+      "source_name": "British Council Egypt funding calls",
+      "original_url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+      "actual_urls": [
+        "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+        "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities/researcher-challenges-grants-2026",
+        "https://www.britishcouncil.org.eg/en/egypt-trans-national-education-tne-grant"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-07-22",
+      "latest_title": "Researcher Challenges Grants 2026",
+      "latest_url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities/researcher-challenges-grants-2026",
+      "count_month": 0,
+      "exclusions": "Women in STEM scholarships (scholarship, listed 'no calls open'), Gender Equality Partnership and Researcher Connect ('no calls open') excluded. Counted: TNE Exploratory Grants 2026 (clarifications by 2026-06-08, deadline 2026-07-06) and Researcher Challenges Grants 2026 (published 2026-07-22, deadline 2026-09-17).",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened listing page enumerating 5 programs with open/closed status and both open call pages. Researcher Challenges page states publication date 2026-07-22, up to GBP 40,000, UK lead + Egypt/Brazil/Morocco/Palestine partners. TNE page: up to GBP 25,000, UK lead, Egypt among 15 countries, deadline 2026-07-06. Search found no Nov/Dec 2026 Egypt call.",
+      "archive_urls": [
+        "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities"
+      ],
+      "limitations": "Listing status stale ('call is open' after deadlines passed); TNE page has no explicit publication date (bounded by clarification/deadline dates, within annual window).",
+      "monthly_evidence": [],
+      "zero_reason": "Both 2026 calls published mid-2026 with Jul/Sep deadlines; listing + search show no new call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean HTML with amount, deadline, eligible countries/applicants, sector, application platform link - excellent schema completeness. Egypt eligible but UK lead required. Low volume (2/yr), easy extraction, low duplication."
+    },
+    {
+      "source_id": "SRC-178",
+      "source_name": "Canada Fund for Local Initiatives, Egypt",
+      "original_url": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
+      "actual_urls": [
+        "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
+        "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/index.aspx?lang=eng"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Other countries' CFLI calls excluded (Egypt scope preserved).",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened Egypt 2026 page: status Closed, concept-note deadline 2026-05-10, average CAD 30,000-60,000/max 100,000, eligible local NGOs/academic/municipal entities, thematic priorities, date modified 2026-04-24. CFLI index confirms Egypt closed with same deadline. Single annual call; exact original publication date not stated (modified date not substituted; aggregators picked it up late Apr 2026), so latest_date left empty, observed Apr 2026.",
+      "archive_urls": [
+        "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/index.aspx?lang=eng"
+      ],
+      "limitations": "No publication date on official page; page overwritten annually.",
+      "monthly_evidence": [],
+      "zero_reason": "2026 Egypt call closed May 2026; index shows closed, no new Egypt call in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Structured HTML, excellent schema fields: amount, deadline, eligibility, sectors, application process (email concept note). Egypt-specific, 1/yr, easy extraction, low duplication; monitor Apr-May."
+    },
+    {
+      "source_id": "SRC-202",
+      "source_name": "Civil Society Support Fund (Egypt)",
+      "original_url": "https://www.csf.eg/en",
+      "actual_urls": [
+        "https://www.csf.eg/en",
+        "https://grants.csf.eg"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Crowdfunding campaigns on homepage, partner-qualification registration (Aug 2026), Hayat Giza service-implementation EOI (procurement-like), jobs, deadline extensions (2026-11-30 and 2026-12-12) excluded.",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened homepage (crowdfunding only, no dated grant listing) and FAQs (registered NGOs may apply for announced grants). Grants portal grants.csf.eg returned no extractable text (JS app). Arabic search of official social/aggregators verified at least 2 grant calls: Human Rights/economic empowerment 2026-2027 (announced Oct 2026, applications opened 2026-10-29, deadline 2026-11-30 extended to 4 Dec, up to EGP 2m) and Livelihoods CSF/LEE/2026/01 (announced early Nov 2026, opened 2026-11-12, deadline 2026-12-13 extended to 17 Dec, up to EGP 20m). Earlier 2026 calls cannot be enumerated from accessible archive, so frequency Unknown (at least Occasional, possibly Quarterly) and exact monthly count Unknown; both known calls predate monthly window, only extensions fell inside it. Latest observed early Nov 2026 but official publish date unverified, latest_date empty.",
+      "archive_urls": [
+        "https://grants.csf.eg"
+      ],
+      "limitations": "Grants portal JS-only/no extractable listing; homepage does not list calls; dates rely on official social announcements + aggregator post dates.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "grants.csf.eg fetch: page had no extractable content. Used csf.eg homepage/FAQs + Arabic official announcements via search.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Point source at grants.csf.eg (grants management system) plus official social announcements; csf.eg/en homepage alone misses calls.",
+      "extraction_notes": "Arabic-first; call guides (PDF via go.csf.eg links) contain amount, deadline, eligibility (Egyptian registered NGOs/foundations, Law 149/2019), sector, application via grants system - good schema completeness once guide obtained, possible PDF/OCR need. Very high Egypt relevance and large amounts; new fund (launched Sep 2025) so cadence/maintenance uncertain; extraction harder (JS portal)."
+    },
+    {
+      "source_id": "SRC-150",
+      "source_name": "Czech Embassy in Cairo Small Scale Projects",
+      "original_url": "https://mzv.gov.cz/cairo/en/economic_and_commercial_information/economic_and_commercial_section_of_the/call_for_proposals_small_scale_3.html",
+      "actual_urls": [
+        "https://mzv.gov.cz/cairo/en/economic_and_commercial_information/economic_and_commercial_section_of_the/call_for_proposals_small_scale_3.html",
+        "https://mzv.gov.cz/cairo/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-20",
+      "latest_title": "Call for Proposals - Small Scale Development Projects 2027",
+      "latest_url": "https://mzv.gov.cz/cairo/en/economic_and_commercial_information/economic_and_commercial_section_of_the/call_for_proposals_small_scale_3.html",
+      "count_month": 0,
+      "exclusions": "Other Czech embassies' SSP calls excluded (Cairo/Egypt-Sudan-Eritrea scope preserved).",
+      "methods": "Annual window 2025-12-17..2026-12-16; monthly window 2026-11-16..2026-12-16. Opened call page: annual SSP 2027, CZK 250,000-500,000, local legal entities in Egypt/Sudan/Eritrea, deadline 2026-10-10 by email with Excel+PDF identification form. Embassy homepage listing dates publication 2026-09-20 (updated 2026-09-22). One annual call in window.",
+      "archive_urls": [
+        "https://mzv.gov.cz/cairo/"
+      ],
+      "limitations": "Call page itself shows no date in extracted text; date from embassy homepage listing.",
+      "monthly_evidence": [],
+      "zero_reason": "2027 call published Sep 2026, closed Oct 2026; no new call in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean HTML, amount/deadline/eligibility/sectors/application email all present; identification form Excel/PDF. Egypt-eligible, 1/yr, easy extraction, low duplication; monitor Sep-Oct."
+    }
+  ]
+}

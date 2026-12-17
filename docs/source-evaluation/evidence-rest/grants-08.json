@@ -1,0 +1,273 @@
+{
+  "batch": "grants-08",
+  "category": "grants",
+  "sources": [
+    {
+      "actual_urls": [
+        "https://www.icgeb.org/grants/",
+        "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link"
+      ],
+      "archive_urls": [
+        "https://www.icgeb.org/grants/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "All 4 annual calls published Jan-Feb 2026 and closed 30 Apr 2026; page states next call opens beginning of 2027, so none in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-162",
+      "source_name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+      "original_url": "https://www.icgeb.org/grants/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 4,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-02-16",
+      "latest_title": "ICGEB-COMSTECH Research Grants 2026 CRP – Collaborative Research Programme",
+      "latest_url": "https://www.icgeb.org/grants/icgeb-comstech-research-grants-2026-crp-collaborative-research-programme/",
+      "count_month": 0,
+      "exclusions": "Fellowships, meetings/courses, procurement and impact stories excluded; only the 4 grant calls in the grants post type counted.",
+      "methods": "Opened grants page (4 closed 2026 calls, next call beginning 2027, deadline 30 Apr 2027) and enumerated the complete WordPress grants collection via WP REST API (X-WP-Total=4) with publication dates: Research Grants 2026-01-09, Biosecurity 2026-01-21, BiotechNet 2026-01-22, COMSTECH 2026-02-16; all deadlines 30 Apr 2026. Opened each call page for amount/eligibility.",
+      "limitations": "Publication dates are WP post dates (announcement); pages themselves show only closing dates.",
+      "extraction_notes": "Structured HTML + public WP REST API (excellent extractability, no OCR). Provides amount (EUR 9k-25k/yr by scheme), deadline, eligible member states (Egypt eligible for main CRP and Biosecurity/African member states; BiotechNet only Djibouti/Ethiopia/Kenya/Uganda; COMSTECH women <45 in common member states incl. Egypt), sector (life sciences/biotech), guidelines PDF and online application link. Low duplication/maintenance risk; annual January launch predictable. Strong for Egypt research audience."
+    },
+    {
+      "actual_urls": [
+        "https://www.mamacash.org/apply-for-a-grant/",
+        "https://www.mamacash.org/funds/solidarity-fund/",
+        "https://www.mamacash.org/funds/spark-fund/",
+        "https://www.mamacash.org/funds/resilience-fund/",
+        "https://www.mamacash.org/resources/mama-cash-2026-grantmaking-update/"
+      ],
+      "archive_urls": [
+        "https://www.mamacash.org/funds/",
+        "https://www.mamacash.org/apply-for-a-grant/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Only 2026 open windows were Apr and Aug-Sep 2026; comparison table and fund pages show no Nov-Dec 2026 window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-141",
+      "source_name": "Mama Cash",
+      "original_url": "https://www.mamacash.org/apply-for-a-grant/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-08-20",
+      "latest_title": "Spark Fund 2026 (applications open 20 Aug 2026)",
+      "latest_url": "https://www.mamacash.org/funds/spark-fund/",
+      "count_month": 0,
+      "exclusions": "Resilience Fund: no LOI window in 2026 (paused, official 2026 grantmaking update 2026-02-16; next window 17 Feb 2027). Revolution and Radical Love Funds are nomination-only with no dated open call - excluded. Renewals/grantee stories excluded.",
+      "methods": "Opened apply page comparison table (Solidarity open 1 Apr 2026 close 30 Apr 2026; Spark open 20 Aug 2026 close 20 Sep 2026; other funds blank), each fund page, and WP REST API for announcement posts (Solidarity announcement 2026-03-26; Spark 'opens soon' 2026-07-30). Opening dates used as publication dates.",
+      "limitations": "Announcement posts precede opening dates; opening date used consistently.",
+      "extraction_notes": "Clean HTML table + fund pages + WP API; no OCR. Provides amount (Solidarity EUR30-40k/1yr; Spark EUR5-12k), open/close dates, eligibility, application route. Egypt/MENA: Solidarity only for women's/feminist funds (global, incl. MENA funds); Spark only Netherlands/ABCSSS - not Egypt-eligible; Resilience (global, Egypt-relevant) paused in 2026. Low volume, low maintenance; monitor Feb 2027 Resilience reopening."
+    },
+    {
+      "actual_urls": [
+        "https://www.medwomensfund.org/submit-project.html",
+        "https://www.medwomensfund.org/appel-projets-cerv/see-beyond-call-for-proposals.html",
+        "https://www.medwomensfund.org/appel-projets-cerv/call-for-proposals.html"
+      ],
+      "archive_urls": [
+        "https://www.medwomensfund.org/submit-project.html"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "SEE BEYOND closed 15 Oct 2026 (before monthly window); December item was award/selection announcement only; core route evergreen with Sep 15 committee deadline, no new dated call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "Consortium partner page https://eiz.hr/en/grant/public-call-for-project-proposals-see-beyond/ returned 403 to script; search-indexed text used only to corroborate deadline, verified against MedWF page content.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-126",
+      "source_name": "Mediterranean Women's Fund",
+      "original_url": "https://www.medwomensfund.org/submit-project.html",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "SEE BEYOND call for proposals (closed; deadline 15 Oct 2026, exact opening/announcement date not published on official page)",
+      "latest_url": "https://www.medwomensfund.org/appel-projets-cerv/see-beyond-call-for-proposals.html",
+      "count_month": 0,
+      "exclusions": "Core grant route is evergreen (three selection committees/year, deadlines 15 Jan/5 May/15 Sep, invitation after first-step form) with no dated new call - excluded per methodology. SEE CHANGE call opened 1 Mar 2024 - outside window. 9 Dec 2026 selected-projects list is an award announcement - excluded.",
+      "methods": "Opened apply page and both call pages in nav (SEE BEYOND closed, SEE CHANGE closed). SEE BEYOND: EU CERV/Daphne, eligible Albania/Croatia/Cyprus/France/Greece/Italy only, selected list finalised 9 Dec 2026, projects start 1 Jan 2027; consortium partner EWI page confirms deadline 15 Oct 2026 and 10 Sep 2026 webinar, so call opened in 2026 annual window but exact opening date not stated on MedWF page (no date meta).",
+      "limitations": "Exact SEE BEYOND opening date unverifiable from official page, so latest_date left empty; annual count of 1 is secure (deadline/webinar in 2026, only two calls listed).",
+      "extraction_notes": "Static HTML, easy extraction, no OCR; application forms are .docx downloads. Call page gives eligible countries, sector (gender-based violence), selected grant amounts (EUR30-50k) but opening date/deadline were removed after closure - schema completeness drops post-deadline. Egypt: core fund Mediterranean incl. MENA women-led associations (Egypt-relevant, evergreen); SEE BEYOND NOT Egypt-eligible. Low volume; value is core evergreen listing rather than dated calls."
+    },
+    {
+      "actual_urls": [
+        "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+        "https://application.speciesconservation.org/"
+      ],
+      "archive_urls": [
+        "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "September window closed 15 Oct 2026; next window opens 4 Jan 2027; no window opened 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-196",
+      "source_name": "Mohamed bin Zayed Species Conservation Fund",
+      "original_url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-15",
+      "latest_title": "September 2026 application window (open 15 Sep 2026, closes 15 Oct 2026)",
+      "latest_url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+      "count_month": 0,
+      "exclusions": "Grant Explorer/awarded projects and case studies excluded (award announcements).",
+      "methods": "Official grants page states three funding rounds/year (January, May, September/October) and now lists 2027 windows (4-31 Jan, 1-31 May, 15 Sep-15 Oct 2027) while retaining 'applications submitted by 15 Oct 2026 receive response end Dec 2026'; application portal confirms closed until 04/01/2027 after 15 Oct 2026 deadline. Corroborated May 2026 window (deadline 31 May 2026) and Jan 2026 window (deadline 31 Jan 2026) via contemporaneous listings. Counted 3 windows opening in annual window: Jan, May, 15 Sep 2026.",
+      "limitations": "Page overwrites prior window dates with next year's; exact Jan/May 2026 opening days inferred from the fixed annual timetable shown for 2027 plus deadline corroboration - count of 3 rounds is secure, latest opening 15 Sep 2026 explicitly corroborated.",
+      "extraction_notes": "HTML page + separate application portal; no OCR. Provides amount (max USD25,000), window open/close dates, global eligibility (anyone directly involved in species conservation, Egypt/MENA fully eligible), sector, criteria/FAQ and apply link - high schema completeness. Predictable 3x/year cadence, very low maintenance/duplication risk. Strong niche source."
+    },
+    {
+      "actual_urls": [
+        "https://www.ned.org/apply-for-grant/en/",
+        "https://form.ned.org/f/proposal"
+      ],
+      "archive_urls": [
+        "https://www.ned.org/apply-for-grant/en/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "No dated new grant call published in annual or monthly window; only evergreen page updates/deadline rollovers.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-123",
+      "source_name": "National Endowment for Democracy (NED)",
+      "original_url": "https://www.ned.org/apply-for-grant/en/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen rolling grant programme: proposals accepted year-round, board decides 3x/year, late proposals roll to next meeting. Submission deadlines (21 Sep 2026, 27 Jan 2027, 28 Jun 2027 on current page; earlier 2026 deadlines 26 Jan/2 Jun 2026) are not dated new-call announcements, so no qualifying dated call counted. Active Grant Listing = awards, excluded. Fellowships/events excluded.",
+      "methods": "Opened full apply page (eligibility, themes, deadlines table, portal, forms) and checked navigation for any dated call/RFP section - none; single evergreen programme page in 7 languages (deduplicated).",
+      "limitations": "If BDI later decides to list rolling programmes as standing opportunities, NED is one standing listing, not 3 calls/year.",
+      "extraction_notes": "Clean HTML, no OCR. Page provides eligibility (NGOs/civic groups/independent media; MENA incl. Egypt explicitly via menaproposals), themes/sector, deadlines, forms and portal, but no grant amount range on page. High Egypt relevance as standing opportunity; zero dated-call volume means weak for activity-based selection, useful as evergreen directory entry. Low maintenance."
+    },
+    {
+      "actual_urls": [
+        "https://www.nationalgeographic.org/explore/grants-investments",
+        "https://funding.nationalgeographic.org/"
+      ],
+      "archive_urls": [
+        "https://www.nationalgeographic.org/explore/grants-investments"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Funding portal is login-gated for applications; public grants page used instead. No bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-137",
+      "source_name": "National Geographic Society Grants",
+      "original_url": "https://www.nationalgeographic.org/explore/grants-investments",
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "Observed (not confirmed latest): The Human Thread RFP, applications open 1 Oct 2026, deadline 1 Dec 2026",
+      "latest_url": "https://www.nationalgeographic.org/explore/grants-investments",
+      "count_month": "Unknown",
+      "exclusions": "Explorer stories, museum/education programmes, awards excluded. Historical open-call Level I/II model discontinued.",
+      "methods": "Opened grants page: RFP-style programme, currently 'We don't currently have any open opportunities', no archive of closed RFPs with opening dates; applications via login Funding Portal. Corroborated 2026 RFPs from contemporaneous listings: The Human Thread (open 1 Oct 2026, deadline 1 Dec 2026, USD20k/100k), Common Waters (closed 31 May 2026), Climate Pledge programme (closed May 2026), ocean stewardship education call (closed Jun 2026) - at least 4 in annual window, but full RFP list/opening dates not publicly archived, so annual band (Quarterly vs Monthly) and exact monthly count cannot be established. Human Thread deadline in monthly window does not count (opened 1 Oct).",
+      "limitations": "No public closed-RFP archive; portal requires account (not created). Cannot prove no RFP opened 2026-11-16..2026-12-16, hence Count/Month Unknown rather than 0; latest observed RFP opening 2026-10-01 cannot be confirmed as latest, so latest_date empty.",
+      "extraction_notes": "JS-heavy HTML; RFP details appear/disappear on one page (high maintenance, scrape frequently or miss calls; no OCR). When open, RFP gives amount tiers, deadline, eligibility (18+, worldwide incl. Egypt/MENA unless RFP-scoped), sector/focus area and portal link - good completeness but ephemeral. Duplication risk low. Medium-strong if monitored weekly."
+    },
+    {
+      "actual_urls": [
+        "https://english.rvo.nl/subsidy-guide",
+        "https://www.rvo.nl/subsidies-financiering?sortBy=title&sortOrder=ASC&status=3294%2C3295"
+      ],
+      "archive_urls": [
+        "https://english.rvo.nl/subsidy-guide",
+        "https://www.rvo.nl/subsidies-financiering"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "english.rvo.nl/subsidies-financing 404; cms.rvo.nl JSON:API 403; english sitemap 500. Dutch sitemap accessible but lastmod is modification date, not publication - not used for counting.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://english.rvo.nl/subsidy-guide (English) and https://www.rvo.nl/subsidies-financiering (complete Dutch guide)",
+      "source_id": "SRC-186",
+      "source_name": "Netherlands Enterprise Agency (RVO)",
+      "original_url": "https://www.rvo.nl/en/subsidies-programmes",
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "Observed scheme application periods in 2026 (e.g. Innowwide 5th call 1 Oct-1 Dec 2026; IJmuiden Ver Gamma-A/B application period 26 Nov-10 Dec 2026 announced Jun 2026) - latest announcement not established",
+      "latest_url": "https://english.rvo.nl/subsidy-guide",
+      "count_month": "Unknown",
+      "exclusions": "Events, news, case studies, registration/reporting services and repayable finance (e.g. Innovation Credit loans) excluded from qualifying grant calls where identifiable; Dutch-only schemes are within listed scope (directory is the full subsidy guide) but could not be fully enumerated.",
+      "methods": "Original URL redirects to english.rvo.nl/subsidy-guide (checked 2 Apr 2026); Dutch guide checked 10 Nov 2026. Listing is JS-driven with filters (status/sort) and no public archive by announcement/opening date; cms.rvo.nl JSON:API returned 403 to script. Sampled scheme pages/search: many 2026 application-period start dates across the year (Jan-Oct examples incl. SPRILA 20 Jan, SPULA 3 Feb, LiT 2 Apr, VEKI 7 May, DEI+ 16 Jun, TechBridge/EHUB 1 Oct, Innowwide 1 Oct, SWiG 2 Nov 2026), proving high volume, but exact annual total, latest announcement and exact 2026-11-16..2026-12-16 openings cannot be reliably enumerated from public listing - hence Unknowns, not estimates.",
+      "limitations": "Hundreds of schemes, mostly Dutch-language and Netherlands-applicant focused; scheme pages show application period and 'content checked' date, not original announcement date. English subset is incomplete vs Dutch guide.",
+      "extraction_notes": "Next.js JS directory + structured scheme pages (amount/budget, application period start/end, eligibility, sector, eLoket apply link) - good per-scheme completeness, no OCR, but listing extraction needs JS rendering/API access and Dutch translation. Egypt relevance low for most schemes (Dutch entrepreneurs); international schemes (Innowwide, UPF, DHI-type) occasionally MENA-relevant - filter by geography per scheme. High volume but high maintenance/duplication risk; weak Egypt fit despite activity."
+    },
+    {
+      "actual_urls": [
+        "https://onegms.unocha.org/",
+        "https://pfdata.unocha.org/"
+      ],
+      "archive_urls": [
+        "https://onegms.unocha.org/",
+        "https://pfdata.unocha.org/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No login/account created per rules; public PDFs and data hub used as alternatives.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-181",
+      "source_name": "OCHA Country-Based Pooled Funds (OneGMS)",
+      "original_url": "https://onegms.unocha.org/",
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "Observed 2026 allocations incl. Syria First Standard Allocation launch 5 Aug 2026 and Lebanon 2nd Reserve Allocation launch 12 Mar 2026 - latest global allocation not established",
+      "latest_url": "https://onegms.unocha.org/",
+      "count_month": "Unknown",
+      "exclusions": "Award/project data in Pooled Funds Data Hub excluded; reserve allocations restricted to pre-identified partners noted but still allocation launches. CERF excluded (separate fund).",
+      "methods": "OneGMS homepage is a login/accreditation portal (JS required, new authentication from 27 Jan 2026); no public listing/archive of allocation calls. Public allocation strategy PDFs on onegms.unocha.org/pubdocs confirm numerous 2026 launches across funds (Lebanon 12 Mar, Nigeria 13 Mar, Afghanistan 19 Apr/5 Jul, oPt 17 Jun, Syria 5 Aug x2, Sudan Jun/Aug, Ukraine Mar/Aug, etc.), proving frequent activity, but without a complete public register the exact annual count, latest launch and exact monthly-window count cannot be established - Unknowns, not zero.",
+      "limitations": "Allocations are country-fund specific, short windows (often 5-14 days), many invitation/pre-identified partner only; eligibility requires partner accreditation/due diligence in GMS. Egypt has no CBPF; MENA funds are Syria, Lebanon, oPt, Yemen (Iraq inactive).",
+      "extraction_notes": "Portal + PDF strategy documents (text PDFs, occasional OCR need). PDFs give allocation amount, launch/deadline, eligible partners/countries, sector priorities - good completeness per allocation, but discovery is the problem: no feed/API for calls, high maintenance, duplication risk across ReliefWeb/country pages. Egypt relevance indirect (MENA humanitarian NGOs); strong volume, weak extractability."
+    },
+    {
+      "actual_urls": [
+        "https://www.opentech.fund/funds/internet-freedom-fund/"
+      ],
+      "archive_urls": [
+        "https://www.opentech.fund/funds/internet-freedom-fund/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Rolling evergreen fund with no dated new call in annual or monthly window.",
+      "errors_and_alternatives": "HTTP 403 on direct fetch (both attempts); alternative text-fetch of same official URL succeeded. No CAPTCHA/login bypass.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-163",
+      "source_name": "Open Technology Fund (OTF), Internet Freedom Fund",
+      "original_url": "https://www.opentech.fund/funds/internet-freedom-fund/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen rolling fund: concept notes accepted on a rolling basis with no dated call/round announcement in the window - excluded per methodology. Award announcements/news excluded.",
+      "methods": "Direct script fetch returned 403 (bot protection) twice; official page then read successfully via text-fetch browser (crawled 2026-12-17): two-stage process, rolling applications, awards USD10,000-900,000 up to 24 months, ideal USD50-200k/6-12 months. Corroborated rolling status in Dec 2026 listings. No dated 2026 call found.",
+      "limitations": "403 to scripts may affect automated extraction; page content verified via browser text fetch.",
+      "extraction_notes": "HTML fund page + apply.opentech.fund concept-note system; bot protection (403) is an extraction risk - use browser rendering/low rate. Provides amount, rolling deadline (none), eligibility (individuals/orgs worldwide incl. Egypt/MENA except sanctioned countries), sector (internet freedom tech/research/digital security/convenings) and apply link. Standing-opportunity value high for Egypt tech/civil society; dated-call volume zero."
+    }
+  ]
+}

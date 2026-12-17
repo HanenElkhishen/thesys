@@ -1,0 +1,5333 @@
+{
+ "sources": [
+  {
+   "id": "SRC-228",
+   "name": "D-Prize",
+   "category": "competitions",
+   "url": "https://d-prize.org/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.0 freq=Occasional count_month=0 latest=2026-09-14 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-277",
+   "name": "Techne Summit",
+   "category": "competitions",
+   "url": "https://technesummit.com/2027/compete",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=50.0 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-226",
+   "name": "Global Student Entrepreneur Awards (GSEA)",
+   "category": "competitions",
+   "url": "https://eonetwork.org/gsea/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=40.0 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-227",
+   "name": "Bootstrap Directory competitions",
+   "category": "competitions",
+   "url": "https://bootstrapdirectory.com/competitions",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=35.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-271",
+   "name": "Exits MENA Xmatch",
+   "category": "competitions",
+   "url": "https://xmatch.exits.me/home.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=38.0 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-022",
+   "name": "Egypt University of Informatics (EUI) — Events & Open Days",
+   "category": "events",
+   "url": "https://eui.edu.eg/previous-events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=81.9 freq=Monthly count_month=4 latest=2026-12-01 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-223",
+   "name": "EgyptInnovate upcoming events",
+   "category": "events",
+   "url": "https://egyptinnovate.com/en/events/upcoming-events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=96.5 freq=Weekly or more count_month=28 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-304",
+   "name": "YLY Union (Ministry of Youth and Sports) — Employment Fair",
+   "category": "events",
+   "url": "https://www.ylyunion.com/news",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=65.1 freq=Unknown count_month=1 latest=2026-11-21 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-200",
+   "name": "AUC Open Day",
+   "category": "events",
+   "url": "https://www.aucegypt.edu/openday",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=48.0 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-208",
+   "name": "Bibliotheca Alexandrina — Events Calendar",
+   "category": "events",
+   "url": "https://www.bibalex.org/en//News//Index",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=59.5 freq=Unknown count_month=Unknown latest=2026-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-266",
+   "name": "Zewail City of Science, Technology and Innovation — Events",
+   "category": "events",
+   "url": "https://www.zewailcity.edu.eg/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=63.5 freq=Occasional count_month=0 latest=2026-10-21 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-285",
+   "name": "Cairo University — Faculty of Medicine (Kasr Al Ainy) Events",
+   "category": "events",
+   "url": "https://medicine.cu.edu.eg/faculty-events/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-287",
+   "name": "Ain Shams University — Annual International Conference",
+   "category": "events",
+   "url": "https://conferences.asu.edu.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=56.0 freq=Occasional count_month=0 latest=2026-03-29 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-288",
+   "name": "Alexandria University — Conferences and Seminars",
+   "category": "events",
+   "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13?limit=100",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=75.1 freq=Quarterly count_month=1 latest=2026-12-12 status=COMPLETE REVIEW; verified recent volume, accessible, extractable; downgraded: OCR-dependent details need review"
+  },
+  {
+   "id": "SRC-289",
+   "name": "Benha University — Conferences",
+   "category": "events",
+   "url": "https://bu.edu.eg/research/Conferences.php",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-06-17 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-290",
+   "name": "German University in Cairo (GUC) — Conferences & Symposiums",
+   "category": "events",
+   "url": "https://www.guc.edu.eg/en/home/events/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=46.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-300",
+   "name": "Economic Research Forum (ERF) — Annual Conference & CFP",
+   "category": "events",
+   "url": "https://erf.org.eg/wp-json/wp/v2/posts",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=66.5 freq=Occasional count_month=0 latest=2026-10-29 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-301",
+   "name": "National Radio Science Conference (NRSC / ASRT)",
+   "category": "events",
+   "url": "https://nrsc2026.horus.edu.eg/wp-json/wp/v2/pages?per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=45.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-302",
+   "name": "Egypt Forum (Cabinet NFPD)",
+   "category": "events",
+   "url": "https://egyptforum.gov.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=56.5 freq=Unknown count_month=Unknown latest=2026-10-01 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-303",
+   "name": "FinTech Egypt (Central Bank of Egypt) — News & Events",
+   "category": "events",
+   "url": "https://fintech-egypt.com/news/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-11-05 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-043",
+   "name": "ITIDA — Calendar and Events",
+   "category": "events",
+   "url": "https://itida.gov.eg/English/MediaCenter/Announcements/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-084",
+   "name": "TIEC — Technology Innovation and Entrepreneurship Center Events",
+   "category": "events",
+   "url": "https://tiec.gov.eg/English/Events/Pages/default.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-096",
+   "name": "Amcham Egypt Events",
+   "category": "events",
+   "url": "https://www.amchamegyptinc.org/activities/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=43.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-201",
+   "name": "Nile University — Events",
+   "category": "events",
+   "url": "https://www.nu.edu.eg/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-209",
+   "name": "Egypt Education Fairs (EducationFair.net)",
+   "category": "events",
+   "url": "https://www.educationfair.net/events/education-fairs-in-egypt/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-212",
+   "name": "pyramids fair",
+   "category": "events",
+   "url": "https://pyramidsfair.com/fair-calendar",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-213",
+   "name": "ExpoRoad",
+   "category": "events",
+   "url": "https://www.exhibitionstand.contractors/en/event/egypt",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-214",
+   "name": "TradeFairDate",
+   "category": "events",
+   "url": "https://www.tradefairdates.com/Fairs-Egypt-Z63-S1.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-215",
+   "name": "Entasher",
+   "category": "events",
+   "url": "https://entasher.com/eg/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-216",
+   "name": "EventsEye",
+   "category": "events",
+   "url": "https://www.eventseye.com/fairs/c1_trade-shows_egypt.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-218",
+   "name": "State of Information",
+   "category": "events",
+   "url": "https://sis.gov.eg/en/media-center/events/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=43.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-219",
+   "name": "Luminik",
+   "category": "events",
+   "url": "https://www.luminik.io/events/country/egypt/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-220",
+   "name": "Exhibitions For you",
+   "category": "events",
+   "url": "https://exhibitionsforyou.com/venue/egypt-international-exhibition-center/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-221",
+   "name": "Expoassist",
+   "category": "events",
+   "url": "https://expoassist.net/en/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-222",
+   "name": "Cairo Chamber of Commerce and Industry events",
+   "category": "events",
+   "url": "https://en.cairochamber.org.eg/Events.aspx?Id=4",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-224",
+   "name": "10times Egypt finance events",
+   "category": "events",
+   "url": "https://10times.com/egypt/finance",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=28.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-225",
+   "name": "Conference Flow",
+   "category": "events",
+   "url": "https://conference-flow.com/search?q=&from=&to=&online=false&topic=&country=&kind=&ai=false&page=1",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-264",
+   "name": "Ain Shams University — Conference Events Calendar",
+   "category": "events",
+   "url": "https://www.asu.edu.eg/conference-events-calendar",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-265",
+   "name": "The British University in Egypt (BUE) — BAEPS Annual Conference",
+   "category": "events",
+   "url": "https://www.bue.edu.eg/baeps-annual-conference-2026",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.0 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-276",
+   "name": "RiseUp Summit",
+   "category": "events",
+   "url": "https://riseupsummit.com/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-277",
+   "name": "Techne Summit",
+   "category": "events",
+   "url": "https://technesummit.com/2026",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-283",
+   "name": "AUC Featured Events (Happening@AUC)",
+   "category": "events",
+   "url": "https://happening.aucegypt.edu/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-284",
+   "name": "AUC Political Science Department — Annual Conference & CFP",
+   "category": "events",
+   "url": "https://huss.aucegypt.edu/academics/departments/political-science/call-for-papers-and-annual-events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=43.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-286",
+   "name": "Cairo University — Faculty of Arts (LIS) Conferences & Seminars",
+   "category": "events",
+   "url": "https://artsportal.cu.edu.eg/%D8%A7%D9%84%D8%A3%D9%82%D8%B3%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9/%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-/%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D9%88%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA/%D9%85%D8%A4%D8%AA%D9%85%D8%B1%D8%A7%D8%AA-%D9%86%D8%AF%D9%88%D8%A7%D8%AA-%D9%85%D9%84%D8%AA%D9%82%D9%8A%D8%A7%D8%AA/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-291",
+   "name": "Future University in Egypt (FUE) — Conferences and Workshops",
+   "category": "events",
+   "url": "https://www.fue.edu.eg/icci2026/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-293",
+   "name": "Egypt-Japan University of Science and Technology (E-JUST) — Events",
+   "category": "events",
+   "url": "https://www.ejust.edu.eg/allevents",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-294",
+   "name": "Arab Academy for Science, Technology and Maritime Transport (AASTMT) — Events",
+   "category": "events",
+   "url": "https://aast.edu/en/events/index.php?unit_id=1",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-295",
+   "name": "AASTMT Event Management (Conferences)",
+   "category": "events",
+   "url": "https://aastmtic.aast.edu/conference/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=38.0 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-296",
+   "name": "Thebes Higher Institutes — Annual Scientific Conference",
+   "category": "events",
+   "url": "https://thebes.edu.eg/thebes_scientific_conference_website.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-297",
+   "name": "OBGYN Cairo — Annual Conference (Cairo University Dept.)",
+   "category": "events",
+   "url": "https://cairoobgynconference.com/wp-json/wp/v2/pages?per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=54.5 freq=None observed count_month=0 latest=2025-06-25 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-298",
+   "name": "Bibliotheca Alexandrina — Webcast Conferences & Events",
+   "category": "events",
+   "url": "https://webcast.bibalex.org/Conference/List.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-305",
+   "name": "British Egyptian Business Association (BEBA) — Events",
+   "category": "events",
+   "url": "https://beba.org.eg/events/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-306",
+   "name": "German-Arab Chamber of Industry and Commerce (AHK Egypt) — Events",
+   "category": "events",
+   "url": "https://aegypten.ahk.de/en/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-307",
+   "name": "Egyptian Businessmen's Association (EBA) — Events",
+   "category": "events",
+   "url": "https://www.eba.org.eg/events",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-308",
+   "name": "CCI France Égypte (CCIFE) — Events",
+   "category": "events",
+   "url": "https://www.ccfe.org.eg/evenements/a-venir.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-309",
+   "name": "Egypt Energy Show (EGYPES) — Conferences",
+   "category": "events",
+   "url": "https://www.egypes.com/conferences/conferences-overview/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-310",
+   "name": "TransMEA Expo (Transportation, Logistics & Infrastructure)",
+   "category": "events",
+   "url": "https://trans-mea.com/about",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-312",
+   "name": "Sahara International Agricultural Exhibition",
+   "category": "events",
+   "url": "https://www.saharaexpo.com/visit/plan-your-visit-sahara/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-313",
+   "name": "Eventbrite — Cairo, Egypt Events",
+   "category": "events",
+   "url": "https://www.eventbrite.com/d/egypt--al-qahirah/events/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-314",
+   "name": "Meetup — Cairo, Egypt Events",
+   "category": "events",
+   "url": "https://www.meetup.com/en-AU/find/eg--cairo/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=37.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-315",
+   "name": "Egyptian Universities — Conferences Directory",
+   "category": "events",
+   "url": "https://egyptianuniversities.org/conferences/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=37.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-317",
+   "name": "New Soul Advertising — Egypt Exhibitions Calendar",
+   "category": "events",
+   "url": "https://newsouladv.com/exhibitions-calendar.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=37.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-134",
+   "name": "Critical Ecosystem Partnership Fund (CEPF)",
+   "category": "grants",
+   "url": "https://www.cepf.net/grants/open-calls-for-proposals",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=75.1 freq=Monthly count_month=1 latest=2026-11-20 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-153",
+   "name": "Opportunity Desk, Grants",
+   "category": "grants",
+   "url": "https://opportunitydesk.org/wp-json/wp/v2/posts?categories=30&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=86.5 freq=Weekly or more count_month=11 latest=2026-12-15 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-154",
+   "name": "Opportunities for Youth",
+   "category": "grants",
+   "url": "https://opportunitiesforyouth.org/wp-json/wp/v2/posts?categories=5&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=91.5 freq=Weekly or more count_month=38 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-155",
+   "name": "Global South Opportunities, Funding",
+   "category": "grants",
+   "url": "https://www.globalsouthopportunities.com/wp-json/wp/v2/posts?categories=26&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=89.6 freq=Weekly or more count_month=21 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-156",
+   "name": "Terra Viva Grants Directory",
+   "category": "grants",
+   "url": "https://www.terravivagrants.org/wp-json/wp/v2/posts?after=2026-11-16T00:00:00&before=2026-12-16T23:59:59",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=91.5 freq=Weekly or more count_month=33 latest=2026-12-10 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-159",
+   "name": "STGM Grant Announcements",
+   "category": "grants",
+   "url": "https://www.stgm.org.tr/en/grant-announcements",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=75.7 freq=Weekly or more count_month=3 latest=2026-12-09 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-189",
+   "name": "fundsforNGOs",
+   "category": "grants",
+   "url": "https://www.fundsforngos.org/wp-json/wp/v2/posts?categories=24526&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=90.5 freq=Weekly or more count_month=39 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-204",
+   "name": "Science, Technology & Innovation Funding Authority (STDF)",
+   "category": "grants",
+   "url": "https://stdf.eg/web/grants/open",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=78.1 freq=Monthly count_month=1 latest=2026-11-22 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-124",
+   "name": "Doria Feminist Fund",
+   "category": "grants",
+   "url": "https://www.doriafeministfund.org/en/grantmaking",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-09-07 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-127",
+   "name": "Arab Fund for Arts and Culture (AFAC)",
+   "category": "grants",
+   "url": "https://arabculturefund.org/page/5/Programs",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=59.5 freq=Quarterly count_month=0 latest=2026-04-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-128",
+   "name": "Culture Resource (Mawred) Production Awards",
+   "category": "grants",
+   "url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-08-17 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-129",
+   "name": "Arab Council for the Social Sciences (ACSS)",
+   "category": "grants",
+   "url": "https://theacss.org/current-opportunities/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-08-07 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-133",
+   "name": "IKI Small Grants",
+   "category": "grants",
+   "url": "https://iki-small-grants.de/funding/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-11-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-136",
+   "name": "Darwin Initiative",
+   "category": "grants",
+   "url": "https://www.darwininitiative.org.uk/how-to-apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=55.5 freq=Occasional count_month=0 latest=2026-05-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-141",
+   "name": "Mama Cash",
+   "category": "grants",
+   "url": "https://www.mamacash.org/apply-for-a-grant/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-08-20 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-142",
+   "name": "Women's Peace and Humanitarian Fund (WPHF)",
+   "category": "grants",
+   "url": "https://wphfund.org/wp-json/wp/v2/pages?per_page=100&after=2025-12-16T00:00:00&before=2026-12-17T00:00:00",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Quarterly count_month=0 latest=2026-11-09 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-144",
+   "name": "British Council Egypt funding calls",
+   "category": "grants",
+   "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-07-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-145",
+   "name": "UNESCO International Fund for Cultural Diversity (IFCD)",
+   "category": "grants",
+   "url": "https://www.unesco.org/creativity/en/ifcd/apply",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=55.5 freq=Occasional count_month=0 latest=2026-03-23 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-146",
+   "name": "Beyond Plastic Med (BeMed)",
+   "category": "grants",
+   "url": "https://www.beyondplasticmed.org/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-17T00:00:00&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-09-30 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-147",
+   "name": "Spencer Foundation Small Research Grants",
+   "category": "grants",
+   "url": "https://www.spencer.org/grant_types/small-research-grant/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=45.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-150",
+   "name": "Czech Embassy in Cairo Small Scale Projects",
+   "category": "grants",
+   "url": "https://mzv.gov.cz/cairo/en/economic_and_commercial_information/economic_and_commercial_section_of_the/call_for_proposals_small_scale_3.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-09-20 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-151",
+   "name": "U.S. Grants.gov",
+   "category": "grants",
+   "url": "https://www.grants.gov/search-grants",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=92.5 freq=Weekly or more count_month=127 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable; downgraded: Egypt eligibility must be filtered per notice"
+  },
+  {
+   "id": "SRC-157",
+   "name": "naturefunding.org, Middle East",
+   "category": "grants",
+   "url": "https://naturefunding.org/regions/middle-east/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=45.8 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-162",
+   "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+   "category": "grants",
+   "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Quarterly count_month=0 latest=2026-02-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-167",
+   "name": "Endangered Languages Documentation Programme (ELDP)",
+   "category": "grants",
+   "url": "https://www.eldp.net/en/our+grants/apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-06-19 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-168",
+   "name": "Honor Frost Foundation",
+   "category": "grants",
+   "url": "https://honorfrostfoundation.org/grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=56.0 freq=Unknown count_month=0 latest=2026-08-11 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-169",
+   "name": "British Library Endangered Archives Programme (EAP)",
+   "category": "grants",
+   "url": "https://eap.bl.uk/announcements/apply-eap-grant-0",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=57.5 freq=Occasional count_month=0 latest=2026-09-04 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-170",
+   "name": "Elrha, Humanitarian Research and Innovation Grants",
+   "category": "grants",
+   "url": "https://www.elrha.org/funding-opportunities",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-11-02 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-174",
+   "name": "American Research Center in Egypt (ARCE), Antiquities Endowment Fund",
+   "category": "grants",
+   "url": "https://arce.org/grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=66.5 freq=Occasional count_month=0 latest=2026-11-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-177",
+   "name": "Wellcome Research Funding",
+   "category": "grants",
+   "url": "https://wellcome.org/research-funding/schemes",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=46.4 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-178",
+   "name": "Canada Fund for Local Initiatives, Egypt",
+   "category": "grants",
+   "url": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=48.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-179",
+   "name": "Australian Embassy Cairo, Direct Aid Program",
+   "category": "grants",
+   "url": "https://egypt.embassy.gov.au/caro/cooperation.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-08-31 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-180",
+   "name": "PRIMA Mediterranean Research Grants",
+   "category": "grants",
+   "url": "https://prima-med.org/wp-json/wp/v2/posts?after=2026-11-15T00:00:00&before=2026-12-17T00:00:00",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Quarterly count_month=0 latest=2026-03-20 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-188",
+   "name": "Global Affairs Canada, open calls",
+   "category": "grants",
+   "url": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=53.5 freq=Weekly or more count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-191",
+   "name": "For9a",
+   "category": "grants",
+   "url": "https://www.for9a.com/opportunity/category/%D9%85%D9%86%D8%AD-%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.3 freq=Unknown count_month=Unknown latest=2026-12-16 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-192",
+   "name": "Commonwealth Foundation grants",
+   "category": "grants",
+   "url": "https://commonwealthfoundation.com/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-17T00:00:00&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-09-23 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-193",
+   "name": "AmplifyChange grants",
+   "category": "grants",
+   "url": "https://amplifychange.org/apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=52.0 freq=Occasional count_month=0 latest=2026-05-21 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-194",
+   "name": "Global EbA Fund small grants",
+   "category": "grants",
+   "url": "https://globalebafund.org/small-size-grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-08-24 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-195",
+   "name": "Illegal Wildlife Trade Challenge Fund",
+   "category": "grants",
+   "url": "https://iwt.challengefund.org.uk/how-to-apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=62.5 freq=Occasional count_month=0 latest=2026-09-30 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-196",
+   "name": "Mohamed bin Zayed Species Conservation Fund",
+   "category": "grants",
+   "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=61.0 freq=Occasional count_month=0 latest=2026-09-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-198",
+   "name": "Grand Challenges Canada",
+   "category": "grants",
+   "url": "https://www.grandchallenges.ca/apply-for-funding/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-10-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-199",
+   "name": "GSMA Innovation Fund",
+   "category": "grants",
+   "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=51.5 freq=Occasional count_month=0 latest=2026-11-09 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-205",
+   "name": "Academy of Scientific Research and Technology (ASRT)",
+   "category": "grants",
+   "url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=49.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-206",
+   "name": "GEF Small Grants Programme Egypt",
+   "category": "grants",
+   "url": "https://www.gefsgpegypt.org/en/apply",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=57.0 freq=Occasional count_month=0 latest=2026-08-05 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-110",
+   "name": "European External Action Service (EEAS) Grants",
+   "category": "grants",
+   "url": "https://www.eeas.europa.eu/eeas/grants_en",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=34.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-123",
+   "name": "National Endowment for Democracy (NED)",
+   "category": "grants",
+   "url": "https://www.ned.org/apply-for-grant/en/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=45.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-126",
+   "name": "Mediterranean Women's Fund",
+   "category": "grants",
+   "url": "https://www.medwomensfund.org/submit-project.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Occasional count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-130",
+   "name": "Global Fund for Community Foundations (GFCF)",
+   "category": "grants",
+   "url": "https://globalfundcommunityfoundations.org/what-we-do/grants/share-a-concept-note/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-131",
+   "name": "The Pollination Project",
+   "category": "grants",
+   "url": "https://thepollinationproject.org/apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=45.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-132",
+   "name": "The Rufford Foundation",
+   "category": "grants",
+   "url": "https://apply.ruffordsmallgrants.org/help/faqs",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=37.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-135",
+   "name": "GEF Small Grants Programme",
+   "category": "grants",
+   "url": "https://www.gefsgpegypt.org/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-137",
+   "name": "National Geographic Society Grants",
+   "category": "grants",
+   "url": "https://www.nationalgeographic.org/explore/grants-investments",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-138",
+   "name": "Fund for Innovation in Development (FID)",
+   "category": "grants",
+   "url": "https://fundinnovation.dev/en/launch-project",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=2021-03-12 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-139",
+   "name": "World Diabetes Foundation",
+   "category": "grants",
+   "url": "https://worlddiabetesfoundation.org/how-to-apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=45.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-140",
+   "name": "Front Line Defenders Protection Grants",
+   "category": "grants",
+   "url": "https://frontlinedefenders.org/en/programme/protection-grants",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-148",
+   "name": "Horowitz Foundation for Social Policy",
+   "category": "grants",
+   "url": "https://www.horowitz-foundation.org/grants",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Occasional count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-149",
+   "name": "Embassy of Japan in Egypt Grassroots Grants",
+   "category": "grants",
+   "url": "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00770.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-152",
+   "name": "Arab Council for the Social Sciences Research Grants",
+   "category": "grants",
+   "url": "https://theacss.org/current-opportunities/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-158",
+   "name": "AWID Who Can Fund Me?",
+   "category": "grants",
+   "url": "https://awid.org/wp-json/wp/v2/opportunity?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-160",
+   "name": "European Endowment for Democracy (EED)",
+   "category": "grants",
+   "url": "https://democracyendowment.eu/support",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=44.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-161",
+   "name": "Euro-Mediterranean Foundation of Support to Human Rights Defenders (EMHRF)",
+   "category": "grants",
+   "url": "https://emhrf.org/standard-grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-163",
+   "name": "Open Technology Fund (OTF), Internet Freedom Fund",
+   "category": "grants",
+   "url": "https://www.opentech.fund/funds/internet-freedom-fund/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=44.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-164",
+   "name": "Urgent Action Fund for Feminist Activism",
+   "category": "grants",
+   "url": "https://urgentactionfund.org/wp-json/wp/v2/posts?per_page=100&after=2025-12-16T00:00:00&before=2026-12-17T00:00:00",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-165",
+   "name": "ProtectDefenders.eu",
+   "category": "grants",
+   "url": "https://protectdefenders.eu/wp-json/wp/v2/posts?after=2025-12-16T00:00:00&before=2026-12-17T00:00:00&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=50.5 freq=None observed count_month=0 latest=2023-03-20 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-166",
+   "name": "Pulitzer Center, Global Reporting Grants",
+   "category": "grants",
+   "url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/global-reporting-grants",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=31.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-171",
+   "name": "United Nations Democracy Fund (UNDEF)",
+   "category": "grants",
+   "url": "https://www.un.org/democracyfund/en/apply-for-funding",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=2025-02-01 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-172",
+   "name": "UN Trust Fund to End Violence against Women and Girls",
+   "category": "grants",
+   "url": "https://untf.unwomen.org/en/grant-giving/call-for-proposals",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=2025-09-18 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-173",
+   "name": "Arab Fund for Economic and Social Development, Grants",
+   "category": "grants",
+   "url": "https://www.arabfund.org/wp-json/wp/v2/news_or_activity?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=45.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-175",
+   "name": "African Women's Development Fund (AWDF)",
+   "category": "grants",
+   "url": "https://awdf.org/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2025-04-28 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-176",
+   "name": "FRIDA, Young Feminist Fund",
+   "category": "grants",
+   "url": "https://youngfeministfund.org/how-to-apply/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=47.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-181",
+   "name": "OCHA Country-Based Pooled Funds (OneGMS)",
+   "category": "grants",
+   "url": "https://onegms.unocha.org/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-182",
+   "name": "Institut français d’Égypte, project calls",
+   "category": "grants",
+   "url": "https://www.ifegypte.com/en/studies-programs/grants-and-calls-for-projects/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=47.5 freq=None observed count_month=0 latest=2024-12-15 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-183",
+   "name": "NGO Funds, grant calls",
+   "category": "grants",
+   "url": "https://ngosfunds.org/en/grants/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=35.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-184",
+   "name": "SME Support Centre",
+   "category": "grants",
+   "url": "https://sme-supportcentre.com/funding-opportunities/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=35.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-186",
+   "name": "Netherlands Enterprise Agency (RVO)",
+   "category": "grants",
+   "url": "https://english.rvo.nl/subsidy-guide",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-197",
+   "name": "Global Innovation Fund",
+   "category": "grants",
+   "url": "https://www.globalinnovation.fund/apply-for-funding",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-200",
+   "name": "AUC Funding Opportunities",
+   "category": "grants",
+   "url": "https://www.aucegypt.edu/about/sponsored-programs/funding-opportunities",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-201",
+   "name": "Nile University Open Calls",
+   "category": "grants",
+   "url": "https://nu.edu.eg/OSP/Open-Calls-Table",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-202",
+   "name": "Civil Society Support Fund (Egypt)",
+   "category": "grants",
+   "url": "https://www.csf.eg/en",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.9 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-203",
+   "name": "Sawiris Foundation for Social Development",
+   "category": "grants",
+   "url": "https://sawirisfoundation.org/how-we-work/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2025-06-24 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-207",
+   "name": "Life Makers Egypt, Jusoor subgrants",
+   "category": "grants",
+   "url": "https://jusoor.lifemakers.org/proposals",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Occasional count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-208",
+   "name": "Bibliotheca Alexandrina, research grants",
+   "category": "grants",
+   "url": "https://www.bibalex.org/ASRT-BA-Grants/Home/Home.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2021-08-28 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-043",
+   "name": "Information Technology Industry Development Agency (ITIDA) programs",
+   "category": "programs",
+   "url": "https://itida.gov.eg/English/Programs/AcceleratorProgram/Pages/default.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=64.0 freq=Unknown count_month=1 latest=2026-12-01 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-230",
+   "name": "AUC Venture Lab — Startup Accelerator",
+   "category": "programs",
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=65.5 freq=Unknown count_month=1 latest=2026-11-28 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-231",
+   "name": "AUC Venture Lab — Fintech Accelerator",
+   "category": "programs",
+   "url": "https://business.aucegypt.edu/research/centers/vlab/programs/fintech-accelerator",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=64.6 freq=Unknown count_month=1 latest=2026-11-28 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-232",
+   "name": "Flat6Labs Egypt (Accelerator & Ecosystem Programs)",
+   "category": "programs",
+   "url": "https://flat6labs.com/Location/egypt/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P1 score=65.1 freq=Quarterly count_month=1 latest=2026-12-13 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-084",
+   "name": "Technology Innovation and Entrepreneurship Center (TIEC) programs",
+   "category": "programs",
+   "url": "https://tiec.gov.eg/English/Announcements/Pages/default.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=60.0 freq=Unknown count_month=0 latest=2026-11-01 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-229",
+   "name": "CREATIVA Innovation Hubs (MCIT / ITIDA)",
+   "category": "programs",
+   "url": "https://creativa.gov.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=46.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-233",
+   "name": "Flat6Labs Egypt — Circular Industry Support Program (Tadweer)",
+   "category": "programs",
+   "url": "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-09-13 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-239",
+   "name": "EdVentures & Mastercard Foundation — EdTech Fellowship",
+   "category": "programs",
+   "url": "https://www.nmedventures.com/insights",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-06-09 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-243",
+   "name": "Nahdet El Mahrousa — Incubator El Mahrousa",
+   "category": "programs",
+   "url": "https://nahdetelmahrousa.org/?page_id=78599",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-06-23 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-250",
+   "name": "INJAZ Egypt — Start-Up Egypt & The Company Program",
+   "category": "programs",
+   "url": "https://injazegypt.org/company-program",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=63.5 freq=Unknown count_month=Unknown latest=2026-11-30 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-252",
+   "name": "MSMEDA — MSME Development & Financing Services",
+   "category": "programs",
+   "url": "https://www.msmeda.org.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=60.0 freq=Unknown count_month=Unknown latest=2026-12-06 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-253",
+   "name": "Banque Misr — TEQDAR Fintech Accelerator",
+   "category": "programs",
+   "url": "https://www.banquemisr.com/Home/Pages/TEQDAR",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=48.0 freq=Unknown count_month=0 latest=2024-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-257",
+   "name": "Entlaq — Startup & Corporate Innovation Programs",
+   "category": "programs",
+   "url": "https://www.entlaq.com/newsroom",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=47.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-260",
+   "name": "Acasia Group — REEFS Business Incubator (UNDP ERSI)",
+   "category": "programs",
+   "url": "https://www.undp.org/egypt/press-releases/reefs-business-incubator-launches-back-ventures-protect-red-seas-coral-reefs",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=63.5 freq=Occasional count_month=0 latest=2026-09-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-261",
+   "name": "Acasia Group & Dar Ventures — DarE Incubator",
+   "category": "programs",
+   "url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=57.0 freq=Unknown count_month=0 latest=2026-09-24 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-262",
+   "name": "AASTMT Entrepreneurship Center (Youth, Tourism, Supply Chain & Rally Incubators)",
+   "category": "programs",
+   "url": "https://aast.edu/en/news/index.php?unit_id=482",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-06-29 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-263",
+   "name": "Cairo University — FEPS Business Incubator Unit (FEPS BI)",
+   "category": "programs",
+   "url": "https://www.facebook.com/FEPSBI",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=45.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-267",
+   "name": "enpact Egypt — Startup Haus Cairo",
+   "category": "programs",
+   "url": "https://enpact.org/wp-json/wp/v2/pages",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-02-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-270",
+   "name": "Startup Egypt — F&B Tech Accelerator",
+   "category": "programs",
+   "url": "https://startupegypt.org.eg/news",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=58.0 freq=Occasional count_month=0 latest=2026-06-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-371",
+   "name": "Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs)",
+   "category": "programs",
+   "url": "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&after=2025-12-17T00:00:00&before=2026-12-17T00:00:00",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=58.9 freq=Unknown count_month=Unknown latest=2026-08-04 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-191",
+   "name": "For9a",
+   "category": "programs",
+   "url": "https://www.for9a.com/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=36.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-235",
+   "name": "Falak Startups Accelerator",
+   "category": "programs",
+   "url": "https://www.falakstartups.com/programs",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-236",
+   "name": "Falak Startups — The Falak SMEs Accelerator",
+   "category": "programs",
+   "url": "https://www.falakstartups.com/programs/smes-accelerator",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-237",
+   "name": "EdVentures — EdTech Incubation Program",
+   "category": "programs",
+   "url": "https://www.nmedventures.com/programs/apply",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-238",
+   "name": "EdVentures — 3-Month EdTech Acceleration Program",
+   "category": "programs",
+   "url": "https://www.nmedventures.com/programs",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-240",
+   "name": "NilePreneurs — Business Development Services (BDS) Hubs",
+   "category": "programs",
+   "url": "https://np.eg/services/bds-hubs/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-241",
+   "name": "NilePreneurs — Venture Business Accelerator & ClimaTech",
+   "category": "programs",
+   "url": "https://np.eg/services/venture-business-accelerator/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2025-10-24 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-242",
+   "name": "NilePreneurs — Incubation & Export Support Programs",
+   "category": "programs",
+   "url": "https://np.eg/discover-current-opportunities/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2025-10-24 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-244",
+   "name": "Nahdet El Mahrousa — GreenShift Growth Accelerator",
+   "category": "programs",
+   "url": "https://nahdetelmahrousa.org/?p=95243",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2025-09-30 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-245",
+   "name": "Enroot (Upper Egypt & Delta Ecosystem Programs)",
+   "category": "programs",
+   "url": "https://enroot.org/news/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=35.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-246",
+   "name": "Innoventures — Startup Reactor",
+   "category": "programs",
+   "url": "https://reactor.ws/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-247",
+   "name": "icealex — Startups of Africa",
+   "category": "programs",
+   "url": "https://icealex.com/programs/startups-of-africa/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-248",
+   "name": "icealex — Ladies Startups League",
+   "category": "programs",
+   "url": "https://icealex.com/programs/ladies-startups-league/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-249",
+   "name": "icealex — Egypt Cities Hackathon & Craft Makers",
+   "category": "programs",
+   "url": "https://icealex.com/programs/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=43.0 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-251",
+   "name": "Endeavor Egypt — Entrepreneur Selection & XceleRise",
+   "category": "programs",
+   "url": "https://www.xcelerise.net/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-255",
+   "name": "CIB Egypt — Women in Business Hub & EBRD Advisory",
+   "category": "programs",
+   "url": "https://www.cibeg.com/en/business/women-entrepreneurs-business-program",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-256",
+   "name": "CIB Egypt — FinTech Partner Programs",
+   "category": "programs",
+   "url": "https://www.cibeg.com/en/newsroom/news/fintech-accelerator",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=43.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-258",
+   "name": "GESR Misr El Kheir Business Incubator",
+   "category": "programs",
+   "url": "https://gesr.net/wp-json/wp/v2/gesr_news?per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=56.4 freq=Unknown count_month=Unknown latest=2026-11-08 status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-259",
+   "name": "EiTESAL — EBNI Hardware & IoT Incubator",
+   "category": "programs",
+   "url": "https://www.eitesal.org/en/our-community",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=52.0 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-264",
+   "name": "Ain Shams University — Innovation & Entrepreneurship Center (ASU-iHub)",
+   "category": "programs",
+   "url": "https://www.asu.edu.eg/ihub/news",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-269",
+   "name": "Industrial Modernization Centre (IMC) — Local & Supplier Development",
+   "category": "programs",
+   "url": "https://invest.imc-egypt.org/locald/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=50.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-271",
+   "name": "Exits MENA (incl. Exits Manara, formerly Avanz Capital Egypt)",
+   "category": "programs",
+   "url": "https://naqla.exits.me/home.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-272",
+   "name": "Exits MENA — Naqla Investment Readiness Program (IRP)",
+   "category": "programs",
+   "url": "https://naqla.exits.me/home.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-274",
+   "name": "ILO Digital Opportunity Accelerator",
+   "category": "programs",
+   "url": "https://www.ilo.org/projects-and-partnerships/projects/prospects-digital-opportunity-accelerator",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=45.0 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-275",
+   "name": "VC4A programs",
+   "category": "programs",
+   "url": "https://vc4a.com/programs/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=42.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-303",
+   "name": "FinTech Egypt — FINTEKRS Pre-Accelerator",
+   "category": "programs",
+   "url": "https://fintech-egypt.com/news/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2023-04-04 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-012",
+   "name": "Beheira Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://bwadc.com.eg/ws/ar/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA/page/2/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=91.1 freq=Monthly count_month=14 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-020",
+   "name": "Development and Reconstruction Studies Organization (DRSO)",
+   "category": "tenders",
+   "url": "http://www.drso.gov.eg/tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=66.5 freq=Monthly count_month=0 latest=2026-11-05 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-027",
+   "name": "Egyptian Environmental Affairs Agency (EEAA)",
+   "category": "tenders",
+   "url": "https://www.eeaa.gov.eg/Notification/Index",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=74.1 freq=Quarterly count_month=1 latest=2026-11-19 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-033",
+   "name": "General Authority for Government Services — EONEPS",
+   "category": "tenders",
+   "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=82.2 freq=Weekly or more count_month=2 latest=2026-11-30 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-038",
+   "name": "Helwan Engineering Industries",
+   "category": "tenders",
+   "url": "https://fact99.momp.gov.eg/99/Tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=84.6 freq=Weekly or more count_month=6 latest=2026-11-23 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-039",
+   "name": "Helwan Foundries",
+   "category": "tenders",
+   "url": "https://fact9.momp.gov.eg/9/Tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=77.1 freq=Monthly count_month=1 latest=2026-11-30 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-040",
+   "name": "Holding Company for Water and Wastewater",
+   "category": "tenders",
+   "url": "https://www.hcww.com.eg/wp-json/wp/v2/posts?categories=20",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=76.5 freq=Weekly or more count_month=0 latest=2026-09-29 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-042",
+   "name": "Industrial Development Authority (IDA)",
+   "category": "tenders",
+   "url": "https://www.ida.gov.eg/ar/news",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=78.9 freq=Quarterly count_month=4 latest=2026-12-14 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-047",
+   "name": "Luxor Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://www.lcww.com.eg/Tenders.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=70.5 freq=Monthly count_month=0 latest=2026-10-25 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-049",
+   "name": "Menoufia Governorate",
+   "category": "tenders",
+   "url": "http://www.monofeya.gov.eg/citizens/ataeat%20wmnakasat/Lists/List/AllItems.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=82.7 freq=Monthly count_month=2 latest=2026-12-13 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-053",
+   "name": "Ministry of Civil Aviation",
+   "category": "tenders",
+   "url": "https://web.civilaviation.gov.eg/Moca/Ads",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=64.5 freq=Monthly count_month=0 latest=2025-12-17 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-054",
+   "name": "Ministry of Communications and Information Technology",
+   "category": "tenders",
+   "url": "https://mcit.gov.eg/en/Tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=65.5 freq=Monthly count_month=0 latest=2026-11-08 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-055",
+   "name": "Ministry of Electricity and Renewable Energy tender portal",
+   "category": "tenders",
+   "url": "http://www.moee.gov.eg/test_new/tender_exp.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=82.9 freq=Unknown count_month=19 latest=2026-12-05 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-059",
+   "name": "Minya Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://miniawater.com/monakasat?page=2",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=70.5 freq=Monthly count_month=0 latest=2026-09-27 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-063",
+   "name": "New Mansoura University",
+   "category": "tenders",
+   "url": "https://nmu.edu.eg/ar/tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=78.9 freq=Quarterly count_month=4 latest=2026-11-29 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-064",
+   "name": "New Urban Communities Authority",
+   "category": "tenders",
+   "url": "http://www.newcities.gov.eg/Lists/17320191/AllItems.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=67.0 freq=Monthly count_month=0 latest=2026-04-09 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-071",
+   "name": "Qalyubia Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://qlbww.com.eg/mydeals.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=79.0 freq=Unknown count_month=13 latest=2026-11-17 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-073",
+   "name": "Red Sea Governorate",
+   "category": "tenders",
+   "url": "https://www.redsea.gov.eg/tenderAuction",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=71.1 freq=Occasional count_month=1 latest=2026-12-06 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-074",
+   "name": "Red Sea Ports Authority",
+   "category": "tenders",
+   "url": "http://www.rspa.gov.eg/rs-tenders.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=69.1 freq=Unknown count_month=2 latest=2026-11-23 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-079",
+   "name": "Sohag University",
+   "category": "tenders",
+   "url": "https://www.sohag-univ.edu.eg/ar/wp-json/wp/v2/posts?categories=345&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=73.5 freq=Monthly count_month=0 latest=2026-10-11 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-081",
+   "name": "South Sinai Governorate",
+   "category": "tenders",
+   "url": "https://southsinai.gov.eg/Advertisement",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=77.1 freq=Monthly count_month=1 latest=2026-11-18 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-083",
+   "name": "Suez Canal Economic Zone",
+   "category": "tenders",
+   "url": "https://sczone.eg/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P1 score=80.7 freq=Monthly count_month=3 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-087",
+   "name": "Zagazig University",
+   "category": "tenders",
+   "url": "https://www.zu.edu.eg/Contents/Section/15",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=92.4 freq=Weekly or more count_month=12 latest=2026-12-15 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-089",
+   "name": "Life Makers Foundation Egypt",
+   "category": "tenders",
+   "url": "https://lifemakers.org/api/tenders/GetAllTenders",
+   "adapter": "json_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=76.1 freq=Unknown count_month=3 latest=2026-11-29 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-091",
+   "name": "IOM Egypt procurement",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P1 score=83.0 freq=Weekly or more count_month=8 latest=2026-12-09 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-106",
+   "name": "Asian Infrastructure Investment Bank project procurement",
+   "category": "tenders",
+   "url": "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=78.7 freq=Monthly count_month=3 latest=2026-12-03 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-107",
+   "name": "EBRD client e-Procurement portal (ECEPP)",
+   "category": "tenders",
+   "url": "https://ecepp.ebrd.com/delta/noticeSearchResults.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=91.4 freq=Weekly or more count_month=15 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-109",
+   "name": "Enabel public procurement",
+   "category": "tenders",
+   "url": "https://www.enabel.be/wp-json/wp/v2/tenders?after=2026-11-15T23:59:59&before=2026-12-17T00:00:00&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=94.5 freq=Weekly or more count_month=33 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-112",
+   "name": "FSD Africa procurement",
+   "category": "tenders",
+   "url": "https://fsdafrica.org/procurement/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=75.8 freq=Monthly count_month=5 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-113",
+   "name": "GIZ global procurement",
+   "category": "tenders",
+   "url": "https://ausschreibungen.giz.de/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P1 score=87.5 freq=Weekly or more count_month=51 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-115",
+   "name": "Islamic Development Bank (IsDB)",
+   "category": "tenders",
+   "url": "https://www.isdb.org/project-procurement/tenders?status=closed",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=81.0 freq=Weekly or more count_month=8 latest=2026-12-09 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-116",
+   "name": "OPEC Fund for International Development",
+   "category": "tenders",
+   "url": "https://opecfund.org/work-with-us/project-procurement/current-opportunities",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=70.1 freq=Monthly count_month=1 latest=2026-12-02 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-117",
+   "name": "UN Global Marketplace (UNGM)",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=91.0 freq=Weekly or more count_month=2147 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-118",
+   "name": "United Nations Development Programme (UNDP)",
+   "category": "tenders",
+   "url": "https://procurement-notices.undp.org/search.cfm",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=87.5 freq=Weekly or more count_month=424 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-119",
+   "name": "World Bank Group project procurement",
+   "category": "tenders",
+   "url": "https://search.worldbank.org/api/v2/procnotices?format=json&fl=id,bid_description,notice_type,noticedate&srt=noticedate%20desc,id%20asc&rows=500&os=0",
+   "adapter": "json_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true,
+    "items_path": "procnotices",
+    "field_map": {
+     "title": "bid_description",
+     "published_at": "noticedate",
+     "reference": "id",
+     "notice_type": "notice_type"
+    }
+   },
+   "notes": "tier=P1 score=89.5 freq=Weekly or more count_month=550 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-121",
+   "name": "MangoFetch",
+   "category": "tenders",
+   "url": "https://www.mangofetch.com/?postedAfter=2026-11-16&postedBefore=2026-12-16",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=66.5 freq=Weekly or more count_month=Unknown latest=2026-12-16 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-122",
+   "name": "TendersMap",
+   "category": "tenders",
+   "url": "https://tendersmap.com/category/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=79.3 freq=Monthly count_month=5 latest=2026-12-10 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-274",
+   "name": "ILO Cairo Office",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P1 score=81.8 freq=Weekly or more count_month=5 latest=2026-12-15 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-279",
+   "name": "UN Jobs Network, consultancy search",
+   "category": "tenders",
+   "url": "https://www.unjobnet.org/jobs?apptypes%5B%5D=Consultancy",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=65.5 freq=Weekly or more count_month=Unknown latest=2026-12-16 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-352",
+   "name": "UNICEF Egypt",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=80.2 freq=Monthly count_month=2 latest=2026-12-09 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-353",
+   "name": "UNHCR Egypt",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=81.7 freq=Monthly count_month=3 latest=2026-11-27 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-357",
+   "name": "Plan International",
+   "category": "tenders",
+   "url": "https://plan-international.org/wp-json/wp/v2/media",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=65.6 freq=Unknown count_month=6 latest=2026-12-03 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-359",
+   "name": "UNOPS",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "CR",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=83.0 freq=Weekly or more count_month=154 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-361",
+   "name": "IFAD (International Fund for Agricultural Development)",
+   "category": "tenders",
+   "url": "https://www.ifad.org/en/project-and-programmes/procurement-opportunities?page_number_64763fa4-cf07-a14a-c1e4-d8fbc9e3fa1e=2",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P1 score=87.7 freq=Weekly or more count_month=26 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
+  },
+  {
+   "id": "SRC-HOT",
+   "name": "Hot Information (hotinformation.news) — ADDED, proven in existing scanner",
+   "category": "tenders",
+   "url": "https://hotinformation.news/",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 1,
+   "schedule": "daily",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "wordpress_categories": [
+     27,
+     28,
+     93
+    ],
+    "ocr_detail": true
+   },
+   "notes": "tier=P1 score=90.0 freq=Weekly or more count_month=Unknown latest=unknown status=PROVEN (existing project); added: only practically proven source; WordPress categories 27,28,93 -> notice images -> OCR"
+  },
+  {
+   "id": "SRC-005",
+   "name": "Alexandria Passenger Transport Authority",
+   "category": "tenders",
+   "url": "https://alexapta.gov.eg/wp-json/wp/v2/media?per_page=100&after=2025-12-16T00:00:00",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=89.9 freq=Monthly count_month=12 latest=2026-12-15 status=COMPLETE REVIEW; verified recent volume, accessible, extractable; downgraded: OCR-dependent details need review"
+  },
+  {
+   "id": "SRC-011",
+   "name": "Beheira Electricity Distribution Company",
+   "category": "tenders",
+   "url": "https://bedc.gov.eg/tenders/feed/",
+   "adapter": "rss",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=93.3 freq=Weekly or more count_month=13 latest=2026-12-10 status=COMPLETE REVIEW; verified recent volume, accessible, extractable; downgraded: OCR-dependent details need review"
+  },
+  {
+   "id": "SRC-014",
+   "name": "Cairo Governorate",
+   "category": "tenders",
+   "url": "https://www.cairo.gov.eg/ar/governorate-services/tenders/?page=1",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=69.0 freq=Quarterly count_month=0 latest=2026-10-07 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-015",
+   "name": "Cairo Metro",
+   "category": "tenders",
+   "url": "https://cairometro.gov.eg/ar/tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=45.9 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-025",
+   "name": "Egyptian Electricity Holding Company",
+   "category": "tenders",
+   "url": "https://eehc.gov.eg/CMSEehc/المناقصات/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-28 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-032",
+   "name": "Fayoum University",
+   "category": "tenders",
+   "url": "https://fymweb.fayoum.edu.eg/mpsfu/AdsArch.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-037",
+   "name": "Giza Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://www.gcww.com.eg/Tenders.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=56.5 freq=Weekly or more count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-041",
+   "name": "Hydro Power Plants Generation Company",
+   "category": "tenders",
+   "url": "https://www.hpgc.com.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-057",
+   "name": "Ministry of Military Production and affiliates",
+   "category": "tenders",
+   "url": "https://www.momp.gov.eg/Tenders/index",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=50.7 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-060",
+   "name": "Misr Petroleum Company",
+   "category": "tenders",
+   "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html",
+   "adapter": "image_ocr",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=54.0 freq=Unknown count_month=0 latest=2026-10-04 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-068",
+   "name": "Operational Unit for Development Assistance (OUDA)",
+   "category": "tenders",
+   "url": "https://ouda.org.eg/wp-json/wp/v2/job-listings",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-076",
+   "name": "Sharqia Governorate",
+   "category": "tenders",
+   "url": "http://sharkia.gov.eg/portal_services/monqsa/Archive/archive.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-29 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-085",
+   "name": "TED Egypt search",
+   "category": "tenders",
+   "url": "https://ted.europa.eu/en/search/result?FT=egypt&search-scope=ALL&scope=ALL&onlyLatestVersions=false&facet.buyer-country=OTH",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=65.0 freq=Quarterly count_month=0 latest=2026-06-08 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-090",
+   "name": "GIZ Egypt eTender",
+   "category": "tenders",
+   "url": "https://etender.espeg.net/jobs.aspx/GetTenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=63.1 freq=Unknown count_month=0 latest=2026-11-13 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-093",
+   "name": "Hutchison Ports Alexandria (AICT)",
+   "category": "tenders",
+   "url": "https://www.aict.com.eg/wp-json/wp/v2/posts?per_page=100&search=tender",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=53.2 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-094",
+   "name": "INNODEV",
+   "category": "tenders",
+   "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=47.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-096",
+   "name": "American Chamber of Commerce in Egypt tender search",
+   "category": "tenders",
+   "url": "https://www.amcham.org.eg/tas/search?status=Active&typeID=888&sortType=desc&sortBy=3",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=53.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-098",
+   "name": "eProcure Egypt",
+   "category": "tenders",
+   "url": "https://www.eprocureportal.com/en/tenders?country_id%5B0%5D=10",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=65.7 freq=Unknown count_month=Unknown latest=2026-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-101",
+   "name": "Danish Refugee Council (DRC)",
+   "category": "tenders",
+   "url": "https://drc.ngo/en/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=72.5 freq=Weekly or more count_month=9 latest=2026-12-11 status=COMPLETE REVIEW; verified recent volume, accessible, extractable; downgraded: bot/login friction"
+  },
+  {
+   "id": "SRC-102",
+   "name": "Save the Children International tenders",
+   "category": "tenders",
+   "url": "https://www.savethechildren.net/tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P2 score=50.3 freq=Unknown count_month=Unknown latest=2026-12-08 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-187",
+   "name": "DevelopmentAid",
+   "category": "tenders",
+   "url": "https://www.developmentaid.org/tenders/search?hiddenAdvancedFilters=0&locations=10,24,25,38,42,45,60,64,139,149,150,153,155,158,166,168,170,171,175,181,184,283,1,57",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=2026-11-22 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-278",
+   "name": "Italian Chamber of Commerce in Egypt tenders",
+   "category": "tenders",
+   "url": "https://cci-egypt.org/en/services",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=49.3 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-337",
+   "name": "Aswan University",
+   "category": "tenders",
+   "url": "https://aswu.edu.eg/wp-json/wp/v2/posts?categories=15&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=67.5 freq=Occasional count_month=0 latest=2026-11-04 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-354",
+   "name": "UNFPA Egypt",
+   "category": "tenders",
+   "url": "https://egypt.unfpa.org/en/call-for-submissions?page=1",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "weekly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=61.5 freq=Unknown count_month=0 latest=2026-10-18 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-363",
+   "name": "Universite Francaise d'Egypte (UFE)",
+   "category": "tenders",
+   "url": "https://ufe.edu.eg/wp-json/wp/v2/pages?search=tender&per_page=100",
+   "adapter": "wordpress_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P2 score=64.5 freq=Quarterly count_month=0 latest=2026-04-01 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-364",
+   "name": "Health Insurance Organization - Cairo Branch",
+   "category": "tenders",
+   "url": "https://www.hiocairo.com/monakasat.php",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 2,
+   "schedule": "monthly",
+   "enabled": true,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P2 score=64.5 freq=Occasional count_month=0 latest=2026-11-01 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+   "id": "SRC-006",
+   "name": "Alexandria Port Authority",
+   "category": "tenders",
+   "url": "https://apa.gov.eg/ar/2026/11/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {},
+   "notes": "tier=P3 score=44.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-019",
+   "name": "Damietta Container and Cargo Handling Company",
+   "category": "tenders",
+   "url": "https://dchc.com.eg/arabic/tenders.aspx?pid=0&sid=10",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=45.5 freq=Occasional count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-022",
+   "name": "Egypt University of Informatics",
+   "category": "tenders",
+   "url": "https://www.eui.edu.eg/tenders2025",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.0 freq=None observed count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-023",
+   "name": "Egypt Upstream Gateway (EUG)",
+   "category": "tenders",
+   "url": "https://eug.petroleum.gov.eg/dp/jsp/new_live/pre_oblp.jsp",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-024",
+   "name": "Egyptian Ambulance Organization",
+   "category": "tenders",
+   "url": "https://etenders.gov.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-026",
+   "name": "Egyptian Electricity Transmission Company",
+   "category": "tenders",
+   "url": "https://eetc.gov.eg/en/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-029",
+   "name": "Egyptian Natural Gas Company (GASCO)",
+   "category": "tenders",
+   "url": "https://www.gasco.com.eg/index.php/gasco-tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-030",
+   "name": "Electronics Research Institute (ERI)",
+   "category": "tenders",
+   "url": "https://eri.sci.eg/ar/News",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-035",
+   "name": "General Organization for Export and Import Control",
+   "category": "tenders",
+   "url": "https://www.goeic.gov.eg/ar/media-center/bids-and-tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-036",
+   "name": "Gharbia Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://ghwsc.com.eg/Home/Company_tender",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-043",
+   "name": "Information Technology Industry Development Agency (ITIDA)",
+   "category": "tenders",
+   "url": "https://www.itida.gov.eg/Arabic/ETenders/Pages/default.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {},
+   "notes": "tier=P3 score=44.9 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-044",
+   "name": "Internal Trade Development Authority (ITDA)",
+   "category": "tenders",
+   "url": "https://www.itda.gov.eg/news.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-045",
+   "name": "King Salman International University",
+   "category": "tenders",
+   "url": "https://ksiu.edu.eg/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-046",
+   "name": "Luxor Governorate",
+   "category": "tenders",
+   "url": "http://www.luxor.gov.eg/imp_info/mzadat/default.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2022-01-24 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-048",
+   "name": "Mansoura University",
+   "category": "tenders",
+   "url": "https://www.mans.edu.eg/current-tenders-practices",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-051",
+   "name": "Middle Delta Electricity Production Company",
+   "category": "tenders",
+   "url": "https://mdepc.gov.eg/category/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA-%D9%88%D9%85%D8%B2%D8%A7%D9%8A%D8%AF%D8%A7%D8%AA/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {},
+   "notes": "tier=P3 score=43.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-052",
+   "name": "Ministry of Agriculture and Land Reclamation",
+   "category": "tenders",
+   "url": "https://moa.gov.eg/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=40.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-062",
+   "name": "New and Renewable Energy Authority",
+   "category": "tenders",
+   "url": "https://nrea.gov.eg/ar/Investors/Tender/1",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-065",
+   "name": "North Cairo Electricity Distribution Company",
+   "category": "tenders",
+   "url": "https://ncedc.gov.eg/Home/Tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-066",
+   "name": "North Sinai Governorate",
+   "category": "tenders",
+   "url": "http://www.northsinai.gov.eg/citizens/advertisment/Monakasat.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=None observed count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-075",
+   "name": "Red Sea Water and Wastewater Company",
+   "category": "tenders",
+   "url": "https://www.redseaww.com.eg/tenders.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=45.7 freq=Unknown count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-078",
+   "name": "Social Housing and Mortgage Finance Fund",
+   "category": "tenders",
+   "url": "https://www.shmff.gov.eg/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": true,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-086",
+   "name": "Upper Egypt Electricity Production Company",
+   "category": "tenders",
+   "url": "https://www.ueepc.com/index-36.htm?page=tn_tender&",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-088",
+   "name": "CARE Egypt Foundation",
+   "category": "tenders",
+   "url": "https://care.org.eg/?post_type=job_listing&paged=2",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=47.7 freq=Unknown count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-092",
+   "name": "Alexandria Container and Cargo Handling Company",
+   "category": "tenders",
+   "url": "https://alexcont.com/ar/tenders/",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=45.3 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-095",
+   "name": "German Trade & Invest KfW tender search",
+   "category": "tenders",
+   "url": "https://www.gtai.de/en/meta/search/kfw-tenders/795748!search;eNqVU9FOwzAM_Bc_txKgqWL9AH4A3qY9uKk7MqVOcRy2Mu3fSYrg2TxedHfyneMbjKgE_Q2IR-g5h9CAIJ_oFyRF0R9wb2BCR5oqf8jJM6XUohDWB8dn6AF5hQbo6gL0h2ORUyCnVLwPoIIjwbHYSB7EO5tqv--6p03lYmaV1SSr_FRAlGTmB7zYvRdyHoOZTy5ynI2Zt7A5aZztw0-ekR2JrdTd7rnbOl3eMZF9qDgvhfJSFlH-jY9sz_9JrG_rQv_Ynniy5095OBds7yvKjGr1r03hiV79Vwnw-NDAx999xHoe0I40YQ7awv0b7PEUnQQ?facets%5Bcountry%5D.tf=4414",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=51.0 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-097",
+   "name": "EgyptPetrol",
+   "category": "tenders",
+   "url": "https://egyptpetrol.com/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA?page=2",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=46.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-099",
+   "name": "FreeTender Egypt",
+   "category": "tenders",
+   "url": "https://freetender.net/tenders/egypt",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Aggregator",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-104",
+   "name": "African Development Bank procurement",
+   "category": "tenders",
+   "url": "https://www.afdb.org/en/documents/project-related-procurement",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-108",
+   "name": "EBRD project procurement notices",
+   "category": "tenders",
+   "url": "https://ecepp.ebrd.com/delta/noticeSearchResults.html",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=38.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-110",
+   "name": "European External Action Service (EEAS) tenders",
+   "category": "tenders",
+   "url": "https://www.eeas.europa.eu/eeas/tenders_en",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=35.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-111",
+   "name": "FAO Regional Office for the Near East",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=44.5 freq=None observed count_month=0 latest=2025-02-26 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-120",
+   "name": "World Food Programme (WFP)",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-253",
+   "name": "Banque Misr",
+   "category": "tenders",
+   "url": "https://www.banquemisr.com/en/CAPITAL-MARKETS/Auctions-and-Bids",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=41.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-280",
+   "name": "Sugar and Integrated Industries Company tenders",
+   "category": "tenders",
+   "url": "https://www.siicegypt.com/tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=49.6 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-282",
+   "name": "Helwan Machinery and Equipment tenders",
+   "category": "tenders",
+   "url": "https://fact999.momp.gov.eg/999/Tenders",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=52.5 freq=None observed count_month=0 latest=2025-05-11 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-289",
+   "name": "Benha University",
+   "category": "tenders",
+   "url": "https://bu.edu.eg/portal/index.php?act=79&kw=8891-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=51.5 freq=None observed count_month=0 latest=2019-02-21 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-329",
+   "name": "GB Corp (GB Auto)",
+   "category": "tenders",
+   "url": "https://gb-corporation.com/suppliers-gate/",
+   "adapter": "html_listing",
+   "access": "CR",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=42.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-338",
+   "name": "Tanta University",
+   "category": "tenders",
+   "url": "https://tanta.edu.eg/bid.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-339",
+   "name": "Mansoura University Children's Hospital",
+   "category": "tenders",
+   "url": "https://much.mans.edu.eg/index.php/component/content/category/333-tenders?Itemid=716",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-341",
+   "name": "SODIC",
+   "category": "tenders",
+   "url": "https://sodic.egy.app.jaggaer.com/esop/guest/go/public/opportunity/current?locale=en_GB",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=48.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-349",
+   "name": "Canal Shipping Agencies Co.",
+   "category": "tenders",
+   "url": "https://canalshipping.net/tenders/",
+   "adapter": "html_listing",
+   "access": "CR",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=42.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-351",
+   "name": "Fayoum Governorate",
+   "category": "tenders",
+   "url": "http://www.fayoum.gov.eg/mozyda/Lists/List/AllItems.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-356",
+   "name": "IFRC (International Federation of Red Cross and Red Crescent Societies)",
+   "category": "tenders",
+   "url": "https://www.ifrc.org/our-promise/supply-chain-management/business-opportunities",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=34.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-358",
+   "name": "World Health Organization (WHO)",
+   "category": "tenders",
+   "url": "https://www.ungm.org/Public/Notice",
+   "adapter": "html_listing",
+   "access": "CR",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "egypt_filter_at_import": true
+   },
+   "notes": "tier=P3 score=36.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-365",
+   "name": "Giza Governorate",
+   "category": "tenders",
+   "url": "http://giza.gov.eg/citizens/Monksat/DocLib1/Forms/AllItems.aspx?Filter=1&",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-366",
+   "name": "Beni Suef Governorate",
+   "category": "tenders",
+   "url": "http://www.benisuef.gov.eg/New_Portal/tenders/tender.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=49.5 freq=None observed count_month=0 latest=unknown status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  },
+  {
+   "id": "SRC-367",
+   "name": "Port Said Governorate",
+   "category": "tenders",
+   "url": "https://portsaid.gov.eg/Ads/13",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-368",
+   "name": "East Delta Electricity Production Company (EDEPCO)",
+   "category": "tenders",
+   "url": "https://www.edepco.com.eg/ar/info-of-المناقصات-والمزايدات-والإعلانات/243",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true,
+    "api_available_needs_endpoint_config": true
+   },
+   "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-369",
+   "name": "TransIT (Transport Information Technology Co.)",
+   "category": "tenders",
+   "url": "https://transit.com.eg/WebApi/api/Tender/GetAllTenders",
+   "adapter": "json_api",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {},
+   "notes": "tier=P3 score=47.5 freq=Occasional count_month=0 latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
+  },
+  {
+   "id": "SRC-370",
+   "name": "Tanta University - Faculty of Engineering",
+   "category": "tenders",
+   "url": "https://eng.tanta.edu.eg/news_archive.aspx",
+   "adapter": "html_listing",
+   "access": "Public",
+   "publisher_type": "Official",
+   "priority": 3,
+   "schedule": "monthly",
+   "enabled": false,
+   "tls_warning_verified": false,
+   "config": {
+    "ocr_detail": true
+   },
+   "notes": "tier=P3 score=54.0 freq=None observed count_month=0 latest=2025-10-06 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+  }
+ ]
+}

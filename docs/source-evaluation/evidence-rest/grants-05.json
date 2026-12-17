@@ -1,0 +1,283 @@
+{
+  "batch": "grants-05",
+  "category": "grants",
+  "sources": [
+    {
+      "actual_urls": [
+        "https://www.beyondplasticmed.org/en/call-for-projects-closed/",
+        "https://www.beyondplasticmed.org/wp-content/uploads/2026/09/Tutorial-Help-AMI-2026-EN.pdf"
+      ],
+      "archive_urls": [
+        "https://www.beyondplasticmed.org/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-17T00:00:00&per_page=100"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: only call was already open since 30 Sep and closed 6 Dec; WP archive shows no new call published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-146",
+      "source_name": "Beyond Plastic Med (BeMed)",
+      "original_url": "https://www.beyondplasticmed.org/en/call-for-projects/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-30",
+      "latest_title": "11th Call for Micro-Initiatives (application reception opened 30 Sep 2026; deadline 6 Dec 2026)",
+      "latest_url": "https://www.beyondplasticmed.org/en/call-for-projects/",
+      "count_month": 0,
+      "exclusions": "10th call launched 2025-10-15 (deadline 5 Jan 2026) is before annual window; June 2026 selected-projects post is award announcement; Mediterranean Islands call one-off editions 2020/2024 only; Dec 2026 clarifications post not a call.",
+      "methods": "Opened supplied URL (redirects to call-for-projects-closed, 'No call currently in progress'); official 2026 tutorial PDF timeline shows application reception 30 Sep-6 Dec 2026; WordPress REST posts query 2025-12-17..2026-12-16 (22 FR/EN posts) reviewed - no other call launch; Nov16-Dec16 posts only 9 Dec clarifications.",
+      "limitations": "Exact opening day taken from official tutorial timeline (30 Sept) rather than a dated launch post; no launch news post exists in WP archive.",
+      "extraction_notes": "HTML call page + PDF/ZIP application pack (guidelines, Word form, Excel budget), email submission; no OCR needed, text PDFs. Provides amount (up to EUR15,000, max 70%, project cap EUR45,000), deadline, duration, sector (plastic pollution), eligible Mediterranean countries - Egypt is a priority country. Strong Egypt relevance. Annual single call, low volume; monitor page each Sep-Oct. Low duplication risk."
+    },
+    {
+      "actual_urls": [
+        "https://endangeredarchives.flexigrant.com/",
+        "https://eap.bl.uk/announcements/apply-eap-grant-0",
+        "https://eap.bl.uk/grants"
+      ],
+      "archive_urls": [
+        "https://eap.bl.uk/grants",
+        "https://eap.bl.uk/announcements/apply-eap-grant"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Round 22 closed 6 Nov 2026, before monthly window; next round Sep 2027 per annual schedule; no call published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use https://eap.bl.uk/announcements/apply-eap-grant-0 style announcements / eap.bl.uk/grants for monitoring; supplied URL is application portal only.",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-169",
+      "source_name": "British Library Endangered Archives Programme (EAP)",
+      "original_url": "https://endangeredarchives.flexigrant.com/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-04",
+      "latest_title": "Apply for an EAP grant - Round 22 call now open (deadline 6 Nov 2026)",
+      "latest_url": "https://eap.bl.uk/announcements/apply-eap-grant-0",
+      "count_month": 0,
+      "exclusions": "Round 21 opened 12 Sep 2025 (before window); December shortlist notifications and February detailed-application stage are not new calls; pilot/major/area grant types are streams of one annual round, counted once.",
+      "methods": "Flexigrant portal schedule (Sep open/Nov close) plus official eap.bl.uk announcement dated 4 Sep 2026 for Round 22; prior-round announcement (25 Sep 2025, opened 12 Sep 2025) confirms annual cadence and no second round in window.",
+      "limitations": "Portal itself is evergreen/registration; dated evidence is on eap.bl.uk announcements.",
+      "extraction_notes": "HTML announcement + Flexigrant portal (login only to apply). Provides deadline, grant types/amounts in Guide for Applicants (pilot/major), eligibility worldwide incl. MENA/Egypt with host institution, sector archives/digitisation. No OCR. One annual call; easy annual monitoring. Low duplication."
+    },
+    {
+      "actual_urls": [
+        "https://commonwealthfoundation.com/grants/",
+        "https://commonwealthfoundation.com/grants/annual/"
+      ],
+      "archive_urls": [
+        "https://commonwealthfoundation.com/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-17T00:00:00&per_page=100"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "2026 call closed 26 Oct 2026 and page says reopen 2027; no call published in monthly window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-192",
+      "source_name": "Commonwealth Foundation grants",
+      "original_url": "https://commonwealthfoundation.com/grants/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-23",
+      "latest_title": "2026 Open grants call (applications open 12pm GMT 23 Sep 2026, close 26 Oct 2026)",
+      "latest_url": "https://commonwealthfoundation.com/grants/annual/",
+      "count_month": 0,
+      "exclusions": "Creative grants and capacity-strengthening grants are invitation-only (not open calls); Commonwealth Short Story Prize is a competition; 2025 call opened 16 Sep 2025 before window; two streams (Individual Organisation / Collective Action) are one annual open call, counted once.",
+      "methods": "Grants landing + annual call page stating 2026 call closed, reopen 2027, exact open/close timestamps; WordPress REST posts 2025-12-17..2026-12-16 reviewed (13 posts, none a grant call; Dec posts are stories).",
+      "limitations": "None material.",
+      "extraction_notes": "Clean HTML + PDF guidelines per stream, SurveyMonkey Apply portal. Provides amounts, deadline, eligible Commonwealth member countries, applicant income caps, themes. Egypt is NOT a Commonwealth member, so Egyptian orgs cannot lead (partner only where lead eligible) - low Egypt relevance despite global listing. No OCR. Annual monitoring easy."
+    },
+    {
+      "actual_urls": [
+        "https://www.cepf.net/grants/open-calls-for-proposals",
+        "https://www.cepf.net/grants/closed-calls-for-proposals/2026",
+        "https://www.cepf.net/grants/closed-calls-for-proposals/2025"
+      ],
+      "archive_urls": [
+        "https://www.cepf.net/grants/closed-calls-for-proposals/2026",
+        "https://www.cepf.net/grants/closed-calls-for-proposals/2025"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "Mountains of Central Asia: Call for Letters of Inquiry for Large Grants",
+          "date": "2026-11-20",
+          "url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-mountains-of-central-asia-call-for-letters-of-inquiry-for-large-grants",
+          "reference": "Opening date: Friday, 20 November 2026; closing 31 Dec 2026. Turkmenistan GEF-SGP call opened 27 Oct 2026 (before window); no other qualifying opening 2026-11-16..2026-12-16 in open+closed archives."
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-134",
+      "source_name": "Critical Ecosystem Partnership Fund (CEPF)",
+      "original_url": "https://ar.cepf.net/grants/open-calls-for-proposals",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 16,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-20",
+      "latest_title": "Mountains of Central Asia: Call for Letters of Inquiry for Large Grants (opening 20 Nov 2026, closing 31 Dec 2026)",
+      "latest_url": "https://www.cepf.net/grants/open-calls-for-proposals/2026-mountains-of-central-asia-call-for-letters-of-inquiry-for-large-grants",
+      "count_month": 1,
+      "exclusions": "Excluded service/procurement RFPs in same archive: Regional Implementation Team calls/EOIs, knowledge-product development, ecosystem-profile updates, evaluations/final assessments, GEF-SGP national-coordinator and country-programme-strategy RFPs, R2C2 implementing-partner EOI, biodiversity-hotspots global platform RFP. Mediterranean small-grants deadline extension for Lebanon/Jordan/Palestine not counted separately. Arabic/English duplicates counted once.",
+      "methods": "Enumerated open-calls page + closed 2026 and closed 2025 archives (54 detail pages fetched); extracted Opening Date from each detail page. Qualifying grant/LOI calls in annual window (16): Indo-Burma 1st 2026-02-02, Wallacea 2026-02-16, Mediterranean small 2026-02-09, Cerrado large 2026-03-30, GFWA large 2026-03-30, Caribbean 12th large 2026-04-08, Madagascar/IO large 2026-05-07, Cerrado small 3rd 2026-05-07, Mediterranean large 2026-07-01, GFWA small 2026-07-22, Wallacea small+large 2026-08-28, Sri Lanka GEF-SGP 2026-09-09, SVG GEF-SGP 2026-09-25, Indo-Burma 2nd 2026-09-28, Turkmenistan GEF-SGP 2026-10-27 (opening in call PDF/secondary, webinars 11/18 Nov, closes 21 Dec), Mountains of Central Asia large 2026-11-20. Dec 2025 archive items opening 19 Dec 2025 were service RFPs, excluded.",
+      "limitations": "Turkmenistan detail page omits opening date in HTML (in linked PDF); date corroborated by call text summaries and Nov webinars - does not affect monthly count (before 16 Nov) or frequency band.",
+      "extraction_notes": "Best-structured source in batch: HTML listing + detail pages with explicit Opening/Closing dates, hotspot/country eligibility, grant size ranges in call PDFs, ConservationGrants portal link. No OCR (text PDFs). Egypt: Mediterranean Basin hotspot calls cover Jordan/Lebanon/Morocco/Palestine/Tunisia etc - Egypt generally not eligible in current Med calls; verify per call. High volume (16/yr) but mostly non-MENA hotspots; filter by hotspot. Maintenance: scrape open+closed-by-year archives; watch service-RFP contamination."
+    },
+    {
+      "actual_urls": [
+        "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+        "https://mawred.org/mawred-news/?lang=en"
+      ],
+      "archive_urls": [
+        "https://mawred.org/mawred-news/?lang=en"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Call closed 19 Oct 2026; Nov-Dec news items are Safe Havens meeting, Abbara and Wijhat grantees - no Production Awards call in monthly window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-128",
+      "source_name": "Culture Resource (Mawred) Production Awards",
+      "original_url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-08-17",
+      "latest_title": "Production Awards 2026 open call (Open Call: 17 August 2026; deadline 19 Oct 2026; news announcement 18 Aug 2026)",
+      "latest_url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+      "count_month": 0,
+      "exclusions": "Scope is Production Awards only: Wijhat grantee announcements (Jul/Nov 2026), Abbara, exhibitions and other Mawred programs excluded; grantee announcements are awards, not calls.",
+      "methods": "Program page gives Open Call 17 Aug 2026 / deadline 19 Oct 2026 / results Mar 2027, up to 25 projects yearly; news archive first page reviewed Jul-Dec 2026 (15 Dec, 26 Nov, 11 Nov, 28/25 Sep, 18 Aug Production Awards) confirming single annual call and nothing in monthly window.",
+      "limitations": "News pagination parameters returned page 1 repeatedly; annual cadence + program page dates make a second Production Awards call in window implausible; opening (17 Aug) vs news date (18 Aug) one-day difference noted.",
+      "extraction_notes": "HTML EN/AR program page + PDF application previews, apply.mawred.org portal. Provides deadline, disciplines (5), eligibility (artists/writers under 35 from Arab countries incl. Egypt, region or diaspora), project count; amount per grant on page/guidelines. Strong Egypt/Arab relevance. No OCR. Annual Aug monitoring."
+    },
+    {
+      "actual_urls": [
+        "https://www.darwininitiative.org.uk/how-to-apply/",
+        "https://www.darwininitiative.org.uk/how-to-apply/main-applications/",
+        "https://www.darwininitiative.org.uk/how-to-apply/extra-applications/",
+        "https://www.darwininitiative.org.uk/how-to-apply/capability-capacity-applications/",
+        "https://www.darwininitiative.org.uk/news/"
+      ],
+      "archive_urls": [
+        "https://www.darwininitiative.org.uk/news/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "All Round 32 open stages closed by Aug 2026; Nov 2026 activity was invite-only Stage 2; no new call in monthly window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-136",
+      "source_name": "Darwin Initiative",
+      "original_url": "https://www.darwininitiative.org.uk/how-to-apply/",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "frequency": "Occasional",
+      "latest_date": "2026-05-22",
+      "latest_title": "Darwin Initiative Round 32 opened 22 May 2026 (Main, Extra, Capability & Capacity schemes)",
+      "latest_url": "https://www.darwininitiative.org.uk/how-to-apply/",
+      "count_month": 0,
+      "exclusions": "Stage 2 deadlines (Nov 2026) are invitation-only, not new calls; Oct 2026 expert recruitment is a job; workshops/webinars excluded; Innovation scheme discontinued in Round 32. Three schemes counted as three distinct calls (separate pages, amounts, deadlines, forms) - band is Occasional whether counted as 1 round or 3 schemes.",
+      "methods": "How-to-apply hub + three scheme pages each stating 'latest application round opened Friday 22 May 2026' with deadlines Main 20 Jul, Extra 1 Jul, C&C 31 Aug 2026; news archive 2026 items reviewed (latest 12 Oct expert recruitment).",
+      "limitations": "None material.",
+      "extraction_notes": "Clean HTML scheme pages + PDF guidance, Flexi-Grant portal. Provides amounts (Main GBP200k-1m, Extra up to GBP5m, C&C GBP75-250k), deadlines, eligible-country list. Round 32 eligible countries contain no Egypt/MENA state - Egypt relevance nil for this round, recheck each round. No OCR. Annual May monitoring."
+    },
+    {
+      "actual_urls": [
+        "https://www.doriafeministfund.org/en/grantmaking",
+        "https://www.doriafeministfund.org/en/news",
+        "https://www.doriafeministfund.org/en/grantee-partners"
+      ],
+      "archive_urls": [
+        "https://www.doriafeministfund.org/en/news",
+        "https://www.doriafeministfund.org/en/grantee-partners"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Cycle 7 closed 19 Oct 2026; official news shows no later call; no announcement in monthly window.",
+      "errors_and_alternatives": "doriafeministfund.grantplatform.com returned HTTP 403 to public scripted fetch; did not bypass. Alternative: official grantmaking/news pages + corroborating listings.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": true,
+      "source_id": "SRC-124",
+      "source_name": "Doria Feminist Fund",
+      "original_url": "https://www.doriafeministfund.org/en/grantmaking",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-09-07",
+      "latest_title": "DFF Grantmaking Cycle 7 opened 7 Sep 2026 (deadline 19 Oct 2026)",
+      "latest_url": "https://www.doriafeministfund.org/en/grantmaking",
+      "count_month": 0,
+      "exclusions": "Grantee cohort announcements (4th-6th) are awards; Lebanon emergency grants are invitation-only rolling, excluded; Grant in Recognition of Feminist Action (Apr 2025) before window. Cycle 6 launch date not reliably established - if it fell in annual window annual count would be 2, still Occasional (max possible cycles in window = 2).",
+      "methods": "Official grantmaking page is evergreen (no dated archive); news page latest item 16 Aug 2026 'Five Years' announcing new cycle opening in August; Cycle 7 opening 7 Sep / deadline 19 Oct 2026 corroborated by multiple independent listings quoting DFF announcement; grant platform returned 403 to scripted fetch (not bypassed).",
+      "limitations": "No dated call archive on official site; exact Cycle 7 opening date rests on corroborated secondary listings + official August announcement; Cycle 6 date unverifiable, hence annual_count is a verified minimum.",
+      "extraction_notes": "Evergreen HTML grantmaking page, applications via external grant platform (403 to bots), amounts up to ~USD10-15k by stream in listings, deadline/eligibility in call announcement. Egypt explicitly eligible (MENA feminist groups/collectives, registered or unregistered) - high Egypt relevance. Extraction hard: no dated archive, monitor news/social each Aug-Sep; OCR not needed. Duplication risk low."
+    },
+    {
+      "actual_urls": [
+        "https://www.elrha.org/funding-opportunities",
+        "https://www.elrha.org/funding-opportunities/expression-of-interest-humanitarian-health-and-climate-collaborative-ethiopia-anchor-institution"
+      ],
+      "archive_urls": [
+        "https://www.elrha.org/sitemap.xml"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Ethiopia EOI published 2 Nov 2026, before monthly window (its 20 Nov deadline is not a publication); page states no live calls and no other call published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-170",
+      "source_name": "Elrha, Humanitarian Research and Innovation Grants",
+      "original_url": "https://www.elrha.org/funding-opportunities",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-02",
+      "latest_title": "Expression of interest: Humanitarian Health and Climate Collaborative - Ethiopia Anchor Institution (invitation 2 Nov 2026, EOI deadline 20 Nov 2026)",
+      "latest_url": "https://www.elrha.org/funding-opportunities/expression-of-interest-humanitarian-health-and-climate-collaborative-ethiopia-anchor-institution",
+      "count_month": 0,
+      "exclusions": "Previous-funding archive items are old calls (AI for Humanitarians deadline Jan 2024, GBV Tech Jun 2023, Scaling/Adopting 2023, Data-driven Inclusion Aug 2022); learning briefs/news excluded. Ethiopia anchor EOI counted as one funding-opportunity announcement open for application.",
+      "methods": "Funding-opportunities page states no live calls; previous-funding list + sitemap enumeration of all 28 /funding-opportunities/ URLs; detail pages checked for deadlines/dates - only 2026-dated call is Ethiopia EOI (2 Nov 2026 invitation, 20 Nov deadline).",
+      "limitations": "Archive pagination is JS-driven (page params return same HTML); sitemap enumeration used instead for completeness.",
+      "extraction_notes": "HTML listing + detail pages with deadline, eligibility, budget where stated, application via linked forms/platform. Egypt/MENA eligible only where a call's crisis geography permits; Ethiopia call is Ethiopia-only. Irregular, crisis-driven cadence - needs frequent polling despite low count. No OCR. Moderate duplication risk with aggregators."
+    },
+    {
+      "actual_urls": [
+        "https://www.eldp.net/en/our+grants/apply/",
+        "https://www.eldp.net/"
+      ],
+      "archive_urls": [
+        "https://www.eldp.net/en/our+grants/apply/"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Annual round closed 1 Oct 2026; next round mid-June 2027; no new dated call in monthly window (rolling Rapid Grants excluded as evergreen).",
+      "errors_and_alternatives": "grants.eldp.net and grants.eldp.net/en/: ChunkedEncodingError 'Response ended prematurely' on repeated attempts with 90s timeout. Alternative official pages eldp.net apply/home used; no login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "annual_count_is_minimum": false,
+      "source_id": "SRC-167",
+      "source_name": "Endangered Languages Documentation Programme (ELDP)",
+      "original_url": "https://grants.eldp.net/",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "frequency": "Occasional",
+      "latest_date": "2026-06-19",
+      "latest_title": "ELDP Grant Round 2027 call for applications announced 19 Jun 2026 (deadline 1 Oct 2026)",
+      "latest_url": "https://www.eldp.net/en/our+grants/apply/",
+      "count_month": 0,
+      "exclusions": "Rapid Grants are rolling/evergreen with no dated new call in window, excluded from count; multiple grant types (SG/IGS/IPF/MDP/legacy) are streams of one annual round, counted once; training/office-hours excluded.",
+      "methods": "Supplied grants portal repeatedly failed (chunked-encoding connection break, 3 attempts incl. /en/); official apply page states annual round mid-June-1 Oct; dated announcement 19 Jun 2026 verified via ELDP's LINGUIST List posting and ELAR social announcement same day.",
+      "limitations": "Grants portal itself inaccessible to scripted fetch; round existence/dates verified on official apply page + dated announcement. Portal may still display round as open after deadline - do not rely on status flag.",
+      "extraction_notes": "HTML apply page + guidance PDFs, portal application. Provides amounts by type (Rapid up to EUR5k rolling, Small up to EUR10k, MDP up to EUR300k, IPF up to EUR250k), deadline, worldwide eligibility incl. Egypt/MENA, host-institution requirement. No OCR. Annual June monitoring; portal reliability is maintenance risk."
+    }
+  ]
+}

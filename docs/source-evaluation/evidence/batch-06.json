@@ -1,0 +1,297 @@
+{
+  "batch": "batch-06",
+  "sources": [
+    {
+      "source_id": "SRC-033",
+      "source_name": "General Authority for Government Services — EONEPS",
+      "original_url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do?subMenuId=EB01030700&uperMenuId=EB01030000",
+      "actual_procurement_urls": [
+        "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 99,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-11-30",
+      "latest_title": "شراء اجهزة انذار - Noha Taher (Public tender)",
+      "latest_url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+      "count_month": 2,
+      "tender_count_month": 2,
+      "practice_count_month": 0,
+      "exclusions": "Selection-method filter inspected: auctions (PUA/PAS/LIA/LOA), direct contracting (DIC), prequalification/EOI/RFI/competition excluded by method; 1 'Test Inquiry' entry in annual first page excluded from the 99 minimum. No auctions/direct awards in monthly window.",
+      "methods": "Opened supplied URL (HTTP 200). Default search filters submission deadline today..+3 months (only 1 result), so queried the public search form (POST, CSRF+cookies, 100/page) by deadline ranges: 16/11/2026-31/12/2028 (19 results, all pages), 01/11/2026-15/11/2026 (11), 01/12/2026-16/12/2026 (0), 01/01/2029-31/12/2035 (0), and broad 01/01/2025-31/12/2027 (1162 results, first 100 sorted by publish date desc, 13/09/2026-30/11/2026). Filtered on explicit 'Publish date' column, never deadline.",
+      "archive_urls": [
+        "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do"
+      ],
+      "limitations": "Annual counting stopped at verified minimum >52 per methodology (99 unique qualifying refs on first broad page alone, Sep-Nov 2026). Many entries look like pilot/test data (operator names in titles e.g. 'Noha Taher', 'Abeer', 'Test Inquiry'); counted as published except the explicit Test Inquiry. Detail pages require POST; listing URL given for latest/monthly items, operation numbers are the stable references.",
+      "monthly_evidence": [
+        {
+          "title": "شراء اجهزة انذار - Noha Taher",
+          "date": "2026-11-30",
+          "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+          "reference": "PUT/13101900/2026/2027/000023-00",
+          "type": "tender"
+        },
+        {
+          "title": "اثاث مكتبي",
+          "date": "2026-11-29",
+          "url": "https://www.eps-gags.gov.eg/eb/operation/moveAnoncemtSuplrList.do",
+          "reference": "PUT/41001000/2026/2027/000009-00",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML server-rendered table via POST search form (CSRF token + session cookie); explicit Publish date, operation no., selection method, procuring entity fields. Very extractable, no OCR. Default deadline filter hides archive - extractor must set deadline range explicitly. Maintenance risk: pilot/test-like data quality, Korean-template UI remnants."
+    },
+    {
+      "source_id": "SRC-034",
+      "source_name": "General Authority for Health Insurance",
+      "original_url": "https://ftp.hio.gov.eg/Etender.aspx",
+      "actual_procurement_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None assessable - no content retrieved.",
+      "methods": "Supplied URL, http variant, and https://www.hio.gov.eg/ each retried with 60-90s timeouts; site: search for hio.gov.eg tenders returned no results; web search found only branch sites (e.g. hiocairo.com, separate source SRC-364) and aggregator items, no verified alternative official procurement URL for the authority itself.",
+      "archive_urls": [],
+      "limitations": "Inaccessible is not zero: annual, monthly and latest all Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "curl: (52) Empty reply from server on https://ftp.hio.gov.eg/Etender.aspx, http://ftp.hio.gov.eg/Etender.aspx (redirects to https), and https://www.hio.gov.eg/. No certificate warning encountered, so no TLS-off retry applied.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Unknown format/access; host closes connections (possible geo/IP filtering or dead FTP-named subdomain). High maintenance risk; do not select until reachable. Branch-level site hiocairo.com (SRC-364) works and may be the practical substitute."
+    },
+    {
+      "source_id": "SRC-035",
+      "source_name": "General Organization for Export and Import Control",
+      "original_url": "https://www.goeic.gov.eg/ar/media-center/bids-and-tenders",
+      "actual_procurement_urls": [
+        "https://www.goeic.gov.eg/ar/media-center/bids-and-tenders",
+        "https://www.goeic.gov.eg/en/media-center/bids-and-tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "No announcements listed at all in either table; nothing to exclude. Issuer tenders found via web search (e.g. tender 13, session 10/12/2026; tender 9 UPS, Oct 2026) are NOT published on this source site and were not counted as source activity.",
+      "methods": "Opened Arabic page (HTTP 200) and English mirror; inspected HTML: 'currently offered' table (myTable-tenders-last) and 'previously presented' archive table (myTable-tenders-new) both have empty tbody; tenders.js only initialises DataTables (no API/AJAX feed). site:goeic.gov.eg search found no tender announcements.",
+      "archive_urls": [
+        "https://www.goeic.gov.eg/ar/media-center/bids-and-tenders"
+      ],
+      "limitations": "Complete review of the source's own current+previous tables, which are empty. The authority does issue tenders through newspapers/public procurement portal, but this page is evidently not maintained/updated, so source activity is none observed. If items were posted and purged without trace, that cannot be detected.",
+      "monthly_evidence": [],
+      "zero_reason": "Both current and previously-presented tender tables on the official page (AR and EN) contain zero rows; no qualifying publication in 2026-11-16..2026-12-16 or the annual window on this source.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML tables (DataTables), fields would be tender no./title/subject/file/submission dates - trivially extractable IF populated. Currently empty/stale: very low value as a source despite easy format. No OCR need."
+    },
+    {
+      "source_id": "SRC-036",
+      "source_name": "Gharbia Water and Wastewater Company",
+      "original_url": "https://ghwsc.com.eg/Home/Company_tender",
+      "actual_procurement_urls": [
+        "https://ghwsc.com.eg/Home/Company_tender",
+        "https://www.ghwsc.com.eg/Home/Result_Tender_view"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Tender-results page items are award/evaluation results (excluded), latest session 24/3/2024, rest 2021-2022. Issuer tenders reported by aggregators (15 tenders announced July 2026, sessions 28/07-20/08/2026; 12 tenders June 2026) were not found on the company site and not counted.",
+      "methods": "Opened supplied URL (HTTP 200, dated Thursday 12/17/2026): 'قائمة المناقصات - لا يوجد مناقصات متاحة' (no tenders available), no archive/pagination. Located results page via site search and inspected it. site:ghwsc.com.eg and web searches for 2026 tenders.",
+      "archive_urls": [],
+      "limitations": "Current-only listing with no archive: tenders posted and removed during the annual/monthly windows cannot be ruled out, so frequency, count/month and latest date are Unknown (not zero). At least 0 currently listed.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error. Alternative verified page: https://www.ghwsc.com.eg/Home/Result_Tender_view (results only).",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep Company_tender; add Result_Tender_view as secondary (results, excluded from counts).",
+      "extraction_notes": "Server-rendered HTML list; when populated presumably title/link items. No dates/archive visible, so historical extraction impossible; only forward monitoring (daily scrape + diff) would work. Medium maintenance risk."
+    },
+    {
+      "source_id": "SRC-365",
+      "source_name": "Giza Governorate",
+      "original_url": "http://www.giza.gov.eg/citizens/Monksat/Mormazadat.aspx",
+      "actual_procurement_urls": [
+        "http://www.giza.gov.eg/citizens/Monksat/Mormazadat.aspx",
+        "http://giza.gov.eg/citizens/Monksat/DocLib1/Forms/AllItems.aspx?Filter=1&"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Supplied page lists 7 auction PDFs only (مزايدات: land, advertising sites, wholesale-market units, Dokki parking 2016-2017 etc.) - all excluded. Tenders library (DocLib1) has 15 documents, of which 3 are technical-evaluation/award notices (البت الفني) excluded; remaining tenders are 2016-2019.",
+      "methods": "Opened supplied URL (HTTP 200): auctions only. Located the actual tenders document library DocLib1 via site search; inspected full list with modification dates (latest 30/09/2019, schools maintenance tender 2019/2020; downloaded that PDF - opening date blank in document, PDF creation 30/09/2019). Parent Monksat page and site: search checked; no 2025/2026 items.",
+      "archive_urls": [
+        "http://giza.gov.eg/citizens/Monksat/DocLib1/Forms/AllItems.aspx?Filter=1&",
+        "http://www.giza.gov.eg/citizens/Monksat/Mormazadat.aspx"
+      ],
+      "limitations": "Latest publish date not reliably established: library shows modification dates only and the newest document contains no announcement/opening date, so latest_date left blank (observed latest library modification 2019-09-30, not used as publish date). Section appears abandoned since 2019.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete tenders library + auctions page contain no item newer than 2019; no qualifying publication in monthly or annual windows.",
+      "errors_and_alternatives": "",
+      "document_issues": "Newest tender PDF (schools maintenance 2019/2020) has blank opening-date field; no publish date in document.",
+      "alternative_url_suggestion": "Supplied URL is the auctions page; the tenders library is http://giza.gov.eg/citizens/Monksat/DocLib1/Forms/AllItems.aspx?Filter=1& - record as alternative, do not overwrite workbook.",
+      "extraction_notes": "SharePoint document libraries with PDF announcements; list metadata (name/modification date) extractable from HTML, PDF text layer present (Arabic presentation forms, may need normalisation/OCR for scans). Stale since 2019 - not viable as a live source."
+    },
+    {
+      "source_id": "SRC-037",
+      "source_name": "Giza Water and Wastewater Company",
+      "original_url": "https://www.gcww.com.eg/Tenders.aspx",
+      "actual_procurement_urls": [
+        "https://www.gcww.com.eg/Tenders.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 85,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "",
+      "latest_title": "مناقصة عامة رقم (46) 2027/2026 (consulting services, Decent Life phase 2 stations)",
+      "latest_url": "https://www.gcww.com.eg/Tenders.aspx",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "In annual listing: 1 public auction (مزايدة عامة 1, 2026-03-08), 1 prequalification announcement (2026-06-21), and newspaper-announcement duplicates (2026-02-26, 2026-04-15, 2026-05-12) excluded. Practices included (ممارسة عامة 2,3,4 in Feb 2026).",
+      "methods": "Direct curl/urllib: empty reply (connection closed) on https/http/www variants. Retrieved full listing via text-fetch crawler copy (crawled 2026-12-17): ~280 dated items back to 2023. Counted qualifying items with listing dates 2025-12-17..2026-12-16 = 85 (tenders 44-50 Dec 2025 through 45-46 Dec 2026, incl. 3 practices). Verified listing date semantics against aggregator/newspaper evidence: tender 45 listing date 2026-12-06 and 46 2026-12-07 are bid-opening/session dates (inquiry sessions 29-30/11/2026, announcement posted ~23/11/2026), NOT publish dates.",
+      "archive_urls": [
+        "https://www.gcww.com.eg/Tenders.aspx"
+      ],
+      "limitations": "Listing dates are session/opening dates, so exact publish dates are unverifiable from the source: count_month Unknown with at least 2 verified (tenders 45+46 announced ~23/11/2026, inside 2026-11-16..2026-12-16; tender 43 session 01/11/2026 announced earlier, outside; no later items listed). Latest publish date left blank for same reason (latest items 45/46, opening 06-07/12/2026). Annual 85 is a session-date count; publish-date shift of ~2-3 weeks cannot bring it below 52, so Weekly or more is conclusive. Tender no. 44 (2026/2027) is absent from listing (gap also seen for other numbers) - possible cancelled/unposted item, another reason monthly is Unknown not exact. Direct access from this network fails; crawler copy used.",
+      "monthly_evidence": [
+        {
+          "title": "مناقصة عامة رقم (45) 2027/2026 - أعمال النظافة بالديوان العام",
+          "date": "2026-11-23",
+          "url": "https://www.gcww.com.eg/Tenders.aspx",
+          "reference": "45/2026-2027 (announcement ~23/11/2026; opening 2026-12-06)",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة رقم (46) 2027/2026 - خدمات استشارية دراسات وتصميمات محطات حياة كريمة",
+          "date": "2026-11-23",
+          "url": "https://www.gcww.com.eg/Tenders.aspx",
+          "reference": "46/2026-2027 (announcement ~23/11/2026; opening 2026-12-07)",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "curl (52) Empty reply / urllib 'Remote end closed connection' on all variants from this network; page itself is live (crawler copy dated 2026-12-17). Possible IP/geo filtering or TLS fingerprint blocking - extractor may need Egyptian IP / browser.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Single HTML page listing all tenders as dated image/title items (announcement scans); titles carry only tender number+fiscal year, scope is inside scanned newspaper images -> OCR (Gemini) needed per item, like hot-information-scanner. High volume (~85/yr) and complete archive make it a strong source IF access from production network works and publish-vs-session date handling is defined (use first-seen date)."
+    },
+    {
+      "source_id": "SRC-190",
+      "source_name": "Hafiz, private sector portal",
+      "original_url": "https://privatesector.moic.gov.eg/en",
+      "actual_procurement_urls": [
+        "https://privatesector.moic.gov.eg/en/tenders"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None assessable - tender listings are members-only.",
+      "methods": "Opened homepage (HTTP 200): nav includes Tenders. Followed /en/tenders: redirects to /en/login?redirect=%2Ftenders with 'Browsing funding, tenders and tailored services is for members only.' No account created, no access control bypassed, per methodology. Web search confirms Hafiz aggregates development-partner tenders for registered private-sector users.",
+      "archive_urls": [],
+      "limitations": "Workbook lists access as Public; in reality login/registration is required, so all measurements Unknown (not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Login wall at https://privatesector.moic.gov.eg/en/login?redirect=%2Ftenders. Alternative: user registering an official account and providing access, or a public API/feed if the ministry offers one.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://privatesector.moic.gov.eg/en/tenders is the actual tenders section (login required); supplied homepage URL is generic.",
+      "extraction_notes": "Next.js app; listings behind authentication. Extraction would need authenticated session/API - high maintenance/compliance risk. Potentially valuable curated development-partner tenders, but not usable as a public source as-is."
+    },
+    {
+      "source_id": "SRC-364",
+      "source_name": "Health Insurance Organization - Cairo Branch",
+      "original_url": "https://www.hiocairo.com/monakasat.php",
+      "actual_procurement_urls": [
+        "https://www.hiocairo.com/monakasat.php"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-01",
+      "latest_title": "المناقصة العامة رقم (2) الخاصة بتوريد مستلزمات المغاسل ومكافحة العدوى للعام المالي 2026/2027",
+      "latest_url": "https://www.hiocairo.com/monakasat.php",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Listing has 28 items (2022/2023-2026/2027). Excluded genuine auctions/asset sales and buffet rentals (e.g. بيع الكهنة والمخلفات, تأجير بوفيهات, بيع الورق الدشت). Note several items labelled مزايدة are in scope procurement (supply/services) per their booklets - counted by scope, incl. latest item. 2025/2026 tenders 6,5,4,3,1 announced 2025-11-06, 2025-11-06, 2025-08-02, 2025-08-02, 2025-06-19 - all before annual window.",
+      "methods": "Opened listing (HTTP 200): undated items grouped by fiscal year with booklet PDFs. Downloaded and text-extracted/rendered booklets for top items: tender 2 laundry/infection-control supplies (announcement date 2026-11-01 in booklet timetable; groups A+B = one tender), tender 1 security 2026/2027 (announcement 2026-10-28, visually verified p.2), and 2025/2026 tenders 6/5/4/3 to confirm they predate the annual window. Full listing inspected to 2022/2023.",
+      "archive_urls": [
+        "https://www.hiocairo.com/monakasat.php"
+      ],
+      "limitations": "Listing itself has no dates; publish dates taken from booklet 'تاريخ الإعلان' timetables. Some booklet hrefs have trailing spaces (404) - stripping the space retrieves the file; cleaning tender booklet filename on server differs slightly from href. Groups A/B booklets counted once.",
+      "monthly_evidence": [],
+      "zero_reason": "Latest qualifying announcements are 2026-10-28 and 2026-11-01, both before 2026-11-16; complete listing shows nothing newer, so 0 in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "Security and cleaning booklets have garbled Arabic text layer (dates unreadable via pdftotext) - rendered pages to images and read visually. Several hrefs 404 due to trailing space in URL.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML list + PDF booklets (mixed text layer/scanned, OCR needed for some). No listing dates - extractor must parse booklet timetable for announcement date, or use first-seen date. Low volume (2/yr) but complete archive; medium maintenance risk (broken hrefs, mislabelled مزايدة/مناقصة)."
+    },
+    {
+      "source_id": "SRC-281",
+      "source_name": "Helwan Diesel Engines tenders",
+      "original_url": "https://fact909.momp.gov.eg/",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "None assessable - no procurement section found.",
+      "methods": "Direct curl https/http: empty reply. Homepage retrieved via text-fetch crawler copy (2026-12-17): company profile/contact only, no tenders/procurement navigation in extracted content. site:fact909.momp.gov.eg search for مناقصة/ممارسة/مزايدة: no results. Web search found only news about the factory (مصنع 909 الحربي), no tender announcements.",
+      "archive_urls": [],
+      "limitations": "Supplied URL is a generic homepage; no official procurement section located, so all measurements Unknown (not zero). Direct access also fails from this network.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "curl: (52) Empty reply from server on https://fact909.momp.gov.eg/ and http variant; crawler copy of homepage works. No alternative procurement URL verified.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Corporate homepage only; no visible tender listing/API. Not viable as a tender source unless a procurement section exists behind navigation not captured in text extraction - needs live-browser check by parent if pursued."
+    }
+  ]
+}

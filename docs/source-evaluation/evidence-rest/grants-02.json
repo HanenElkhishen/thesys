@@ -1,0 +1,269 @@
+{
+  "batch": "grants-02",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-149",
+      "source_name": "Embassy of Japan in Egypt Grassroots Grants",
+      "original_url": "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00437.html",
+      "actual_urls": [
+        "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00437.html",
+        "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00770.html"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "2026 KUSANONE award/completion news (Mar/May/Jul 2026) excluded as grantee/award announcements; evergreen application-guidance pages (2023-02-05 supplied, 2024-10-21 current) excluded as no dated new call.",
+      "methods": "Opened supplied URL (direct fetch 403 Akamai; text fetch succeeded) and current KUSANONE page linked from 2025-2026 embassy news; site search EN/AR for grassroots/KUSANONE 2025-2026.",
+      "archive_urls": [
+        "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00770.html"
+      ],
+      "limitations": "Rolling/evergreen intake: embassy news encourages NGOs to apply year-round but publishes no dated call rounds, so no qualifying dated announcement in either window.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of current KUSANONE page and 2026 embassy KUSANONE news: only award/completion items and evergreen guidance, no new dated call 2026-11-16..2026-12-16 or in annual window.",
+      "errors_and_alternatives": "Direct scripted fetch HTTP 403 (Akamai Access Denied); page text retrieved via fetch service. Supplied URL is superseded 2023 page.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.eg.emb-japan.go.jp/itprtop_en/11_000001_00770.html (current KUSANONE page, EN; AR 11_000001_00804)",
+      "extraction_notes": "Static HTML + PDF guideline/application form (EN/AR), no OCR needed for page, guideline PDF text extraction likely. Schema: eligibility (Egypt-registered NGOs/medical/educational/local public, >2yrs), sector, contact/application route provided; amount/deadline not on page (rolling, in guideline). Egypt-only. Duplication low. Maintenance: monitor news for award items mistaken as calls; treat as evergreen listing, low priority for dated-call feed."
+    },
+    {
+      "source_id": "SRC-206",
+      "source_name": "GEF Small Grants Programme Egypt",
+      "original_url": "https://www.gefsgpegypt.org/en/apply",
+      "actual_urls": [
+        "https://www.gefsgpegypt.org/en/apply",
+        "https://www.gefsgpegypt.org/en/news",
+        "https://www.gefsgpegypt.org/en/news-details/27"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-08-05",
+      "latest_title": "Second Call for Project Proposals: Operational Phase 8 (OP8) (2025-2029)",
+      "latest_url": "https://www.gefsgpegypt.org/en/apply",
+      "count_month": 0,
+      "exclusions": "First OP8 call announced at Oct 2025 steering meeting (before annual window) excluded; OP7 second-call deadline extension, media competitions, project/award news excluded.",
+      "methods": "Opened apply page (evergreen how-to-apply, no dates), full news listing (items 2-32, no dates anywhere on site), first-call news item 27; external search found official programme Facebook/Instagram and UNDP Egypt posts dating Second OP8 call 2026-08-05 (deadline 2026-09-13) and Oct 2025 first-call meeting.",
+      "archive_urls": [
+        "https://www.gefsgpegypt.org/en/news"
+      ],
+      "limitations": "Source site publishes no publication dates and did not post the Second Call as a dated news item; latest date verified from official programme social posts, not the site itself. Annual count assumes no unposted third call; news titles reviewed in full.",
+      "monthly_evidence": [],
+      "zero_reason": "News listing titles reviewed completely: newest items are project/competition news, no grant call; last call Aug 2026. No qualifying announcement 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "No access errors; dates absent site-wide (EN and AR).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML evergreen apply page; call documents via Google Drive/UNDP procurement link in social posts. Schema: eligibility (Egypt CSOs registered Law 149/2019), sectors (climate/biodiversity/land/waters/chemicals), deadline in call posts; amount not on apply page. Egypt-only. Duplication: same call on FB/IG/UNDP/fundsforNGOs - dedupe. Maintenance risk high for automation: undated site, calls announced on social; needs social monitoring or manual check. OCR only for call graphics/PDFs."
+    },
+    {
+      "source_id": "SRC-143",
+      "source_name": "GIZ Egypt Doroob grants portal",
+      "original_url": "https://www.doroobegypt.org/en",
+      "actual_urls": [
+        "https://www.doroobegypt.org/en",
+        "https://www.doroobegypt.org/en/projects/1",
+        "https://dashboard.doroobegypt.org/"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "GIZ tenders/EoIs and develoPPP startup funding (not Doroob NGO grants) excluded from partial evidence.",
+      "methods": "Opened homepage, 4 project pages, success stories, FAQs, how-to-register; dashboard is JS login app. FAQ states only registered NGOs can view/apply to grant opportunities; registration requires GIZ verification/invitation. EN/AR external search found no public dated Doroob call archive.",
+      "archive_urls": [],
+      "limitations": "Grant opportunities are behind verified NGO registration/login; no public listing, archive or dates. Cannot determine annual/monthly counts or latest call without an account (not created per rules).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No HTTP errors; access control is registration+verification. Public pages contain project descriptions/statistics only (4 projects, 860+ NGOs).",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://dashboard.doroobegypt.org/ (login-gated opportunities; requires registered Egyptian NGO account)",
+      "extraction_notes": "JS dashboard behind login; public site static HTML, no OCR. Schema fields (amount/deadline/eligibility/sector) presumably structured inside dashboard but not publicly extractable. Egypt registered NGOs only. Duplication low (official GIZ gateway). Maintenance/access risk very high for automated extraction; usable only with partner NGO account or GIZ feed. Strong relevance, weak extractability."
+    },
+    {
+      "source_id": "SRC-190",
+      "source_name": "Hafiz, private sector portal",
+      "original_url": "https://privatesector.moic.gov.eg/en",
+      "actual_urls": [
+        "https://privatesector.moic.gov.eg/en",
+        "https://privatesector.moic.gov.eg/en/opportunities",
+        "https://privatesector.moic.gov.eg/en/financing"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Tenders section and financing/loans/guarantees (EFSD+) are not grants; cannot inspect to separate grant calls from programs/procurement behind login.",
+      "methods": "Opened homepage (public) and Financing/Business Support/Open Calls/Tenders/Opportunities/News/Publications sections: all redirect to login stating browsing funding/tenders/services is members-only. External search shows indexed tender detail pages and daily-updated opportunities promotion, but no public grant listing with dates.",
+      "archive_urls": [],
+      "limitations": "Entire opportunity catalogue login-gated; no account created. Annual/monthly grant counts and latest date cannot be reliably determined.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Redirect to /en/login?redirect=... for every content section; homepage 200.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://privatesector.moic.gov.eg/en/opportunities (members-only)",
+      "extraction_notes": "Server-rendered portal behind login; no OCR if account obtained. Schema completeness unknown publicly; likely structured (partner, type, deadline). Egypt private sector; grant subset must be filtered from loans/tenders/programs. Duplication risk vs original funders high (aggregator of development partners). Maintenance: needs registered company account; not publicly extractable."
+    },
+    {
+      "source_id": "SRC-207",
+      "source_name": "Life Makers Egypt, Jusoor subgrants",
+      "original_url": "https://jusoor.lifemakers.org/proposals",
+      "actual_urls": [
+        "https://jusoor.lifemakers.org/proposals",
+        "https://jusoor.lifemakers.org/register",
+        "https://jusoor.lifemakers.org/news"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "27 Sep 2026 proposal-writing stage (accepted NGOs only) and 1 Dec 2026 protocol-signing/award news excluded as not a new open call; capacity-building excluded.",
+      "methods": "Opened proposals/project document, registration page, homepage and news (single news item dated 27 Sep 2026). Round 1: registration for Fayoum/Sohag/Luxor, deadline 15 Aug 2026, 10-day form window; proposals from accepted NGOs 27 Sep-6 Oct 2026. Project runs 2026-2028, 3 rounds over 3 years, later governorates in future rounds (confirmed Dec 2026 news).",
+      "archive_urls": [
+        "https://jusoor.lifemakers.org/news"
+      ],
+      "limitations": "Round 1 opening/publication date not stated on site (only deadline 2026-08-15 and 10-day window), so latest_date left empty rather than inferred; annual count of 1 round in 2026 is established by project design and Dec 2026 reporting.",
+      "monthly_evidence": [],
+      "zero_reason": "Site news/proposals/register pages reviewed completely; only Dec item is award/protocol news. No new call 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static Arabic HTML, easy extraction, no OCR. Schema: amount EGP 576,300-1,152,600 (register page; proposals page 585,500-1,171,000 - discrepancy to verify), deadline, eligible governorates/NGOs, 7 sectors, application route all provided. Egypt Upper-Egypt NGOs only. Duplication low. Maintenance: single-project site, monitor for round 2/3; amounts differ between pages."
+    },
+    {
+      "source_id": "SRC-201",
+      "source_name": "Nile University Open Calls",
+      "original_url": "https://nu.edu.eg/OSP/Open-Calls-Table",
+      "actual_urls": [
+        "https://nu.edu.eg/OSP/Open-Calls-Table"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Rolling/evergreen programmes listed without dated new rounds; OSP events/workshops excluded.",
+      "methods": "Opened open-calls table: ~29 current calls (STDF, Horizon, ASRT, IKI, US Embassy, rolling foundation programmes) with funder, Local/International tag, deadline and external link only - no publication/posting dates and no archive of expired calls. Checked OSP news/events (old, event-type).",
+      "archive_urls": [],
+      "limitations": "Table is a current snapshot sorted by deadline; items disappear after deadline and carry no posting date, so annual/monthly publication counts and latest publication date cannot be established from this source. Deadlines must not be substituted.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML table, very easy scraping, no OCR. Schema: title/funder/deadline/official link provided; amount/eligibility/sector require following external funder link. Egypt relevance: curated for Egypt researchers, mix local/international. Duplication risk very high (re-lists STDF/Horizon/etc. also in directory as primary sources). Maintenance: useful discovery/checklist source, not a countable dated feed; verify original notice before inclusion."
+    },
+    {
+      "source_id": "SRC-203",
+      "source_name": "Sawiris Foundation for Social Development",
+      "original_url": "https://sawirisfoundation.org/how-we-work/",
+      "actual_urls": [
+        "https://sawirisfoundation.org/how-we-work/",
+        "https://sawirisfoundation.org/events/",
+        "https://sawirisfoundation.org/consultancies/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-06-24",
+      "latest_title": "Call for Concept Notes 2025 (دعوة للجمعيات والمؤسسات الأهلية تقديم استمارة ترشيح مشروعات)",
+      "latest_url": "https://sawirisfoundation.org/wp-content/uploads/2025/06/Formatted-2-Call_for_Concept_Notes_2025_Final_Clear.pdf",
+      "count_month": 0,
+      "exclusions": "Scholarships, Sawiris Cultural Award/Screenplay Lab (competitions), vacancies/internships, consultancy RFPs (procurement, e.g. Nov 2026 feasibility-study call on social) and partnership news excluded; scope is NGO Bank concept-note grant calls per directory description.",
+      "methods": "Opened how-we-work (evergreen: limited January concept-note call for NGO Bank members), News & Events listing (newest 22 Sep 2026), consultancies (no open calls), blog; WordPress media API search for concept-note documents found only June/July 2025 PDFs, no 2026 edition; EN/AR external search found no 2026 concept-note announcement.",
+      "archive_urls": [
+        "https://sawirisfoundation.org/events/"
+      ],
+      "limitations": "Concept-note calls are limited to NGO Bank members and may be communicated privately; assessment covers public announcements on the source. Latest date is the 2025 call PDF upload/publication date in WP media (document dated June 2025; duplicate upload 8 Jul 2025 deduplicated).",
+      "monthly_evidence": [],
+      "zero_reason": "News listing newest item 22 Sep 2026 and no concept-note document/call in window; no qualifying announcement 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "2025 call PDF is Arabic, text layer garbled in extraction (presentation-form characters) - OCR/visual check needed for details.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress site, WP REST API available for media/posts - easy monitoring, no OCR for HTML, OCR likely for Arabic call PDFs. Schema: eligibility (NGO Bank Egyptian NGOs), sectors/themes provided; amount/deadline only inside call PDF when issued. Egypt-only. Duplication low. Maintenance: annual January watch; low volume, invitation-limited."
+    },
+    {
+      "source_id": "SRC-204",
+      "source_name": "Science, Technology & Innovation Funding Authority (STDF)",
+      "original_url": "https://stdf.eg/web/grants/open",
+      "actual_urls": [
+        "https://stdf.eg/web/grants/open",
+        "https://stdf.eg/web/grants/archive"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 13,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-22",
+      "latest_title": "Basic Sciences Research Grants, Call-5",
+      "latest_url": "https://stdf.eg/web/grants/open",
+      "count_month": 1,
+      "exclusions": "Events/workshops/seminars sections excluded. JEJSC workshop-and-seminar Call-12 (2026-06-04) counted as a funded grant call; excluding it annual=12, still Monthly. No duplicates between open (5) and archive lists.",
+      "methods": "Parsed full Open Grants page (5 calls with Apply announcement dates) and full Grants Archive single page (85 historical calls with announcement dates back to 2010). Annual window items: 2026-11-22 Basic Sciences C5, 11-10 ASPIRE C5, 11-08 CERF C9, 11-05 RCH C1, 10-14 Egypt-France C13, 10-13 GE-SEED C16, 09-03 ESIP C11, 08-10 PRIMA C9, 06-04 JEJSC workshop C12, 06-04 JEJSC C18, 05-06 BRICS Flagship C1, 05-06 BRICS 7th C1, 04-30 FFF C19 = 13. Next older archive item LEAP-SE 2025-11-19 is before annual window. Monthly window: only 2026-11-22 (11-10/11-08/11-05 are before 11-16).",
+      "archive_urls": [
+        "https://stdf.eg/web/grants/archive"
+      ],
+      "limitations": "None material; announcement dates explicit for every call. One archive item has 1970-01-01 placeholder date (2013 call, outside windows).",
+      "monthly_evidence": [
+        {
+          "title": "Basic Sciences Research Grants, Call-5",
+          "date": "2026-11-22",
+          "url": "https://stdf.eg/web/grants/open",
+          "reference": "Apply announcement: 2026-Nov-22; deadline 2027-Jan-04; apply call/529"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static server-rendered HTML listing with structured title/programme/call/announcement date/deadline/contact + PDF guidelines and DOCX forms; very extractable, no OCR for listing, PDF text extraction for guidelines. Schema: deadline, sector/programme, eligibility (Egyptian research institutions/PIs, some industry partners) and official/apply links provided; amount inside guideline PDFs. Egypt-only (bilateral/international co-funded calls require Egyptian PI). Duplication: re-listed by Nile University etc. - STDF is primary. Maintenance low; strongest source in batch."
+    },
+    {
+      "source_id": "SRC-187",
+      "source_name": "DevelopmentAid",
+      "original_url": "https://www.developmentaid.org/grants/search?hiddenAdvancedFilters=0&locations=10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,61,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,300,58,59,60,62,63,64,65,66,67,68",
+      "actual_urls": [
+        "https://www.developmentaid.org/grants/search"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Search snippets show tenders/jobs mixed in other sections; grant search scope is the supplied multi-location filter (preserved, not narrowed to Egypt).",
+      "methods": "Opened supplied URL and /grants/search: HTTP 403 Cloudflare 'Just a moment / Enable JavaScript and cookies' and chunked-encoding failures on retry; text fetch extracted nothing. Directory access requirement is Subscription. External search confirms active grant listings with posted dates/deadlines but snippets are not count evidence.",
+      "archive_urls": [],
+      "limitations": "Bot protection + subscription paywall prevent verifying listing counts, posted dates or latest item for the supplied location filter. No bypass attempted.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare challenge on scripted fetch; connection broken (InvalidChunkLength) on /grants; fetch service returned no readable text.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "JS aggregator behind Cloudflare/subscription; if subscribed, structured fields (funder, budget, deadline, locations, citizenships, posted date) map well to funding schema. Global scope per supplied filter; Egypt/MENA eligibility varies per listing and must be checked per item. Duplication risk very high vs primary funders and other aggregators. Maintenance/access risk high; only viable with paid subscription/API and dedupe against originals."
+    }
+  ]
+}

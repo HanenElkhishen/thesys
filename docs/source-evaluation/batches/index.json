@@ -1,0 +1,317 @@
+[
+  {
+    "id": "batch-01",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-01.json",
+    "source_ids": [
+      "SRC-001",
+      "SRC-002",
+      "SRC-003",
+      "SRC-092",
+      "SRC-004",
+      "SRC-005",
+      "SRC-006",
+      "SRC-328",
+      "SRC-007"
+    ]
+  },
+  {
+    "id": "batch-02",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-02.json",
+    "source_ids": [
+      "SRC-008",
+      "SRC-009",
+      "SRC-337",
+      "SRC-010",
+      "SRC-253",
+      "SRC-011",
+      "SRC-012",
+      "SRC-289",
+      "SRC-366"
+    ]
+  },
+  {
+    "id": "batch-03",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-03.json",
+    "source_ids": [
+      "SRC-013",
+      "SRC-014",
+      "SRC-015",
+      "SRC-016",
+      "SRC-017",
+      "SRC-349",
+      "SRC-018",
+      "SRC-303",
+      "SRC-019"
+    ]
+  },
+  {
+    "id": "batch-04",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-04.json",
+    "source_ids": [
+      "SRC-020",
+      "SRC-368",
+      "SRC-021",
+      "SRC-022",
+      "SRC-023",
+      "SRC-024",
+      "SRC-334",
+      "SRC-025",
+      "SRC-026"
+    ]
+  },
+  {
+    "id": "batch-05",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-05.json",
+    "source_ids": [
+      "SRC-027",
+      "SRC-028",
+      "SRC-029",
+      "SRC-324",
+      "SRC-030",
+      "SRC-322",
+      "SRC-031",
+      "SRC-351",
+      "SRC-032"
+    ]
+  },
+  {
+    "id": "batch-06",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-06.json",
+    "source_ids": [
+      "SRC-033",
+      "SRC-034",
+      "SRC-035",
+      "SRC-036",
+      "SRC-365",
+      "SRC-037",
+      "SRC-190",
+      "SRC-364",
+      "SRC-281"
+    ]
+  },
+  {
+    "id": "batch-07",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-07.json",
+    "source_ids": [
+      "SRC-038",
+      "SRC-039",
+      "SRC-282",
+      "SRC-040",
+      "SRC-041",
+      "SRC-042",
+      "SRC-043",
+      "SRC-044",
+      "SRC-336"
+    ]
+  },
+  {
+    "id": "batch-08",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-08.json",
+    "source_ids": [
+      "SRC-045",
+      "SRC-046",
+      "SRC-047",
+      "SRC-048",
+      "SRC-339",
+      "SRC-049",
+      "SRC-050",
+      "SRC-051",
+      "SRC-052"
+    ]
+  },
+  {
+    "id": "batch-09",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-09.json",
+    "source_ids": [
+      "SRC-053",
+      "SRC-054",
+      "SRC-055",
+      "SRC-056",
+      "SRC-057",
+      "SRC-058",
+      "SRC-059",
+      "SRC-060",
+      "SRC-061"
+    ]
+  },
+  {
+    "id": "batch-10",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-10.json",
+    "source_ids": [
+      "SRC-254",
+      "SRC-062",
+      "SRC-063",
+      "SRC-064",
+      "SRC-065",
+      "SRC-066",
+      "SRC-067",
+      "SRC-068",
+      "SRC-367"
+    ]
+  },
+  {
+    "id": "batch-11",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-11.json",
+    "source_ids": [
+      "SRC-069",
+      "SRC-070",
+      "SRC-071",
+      "SRC-072",
+      "SRC-073",
+      "SRC-074",
+      "SRC-075",
+      "SRC-076",
+      "SRC-077"
+    ]
+  },
+  {
+    "id": "batch-12",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-12.json",
+    "source_ids": [
+      "SRC-078",
+      "SRC-079",
+      "SRC-080",
+      "SRC-081",
+      "SRC-340",
+      "SRC-082",
+      "SRC-083",
+      "SRC-280",
+      "SRC-338"
+    ]
+  },
+  {
+    "id": "batch-13",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-13.json",
+    "source_ids": [
+      "SRC-370",
+      "SRC-084",
+      "SRC-369",
+      "SRC-086",
+      "SRC-087",
+      "SRC-095",
+      "SRC-090",
+      "SRC-274",
+      "SRC-091"
+    ]
+  },
+  {
+    "id": "batch-14",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-14.json",
+    "source_ids": [
+      "SRC-085",
+      "SRC-354",
+      "SRC-353",
+      "SRC-352",
+      "SRC-088",
+      "SRC-335",
+      "SRC-089",
+      "SRC-362",
+      "SRC-097"
+    ]
+  },
+  {
+    "id": "batch-15",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-15.json",
+    "source_ids": [
+      "SRC-098",
+      "SRC-099",
+      "SRC-100",
+      "SRC-096",
+      "SRC-350",
+      "SRC-319",
+      "SRC-325",
+      "SRC-323",
+      "SRC-329"
+    ]
+  },
+  {
+    "id": "batch-16",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-16.json",
+    "source_ids": [
+      "SRC-320",
+      "SRC-093",
+      "SRC-094",
+      "SRC-278",
+      "SRC-318",
+      "SRC-321",
+      "SRC-341",
+      "SRC-200",
+      "SRC-327"
+    ]
+  },
+  {
+    "id": "batch-17",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-17.json",
+    "source_ids": [
+      "SRC-363",
+      "SRC-103",
+      "SRC-104",
+      "SRC-105",
+      "SRC-106",
+      "SRC-107",
+      "SRC-108",
+      "SRC-109",
+      "SRC-110"
+    ]
+  },
+  {
+    "id": "batch-18",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-18.json",
+    "source_ids": [
+      "SRC-111",
+      "SRC-113",
+      "SRC-114",
+      "SRC-361",
+      "SRC-115",
+      "SRC-116",
+      "SRC-117",
+      "SRC-355",
+      "SRC-118"
+    ]
+  },
+  {
+    "id": "batch-19",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-19.json",
+    "source_ids": [
+      "SRC-360",
+      "SRC-359",
+      "SRC-119",
+      "SRC-120",
+      "SRC-358",
+      "SRC-101",
+      "SRC-112",
+      "SRC-356",
+      "SRC-357"
+    ]
+  },
+  {
+    "id": "batch-20",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-20.json",
+    "source_ids": [
+      "SRC-102",
+      "SRC-187",
+      "SRC-121",
+      "SRC-122",
+      "SRC-279",
+      "SRC-347",
+      "SRC-326",
+      "SRC-331",
+      "SRC-342"
+    ]
+  },
+  {
+    "id": "batch-21",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches/batch-21.json",
+    "source_ids": [
+      "SRC-345",
+      "SRC-333",
+      "SRC-343",
+      "SRC-344",
+      "SRC-332",
+      "SRC-234",
+      "SRC-348",
+      "SRC-330",
+      "SRC-346"
+    ]
+  }
+]

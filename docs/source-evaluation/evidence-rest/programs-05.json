@@ -1,0 +1,285 @@
+{
+  "batch": "programs-05",
+  "category": "programs",
+  "sources": [
+    {
+      "source_id": "SRC-250",
+      "source_name": "INJAZ Egypt — Start-Up Egypt & The Company Program",
+      "original_url": "https://www.injaz-egypt.org/",
+      "actual_urls": [
+        "https://injazegypt.org/company-program",
+        "https://injazegypt.org/news",
+        "https://injazegypt.org/programs-entrepreneurship"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-30",
+      "latest_title": "Company Program – University Track 2026/2027 applications open",
+      "latest_url": "https://www.facebook.com/InjazEgypt/posts/pfbid04UpugNwfAsgCCySkQwoxhi46suFeFBmREUgCWypw1FFiJLp7nv39ccNVL71ECiP3l",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen program pages, 2026 winning teams/YEC stories, Shark Tank partnership news (reminder of same call), careers/volunteer excluded.",
+      "methods": "Opened supplied URL (redirects injazegypt.org), sitemap (92 URLs), /news (empty shell), /company-program, /communications; Arabic/English web search for 2026 calls found official Facebook/Instagram/LinkedIn announcement 2026-11-30, deadline 2026-12-20, Google Forms application.",
+      "archive_urls": [
+        "https://injazegypt.org/sitemap.xml",
+        "https://injazegypt.org/news"
+      ],
+      "limitations": "Website has no dated announcements archive; calls are announced on social media/Google Forms, whose full annual archive cannot be exhaustively reviewed, so frequency and exact monthly count are Unknown (at least 1 verified in monthly window). A Feb-2026 carousel advertising registration for six programs incl. Company Program was seen in search results but not counted without direct verification of a distinct new cohort.",
+      "monthly_evidence": [
+        {
+          "title": "Company Program – University Track 2026/2027 applications open",
+          "date": "2026-11-30",
+          "url": "https://www.facebook.com/InjazEgypt/posts/pfbid04UpugNwfAsgCCySkQwoxhi46suFeFBmREUgCWypw1FFiJLp7nv39ccNVL71ECiP3l",
+          "reference": "Official INJAZ Egypt Facebook post; deadline 2026-12-20; teams of 3-6 university students; 12 sessions/6-9 months"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Supplied www.injaz-egypt.org redirects to injazegypt.org (200). No dated listing on site.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://injazegypt.org/company-program (evergreen) + monitor official Facebook/Instagram for calls",
+      "extraction_notes": "Squarespace-style HTML, easy scrape but evergreen only; no OCR. Schema: duration (30h/12 sessions), eligibility (university/high-school students, team 3-6), deadline present in social posts; fund/cost/cohort size absent. Egypt-only, high relevance. Duplication risk across FB/IG/LinkedIn reposts. Maintenance risk high: must monitor social, not site."
+    },
+    {
+      "source_id": "SRC-252",
+      "source_name": "MSMEDA — MSME Development & Financing Services",
+      "original_url": "https://www.msme.eg/services/servicedetails/41",
+      "actual_urls": [
+        "https://www.msme.eg/",
+        "https://www.msmeda.org.eg/",
+        "https://www.msmeda.org.eg/be/api/news"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-06",
+      "latest_title": "MSMEDA December entrepreneurship training plan with universities",
+      "latest_url": "https://www.daleelamal.com/2026/12/msmeda-december-entrepreneurship-training.html",
+      "count_month": "Unknown",
+      "exclusions": "Financing contracts/protocols, exhibitions (Turathna, FRANEX), MoUs, awards, evergreen incubator/training service pages, Q1-2027 planned program (announced as future plan, no applications open) excluded.",
+      "methods": "Supplied msme.eg is Angular SPA; inspected JS bundle APIs: POST api/Announcements/Current empty, Previous latest 2024, News/List latest 2024-08-29, GetServiceById?id=41 returns not-found. Located current official site msmeda.org.eg, extracted its public JSON API /be/api/news (161 items, 2023-08-29..2026-08-23) and reviewed all annual-window titles/articles for calls: none qualifying. Arabic/English search found Dec-2026 university training plan reported 2026-12-06 via national media.",
+      "archive_urls": [
+        "https://www.msmeda.org.eg/be/api/news",
+        "https://www.msme.eg/api/Announcements/Previous"
+      ],
+      "limitations": "Official news API stops 2026-08-23, so Sep-Dec 2026 site coverage is incomplete; December training announcement verified only via media reporting of MSMEDA statement, with no application deadline/cohort details. Exact annual/monthly counts therefore Unknown (at least 1 in monthly window).",
+      "monthly_evidence": [
+        {
+          "title": "MSMEDA December entrepreneurship training plan with universities",
+          "date": "2026-12-06",
+          "url": "https://www.daleelamal.com/2026/12/msmeda-december-entrepreneurship-training.html",
+          "reference": "Reports الهيئة الوطنية للإعلام/أ ش أ 2026-12-06: December entrepreneurship/capacity/self-employment courses with universities nationwide; contact branches"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Service 41 not found in BDSContent API; msme.eg content stale (2024). Alternative official domain msmeda.org.eg used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.msmeda.org.eg/ (news via /be/api/news); incubators/training evergreen pages under خدمات غير المالية",
+      "extraction_notes": "Angular SPA + clean public JSON news API (easy, no OCR), but news is mostly protocols/financing and stopped Aug-2026; program services evergreen with rolling incubator applications (5 governorates). Schema fields sparse: eligibility broad MSME, duration/fund/deadline usually absent. Egypt-only, very high relevance but low dated-call yield; duplication with partner announcements (NCW SIYB etc.). Maintenance: monitor API + media/social."
+    },
+    {
+      "source_id": "SRC-244",
+      "source_name": "Nahdet El Mahrousa — GreenShift Growth Accelerator",
+      "original_url": "https://nahdetelmahrousa.org/?p=95243",
+      "actual_urls": [
+        "https://nahdetelmahrousa.org/?p=95243",
+        "https://nahdetelmahrousa.org/?p=98468"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-09-30",
+      "latest_title": "GreenShift: Fellowship 2025 (English)",
+      "latest_url": "https://nahdetelmahrousa.org/?p=98468",
+      "count_month": 0,
+      "exclusions": "Arabic duplicates, application-form posts, consultant call (Jan-2026, procurement/jobs), graduation/summit news, Khaleeha wa Gadedha (different program, counted under SRC-243) excluded.",
+      "methods": "WordPress REST via ?rest_route=/wp/v2/posts (wp-json path 404s): listed all posts 2024-2026 with dates; GreenShift Growth EN published 2025-06-17, AR 2025-07-10, Fellowship EN 2025-09-30/AR 2025-10-02; no GreenShift post in annual or monthly windows. Opened supplied page (deadline text July 27, 2026 appears to be updated/reused copy; original publication date governs).",
+      "archive_urls": [
+        "https://nahdetelmahrousa.org/?rest_route=/wp/v2/posts&per_page=100&after=2024-01-01T00:00:00"
+      ],
+      "limitations": "Bulk page modifications 2026-11-04 do not indicate new calls; deadline year on reused page is inconsistent with 2025 publication and Oct-2026 graduation, noted but does not change publication-date counting.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete WP post list reviewed: latest GreenShift call 2025-09-30, none 2026-11-16..2026-12-16 and none in annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WP REST (rest_route) JSON, very easy, no OCR; Elementor HTML fallback. Schema excellent: 3-month duration, up to EGP 5M non-equity (Growth)/fellowship 40 founders, eligibility (Egypt-registered 3+ years, governorates, sectors), deadline. Egypt-only green scale-ups. Duplication EN/AR + application posts. Low maintenance via REST polling; watch reused-page deadline edits."
+    },
+    {
+      "source_id": "SRC-243",
+      "source_name": "Nahdet El Mahrousa — Incubator El Mahrousa",
+      "original_url": "https://nahdetelmahrousa.org/",
+      "actual_urls": [
+        "https://nahdetelmahrousa.org/?page_id=78599",
+        "https://nahdetelmahrousa.org/?p=100500"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-06-23",
+      "latest_title": "Khaleeha wa Gadedha: Growth 2026 (English)",
+      "latest_url": "https://nahdetelmahrousa.org/?p=100500",
+      "count_month": 0,
+      "exclusions": "Khaleeha Hackathon 2026 (2026-08-23, 4-day competition with prizes) excluded as competition/event; Arabic duplicates and application-form posts deduplicated; workshops, alumni/mentor profiles, jobs excluded.",
+      "methods": "WP REST via ?rest_route=/wp/v2/posts: all posts 2025-12-17..2026-12-16 are Khaleeha Growth 2026 EN 2026-06-23/AR 2026-06-28/application 2026-06-29 (one call, deadline 2026-08-15, 3 months, up to EGP 200,000) and Hackathon 2026 (excluded). No posts after 2026-08-23, hence monthly window complete at 0.",
+      "archive_urls": [
+        "https://nahdetelmahrousa.org/?rest_route=/wp/v2/posts&per_page=100&after=2025-12-17T00:00:00&before=2026-12-17T00:00:00"
+      ],
+      "limitations": "Scope interpreted as Nahdet incubator/accelerator calls generally (homepage supplied); GreenShift-specific row SRC-244 counted separately.",
+      "monthly_evidence": [],
+      "zero_reason": "No WP posts at all 2026-11-16..2026-12-16 in complete post list; latest post 2026-08-23 (excluded hackathon).",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WP REST JSON easy, no OCR. Schema strong: deadline, 3-month duration, fund EGP 200k, eligibility/stage/sectors; cohort size sometimes 'limited number'. Egypt social/green enterprises, high relevance. EN/AR duplication. Low maintenance; strongest extraction candidate in batch despite low volume."
+    },
+    {
+      "source_id": "SRC-254",
+      "source_name": "National Bank of Egypt (NBE) — SME & Women Rise Programs",
+      "original_url": "https://www.nbe.com.eg/AssetsManager/f36da418-1c06-4aac-9940-0cc74253c736.pdf",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": 0,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Women Rise Bazaar 2026-11-12..25 (event), SME loan product updates (financing, not program cohort), EBRD loan news, partnership MoUs excluded. Women Rise package itself launched 2024 (evergreen service, 32h training) with no dated 2026 cohort call found.",
+      "methods": "Supplied PDF URL returns WAF 'Request Rejected' (200 text/html, support ID) on direct fetch; Arabic/English search for NBE Women Rise/SME 2026 calls found only bazaar event and evergreen package descriptions, no application cohort announcement with publication date.",
+      "archive_urls": [],
+      "limitations": "PDF inaccessible via script (WAF); cannot verify its content/date, and NBE site has no accessible dated program-call archive, so all measurements Unknown; annual_count 0 is verified minimum only.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "WAF rejection on nbe.com.eg AssetsManager PDF; no login/CAPTCHA bypass attempted. Search alternatives (MCIT, Financial Alliance for Women) confirm Women Rise launched 2024, evergreen.",
+      "document_issues": "Supplied PDF blocked by WAF Request Rejected; unreadable, date/content unverifiable.",
+      "alternative_url_suggestion": "Monitor NBE official news/social for Women Rise cohort calls; replace PDF link with current SME/Women Rise landing page when identified in browser",
+      "extraction_notes": "PDF (blocked) + bank website WAF; OCR may be needed if PDF is scanned. Schema partial: 32h/5-day training, women SME eligibility, mentoring; fund/deadline/cohort absent, rolling service. Egypt-only. High maintenance/access risk, low dated-call yield; deprioritize."
+    },
+    {
+      "source_id": "SRC-240",
+      "source_name": "NilePreneurs — Business Development Services (BDS) Hubs",
+      "original_url": "https://np.eg/services/bds-hubs/",
+      "actual_urls": [
+        "https://np.eg/services/bds-hubs/",
+        "https://np.eg/discover-current-opportunities/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen BDS Hubs service page (published 2024-08-08), ClimaTech accelerator (different scope, SRC-241), talks/panels, testimonials excluded.",
+      "methods": "Opened BDS page and Open Opportunities page ('currently no open opportunities'); WP sitemaps (post/page) show no new BDS call pages in annual/monthly windows, latest page modification site-wide 2026-02-22; WP REST posts none since 2024.",
+      "archive_urls": [
+        "https://np.eg/page-sitemap.xml",
+        "https://np.eg/discover-current-opportunities/"
+      ],
+      "limitations": "No dated BDS cohort call ever found on site; latest_date left empty rather than substituting evergreen page date. Site advises following social media for new cycles, noted as off-site risk.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete sitemap/opportunities review: no BDS call published in monthly or annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WP HTML/sitemap easy, no OCR; BDS is rolling non-financial service via bank hubs, no cohort/deadline/fund fields. Egypt SME relevance high but no dated opportunities to extract. Duplication with NP rows. Low value as dated source; keep only as evergreen directory entry."
+    },
+    {
+      "source_id": "SRC-242",
+      "source_name": "NilePreneurs — Incubation & Export Support Programs",
+      "original_url": "https://np.eg/",
+      "actual_urls": [
+        "https://np.eg/discover-current-opportunities/",
+        "https://np.eg/climatech-accelerator-2025/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-10-24",
+      "latest_title": "ClimaTech Accelerator 2025",
+      "latest_url": "https://np.eg/climatech-accelerator-2025/",
+      "count_month": 0,
+      "exclusions": "Blog/thought pieces (latest 2024), talks, testimonials, concluded cycles (ClimaTech 1/3, Industry 4.0 2025-05-18, SaaS/Engineering/Creative incubators), Export Promotion Program 2020-05-24 (older) excluded from windows.",
+      "methods": "Homepage + Open Opportunities (none open) + WP post/page sitemaps + REST: newest program page ClimaTech Accelerator 2025 datePublished 2025-10-24 (before annual window), modified 2026-02-16; no program pages/posts published in annual or monthly windows.",
+      "archive_urls": [
+        "https://np.eg/page-sitemap.xml",
+        "https://np.eg/post-sitemap.xml",
+        "https://np.eg/discover-current-opportunities/"
+      ],
+      "limitations": "Calls may be announced on social first (site says so); website archive itself is complete and shows none in windows.",
+      "monthly_evidence": [],
+      "zero_reason": "No qualifying page/post published 2026-11-16..2026-12-16; site last modified 2026-02-22.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WP HTML/JSON-LD dates easy, no OCR; application via external Coda form. Schema good when call exists: 6-month duration, cohort 10, eligibility (Egypt-registered growth-stage), sectors; fund/deadline often absent. Egypt relevance high. Overlaps SRC-240/241 (same site) - deduplicate by program. Low maintenance via sitemap polling."
+    },
+    {
+      "source_id": "SRC-241",
+      "source_name": "NilePreneurs — Venture Business Accelerator & ClimaTech",
+      "original_url": "https://np.eg/services/venture-business-accelerator/",
+      "actual_urls": [
+        "https://np.eg/services/venture-business-accelerator/",
+        "https://np.eg/climatech-accelerator-2025/",
+        "https://np.eg/discover-current-opportunities/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-10-24",
+      "latest_title": "ClimaTech Accelerator 2025",
+      "latest_url": "https://np.eg/climatech-accelerator-2025/",
+      "count_month": 0,
+      "exclusions": "Concluded cycles listed on accelerator page, testimonials, WEMPOWER external link (not a dated NP call page) excluded.",
+      "methods": "Accelerator page lists ClimaTech 2025 as current cycle; its JSON-LD datePublished 2025-10-24, applications closed; sitemaps/REST confirm no newer accelerator call in annual/monthly windows; opportunities page says none open.",
+      "archive_urls": [
+        "https://np.eg/page-sitemap.xml",
+        "https://np.eg/discover-current-opportunities/"
+      ],
+      "limitations": "Publication date from JSON-LD datePublished; page modified 2026-02-16 (closure update), not a new call.",
+      "monthly_evidence": [],
+      "zero_reason": "No accelerator call published in monthly window; latest call predates annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WP HTML easy, no OCR, Coda application form. Schema: 6 months, 10 startups, growth-stage Egypt climate-tech eligibility, tracks; fund/deadline missing. High Egypt relevance, currently dormant. Duplicates SRC-242 scope. Poll sitemap/opportunities page."
+    },
+    {
+      "source_id": "SRC-371",
+      "source_name": "Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs)",
+      "original_url": "https://www.orangecorners.com/country/egypt-2/",
+      "actual_urls": [
+        "https://www.orangecorners.com/country/egypt-2/",
+        "https://www.orangecorners.com/the-latest/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-08-04",
+      "latest_title": "Orange Corners Egypt Opens Applications for New Kafr El Sheikh Cohort",
+      "latest_url": "https://menastartupdigest.com/orange-corners-egypt-opens-applications-for-new-kafr-el-sheikh-cohort/",
+      "count_month": "Unknown",
+      "exclusions": "Global Orange Corners news (other countries), Egypt partnership signing 2026-06-03, NL visit, IWD stories, alumni accelerator (global, not Egypt hub cohort) excluded.",
+      "methods": "Egypt country page (WP country type, modified 2026-02-03) says applications closed, Jan-2026 cohorts, form opens 1 month before each 6-month cycle; WP REST posts reviewed annual window: no Egypt application call posts. Web search found Egypt cohort calls announced off-site: Luxor 2026-07-21 and Kafr El Sheikh 2026-08-04 (LinkedIn/Google Forms via MENA Startup Digest).",
+      "archive_urls": [
+        "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&after=2025-12-17T00:00:00&before=2026-12-17T00:00:00"
+      ],
+      "limitations": "Egypt calls are announced per-hub on social/forms, not in site news; Jan-2026 cohort call date (likely late 2025) unverified and other hub calls may exist, so annual is minimum 2, frequency and exact monthly count Unknown (0 verified in monthly window, applications closed Dec-2026 per checks).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No Egypt call listing on supplied page; alternative channels are hub social pages/Google Forms.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.orangecorners.com/country/egypt-2/ + Outreach Egypt/Orange Corners Egypt social for hub calls",
+      "extraction_notes": "WP REST/HTML easy for country page, no OCR, but calls off-site (social/forms) = high maintenance. Schema good: 6-month incubator/accelerator, free, cohort 20-25/hub (130/yr, 7 hubs), eligibility founder 18-35, sectors; deadline/fund per call often missing. Egypt (Upper Egypt/Nile Delta) high relevance. Duplication across hub reposts. Strong program, weak web archive."
+    }
+  ]
+}

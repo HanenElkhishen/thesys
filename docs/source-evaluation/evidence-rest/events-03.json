@@ -1,0 +1,273 @@
+{
+  "batch": "events-03",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-295",
+      "source_name": "AASTMT Event Management (Conferences)",
+      "original_url": "https://aastmtic.aast.edu/conference/",
+      "actual_urls": [
+        "https://aastmtic.aast.edu/conference/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Demo Event (1-4 Jan 2026) excluded as a test listing; ICIMISI2025 appears twice identically and counts once at most; all pre-2026 editions excluded from candidate set.",
+      "methods": "Fetched supplied portal (HTTP 200); parsed the complete 'Available Events' list (28 entries, 2023-2027) with event start/end dates and Register/Website links; checked for publication/created dates and metadata - none exposed. Cross-checked MARLOG16 on marlog.aast.edu (call for abstracts opened 2026-09-01, event 4-6 Apr 2027) for context only.",
+      "archive_urls": [
+        "https://aastmtic.aast.edu/conference/"
+      ],
+      "limitations": "Portal shows only event dates, never listing/publication dates. Eight genuine candidate listings have event dates after 2025-12-17 (SMES2026 21 Jan 2026, MARLOG15 8 Feb 2026, ICMISI2026 9 May 2026, ESF2026 21 Aug 2026, IQC2026 10 Nov 2026, ICLC2026 17 Dec 2026, IISE2026 24 Mar 2027, MARLOG16 4 Apr 2027), but when each was first listed cannot be verified, so annual band and exact monthly count (ICLC2026/IISE2026/MARLOG16 could have been listed 2026-11-16..2026-12-16) are Unknown. Event dates were not substituted for publication dates.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Page renders with an 'unhandled exception' notice in footer but event list is complete in HTML. No certificate/login barrier; Register/Sign In links not used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean server-rendered HTML list: title, code, event dates, registration/website links - very easy to scrape, no OCR. Schema completeness low-medium: event dates and type inferable, but location/city, price, registration deadline, sector and attendance mostly only on linked conference sites. Egypt relevance high (Alexandria/Cairo maritime/academic). Duplication risk vs SRC-294 (same MARLOG/LANACOM events) - deduplicate by event code. Maintenance risk low; main gap is missing publication timestamp, so new-item detection needs snapshot diffing by event code."
+    },
+    {
+      "source_id": "SRC-287",
+      "source_name": "Ain Shams University — Annual International Conference",
+      "original_url": "https://conferences.asu.edu.eg/",
+      "actual_urls": [
+        "https://conferences.asu.edu.eg/",
+        "https://conferences.asu.edu.eg/previous_conf",
+        "https://www.asu.edu.eg/9806/news/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-03-29",
+      "latest_title": "Ain Shams University announces its 14th International Scientific Conference under the theme: Universities as Engines of National Development",
+      "latest_url": "https://www.asu.edu.eg/9806/news/",
+      "count_month": 0,
+      "exclusions": "Previous Conferences page (9th-13th editions) excluded as past editions; inauguration/launch news of April 2026 excluded as recaps, not new announcements.",
+      "methods": "Fetched conference portal (HTTP 200): single-edition site for 14th International ASU Conference, 19-20 Apr 2026, Triumph Katameya Hotel, Cairo, with Register/Login and Previous Conferences (9th-13th). Portal exposes no publication date, so verified the official ASU news announcement of the same conference dated 2026-03-29 linking to conferences.asu.edu.eg for registration. Checked portal still shows the April 2026 edition on 2026-12-17 - no 15th edition announced.",
+      "archive_urls": [
+        "https://conferences.asu.edu.eg/previous_conf"
+      ],
+      "limitations": "Latest date is the dated official ASU announcement article, not a timestamp on the conference portal itself (none exists); portal may have gone live earlier. Annual count 1 is nevertheless secure: one edition per year, 13th was May 2025, 14th announced 2026-03-29, no successor by 2026-12-16.",
+      "monthly_evidence": [],
+      "zero_reason": "Count/Month 0: single-annual-conference portal still presenting the 19-20 Apr 2026 edition when checked 2026-12-17; no new edition or qualifying announcement was published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Single-event HTML microsite, easy scrape, no OCR. Schema completeness high for this one event: dates, venue/city (Triumph Katameya, Cairo), registration/payment links, themes/sector; price only inside payment pages, attendance not stated. Egypt relevance high. Duplication: same 14th conference also appears in SRC-264 calendar (details/42, listed there as 21-22 Apr 2026 - date discrepancy vs portal 19-20 Apr) - deduplicate. Maintenance: annual rollover overwrites edition; snapshot yearly. Low volume, not a strongest source alone."
+    },
+    {
+      "source_id": "SRC-264",
+      "source_name": "Ain Shams University — Conference Events Calendar",
+      "original_url": "https://www.asu.edu.eg/conference-events-calendar",
+      "actual_urls": [
+        "https://www.asu.edu.eg/conference-events-calendar",
+        "https://www.asu.edu.eg/conference-events-calendar/view-all",
+        "https://www.asu.edu.eg/conference-events-calendar/upcoming"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "No recaps in the calendar itself; listings are conference announcements only. Duplicate faculty/annual conferences are distinct events.",
+      "methods": "Fetched calendar home, View All (3 pages, 31 listings total, 2019-2026, with year/month/faculty filters), Upcoming (empty: 'No events to display') and sampled detail pages (IDs 22,31,42,45,46). Listings/detail pages show only event date range and venue; the only meta date is the current date (2026-12-17), not a publication date.",
+      "archive_urls": [
+        "https://www.asu.edu.eg/conference-events-calendar/view-all",
+        "https://www.asu.edu.eg/conference-events-calendar/view-all?page=2",
+        "https://www.asu.edu.eg/conference-events-calendar/view-all?page=3"
+      ],
+      "limitations": "14 listings have event dates in the annual window (2025-12-17 Aesthetic/oncoplastic breast surgery through 2026-06-03 First Scientific Conference of Family Medicine, incl. 14th International ASU Conference), but first-listed dates are nowhere exposed, so how many were published inside 2025-12-17..2026-12-16 - and thus the frequency band - cannot be verified. Annual count left null rather than substituting event dates.",
+      "monthly_evidence": [],
+      "zero_reason": "Count/Month 0: complete View-All archive (31 listings) contains no event dated on/after 2026-11-16 (latest event 2026-06-03) and Upcoming is empty, so no qualifying announcement for a current/future event was published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Structured HTML calendar with pagination and filters - very easy scrape, no OCR; detail pages are thin (title, dates, venue, one-line description). Schema completeness medium-low: event dates, venue/city, faculty/sector present; registration link/deadline, price, attendance usually absent. Egypt relevance high (Cairo faculties). Duplication vs SRC-287 (14th conference) and faculty sites. Maintenance low; detect new items by conference-details ID snapshot diffing since no publication date. Good candidate source if ID-diff monitoring is acceptable."
+    },
+    {
+      "source_id": "SRC-288",
+      "source_name": "Alexandria University — Conferences and Seminars",
+      "original_url": "https://alexu.edu.eg/index.php/ar/2018-09-26-09-27-13",
+      "actual_urls": [
+        "https://alexu.edu.eg/index.php/2018-09-26-09-27-13?limit=100"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 4,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-12-12",
+      "latest_title": "مؤتمر بـ \"الآداب\" بعنوان \"أعلام النقد في القرن العشرين: الحركة النقدية في مدرسة الاسكندرية\"",
+      "latest_url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11663-مؤتمر-بـ-الآداب-بعنوان-أعلام-النقد-في-القرن-العشرين-الحركة-النقدية-في-مدرسة-الاسكندرية",
+      "count_month": 1,
+      "exclusions": "13 of 17 annual-window articles excluded as post-event/launch/closing news, verified by reading each full text (past-tense نظمت/عقدت/انطلقت أمس/اختتمت/تشارك): 5 Dec 2026 Vet Surgery, 30 Nov 2026 Public Health launch, 27 Nov 2026 Vet Nutrition, 4 Nov 2026 Dentistry launch, 29 Oct 2026 Nursing, 11 Oct 2026 Business, 23 Jul 2026 Science closing, 9 Jul 2026 Economics launch, 7 May 2026 ECPP closing, 23 Apr 2026 Quality participation, 15 Apr 2026 Parasitology forum, 15 Feb 2026 Interns conference (held 12 Feb), 5 Feb 2026 Vet Cardiology.",
+      "methods": "Joomla category 'مؤتمرات و ندوات' with month filter and creation dates (تاريخ الإنشاء). Fetched limit=100 list: 17 articles created 2026-01-29..2026-12-12, none 2025-12-17..2025-12-31 (previous article 2025-11-19), matching month-filter counts (Dec 2, Nov 3, Oct 2, Jul 3, Jun 1, May 1, Apr 2, Feb 2, Jan 1). Read all 17 articles; the 4 qualifying items are image-poster announcements, visually verified: 29 Jan 2026 Theatre short-plays festival poster (event 1-4 Feb 2026), 1 Jun 2026 Faculty of Arts conference poster (event 6 Jun 2026), 15 Jul 2026 International Theatre Dept Festival poster (event 19-24 Jul 2026), 12 Dec 2026 Arts conference poster (event 13-14 Dec 2026). Each was published before its event = genuine announcement.",
+      "archive_urls": [
+        "https://alexu.edu.eg/index.php/2018-09-26-09-27-13?limit=100"
+      ],
+      "limitations": "Qualifying announcements are poster images with no article text, so event details require OCR; creation date is the Joomla article date, taken as publication date. Recap articles dominate the category and must be filtered by tense/content, not title alone.",
+      "monthly_evidence": [
+        {
+          "title": "مؤتمر بـ \"الآداب\" بعنوان \"أعلام النقد في القرن العشرين: الحركة النقدية في مدرسة الاسكندرية\" (poster: event 13-14 Dec 2026, Faculty of Arts seminar hall)",
+          "date": "2026-12-12",
+          "url": "https://alexu.edu.eg/index.php/2018-09-26-09-27-13/11663-مؤتمر-بـ-الآداب-بعنوان-أعلام-النقد-في-القرن-العشرين-الحركة-النقدية-في-مدرسة-الاسكندرية",
+          "reference": "Joomla article 11663, created 12 Dec 2026; poster image WhatsApp_Image_2026-12-12_at_16.24.42_1.jpg visually verified"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "4 qualifying announcements are JPG posters only (no text layer); OCR required for event date/venue. Other monthly-window articles (5, 27, 30 Nov/Dec) are text recaps, excluded above.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Joomla HTML list with reliable creation dates and month filters - easy scrape for titles/dates/URLs, no OCR for listing; but qualifying content is poster images needing Arabic OCR (Gemini/Vision suitable) for event dates, venue, type, sector. Schema completeness from posters: event dates, venue/city (Alexandria), type, organizer; registration link/deadline, price, attendance absent. Egypt relevance high. Duplication low. Maintenance: must classify announcement vs recap (past-tense verbs) - high false-positive risk if naively scraped. Valuable mainly as a dated archive; low qualifying volume (4/yr)."
+    },
+    {
+      "source_id": "SRC-096",
+      "source_name": "Amcham Egypt Events",
+      "original_url": "https://www.amcham.org.eg/",
+      "actual_urls": [
+        "https://www.amcham.org.eg/",
+        "https://www.amchamegyptinc.org/activities/events"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Committee/workshop/training and Career Expo items could not be fully enumerated from the accessible homepage list; nothing counted.",
+      "methods": "Direct fetch of supplied URL repeatedly failed (curl: empty reply from server, HTTP 000, both www/non-www, http/https, TLS1.2/http1.1 retries). Recovered homepage content via search-index cache crawled 2026-12-17: event list with event dates 1 Feb-10 Dec 2026 (12 dated items incl. Education Conference 10 May, HR Day 15 Sep, Egypt-U.S. Strategic Relations 10 Dec 2026, plus undated Real Estate Conference). Also read mirror organization AmCham Egypt Inc events archive (same headline events, event dates only, latest 27 Oct 2026 there). No listing/publication dates anywhere.",
+      "archive_urls": [
+        "https://www.amchamegyptinc.org/activities/events"
+      ],
+      "limitations": "Main site inaccessible to direct fetching and homepage list is evidently incomplete (e.g. Career Expo 11-12 Dec 2026 promoted elsewhere is absent; committee events not shown). Dates shown are event dates, not announcement dates. Annual frequency, latest publication date and exact monthly count are therefore Unknown - inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "curl (52) Empty reply from server on https://www.amcham.org.eg/ and https://amcham.org.eg/; http redirects to https then closes. Alternatives used: search cache of homepage (crawled 2026-12-17) and official mirror amchamegyptinc.org/activities/events. No login/CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.amchamegyptinc.org/activities/events (mirror archive, event dates only) - but main-site events section still needs a working route/browser check.",
+      "extraction_notes": "When reachable, HTML event cards (title, event date, speaker) - easy scrape, no OCR; detail pages likely carry venue/registration. Schema completeness potentially medium-high: dates, Cairo venues, sector, registration for members; price/attendance unclear, some events member-only (eligibility restriction). Egypt relevance very high (business/policy conferences). Duplication vs mirror site - use one only. Maintenance/access risk high from this environment (connection drops); needs browser-based fetch and snapshot diffing for new-item detection. Potentially strong source if access is solved."
+    },
+    {
+      "source_id": "SRC-294",
+      "source_name": "Arab Academy for Science, Technology and Maritime Transport (AASTMT) — Events",
+      "original_url": "https://aast.edu/en/events/index.php?unit_id=1",
+      "actual_urls": [
+        "https://aast.edu/en/events/index.php?unit_id=1"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Cooperation-agreement signings and similar 'General' news items in the list excluded as non-events; featured Dec 2023 items are stale pins, not new announcements.",
+      "methods": "Fetched events portal (HTTP 200): date-descending list with Search/Filter and Load More (ajax_events.php). Newest items: AASTMT Hosts National Stakeholder Workshop 28 Dec 2026 (event_id 2503), She...The Driver of Sustainability 12 Feb 2026, MARLOG 15 8 Feb 2026, then Nov 2025 and older. Opened detail pages (2503, 2294): they show event date, venue, type, description/PDF, but no publication/created date. Sitemap lastmod values are stale (2018).",
+      "archive_urls": [
+        "https://aast.edu/en/events/index.php?unit_id=1"
+      ],
+      "limitations": "Only 3 listings have event dates in/after the annual window, but their first-listed dates are unverifiable; the 28 Dec 2026 workshop listing in particular could have been published inside 2026-11-16..2026-12-16. Frequency, latest date and monthly count Unknown; event dates not substituted.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Server-rendered HTML + simple AJAX pagination (POST ajax_events.php unit_id/language_id/count) - easy scrape, no OCR except occasional PDF attachment (workshop details PDF). Schema completeness medium: event date, campus/city, type, organizer, description; registration link/deadline, price, attendance usually absent. Egypt relevance high. Duplication vs SRC-295 (MARLOG15, LANACOM) - deduplicate by title/date. Maintenance low; new-item detection by event_id diffing. Low recent volume (3 listings with 2026 event dates)."
+    },
+    {
+      "source_id": "SRC-283",
+      "source_name": "AUC Featured Events (Happening@AUC)",
+      "original_url": "https://happening.aucegypt.edu/",
+      "actual_urls": [
+        "https://happening.aucegypt.edu/",
+        "https://happening.aucegypt.edu/events/upcoming",
+        "https://happening.aucegypt.edu/events/search?title=",
+        "https://happening.aucegypt.edu/events/calendar?date=2026-11-25"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Lectures, concerts, ceremonies, meetings, orientations and other non-qualifying types dominate the calendar and were not counted; only conference/fair/summit/workshop/open-day/exhibition/forum types would qualify.",
+      "methods": "Fetched Featured, Upcoming, Search and calendar-by-date pages (HTTP 200) for 2026-11-16, 11-25, 12-01, 12-03, 12-14, 12-16. Calendar is organized purely by event date with type/venue filters (Conference, Exhibition, Fair, Forum, Open Days, Workshop etc.); cards show event date/time/venue/description but no listing/publication date, no node IDs or detail links in HTML, sitemap.xml 404. Sample: 25 Nov 2026 alone lists Beyond Rights Symposium and CSR Conference among 5 events; ongoing exhibitions span Nov-Dec.",
+      "archive_urls": [
+        "https://happening.aucegypt.edu/events/upcoming",
+        "https://happening.aucegypt.edu/events/calendar?date=2026-12-01"
+      ],
+      "limitations": "High event volume by event date, but first-listed dates are nowhere exposed and past events disappear from search (only 8 upcoming results), so neither annual qualifying count nor exact monthly count can be verified under publication-date rules. Frequency/latest/monthly all Unknown rather than estimated from event dates.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Drupal HTML views; calendar ?date=YYYY-MM-DD and type/venue filters make event-date scraping easy, no OCR. Schema completeness medium-high per card: event dates/times, venue/campus (New Cairo/Tahrir/Online), type, description; registration link sometimes external, price/attendance rarely. Egypt relevance high but much is internal AUC community (lectures/concerts) - strict type filtering essential. Duplication vs SRC-200 (Open Day listed here too). Maintenance: needs daily snapshot diffing to establish first-seen/publication dates; without that, activity metrics stay Unknown. Potentially strongest AUC source if monitored prospectively."
+    },
+    {
+      "source_id": "SRC-200",
+      "source_name": "AUC Open Day",
+      "original_url": "https://www.aucegypt.edu/openday",
+      "actual_urls": [
+        "https://www.aucegypt.edu/openday",
+        "https://www.aucegypt.edu/openday/program"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Program-of-the-day subpage counted as part of the same single Open Day announcement, not a separate event; social reminder posts excluded as duplicates/reposts.",
+      "methods": "Direct fetch returned HTTP 403 Access Denied; recovered page via search cache crawled 2026-12-12: 'AUC Open Day 2026', Tuesday 1 Dec 2026, 10am-4pm, AUC New Cairo Gate 4, Register Now. Official AUC social promotion of the 2026 edition verified from 2026-11-09 (LinkedIn/Facebook/Instagram), with admissions posts 11 Nov. Previous edition: Open Day 2025 on 2 Dec 2025, announced 13/25 Nov 2025 - before the annual window. Hence exactly one new edition announced in the annual window.",
+      "archive_urls": [],
+      "limitations": "Page itself carries no publication date and direct access is 403 from this environment, so latest_date left empty; earliest verified official announcement of the 2026 edition is 2026-11-09 (social), page may have been updated after. Annual=1 and monthly=0 rest on the annual single-edition pattern plus dated promotion.",
+      "monthly_evidence": [],
+      "zero_reason": "Count/Month 0: the 2026 edition was announced by 2026-11-09, before the 2026-11-16 window start, and no new edition/qualifying announcement appeared 2026-11-16..2026-12-16 (event itself 1 Dec 2026 is not a publication).",
+      "errors_and_alternatives": "HTTP 403 Access Denied on https://www.aucegypt.edu/openday via curl; content verified via search-index cache (crawled 2026-12-12) and official AUC social posts. No bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Single-event marketing page (when accessible): event date/time, venue/gate, program, registration link - schema completeness high for this event except price (free, unstated) and attendance. No OCR. Egypt relevance high for prospective students. Duplication: also listed on SRC-283 calendar. Maintenance: evergreen URL overwritten yearly; 403 bot protection is an access risk - monitor via cache/social or browser. One event/year, not a volume source."
+    },
+    {
+      "source_id": "SRC-284",
+      "source_name": "AUC Political Science Department — Annual Conference & CFP",
+      "original_url": "https://huss.aucegypt.edu/academics/departments/political-science/call-for-papers-and-annual-events",
+      "actual_urls": [
+        "https://huss.aucegypt.edu/academics/departments/political-science/call-for-papers-and-annual-events"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "International Women's Day essay competition (deadline 15 Feb 2026, prize 5000 EGP) excluded as a competition without an event announcement proper; award ceremony mention is part of that competition.",
+      "methods": "Fetched page (HTTP 200): evergreen departmental page containing (1) Political Science Annual Conference with FEPS Cairo University, 12-13 Apr 2027, CFP abstract deadline 20 Dec 2026; (2) Women's Day competition (excluded); (3) Career Paths Month, weekly sessions each March, text still referencing March 2026. No publication/modified dates in page or metadata. CFP flyer circulation verified 2026-11-12 (Facebook post of the official flyer).",
+      "archive_urls": [],
+      "limitations": "Evergreen page is overwritten per edition: the 2026 conference CFP and Career Paths 2026 announcement dates cannot be recovered, and the 2027 CFP page-update date is unverifiable (flyer circulated by 2026-11-12). Annual count, latest date and exact monthly count Unknown; deadline 20 Dec 2026 and conference dates Apr 2027 were not substituted for publication dates.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML text page, trivial scrape, no OCR (flyer image elsewhere would need OCR). Schema completeness medium: conference dates, theme/sector, CFP deadlines, contact email; venue/city, registration link, price, attendance absent. Egypt relevance high (AUC/FEPS, students and early-career scholars). Duplication low. Maintenance: manual page updates, stale sections (March 2026 text in Dec 2026) - snapshot diffing required. Very low volume; niche academic source."
+    }
+  ]
+}

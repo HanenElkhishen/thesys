@@ -1,0 +1,371 @@
+{
+  "batch": "batch-11",
+  "sources": [
+    {
+      "source_id": "SRC-069",
+      "source_name": "Production and Repair of Armoured Vehicles",
+      "original_url": "https://fact200.momp.gov.eg/",
+      "actual_procurement_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Not assessable; cached homepage showed tender-status sections incl. an auction (بيع بالمزاد العلنى) which would be excluded.",
+      "methods": "Direct fetch https+http repeated with 90-110s timeouts (3+ attempts): proxy RemoteDisconnected / curl (52) Empty reply from server every time. Search-engine cache of homepage (crawled 2026-12-02) shows tender status tabs (معلنة/يمكن التقدم لها/إعادة طرح/نشر جديد/تأجيل) with truncated titles and no dates; site: search found no tender detail pages.",
+      "archive_urls": [],
+      "limitations": "Official site unreachable from this network although search crawler reached it 2026-12-02; no dated listing obtainable, so all measurements Unknown (inaccessible is not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Empty reply from server on https and http, www not applicable (subdomain). No certificate error occurred, so no TLS-off retry was used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "ASP.NET site with tender-status sections on homepage; HTML if reachable. High maintenance/access risk: server drops connections; needs retry from another network/browser."
+    },
+    {
+      "source_id": "SRC-070",
+      "source_name": "Qaha Chemical Industries",
+      "original_url": "https://fact270.momp.gov.eg/",
+      "actual_procurement_urls": [
+        "https://fact270.momp.gov.eg/Ar/TendersFactDetails.aspx?id=vFZrWEqNjrpcb8Ur7F1XddgEZsy1dWHGHu4rHrRGI3HwuwLU2X3Nx7o1qCf1TL1t"
+      ],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Not assessable.",
+      "methods": "Direct fetch https+http repeated (90-110s): empty reply/proxy disconnect every attempt. Search cache: homepage crawled 2026-12-17; one indexed tender detail (ممارسة محدودة 36/2025 مكبس 3طن, submission 2025-01-26, opening 2025-02-05) proves a TendersFactDetails section exists but gives no publication date and is not evidence of latest activity.",
+      "archive_urls": [],
+      "limitations": "No dated listing obtainable; all measurements Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Empty reply from server; no certificate error, no TLS-off retry used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "ASP.NET tender detail pages with structured fields (رقم/نوع/تاريخ التقديم/فتح المظاريف) if reachable; access currently broken from this network - high risk."
+    },
+    {
+      "source_id": "SRC-071",
+      "source_name": "Qalyubia Water and Wastewater Company",
+      "original_url": "https://qlbww.com.eg/mydeals.html",
+      "actual_procurement_urls": [
+        "https://qlbww.com.eg/mydeals.html"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 13,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-17",
+      "latest_title": "مناقصة عامة رقم (35) لسنة 2026/2027 - عملية/ تطهير محطات الصرف الصحي بأفرع الشركة (كعقد سنوي)",
+      "latest_url": "https://qlbww.com.eg/mydeals.html",
+      "count_month": 13,
+      "tender_count_month": 13,
+      "practice_count_month": 0,
+      "exclusions": "None on page: all 13 are general tenders; no auctions/practices/amendments listed.",
+      "methods": "Opened supplied page: 'المناقصات العامة لسنة 2026/2027' lists tenders 23-35 with technical-opening dates 06-10/12/2026 (not used as publication dates). Each PDF filename embeds upload timestamp tender_20261117_124555..125216 (sequential, 2026-11-17 12:45-12:52) and sampled PDFs' metadata CreationDate is 2026-11-17; first page visually verified as scanned tender booklet cover. Publication/upload date 2026-11-17 for all 13, inside 2026-11-16..2026-12-16. Site search found no archive/other tender pages.",
+      "archive_urls": [],
+      "limitations": "Page shows only current batch 23-35; numbering implies tenders 1-22 earlier in FY2026/27 and prior-FY tenders in annual window are no longer displayed and no archive exists, so annual total/band cannot be fixed (verified minimum 13; could exceed 51) - Frequency Unknown. Monthly count exact for displayed batch; no newer batch displayed as of 2026-12-17.",
+      "monthly_evidence": [
+        {
+          "title": "عملية/ اعادة لف (صيانة) الاستيتورات الخاصة بالطلمبات الموجودة فى ورشة اتريب",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124555_01b132.pdf",
+          "reference": "مناقصة عامة رقم (23) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إنشاء وتوصيل الوصلات المنزلية لقرية قرنفيل – فرع القناطر الخيرية",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124632_3bcad6.pdf",
+          "reference": "مناقصة عامة رقم (24) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إنشاء وتوصيل الوصلات المنزلية لقرية سنديون (عقد1) – فرع قليوب",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124710_74d8e5.pdf",
+          "reference": "مناقصة عامة رقم (25) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إحلال وتجديد المطرقة المائية بمحطة مياه كوم أشفين – فرع قليوب",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124750_52a72b.pdf",
+          "reference": "مناقصة عامة رقم (26) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إنشاء وتوصيل الوصلات المنزلية لعزبة صبري بسرياقوس – فرع جنوب الخانكة",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124833_6b1db8.pdf",
+          "reference": "مناقصة عامة رقم (27) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إنشاء وتوصيل الوصلات المنزلية لقري سنهرة ونامول وخلوة سنهرة (طرق أسفلتية) – فرع قها",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124901_cb8ad7.pdf",
+          "reference": "مناقصة عامة رقم (28) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إنشاء وتوصيل الوصلات المنزلية لقرية السيفا عقد 3 – فرع قها (حياة كريمة 2)",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124928_389635.pdf",
+          "reference": "مناقصة عامة رقم (29) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ أعمال رد الشئ لأصله بالطرق الأسفلتية والإنترلوك",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_124955_b9ff77.pdf",
+          "reference": "مناقصة عامة رقم (30) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ صيانة محولات القدرة الكهربائية بمحطة العبادلة المرشحة",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_125020_78050e.pdf",
+          "reference": "مناقصة عامة رقم (31) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ إحلال وتجديد موزعات الجهد المتوسط لمحطتي معالجة سسل – فرع شبين القناطر ومحطة رفع رقم (4) – فرع قليوب",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_125048_a0f924.pdf",
+          "reference": "مناقصة عامة رقم (32) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ تطهير شبكات الصرف الصحي بطوخ – فرع طوخ",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_125115_fcd4c2.pdf",
+          "reference": "مناقصة عامة رقم (33) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ تطهير شبكات الصرف الصحي بمركز ومدينة قليوب– فرع قليوب",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_125149_74e4fc.pdf",
+          "reference": "مناقصة عامة رقم (34) لسنة 2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "عملية/ تطهير محطات الصرف الصحي بأفرع الشركة (كعقد سنوي)",
+          "date": "2026-11-17",
+          "url": "https://qlbww.com.eg/mydeals/tender_20261117_125216_f08553.pdf",
+          "reference": "مناقصة عامة رقم (35) لسنة 2026/2027",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "PDFs are scanned images (no text layer; pdftotext empty) - OCR required; sampled 2 of 13 PDFs.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML listing + scanned PDF booklets; easy listing scrape, OCR needed for booklet contents; batch-replacement model (old batches disappear) - poll frequently and archive PDFs. Strong volume (13 in one batch)."
+    },
+    {
+      "source_id": "SRC-072",
+      "source_name": "Qena Governorate",
+      "original_url": "http://www.qena.gov.eg/Lists/List18",
+      "actual_procurement_urls": [
+        "http://qena.gov.eg/Lists/List18/AllItems.aspx"
+      ],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "On dead list: 1 auction (مزايدة علنية فندق بسمة 2011) excluded; 4 tenders from Sep-Oct 2011.",
+      "methods": "Supplied SharePoint list 'مناقصات ومزيدات' contains only 5 items, all تاريخ الاعلان Sep-Oct 2011, no pagination. Site itself is active (news to Nov 2026) but no current procurement section found in navigation/search. External discovery shows governorate actively tenders via newspaper/Facebook/aggregators (e.g. tender 14 FY2026/27 inks, inquiry 2026-12-10; tenders 15-16 posted 2026-12-17 after cutoff) - not published on the listed website, so not counted for this source and no official dated listing exists to count exactly.",
+      "archive_urls": [],
+      "limitations": "Website procurement list dead since 2011 while real announcements go to Facebook/newspapers; exact monthly/annual counts and latest official-web publication cannot be established - Unknown, not zero. Observed on-site latest tender 2011-10-18 is not the source's real latest.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "List loads (200) but stale. Alternative channel: official Facebook page الصفحة الرسمية لمحافظة قنا (facebook.com/qena.governorate) - needs separate scoping decision.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.facebook.com/qena.governorate (official page posting tender announcements; website list is dead)",
+      "extraction_notes": "SharePoint list HTML but abandoned; real data is image announcements on Facebook/newspaper - OCR + social scraping, high maintenance. Not usable as website source as listed."
+    },
+    {
+      "source_id": "SRC-073",
+      "source_name": "Red Sea Governorate",
+      "original_url": "https://www.redsea.gov.eg/tenderAuction",
+      "actual_procurement_urls": [
+        "https://www.redsea.gov.eg/tenderAuction",
+        "https://redsea.gov.eg/api/TenderAuction/GetTenderAuctionList"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-12-06",
+      "latest_title": "مناقصة عامة رقم (5) للعام المالى 2026/2027 لتوريد أجهزة لمديرية الاسكان",
+      "latest_url": "https://www.redsea.gov.eg/tenderAuctionDetails/25",
+      "count_month": 1,
+      "tender_count_month": 1,
+      "practice_count_month": 0,
+      "exclusions": "API total 15 items: 11 auctions/mazayadat (type1, incl. Dec 2026 housing-unit auction) excluded; 1 misclassified 2017 auction under tender type excluded; 1 old FY2021/22 tender reposted 2025-10-08 outside windows; 1 empty duplicate posting (id26, same title/scope, no description/attachment) deduplicated against id25.",
+      "methods": "React SPA; extracted public API from JS bundle and POSTed {tenderAuctionId:0,PageNumber:1,PageSize:999} - returned all 15 items with startDate (displayed as announcement start date) and endDate. Verified details endpoint for ids 25/26/27. Only qualifying tender in annual and monthly windows: id25 startDate 2026-12-06, session 2026-12-27.",
+      "archive_urls": [],
+      "limitations": "",
+      "monthly_evidence": [
+        {
+          "title": "مناقصة عامة لتوريد أجهزة لمديرية الاسكان (رقم 5 للعام المالى 2026/2027)",
+          "date": "2026-12-06",
+          "url": "https://www.redsea.gov.eg/tenderAuctionDetails/25",
+          "reference": "API id 25",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean public JSON API (POST list + GET details, PDF attachment) - easiest extraction in batch; low volume, many auctions mixed in; dedupe empty duplicate postings."
+    },
+    {
+      "source_id": "SRC-074",
+      "source_name": "Red Sea Ports Authority",
+      "original_url": "http://www.rspa.gov.eg/rs-tenders.html",
+      "actual_procurement_urls": [
+        "http://www.rspa.gov.eg/rs-tenders.html"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 5,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-23",
+      "latest_title": "عملية توريد وتركيب قطع غيار للسيارة أفكو رقم ٧ مطافئ بميناء بورتوفيق",
+      "latest_url": "http://www.rspa.gov.eg/rs-tenders.html",
+      "count_month": 2,
+      "tender_count_month": 2,
+      "practice_count_month": 0,
+      "exclusions": "1 direct-agreement row (الاتفاق المباشر, fire-network studies, undated) excluded; tenders dated 11/11 and 12/11/2026 fall before monthly window.",
+      "methods": "Static HTML table 'المناقصات والمزايدات الخاصة بالهيئة' with explicit تاريخ الطرح column: 5 tenders 11,12,12,18,23 Nov 2026 + 1 undated direct agreement. Monthly window includes 18/11 and 23/11 = 2. No pagination/archive on page; site search found no tender archive.",
+      "archive_urls": [],
+      "limitations": "Table appears to be current batch only, replaced over time; earlier annual-window tenders not recoverable, so annual band Unknown (verified minimum 5). Monthly exact assuming table current as of 2026-12-17 (latest طرح 23/11, nothing newer displayed).",
+      "monthly_evidence": [
+        {
+          "title": "عملية صيانة المباني الخدمية والإدارية بميناء شرم الشيخ (مناقصة عامة)",
+          "date": "2026-11-18",
+          "url": "http://www.rspa.gov.eg/rs-tenders.html",
+          "reference": "تاريخ الطرح 18/11/2026",
+          "type": "tender"
+        },
+        {
+          "title": "عملية توريد وتركيب قطع غيار للسيارة أفكو رقم ٧ مطافئ بميناء بورتوفيق (مناقصة عامة)",
+          "date": "2026-11-23",
+          "url": "http://www.rspa.gov.eg/rs-tenders.html",
+          "reference": "تاريخ الطرح 23/11/2026",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Simple static HTML table with طرح dates - very easy scrape, no OCR; batch replacement means poll+archive; moderate volume."
+    },
+    {
+      "source_id": "SRC-075",
+      "source_name": "Red Sea Water and Wastewater Company",
+      "original_url": "https://www.redseaww.com.eg/tenders.html",
+      "actual_procurement_urls": [
+        "https://www.redseaww.com.eg/tenders.html"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 6,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "2 auctions excluded (مزايدة عامة 1 بيع ناتج الحمأة; مزايدة 2 الانتفاع بالمساحة بمحطة الخزان العالي).",
+      "methods": "Page 'مناقصات ومزايدات عامة لسنة 2026/2027' displays only two announcement images, visually read: tender1.png = general tenders (1),(2) openings 19/07 & 16/07/2026 + auction(1); tender1.jpeg = general tenders (12)-(15) openings 12-15/10/2026 + auction(2). Images carry no publication date; opening dates not substituted. Numbering implies tenders 3-11 existed but are not displayed (images replaced).",
+      "archive_urls": [],
+      "limitations": "No publication dates and no archive: latest date blank, annual band Unknown (verified minimum 6 tenders in FY2026/27). Monthly 0 because displayed batch openings are Oct 2026 (publication necessarily earlier) and no newer batch displayed as of 2026-12-17.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of the tenders page: only Jul/Oct-2026-opening batches displayed, published before 2026-11-16; no announcement in 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "Announcements are JPG/PNG images only - OCR required; no dates in image or filename.",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML page with 2 announcement images; OCR table extraction; replaced-image model + no dates = poll frequently, date from first-seen. Medium volume."
+    },
+    {
+      "source_id": "SRC-076",
+      "source_name": "Sharqia Governorate",
+      "original_url": "http://sharkia.gov.eg/portal_services/monqsa/default.aspx",
+      "actual_procurement_urls": [
+        "http://sharkia.gov.eg/portal_services/monqsa/default.aspx"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-01-29",
+      "latest_title": "توريد بعض المستلزمات لرفع كفاءة سيارات ومعدات الإطفاء (إدارة الحماية المدنية - الديوان العام)",
+      "latest_url": "http://sharkia.gov.eg/portal_services/monqsa/dis.aspx?ID=520",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Of 7 listed items: 2 auctions (ID528,529), 1 direct order أمر مباشر (ID527) excluded; ID525 (2024) mixes 2 tenders + 2 auctions, all outside windows; ID526 tender 2024, ID530 limited tender announced 2025-11-20 (before annual window).",
+      "methods": "Opened listing (7 items, no pagination) and every detail page (IDs 520,525-530) reading تاريخ الإعلان (not session date): only ID520 announced 2026-01-29 falls in annual window; none in monthly window. Archive page contains only 2021/2022 archives.",
+      "archive_urls": [
+        "http://sharkia.gov.eg/portal_services/monqsa/Archive/archive.aspx"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Complete listing+details reviewed; latest announcement 2026-01-29, nothing published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "SharePoint HTML listing+detail pages with explicit announcement dates - easy scrape, no OCR; very low volume/stale."
+    },
+    {
+      "source_id": "SRC-077",
+      "source_name": "Shoubra Engineering Industries",
+      "original_url": "https://fact27.momp.gov.eg/",
+      "actual_procurement_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Not assessable.",
+      "methods": "Direct fetch https+http repeated (90-110s): empty reply/proxy disconnect every attempt. Search cache homepage crawled 2026-12-15; site: searches found only a 2016 advertisement detail, no tender pages indexed.",
+      "archive_urls": [],
+      "limitations": "No dated tender listing obtainable; all measurements Unknown (inaccessible is not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Empty reply from server; no certificate error, no TLS-off retry used.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "ASP.NET MOMP factory site; access broken from this network - high risk, needs browser/other-network retry."
+    }
+  ]
+}

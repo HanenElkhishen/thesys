@@ -1,0 +1,482 @@
+{
+  "batch": "grants-04",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-156",
+      "source_name": "Terra Viva Grants Directory",
+      "original_url": "https://www.terravivagrants.org/",
+      "actual_urls": [
+        "https://www.terravivagrants.org/funding-news/",
+        "https://www.terravivagrants.org/wp-json/wp/v2/posts?after=2026-11-16T00:00:00&before=2026-12-16T23:59:59"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-10",
+      "latest_title": "Canada Fund for Local Initiatives — Community Projects in the Solomon Islands",
+      "latest_url": "https://www.terravivagrants.org/community-projects-in-the-solomon-islands/",
+      "count_month": 33,
+      "exclusions": "Of 88 posts published 2026-11-16..2026-12-16, excluded 55: Monthly Update (membership-gated digest, 2026-12-15), fellowships/postdoc/mentorship, scholarships/degrees/summer school, competitions/challenges/prizes/recognition awards, accelerators/workshops/programs without cash grant, equipment-access program, and rolling/evergreen grant profiles with no dated call cycle (e.g. Marisla, AirAsia, Arcus, Lighthouse, ILC Emergency Fund, Lutfia Rabbani travel grants). Award-named project/research grants with a dated deadline (Prince Claus Seed Awards, Explorer Awards, Ashton/Brower research awards) counted as grant calls. Country-specific CFLI calls counted separately; IKI Large and Small counted separately.",
+      "methods": "Opened homepage and Funding News; used public WordPress REST API with after/before filters for annual window (1,049 posts) and monthly window (88 posts); read full content of all 88 monthly posts and classified each; verified annual minimum >52 by also classifying obvious dated grant posts in 2026-09-16..2026-11-15 batches (41 more) on top of 33 in monthly window, capped reported minimum at 52 threshold.",
+      "archive_urls": [
+        "https://www.terravivagrants.org/funding-news/",
+        "https://www.terravivagrants.org/category/agriculture-fisheries-forestry/",
+        "https://www.terravivagrants.org/category/biodiversity-conservation-wildlife/",
+        "https://www.terravivagrants.org/category/energy-climate-change/",
+        "https://www.terravivagrants.org/category/water-resources/",
+        "https://www.terravivagrants.org/category/cross-cutting/"
+      ],
+      "limitations": "Aggregator publication date = Terra Viva post date, not funder opening date; some posts profile recurring/rolling schemes - only dated-cycle posts counted. Monthly Update and Grants Database/Funding Alerts are subscription-gated and were not used. Classification of award-named grants vs prizes is judgment-based and documented in exclusions.",
+      "monthly_evidence": [
+        {
+          "title": "Canada Fund for Local Initiatives — Community Projects in the Solomon Islands",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/community-projects-in-the-solomon-islands/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 2 of 88)"
+        },
+        {
+          "title": "Canada Fund for Local Initiatives — Community Projects in Papua New Guinea",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/community-projects-in-papua-new-guinea/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 3 of 88)"
+        },
+        {
+          "title": "Canada Fund for Local Initiatives — Community Projects in Vanuatu",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/community-projects-in-vanuatu/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 4 of 88)"
+        },
+        {
+          "title": "Canada Fund for Local Initiatives — Community Projects in the Maldives and Sri Lanka",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/cfli-maldives/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 6 of 88)"
+        },
+        {
+          "title": "Celebrate Urban Birds — Mini-Grants for Community Bird Conservation",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/mini-grants-for-community-bird-conservation/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 7 of 88)"
+        },
+        {
+          "title": "Prince Claus Fund — Support for Emerging Artists",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/support-for-emerging-artists/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 12 of 88)"
+        },
+        {
+          "title": "ETH Zurich — Faculty Exchange Grants",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/eth-zurich-faculty-exchange-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 14 of 88)"
+        },
+        {
+          "title": "Scientific Exploration Society — Explorer Awards 2027",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/scientific-explorer-awards/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 16 of 88)"
+        },
+        {
+          "title": "Awesome Foundation — Micro-Grants to Projects Worldwide",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/awesome-foundation-micro-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 17 of 88)"
+        },
+        {
+          "title": "American Ornithological Society — Student and Postdoctoral Research",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/ornithology-student-and-postdoctoral-research-grant/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 20 of 88)"
+        },
+        {
+          "title": "Ocean Park Conservation Foundation — Wildlife Conservation in Asia",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/wildlife-conservation-asia/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 21 of 88)"
+        },
+        {
+          "title": "Wilson Ornithological Society — Research Grants 2027",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/wilson-ornithological-society-research-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 22 of 88)"
+        },
+        {
+          "title": "German Government — International Climate Initiative Large Grants",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/international-climate-initiative-large-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 24 of 88)"
+        },
+        {
+          "title": "Australia and Pacific Science Foundation — Research Grants 2027",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/apsf-research-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 27 of 88)"
+        },
+        {
+          "title": "Common Fund for Commodities — Support for Commodity Development",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/common-fund-for-commodities/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 29 of 88)"
+        },
+        {
+          "title": "European Commission — Marie Curie COFUND Program",
+          "date": "2026-12-10",
+          "url": "https://www.terravivagrants.org/marie-curie-cofund-program/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 30 of 88)"
+        },
+        {
+          "title": "ACT Foundation — Grant Cycle 2027",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/act-foundation-grant-cycle/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 32 of 88)"
+        },
+        {
+          "title": "Critical Ecosystem Partnership Fund — Biodiversity Conservation in the Mountains of Central Asia",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/small-grants-biodiversity-conservation-mountains-central-asia/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 34 of 88)"
+        },
+        {
+          "title": "Jana Robeyst Trust Fund — Small Grants for Conservation in Africa",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/small-grants-for-conservation-in-africa/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 35 of 88)"
+        },
+        {
+          "title": "Cambridge-Africa — Climate Collaborative Research Fund 2026/27",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/climate-collaborative-research-fund/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 41 of 88)"
+        },
+        {
+          "title": "Culture & Animals Foundation — Animal Rights",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/animal-rights/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 42 of 88)"
+        },
+        {
+          "title": "Global Biodiversity Information Facility — Capacity Enhancement Support Program 2027",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/gbif-capacity-enhancement-support-program/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 44 of 88)"
+        },
+        {
+          "title": "IUCN — European Rapid-Response Fund for Invasive Alien Species",
+          "date": "2026-11-30",
+          "url": "https://www.terravivagrants.org/rapid-response-fund-for-invasive-alien-species/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 49 of 88)"
+        },
+        {
+          "title": "SDG Impact Finance Initiative — Scaling Investable Solutions for Resilient Agriculture, Forests and Land Use",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/sdg-impact-finance-initiative/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 61 of 88)"
+        },
+        {
+          "title": "Seabird Group — Research Grants for Seabird Research",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/seabird-group-small-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 66 of 88)"
+        },
+        {
+          "title": "Embassy of Japan in Trinidad and Tobago — Grants for Grassroots Projects",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/japan-grants-for-grassroots-projects-caribbean/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 71 of 88)"
+        },
+        {
+          "title": "German Government — International Climate Initiative Small Grants",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/international-climate-initiative-small-grants/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 72 of 88)"
+        },
+        {
+          "title": "Association of Avian Veterinarians — Wild Bird Health Fund 2027",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/wild-bird-health-fund/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 73 of 88)"
+        },
+        {
+          "title": "Harvard University — Award for Student Research on Asian Tropical Forest Biology",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/harvard-university-ashton-award/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 77 of 88)"
+        },
+        {
+          "title": "Nagao Natural Environment Foundation — Support for Young Scientists from Asia-Pacific",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/nature-conservation-scholarships-students-asia/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 79 of 88)"
+        },
+        {
+          "title": "Antarctic Wildlife Research Fund — Krill Fishing and Marine Ecosystem",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/antarctic-wildlife-research-fund/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 81 of 88)"
+        },
+        {
+          "title": "Monarch Butterfly Fund — Support for Undergraduate and Graduate Students",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/monarch-butterfly-fund-student-support/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 82 of 88)"
+        },
+        {
+          "title": "Latin America Regional Fund for Agricultural Technologies — Call for Proposals 2027",
+          "date": "2026-11-19",
+          "url": "https://www.terravivagrants.org/fontagro-call-for-proposals/",
+          "reference": "Terra Viva WP post; dated grant/funding call with deadline in post body (batch item 84 of 88)"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access errors. Subscription areas not bypassed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "STRONGEST in batch for volume. HTML/WP REST, very easy extraction, no OCR; posts give funder, amount (often), deadline, eligible countries/applicants, sector category and direct funder link - good coverage of funding schema fields, though eligibility text is summary and must be verified at funder. Global developing-country scope; Egypt/MENA eligibility varies per call (e.g. Prince Claus, IKI, Common Fund may include Egypt/MENA; many calls are country-restricted elsewhere) - filter by eligible-country text. High duplication risk vs funder sites and other aggregators; batch publishing (many posts same day) means poll WP API by date. Maintenance low; risk is classification noise (fellowships/competitions mixed in)."
+    },
+    {
+      "source_id": "SRC-175",
+      "source_name": "African Women's Development Fund (AWDF)",
+      "original_url": "https://awdf.org/grants/",
+      "actual_urls": [
+        "https://awdf.org/grants/",
+        "https://awdf.org/news/",
+        "https://awdf.org/wp-json/wp/v2/posts?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-04-28",
+      "latest_title": "AWDF launches Call for proposals to support feminist and gender justice movements in Africa, closing 27 May",
+      "latest_url": "https://awdf.org/awdf-launches-call-for-proposals-to-support-feminist-and-gender-justice-movements-in-africa-closing-27-may/",
+      "count_month": 0,
+      "exclusions": "All 61 annual-window news posts and 5 monthly-window posts excluded: jobs/consultancies, reports, stories/spotlights, events, advocacy statements, grant-advisory-panel recruitment. 'Call for Philanthropy' (2026-12-08) is advocacy, not a grant call. Grants page states call CLOSED in 2025.",
+      "methods": "Opened grants page; enumerated all WP posts in annual (61) and monthly (5) windows via REST API and reviewed titles; reviewed pre-window posts back to 2025-04-28 call; external search corroborated no 2026 call.",
+      "archive_urls": [
+        "https://awdf.org/news/"
+      ],
+      "limitations": "None material; custom post types (publication/team/vacancy) are not grant calls.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete annual+monthly review: grants page says 2025 call closed and no new call published in either window; monthly posts were jobs/report/advocacy/spotlight/position paper only.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML/WP REST, easy, no OCR. When a call is live it typically gives grant types/amounts, deadline, eligibility (women/gender-diverse-led African organisations incl. North Africa - Egypt potentially eligible depending on call geography), sector/themes and application link - good schema completeness. Very low frequency (annual-ish cycle, none in window) so weak as volume source but high Egypt/MENA relevance when active. Low duplication (official), low maintenance (poll grants page/news)."
+    },
+    {
+      "source_id": "SRC-193",
+      "source_name": "AmplifyChange grants",
+      "original_url": "https://amplifychange.org/apply/",
+      "actual_urls": [
+        "https://amplifychange.org/apply/",
+        "https://amplifychange.org/grant-type/strengthening-grant/",
+        "https://amplifychange.org/grant-type/opportunity-grant/",
+        "https://amplifychange.org/grant-type/partnership-grant/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-05-21",
+      "latest_title": "Strengthening Grant funding round 2026 (applications open 21 May 2026, deadline 16 June 2026)",
+      "latest_url": "https://amplifychange.org/grant-type/strengthening-grant/",
+      "count_month": 0,
+      "exclusions": "Excluded evergreen grant-type pages themselves, strategy/news/publication items, invitation-only Partnership round (not open application), and 2025 Opportunity round (deadline 16 June 2025, before annual window). Guidance release 27 Apr 2026 treated as pre-announcement of same Strengthening round, counted once at opening date.",
+      "methods": "Opened apply page (four grant types, amounts, eligibility) and Partnership page directly; other grant-type/news pages intermittently 403/502/robot-screen, so verified 2026 round via official-page search cache plus corroborating listings quoting official guidance (guidance 27 Apr 2026, open 21 May-16 Jun 2026, GBP 100k-200k); checked current grant-type status (next openings 2028) and homepage latest news (Dec 2026, no call) for monthly window.",
+      "archive_urls": [
+        "https://amplifychange.org/news/"
+      ],
+      "limitations": "Intermittent bot protection prevented full direct archive enumeration; annual count rests on grant-type pages + annual report forward look (only Strengthening round planned for 2026) + search corroboration. A small unannounced round cannot be absolutely excluded, hence PARTIAL.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: no funding round open/announced; grant types show next opening 2028 and latest Dec 2026 items are news/publications.",
+      "errors_and_alternatives": "News and some grant-type pages returned 403/502 or robot challenge via script/fetch; apply and partnership pages loaded. Did not bypass challenge or create Grants Portal account.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML, moderate extraction (bot protection intermittently blocks scrapers; may need browser-like fetch/retry), no OCR. Call pages give amount, duration, deadline/registration deadline, eligible countries/applicants, expenditure thresholds, SRHR sector/themes and portal application link - excellent schema completeness. Egypt: eligible in 2025 Opportunity round list, but NOT in 2026 Strengthening eligible-country list (Sub-Saharan Africa/South Asia) - eligibility must be checked per round. Low frequency (about one open round/year), low duplication, low maintenance but high value per call."
+    },
+    {
+      "source_id": "SRC-129",
+      "source_name": "Arab Council for the Social Sciences (ACSS)",
+      "original_url": "https://theacss.org/about-grants-fellowships/small-grants-program/",
+      "actual_urls": [
+        "https://theacss.org/current-opportunities/",
+        "https://theacss.org/about-grants-fellowships/sgp-cycle-10-call-for-applications/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-08-07",
+      "latest_title": "Small Grants Program (SGP) Cycle 11 – Constantine Zurayk: Nation, Identity, and History (deadline 1 Nov 2026)",
+      "latest_url": "https://theacss.org/current-opportunities/",
+      "count_month": 0,
+      "exclusions": "Scope = Small Grants Program only (separate directory entry exists for Research Grants). Excluded Scholars Collaborative Grants Cycle 3 (opened 25 Nov 2026, in monthly window but different program), New Generation fellowship, SGP Cycle 9 (opened 13 Nov 2025, before annual window; deadline 12 Feb 2026 not counted), grantee announcements/reminders.",
+      "methods": "Direct site returned 403/robot challenge; used official Current Opportunities listing and SGP Cycle 10 call page via search cache (Cycle 10 open 14 Apr 2026, deadline 14 Jul 2026, up to USD 4,000; Cycle 11 deadline 1 Nov 2026, up to USD 3,000, application period opened 7 Aug 2026 per corroborating summary of official call; Cycle 9 open 13 Nov 2025). Sequential cycle numbering (9,10,11) bounds annual count at 2.",
+      "archive_urls": [
+        "https://theacss.org/current-opportunities/"
+      ],
+      "limitations": "Bot protection prevented direct page reads; Cycle 11 opening date from secondary summary of official call, deadline corroborated on official listing. Counts bounded by cycle sequence.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: only ACSS call opening then was SCG Cycle 3 (25 Nov 2026), a different program excluded from this source's scope; no SGP cycle opened 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "403 Forbidden via script and robot challenge via fetch on theacss.org; did not bypass. Alternative verified URL: Current Opportunities page.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://theacss.org/current-opportunities/ (open-calls listing; supplied program page is bot-blocked)",
+      "extraction_notes": "HTML but bot-protected (403/robot) - extraction needs browser session or search-cache monitoring; no OCR. Call pages give amount, deadline, timeline, eligible Arab-region researchers (Egypt eligible as Arab League country; citizens/refugees/diaspora rules per cycle), sector/theme and application-platform link - good schema completeness. High Egypt/MENA relevance, low volume (2/year), low duplication, maintenance risk from bot wall."
+    },
+    {
+      "source_id": "SRC-152",
+      "source_name": "Arab Council for the Social Sciences Research Grants",
+      "original_url": "https://theacss.org/about-grants-fellowships/research-grants-program/",
+      "actual_urls": [
+        "https://theacss.org/current-opportunities/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Scope = Research Grants Program (RGP) only. Excluded SGP cycles, Scholars Collaborative Grants (incl. Cycle 3 opened 25 Nov 2026), New Generation fellowship, and AFAC/ACSS Research on the Arts (separate joint program, last call 2021).",
+      "methods": "Direct site 403/robot challenge. Official Current Opportunities listing (search cache) shows no RGP call among 2026 open calls; latest identified RGP cycle is Cycle 10 'Rethinking Development in the Arab Region' launched Sep 2024, deadline 31 Dec 2024, grant period from Jul 2025 - no Cycle 11 found in searches. Exact official launch date of Cycle 10 not reliably established (aggregator published 2024-09-27), so latest_date left empty.",
+      "archive_urls": [
+        "https://theacss.org/current-opportunities/"
+      ],
+      "limitations": "Annual frequency Unknown: bot protection prevented complete accessible annual review of program archive, so None observed cannot be claimed despite no RGP call found. Monthly zero is supported by current-opportunities listing showing only SCG Cycle 3 opening in that window.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: no RGP call opened 2026-11-16..2026-12-16 per official open-calls listing; only SCG Cycle 3 (different program) opened then.",
+      "errors_and_alternatives": "403/robot challenge on theacss.org as SRC-129; did not bypass.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://theacss.org/current-opportunities/",
+      "extraction_notes": "HTML, bot-protected, no OCR. Historical RGP calls gave amounts by applicant type (individuals/teams/institutions up to USD 20k/35k/50k in Cycle 10), deadline, Arab-region eligibility incl. Egypt, theme/sector and application link - good schema completeness when active. Currently dormant (no cycle since 2024) - weak source unless relaunched; monitor Current Opportunities. Duplication low."
+    },
+    {
+      "source_id": "SRC-125",
+      "source_name": "Arab Foundation for Freedoms and Equality (AFE)",
+      "original_url": "https://afemena.com/grants/",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Could not review; no exclusions applied.",
+      "methods": "Supplied URL failed via script (proxy connection reset, repeated) and via page fetch (unresolvable/failed). External search found only stale official news index (call-for-proposals item, audit report 2019) and historical calls: Egypt small grants deadline 30 Nov 2020 (USD 10,000) and Mobilizing Young CBOs SRHR call published 1 Nov 2021, deadline 22 Nov 2021 (Egypt/Tunisia/Lebanon/Jordan/Iraq/OPT, USD 5k-20k). No 2025/2026 call found in search, but search absence is not count evidence.",
+      "archive_urls": [
+        "https://afemena.com/category/news/"
+      ],
+      "limitations": "Site inaccessible from research environment; annual/monthly activity and latest date cannot be reliably determined. Inaccessible is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "afemena.com/grants/ and /wp-json/ : ProxyError connection reset; page fetch failed. Historical domain afemena.org appears in old listings. Did not retry through bypass routes.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Verify current official domain (afemena.com vs afemena.org) and grants path manually in a browser before use.",
+      "extraction_notes": "Unknown current format; historically HTML call pages with amount, deadline, MENA/Egypt eligibility, gender/bodily-rights sector and application guidance - would fit schema well. Egypt relevance historically high. Currently unusable/unverifiable: high maintenance/access risk, possible stale site. Do not select until access restored and activity confirmed."
+    },
+    {
+      "source_id": "SRC-127",
+      "source_name": "Arab Fund for Arts and Culture (AFAC)",
+      "original_url": "https://arabculturefund.org/program/9",
+      "actual_urls": [
+        "https://arabculturefund.org/page/5/Programs",
+        "https://arabculturefund.org/page/30/Special-Programs",
+        "https://arabculturefund.org/program/9",
+        "https://arabculturefund.org/program/10",
+        "https://arabculturefund.org/program/4",
+        "https://arabculturefund.org/program/1",
+        "https://arabculturefund.org/program/3",
+        "https://arabculturefund.org/program/5",
+        "https://arabculturefund.org/program/6"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 7,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-04-15",
+      "latest_title": "AFAC second 2026 grants cycle open call: Cinema, Music, Training and Regional Events (deadline 19 June 2026)",
+      "latest_url": "https://arabculturefund.org/page/5/Programs",
+      "count_month": 0,
+      "exclusions": "Scope = AFAC as a whole (directory description gives Visual Arts as example; if narrowed to Visual Arts only: annual 1, Occasional, latest 2026-02-02). Counted 7 core program calls: Visual Arts, Performing Arts, Creative and Critical Writings, Documentary Film opened 2 Feb 2026 (deadline 2 Apr); Cinema, Music, Training and Regional Events opened 15 Apr 2026 (deadline 19 Jun, extended from 12 Jun). Excluded: grantee announcements (Aug-Dec 2026), Women in Film III training-only program (opened 18 May 2026, no cash grant), Ecologies of Culture (open call launched 22 Sep 2025; Creative Caravans 2026 deadline extension not a new call), Arab Documentary Photography (opened 10 Oct 2025, before window), NACP Cycle II (2024), Research on the Arts (2021), other closed special programs, evaluation-procurement RFP.",
+      "methods": "Opened supplied Visual Arts page, Programs and Special Programs listings (via site's public get/entries endpoint), all 7 core + 12 special program pages for key dates/status; corroborated 2026 cycle dates via AFAC announcements/search. Next core calls open 15 Jan / 1 Apr 2027.",
+      "archive_urls": [
+        "https://arabculturefund.org/page/5/Programs",
+        "https://arabculturefund.org/page/30/Special-Programs"
+      ],
+      "limitations": "Program pages show current/next cycle dates; 2026 opening dates corroborated by announcements rather than an archive listing. Special-program calls without key dates on page were checked by search.",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window: no call opened; only grantee announcements (Music 26 Nov, several 15 Dec 2026) and next calls in Jan/Apr 2027.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://arabculturefund.org/page/5/Programs (all core programs; supplied URL is Visual Arts only)",
+      "extraction_notes": "HTML (Laravel), program list loaded via public POST endpoint - easy structured extraction, no OCR; Arabic+English. Pages give amount by applicant type, open/close dates, Arab League eligibility (Egypt eligible; individuals/teams/collectives/institutions), arts sector and online application link/form PDFs - excellent schema completeness. High Egypt/MENA relevance, predictable twice-yearly cycles, low duplication, low maintenance. Strong source."
+    },
+    {
+      "source_id": "SRC-173",
+      "source_name": "Arab Fund for Economic and Social Development, Grants",
+      "original_url": "https://www.arabfund.org/overview/grants",
+      "actual_urls": [
+        "https://www.arabfund.org/overview/grants",
+        "https://www.arabfund.org/wp-json/wp/v2/news_or_activity?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59",
+        "https://www.arabfund.org/wp-json/wp/v2/press-release?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Grants page is evergreen rolling-application guidance (apply by email with documents; max KD 300,000; member-state/NGO eligibility) with no dated call - excluded per evergreen rule. Excluded fellowship program (rolling, separate), award nominations (2025), financing-agreement/grant-approval news, meetings and reports in news/press-release archives.",
+      "methods": "Read full grants page via fetch (script proxy failed, fetch succeeded); enumerated WP news_or_activity and press-release items in annual window (Arabic+English duplicates) and monthly window - all meetings/agreements/reports, no grant call; searched site for 2026 grant calls.",
+      "archive_urls": [
+        "https://www.arabfund.org/wp-json/wp/v2/news_or_activity",
+        "https://www.arabfund.org/wp-json/wp/v2/press-release"
+      ],
+      "limitations": "No dated qualifying call has been identified historically either, so latest_date empty rather than substituting evergreen page or approval news.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete review: only evergreen rolling grants guidance and unrelated news in both windows; no new dated grant call published.",
+      "errors_and_alternatives": "Script requests to arabfund.org reset by proxy; page fetch and WP JSON via fetch succeeded. No TLS/certificate issue encountered.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML/WP REST (fetch route), easy, no OCR, Arabic+English. Evergreen page gives max amount, eligible applicants (incl. Egyptian NGOs/government via Governor), sectors and email application route, but no deadline/opening date - poor fit for dated-opportunity schema. Egypt eligible in principle. As a dated-call source it is inactive; value only as static funder profile. Low duplication, low maintenance."
+    },
+    {
+      "source_id": "SRC-158",
+      "source_name": "AWID Who Can Fund Me?",
+      "original_url": "https://awid.org/resource/feminist-funding-resources/",
+      "actual_urls": [
+        "https://awid.org/resource/feminist-funding-resources/",
+        "https://awid.org/opportunities/",
+        "https://awid.org/wp-json/wp/v2/opportunity?after=2025-12-17T00:00:00&before=2026-12-16T23:59:59"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Excluded AWID's own opportunity posts (7 annual, 1 monthly: vacancies/consultancies/RFP for facilitators - jobs/procurement), resource/story publications, and the Who Can Fund Me guide PDFs. The 150+ entry funder database itself could not be counted (see limitations).",
+      "methods": "Opened resource page (dated 26 May 2025; database of 150+ regularly updated funding opportunities in Airtable, free Airtable account required; public embed contains no readable data without JS/account); enumerated WP opportunity/resource types in both windows; checked Opportunities page (jobs boards). Did not create account or bypass access requirement.",
+      "archive_urls": [
+        "https://awid.org/opportunities/",
+        "https://awid.org/resources/"
+      ],
+      "limitations": "Database entries and their publication/update dates are behind Airtable account access, so annual/monthly counts and latest date are Unknown - not zero. Entries are funder profiles/opportunities curated by AWID; whether each is a dated new call cannot be verified.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Airtable embed returned JS app shell only; page states free account required. No bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Discovery tool, not a dated-call feed: Airtable database filterable by issue/region/funder type/eligibility, plus fundraising guide (incl. Arabic PDF). Extraction would need Airtable access/API and manual verification at each funder; schema fields (amount/deadline) likely incomplete per entry. Global feminist funding scope; MENA/Egypt relevance via region filter. High duplication risk vs funder sites. Weak as automated source; useful for manual discovery only."
+    }
+  ]
+}

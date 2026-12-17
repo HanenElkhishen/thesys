@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ schema.label_ar }} — فرص BDI</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>{{ schema.label_ar }}</h1>
+  <nav>
+    {% for key, item in categories.items() %}
+    <a href="/sections/{{ key }}"{% if key == category %} aria-current="page"{% endif %}>{{ item.label_ar }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main>
+  <form id="search-form">
+    <input id="q" type="search" placeholder="ابحث بالعنوان أو الجهة أو الوصف…" aria-label="بحث">
+    <input id="sector" type="text" placeholder="القطاع" aria-label="القطاع">
+    <input id="country" type="text" placeholder="الدولة" aria-label="الدولة">
+    <input id="deadline-to" type="date" aria-label="الموعد النهائي قبل">
+    <button type="submit">بحث</button>
+    <a id="export-xlsx" href="/api/sections/{{ category }}/export.xlsx">تنزيل Excel</a>
+    <a id="export-json" href="/api/sections/{{ category }}/export.json">تنزيل JSON</a>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="results"></section>
+</main>
+<script>
+const category = {{ category|tojson }};
+const titleColumn = {{ schema.title|tojson }};
+async function load() {
+  const params = new URLSearchParams({
+    q: document.getElementById('q').value,
+    sector: document.getElementById('sector').value,
+    country: document.getElementById('country').value,
+    deadline_to: document.getElementById('deadline-to').value,
+  });
+  const response = await fetch(`/api/sections/${category}/opportunities?${params}`);
+  const data = await response.json();
+  const box = document.getElementById('results');
+  document.getElementById('status').textContent = `${data.results.length} فرصة`;
+  box.replaceChildren(...data.results.map(item => {
+    const article = document.createElement('article');
+    const heading = document.createElement('h2');
+    heading.textContent = item.row[titleColumn] || item.title || '';
+    const meta = document.createElement('p');
+    meta.textContent = [item.organization, item.deadline, item.sector].filter(Boolean).join(' · ');
+    const desc = document.createElement('p');
+    desc.textContent = item.row['Description (Arabic)'] || item.row['Description'] || item.row['Description(required)'] || '';
+    article.append(heading, meta, desc);
+    return article;
+  }));
+}
+document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); load(); });
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+{
+  "batch": "events-05",
+  "category": "events",
+  "sources": [
+    {
+      "source_id": "SRC-300",
+      "source_name": "Economic Research Forum (ERF) — Annual Conference & CFP",
+      "original_url": "https://erf.org.eg/erf-33rd-annual-conference-call-for-papers/",
+      "actual_urls": [
+        "https://erf.org.eg/events/",
+        "https://erf.org.eg/wp-json/wp/v2/posts",
+        "https://erf.org.eg/wp-json/wp/v2/pages"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 3,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-10-29",
+      "latest_title": "Annual Central Bank Conference on Development Economics in MENAAP",
+      "latest_url": "https://erf.org.eg/annual-central-bank-conference-on-development-economics-in-menaap/",
+      "count_month": 0,
+      "exclusions": "Excluded: UCL Programme Manager job (2026-02-06), Shock-Ready call for applications/nominations program page (2026-10-28), AI policy page (2026-12-07), in-memoriam, 33rd submission-form page (same event as CFP, deduplicated), 32nd registration-for-affiliates page (registration for previously announced conference). Qualifying: 33rd Annual Conference CFP page 2026-07-12, FEMISE 2026 Annual Conference CFP post 2026-04-26, Central Bank/MENAAP conference CFP post 2026-10-29.",
+      "methods": "WordPress REST API: all posts+pages with after=2025-12-16/before=2026-12-17 enumerated (3 posts, 6 pages) with WP publish dates; mec-events calendar checked (newest 2024, stale); events page calendar Dec 2026 empty; detail pages inspected.",
+      "archive_urls": [
+        "https://erf.org.eg/events/",
+        "https://erf.org.eg/erf_events_tax/annual-conferences/"
+      ],
+      "limitations": "Event announcements are published as WP posts/pages, not in the stale MEC calendar; API enumeration of both types covers the site's announcement channels.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete WP API review of monthly window: only item published 2026-11-16..2026-12-16 was the AI policy page (2026-12-07), not an event.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent extractability via WP REST API (publish date, title, body; no OCR). Schema: CFP deadline/topics usually present; event date/location often TBD/absent, price/registration sometimes form link. Egypt/MENA relevance high (Cairo HQ, regional). Low volume (3/yr), low duplication, low maintenance. Weak as volume source, strong quality."
+    },
+    {
+      "source_id": "SRC-309",
+      "source_name": "Egypt Energy Show (EGYPES) — Conferences",
+      "original_url": "https://www.egypes.com/conferences/conferences-overview/",
+      "actual_urls": [
+        "https://www.egypes.com/conferences/conferences-overview/",
+        "https://www.egypes.com/press-releases/",
+        "https://www.egypes.com/media/"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Press releases 2026-03-28 (preview) and 2026-04-01 x2 (recaps/conclusion) of the already-announced 2026 show excluded as reminders/recaps; media-page industry news excluded. Current site promotes 30 Mar-1 Apr 2027 edition with no announcement/publish date.",
+      "methods": "Opened supplied conferences page, press-releases (only 3 dated items, all Mar-Apr 2026) and media/industry-news listing; wp-json 404; no dated announcement archive for the 2027 edition launch.",
+      "archive_urls": [
+        "https://www.egypes.com/press-releases/"
+      ],
+      "limitations": "Single annual evergreen event site; edition announcement date not published on site, so annual/monthly counts and latest date cannot be reliably established (not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "/news/ and wp-json return 404; press-releases/media used instead.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML evergreen marketing pages, easy scrape, no OCR; rich schema fields (event dates 30 Mar-1 Apr 2027, EIEC Cairo, registration/delegate links, sector=energy, type=conference/exhibition; price behind registration). Egypt relevance maximal but 1 event/yr, announcement date must come from press/social monitoring; high duplication with aggregators. Use as curated annual listing, not feed."
+    },
+    {
+      "source_id": "SRC-302",
+      "source_name": "Egypt Forum (Cabinet NFPD)",
+      "original_url": "https://egyptforum.gov.eg/",
+      "actual_urls": [
+        "https://egyptforum.gov.eg/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-10-01",
+      "latest_title": "منتدى مصر 2026 — launch of preparatory sessions and official website (forum 19-24 Oct 2026)",
+      "latest_url": "https://egyptforum.gov.eg/",
+      "count_month": "Unknown",
+      "exclusions": "Site news/proposals/session recaps after launch excluded as news/recaps, not new event announcements.",
+      "methods": "SPA shell + JS bundle inspected (no dates in bundle; content via backend); official Cabinet announcement opened verifying website/forum launch on Thursday 1 Oct 2026, forum 19-24 Oct 2026 (cabinet.gov.eg/News/Details/86265). No dated announcement archive on the forum site itself.",
+      "archive_urls": [],
+      "limitations": "Single-edition forum site with no publication-dated listing; cannot prove no other qualifying announcements (e.g. preparatory sessions) in annual/monthly windows, so counts Unknown despite verified 2026-10-01 launch (annual minimum 1).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "React SPA, JS rendering/API needed, Arabic RTL; schema fields: event dates/location (St. Regis, New Capital) in content, registration via site, price/attendance partial. Egypt relevance maximal, one-off/annual government forum; monitor yearly, not a feed. Duplication low."
+    },
+    {
+      "source_id": "SRC-022",
+      "source_name": "Egypt University of Informatics (EUI) — Events & Open Days",
+      "original_url": "https://eui.edu.eg/previous-events",
+      "actual_urls": [
+        "https://eui.edu.eg/previous-events",
+        "https://eui.edu.eg/events",
+        "https://eui.edu.eg/jsonapi/node/event"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 21,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-01",
+      "latest_title": "Digital Horizons : EU–Egypt Research and Innovation Week",
+      "latest_url": "https://eui.edu.eg/events/digital-horizons-eu-egypt-research-and-innovation-week",
+      "count_month": 4,
+      "exclusions": "Annual raw event nodes created in window: 23. Excluded Kids' Digital Arts Summer Camp (program/camp) and AISprint Hackathon 2026 (competition). Welcome Party, open days, fairs, summits, exhibition, festival counted as event announcements.",
+      "methods": "Drupal JSON:API node--event fully paginated (85 nodes) with created (publication) timestamps distinct from field_event_date; cross-checked against previous-events listing (event dates only) and detail pages. Monthly = created 2026-11-16..2026-12-16.",
+      "archive_urls": [
+        "https://eui.edu.eg/previous-events",
+        "https://eui.edu.eg/events"
+      ],
+      "limitations": "Created timestamp used as publication date (nodes published on creation; listing shows only event dates). Arabic versions are translations of same nodes, deduplicated.",
+      "monthly_evidence": [
+        {
+          "title": "Digital Horizons : EU–Egypt Research and Innovation Week",
+          "date": "2026-12-01",
+          "url": "https://eui.edu.eg/events/digital-horizons-eu-egypt-research-and-innovation-week",
+          "reference": "JSON:API created 2026-12-01; event 2026-12-10"
+        },
+        {
+          "title": "ZoneED Hurghada Universities Fair",
+          "date": "2026-11-22",
+          "url": "https://eui.edu.eg/events/zoneed-hurghada-universities-fair",
+          "reference": "JSON:API created 2026-11-22; event 2026-11-26"
+        },
+        {
+          "title": "Traverse Summit - Round 11",
+          "date": "2026-11-17",
+          "url": "https://eui.edu.eg/events/traverse-summit-round-11",
+          "reference": "JSON:API created 2026-11-17; event 2026-12-04"
+        },
+        {
+          "title": "Short+Sweet Global Festival is Coming to EUI!",
+          "date": "2026-11-16",
+          "url": "https://eui.edu.eg/events/shortsweet-global-festival-coming-eui",
+          "reference": "JSON:API created 2026-11-16 (window start, inclusive); event 2026-12-15..17; registration deadline 2026-12-05"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent: public Drupal JSON:API, no OCR, created+event dates, location/address, body with registration deadline/link sometimes; price usually absent (free/student), sector=education/tech. Egypt relevance high (New Administrative Capital; many external fairs EUI participates in - duplication risk with fair organizers). Steady ~21/yr. Strong university source."
+    },
+    {
+      "source_id": "SRC-293",
+      "source_name": "Egypt-Japan University of Science and Technology (E-JUST) — Events",
+      "original_url": "https://www.ejust.edu.eg/get/event/details/1",
+      "actual_urls": [
+        "https://www.ejust.edu.eg/allevents",
+        "https://www.ejust.edu.eg/get/event/details/1"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Only 9 events listed total (ids 1,2,5,6,7,8,9,11,12); dates shown are event dates (latest event 2026-04-08 E-JUST Connect session; 2025-12-23 Japanese Cultural Day), never publication dates.",
+      "methods": "Opened supplied detail page and /allevents listing; all 9 entries inspected; no publish dates in listing/detail/meta.",
+      "archive_urls": [
+        "https://www.ejust.edu.eg/allevents"
+      ],
+      "limitations": "Without publication dates cannot assign announcements to annual/monthly windows or establish latest publish date; inaccessible-to-measure is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ejust.edu.eg/allevents (supplied URL is a single 2025 event detail)",
+      "extraction_notes": "Simple HTML listing, easy scrape, no OCR; schema: event date/time/venue good, registration link sometimes, price/type/sector partial. Egypt relevance high (Alexandria/Borg El Arab) but tiny volume (9 events ever listed, newest event Apr 2026) and no publish dates - weak feed, manual/curated only."
+    },
+    {
+      "source_id": "SRC-307",
+      "source_name": "Egyptian Businessmen's Association (EBA) — Events",
+      "original_url": "https://www.eba.org.eg/events",
+      "actual_urls": [
+        "https://www.eba.org.eg/events"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Listing (2,708 events, type filters, date-range filter) is a past-activity archive: entries are past-tense recaps ('held', 'participated', 'represented') dated by event date (e.g. 08 Dec 2026 conference participation, 02 Dec 2026 GA meeting), excluded as recaps; no separate publication date on listing or detail page checked.",
+      "methods": "Opened events listing + filters and a detail page (events/23-121); dates are event dates only.",
+      "archive_urls": [
+        "https://www.eba.org.eg/events"
+      ],
+      "limitations": "Announcement publication dates unverifiable and content is predominantly recaps of meetings/delegations; counts/latest cannot be established (not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML paginated listing with type/committee/country filters, easy scrape, photos/PDFs attached (OCR only for PDFs); schema: event date/title/type good, location/registration/price usually absent because retrospective. Egypt business relevance high and volume huge, but as an announcements feed it is a recap archive - usable only with publish-date capture going forward / reclassification. Duplication moderate."
+    },
+    {
+      "source_id": "SRC-223",
+      "source_name": "EgyptInnovate upcoming events",
+      "original_url": "https://egyptinnovate.com/en/events/upcoming-events",
+      "actual_urls": [
+        "https://egyptinnovate.com/en/events/upcoming-events",
+        "https://egyptinnovate.com/en/events",
+        "https://api.egyptinnovate.com/api/v1/posts?content_type=event"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 75,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Information Session on Green Entrepreneurship Programme for Young Innovators (UNDP Egypt)",
+      "latest_url": "https://egyptinnovate.com/en/events/information-session-on-green-entrepreneurship-programme-for-young-innovators",
+      "count_month": 28,
+      "exclusions": "Monthly raw event posts published in window: 40. Excluded 3 hackathons/competitions and 9 programs/trainings/bootcamps/diploma/cohort (listed in methods). Single webinars/workshops/info sessions counted as events. Annual raw event posts in window: 531; annual_count=75 is a verified minimum from conference(65)+exhibition(8)+investor-forum(2) postTypes alone, conclusively Weekly or more; exact qualifying annual total not needed beyond 52.",
+      "methods": "Public API api.egyptinnovate.com/api/v1/posts?content_type=event&per_page=100 paginated 6 pages until published_at <2025-12-17; published_at is listing date, event_info.start_at separate. Monthly exclusions by slug/title: technation/egypt-cities/orange hackathons; digital-egypt-youth cohort, flutter training, innovation-lab & future-founders bootcamps, freelancers training x2, PCB training, AI career program, digital-marketing diploma.",
+      "archive_urls": [
+        "https://egyptinnovate.com/en/events",
+        "https://egyptinnovate.com/en/events/upcoming-events"
+      ],
+      "limitations": "Aggregator: confirm on organizer page; Arabic/English are same post (slug_en/slug_ar) deduplicated. Titles in API returned in Arabic.",
+      "monthly_evidence": [
+        {
+          "title": "جلسة تعريفية بمشروع لدعم رواد الأعمال الشباب في مجال الاقتصاد الأخضر",
+          "date": "2026-12-16",
+          "url": "https://egyptinnovate.com/en/events/information-session-on-green-entrepreneurship-programme-for-young-innovators",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "ندوة إلكترونية حول جاهزية البيانات لتعظيم العائد من تطبيقات الذكاء الاصطناعي الوكيلي",
+          "date": "2026-12-16",
+          "url": "https://egyptinnovate.com/en/events/webinar-on-agentic-ready-data-and-maximizing-enterprise-roi-from-agentic-ai",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "ندوة خصوصية البيانات والعدالة: المفاهيم والتحديات والحلول",
+          "date": "2026-12-15",
+          "url": "https://egyptinnovate.com/en/events/data-privacy-and-fairness-concepts-challenges-and-solutions",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "كيف تعيش الجامعة التفكير التصميمي من جميع جوانبه؟",
+          "date": "2026-12-12",
+          "url": "https://egyptinnovate.com/en/events/how-a-university-lives-design-thinking-in-360",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "جلسة تعريفية حول فرص الحصول على تمويل بقيمة 100 ألف يورو ",
+          "date": "2026-12-10",
+          "url": "https://egyptinnovate.com/en/events/information-session-on-eur100000-non-dilutive-funding-for-egyptian-startups",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "جلسة نقاشية تستعرض دور المستثمرين ذوي الخبرة التشغيلية في دعم الشركات الناشئة بمصر",
+          "date": "2026-12-10",
+          "url": "https://egyptinnovate.com/en/events/discussion-on-the-role-of-operator-vcs-in-supporting-egyptian-startups",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "استراتيجيات التسويق الرقمي وتسريع نمو الشركات الناشئة",
+          "date": "2026-12-09",
+          "url": "https://egyptinnovate.com/en/events/growth-hacking-and-digital-marketing-workshop",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "جلسة تدريبية حول التسويق للمشروعات الناشئة",
+          "date": "2026-12-08",
+          "url": "https://egyptinnovate.com/en/events/training-session-on-startup-marketing",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "منتدى منظمة التعاون الإسلامي لريادة الأعمال والمشروعات الصغيرة والمتوسطة",
+          "date": "2026-12-07",
+          "url": "https://egyptinnovate.com/en/events/oic-entrepreneurship-smes-forum",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "قمة «EVs Electrify Egypt Summit 2026» تستعرض مستقبل صناعة السيارات الكهربائية في مصر ",
+          "date": "2026-12-06",
+          "url": "https://egyptinnovate.com/en/events/evs-electrify-egypt-summit-2026-to-spotlight-the-future-of-electric-mobility",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "IBank تطلق جلسة توعوية مجانية لمساعدة الشركات على الاستعداد للحصول على التمويل المصرفي",
+          "date": "2026-12-05",
+          "url": "https://egyptinnovate.com/en/events/ibank-free-finance-clinic-for-companies",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "فعالية \"آفاق جديدة للتعاون في التكنولوجيا الرقمية\" ضمن فعاليات أسبوع الاتحاد الأوروبي ومصر للبحث",
+          "date": "2026-12-05",
+          "url": "https://egyptinnovate.com/en/events/digital-horizons-building-partnerships-in-ai-communications-and-advanced-technologies",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "مساعدة الشركات الناشئة المصرية على جذب الاستثمارات الأوروبية ودخول الأسواق الخارجية",
+          "date": "2026-12-03",
+          "url": "https://egyptinnovate.com/en/events/helping-egyptian-startups-attract-european-investment-and-enter-new-markets",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "EgyptInnovate Talks | الشركات الناشئة المدعومة بالذكاء الاصطناعي: البناء في مصر عام 2026",
+          "date": "2026-12-02",
+          "url": "https://egyptinnovate.com/en/events/egyptinnovate-talks-ai-powered-startups-building-in-egypt-in-2026",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "لقاء تقني حول هندسة الأنظمة المعتمدة على الذكاء الاصطناعي",
+          "date": "2026-12-02",
+          "url": "https://egyptinnovate.com/en/events/tech-night-on-engineering-ai-native-systems",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ميتاب / شبكة"
+        },
+        {
+          "title": "ورشة تدريبية للتعرف على إنترنت الأشياء والتحكم في إضاءة المنزل عبر الهاتف",
+          "date": "2026-12-01",
+          "url": "https://egyptinnovate.com/en/events/iot-workshop-on-controlling-room-lighting-through-smartphones",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "القمة الإقليمية الثانية لقافلة الذكاء الاصطناعي AI Caravan Summit",
+          "date": "2026-12-01",
+          "url": "https://egyptinnovate.com/en/events/second-ai-caravan-regional-summit",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "مؤتمر رسم ملامح مستقبل المدن الذكية",
+          "date": "2026-11-30",
+          "url": "https://egyptinnovate.com/en/events/shaping-the-future-of-smart-cities-conference",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "ندوة مجانية حول تصميم أنظمة الذكاء الاصطناعي الوكيل",
+          "date": "2026-11-28",
+          "url": "https://egyptinnovate.com/en/events/free-webinar-on-vendor-neutral-agentic-ai-design",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "ندوة مجانية عبر الإنترنت حول تطبيق مبادئ الذكاء الاصطناعي المسؤول",
+          "date": "2026-11-25",
+          "url": "https://egyptinnovate.com/en/events/webinar-on-putting-responsible-ai-principles-into-practice",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        },
+        {
+          "title": "قمة Engineerex Summit تجمع قادة قطاع التكنولوجيا والأعمال",
+          "date": "2026-11-24",
+          "url": "https://egyptinnovate.com/en/events/engineerex-summit-brings-together-technology-and-business-leaders",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "دور التمويل والصناعة والابتكار في الاستدامة",
+          "date": "2026-11-24",
+          "url": "https://egyptinnovate.com/en/events/the-role-of-finance-industry-and-innovation-in-sustainability",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ميتاب / شبكة"
+        },
+        {
+          "title": "جلسة تعريفية حول إعداد خطط الأعمال والتقديم في حاضنة الأعمال Cohort 5",
+          "date": "2026-11-22",
+          "url": "https://egyptinnovate.com/en/events/info-session-on-business-plans-and-cohort-5-incubation-program",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "فعالية RoboTech لاستكشاف تطبيقات الروبوتات في الرعاية الصحية والتأهيل الطبي",
+          "date": "2026-11-22",
+          "url": "https://egyptinnovate.com/en/events/robotech-event-exploring-robotics-applications-in-healthcare-and-medical-rehabilitation",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=إطلاق الحدث"
+        },
+        {
+          "title": "مركز مصر لريادة الأعمال والابتكار ينظم جلسات «الإرشاد السريع» لدعم نمو الشركات الناشئة",
+          "date": "2026-11-21",
+          "url": "https://egyptinnovate.com/en/events/egypt-entrepreneurship-and-innovation-center-to-host-speed-mentoring-sessions-for-startups",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ورشة عمل"
+        },
+        {
+          "title": "فعالية Oracle Users Day بمشاركة خبراء في التكنولوجيا والإدارة المالية",
+          "date": "2026-11-17",
+          "url": "https://egyptinnovate.com/en/events/oracle-users-day-2026-bringing-together-technology-and-finance-experts",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=مؤتمر"
+        },
+        {
+          "title": "جلسة Tech Night لمناقشة تطبيق DevOps في المؤسسات الكبرى",
+          "date": "2026-11-17",
+          "url": "https://egyptinnovate.com/en/events/tech-night-session-on-devops-adoption-in-large-enterprises",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ميتاب / شبكة"
+        },
+        {
+          "title": "مركز كريتيفا ينظم جلسة تعريفية بالدفعة الخامسة من حاضنة الأعمال لاستعراض شروط ومراحل التقديم",
+          "date": "2026-11-16",
+          "url": "https://egyptinnovate.com/en/events/creativa-to-host-information-session-for-fifth-cohort-of-business-incubator",
+          "reference": "api.egyptinnovate.com/api/v1/posts?content_type=event published_at; postType=ويبينار / حدث على الإنترنت"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Best in batch: public JSON API with published_at, event start/end, format, website/registration link, industry/type; no OCR. Schema completeness high (dates, online/location, type, sector; price/attendance often absent). Egypt relevance maximal, huge volume (531 event posts/yr raw), but high duplication risk vs organizer sources and mixed programs/competitions needing classification filter. Top-priority aggregator feed with dedupe."
+    },
+    {
+      "source_id": "SRC-303",
+      "source_name": "FinTech Egypt (Central Bank of Egypt) — News & Events",
+      "original_url": "https://fintech-egypt.com/news/",
+      "actual_urls": [
+        "https://fintech-egypt.com/news/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-11-05",
+      "latest_title": "Join us at the Central Bank of Egypt Booth at Cairo ICT for The FinTech Voice — What's on Your FinTech Mind?",
+      "latest_url": "https://fintech-egypt.com/news/news_details.php?id=216",
+      "count_month": 0,
+      "exclusions": "Dated news list in annual window otherwise: Arab FinTech Challenge result recap (2026-10-11), FinTech Got Talent winners (2026-09-13) - competition/recap; AI diploma/program announcements 2026-01-27..2026-07-01 - programs. Only qualifying event announcement: Cairo ICT booth 2026-11-05 (event 7-9 Nov 2026, EIEC).",
+      "methods": "Complete dated news listing reviewed; top cards verified on detail pages id=212-216 (listing dates = detail dates). Latest item id=216 dated 2026-11-05, before monthly window.",
+      "archive_urls": [
+        "https://fintech-egypt.com/news/"
+      ],
+      "limitations": "News section mixes programs/competitions/recaps; classification by title+detail.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated listing: newest item 2026-11-05, nothing published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML dated listing + detail pages, easy scrape, no OCR; schema: publish date, event dates/venue/agenda link for the Cairo ICT item, price absent, sector=fintech. Egypt relevance high (CBE initiative) but events are rare (1/yr); mainly programs/competitions - better fit for those categories."
+    },
+    {
+      "source_id": "SRC-311",
+      "source_name": "Food Africa Expo",
+      "original_url": "https://foodafrica-expo.com/",
+      "actual_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "None assessed - site unreachable.",
+      "methods": "Repeated attempts (90s timeouts/retries): https://foodafrica-expo.com/, https://www.foodafrica-expo.com/, http://foodafrica-expo.com/, /news - all proxy connection disconnects. Web search only for discovery: 11th edition 7-10 Dec 2026 EIEC Cairo per organizer IFP (ifpinfo.com); search results not used as count evidence.",
+      "archive_urls": [],
+      "limitations": "Inaccessible is not zero; announcement dates/counts unverifiable from source itself.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "ProxyError: Unable to connect to proxy / RemoteDisconnected on every attempt. Alternative organizer page: https://www.ifpinfo.com/food-africa-2026-opens-in-cairo-with-over-1400-exhibitors-from-52-countries-across-concurrent-shows/ (not the source site).",
+      "document_issues": "",
+      "alternative_url_suggestion": "Retry https://foodafrica-expo.com/ later; interim organizer IFP site ifpinfo.com",
+      "extraction_notes": "Unknown extractability due access failure; expected evergreen annual expo site (dates/venue/registration, sector=food&beverage, EIEC Cairo, trade-only). Egypt relevance high, 1 edition/yr, duplication with aggregators high. Curated annual listing once reachable."
+    }
+  ]
+}

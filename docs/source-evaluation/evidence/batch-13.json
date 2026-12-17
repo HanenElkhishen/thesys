@@ -1,0 +1,451 @@
+{
+  "batch": "batch-13",
+  "sources": [
+    {
+      "actual_procurement_urls": [
+        "https://eng.tanta.edu.eg/bid.aspx",
+        "https://eng.tanta.edu.eg/news_archive.aspx"
+      ],
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "latest_date": "2025-10-06",
+      "latest_title": "فتح باب التقدم للمناقصة المحدودة لشراء بعض الأدوات الكتابية بكلية الهندسة جامعة طنطا",
+      "latest_url": "https://eng.tanta.edu.eg/News_Details.aspx?id=95643",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "monthly_evidence": [],
+      "zero_reason": "Complete review of bid page and dated news archive for 2026-11-16..2026-12-16 found no qualifying tender/practice; latest on-site tender 2025-10-06.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-370",
+      "source_name": "Tanta University - Faculty of Engineering",
+      "original_url": "https://eng.tanta.edu.eg/bid.aspx",
+      "status": "COMPLETE REVIEW",
+      "frequency": "None observed",
+      "exclusions": "1 limited auction (مزايدة محدودة لتأجير مقر التصوير) excluded; 4 tender PDFs on bid.aspx are 2024 documents (PDF creation Nov-Dec 2024); news archive annual pages contain no tender/practice announcements (thesis defences مناقشة excluded as non-procurement).",
+      "methods": "Opened bid.aspx (5 PDF links, no dates), downloaded/inspected all 5 PDFs; crawled news_archive.aspx ASP.NET pagination pages 1-42 covering 2026-12-17 back to 2025-12-16 and text-searched مناقصة/ممارسة/مزايدة; verified latest tender news items via site: search and direct detail pages (ids 94502, 95603, 95643; dates m/d/Y).",
+      "archive_urls": [
+        "https://eng.tanta.edu.eg/news_archive.aspx"
+      ],
+      "limitations": "bid.aspx listing has no publication dates and appears stale (2024 PDFs); completeness for windows rests on the dated news archive crawl plus bid page contents. Newspaper tenders in Dec 2026 were not published on this site and were not counted.",
+      "errors_and_alternatives": "No access errors after retries (one transient proxy disconnect during archive crawl, retried successfully).",
+      "extraction_notes": "HTML listing + scanned/text PDFs (Arabic, some garbled encoding, OCR likely needed); no dates in listing; low volume, stale section; maintenance risk high, extraction value low."
+    },
+    {
+      "actual_procurement_urls": [],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-084",
+      "source_name": "Technology Innovation and Entrepreneurship Center (TIEC)",
+      "original_url": "https://tiec.gov.eg/Arabic/ETenders/Pages/default.aspx",
+      "status": "ACCESS FAILED",
+      "frequency": "Unknown",
+      "exclusions": "None counted; access failed so no exclusions could be verified.",
+      "methods": "Attempted supplied URL twice with 90s timeout, then http, www, English ETenders path and homepage, each twice with 60s timeout; all failed. Used site: search (no tender results) and general search for discovery only; a Feb-May 2026 ITIDA Gigs tender was seen on LinkedIn but could not be verified on the official ETenders page, so not counted. Cached text fetch of the supplied URL (crawled 2026-11-25) showed the المناقصات page shell with no tender listings.",
+      "archive_urls": [],
+      "limitations": "Official domain unreachable from this network throughout; annual/monthly activity and latest date cannot be established. Inaccessible is not zero.",
+      "errors_and_alternatives": "ProxyError/RemoteDisconnected and ReadTimeout (90s) on tiec.gov.eg and www.tiec.gov.eg, https and http, Arabic/English paths and homepage. No certificate error, so no TLS-off retry was applicable. Alternative: retry from another network/browser; no verified alternative procurement URL located.",
+      "extraction_notes": "SharePoint-style ETenders page (Arabic/English); extractability unknown until access works; high maintenance/access risk."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.transit.com.eg/tenders",
+        "https://transit.com.eg/WebApi/api/Tender/GetAllTenders"
+      ],
+      "annual_count": 2,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "monthly_evidence": [],
+      "zero_reason": "Complete API tender list reviewed; newest due date 2026-09-17, no announcement published in the 31-day window.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-369",
+      "source_name": "TransIT (Transport Information Technology Co.)",
+      "original_url": "https://www.transit.com.eg/tenders",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "frequency": "Occasional",
+      "exclusions": "No auctions/direct awards in the 10-item API list. Tender 3/2025 (due 2025-12-10 in API, deadline 2025-10-12 in PDF) falls before the annual window.",
+      "methods": "Angular SPA; extracted public API base from main bundle and called Tender/GetAllTenders (10 tenders 2023-2026 with code, due date, attachment; no publication date field). Downloaded/inspected PDFs for 1/2026 (deadline 2026-03-25), 2/2026 REOI (due 2026-09-17) and 3/2025 to confirm scope/dates.",
+      "archive_urls": [
+        "https://transit.com.eg/WebApi/api/Tender/GetAllTenders"
+      ],
+      "limitations": "No publication dates anywhere (API or PDFs); latest publish date therefore blank. Annual count 2 is established because the complete list contains only two tenders that can fall in 2025-12-17..2026-12-16 (1/2026 and 2/2026, documents created Feb/Sep 2026) and all others predate the window. Month 0 because no tender in the complete list has a due date after 2026-09-17, so none was published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "None; API public and responsive.",
+      "extraction_notes": "Excellent: JSON API with tender code/due date/PDF attachment; Arabic PDF booklets text-extractable; low volume (about 2/year), low maintenance risk, but publication date must be captured by polling (only due date exposed)."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.ueepc.com/index-36.htm?page=tn_tender&"
+      ],
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "document_issues": "Detail pages inconsistent with listing; التاريخ on detail pages appears to be session/opening date, not publication.",
+      "alternative_url_suggestion": "https://www.ueepc.com/index-36.htm?page=tn_tender&",
+      "source_id": "SRC-086",
+      "source_name": "Upper Egypt Electricity Production Company",
+      "original_url": "https://ueepc.com/index-128.htm?page=tender&id=3",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "frequency": "Unknown",
+      "exclusions": "Listing mixes tenders and auctions (مزايدة علنية, asset sales) and supplier registration; these were identified but not countable without dates. Duplicate DCS tender rows (ids 99/100) noted.",
+      "methods": "Supplied URL is a single 2015 global tender (id=3). Located مناقصات listing via navigation and crawled pagination pages 1-12 (4 rows/page, ids 102 down to 1; 'last' link count=24 is broken and repeats stale rows). Inspected detail pages for newest rows; searched web for newest titles.",
+      "archive_urls": [
+        "https://www.ueepc.com/index-36.htm?page=tn_tender&"
+      ],
+      "limitations": "Listing shows type/number/title but no publication dates; detail pages are static snapshots mismatched with listing rows (e.g. first listing row is tender (3) 2025/2026 for 16 Ultra Filtration filters, its detail page shows a different tender dated 2025-06-13, which appears to be a session date). Newest tenders are numbered for fiscal 2025/2026, so they may or may not fall in the annual/monthly windows; exact counts and latest date cannot be established.",
+      "errors_and_alternatives": "Broken pagination beyond page 12 (count 13-24 repeat two stale 1970-dated rows); detail/listing mismatch. Alternative URL is the listing page above; original URL is one old announcement.",
+      "extraction_notes": "Static HTML tables, easy to scrape titles/numbers, but no reliable dates and stale/broken pagination; high maintenance risk, poor extraction candidate unless dates are captured by polling."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.zu.edu.eg/Contents/Section/15"
+      ],
+      "annual_count": 99,
+      "annual_count_is_minimum": true,
+      "latest_date": "2026-12-15",
+      "latest_title": "مناقصة عامة توريد وتركيب وتشغيل كاميرات مراقبة للحرم الجامعى 15/12/2026",
+      "latest_url": "https://www.zu.edu.eg/Contents/Details/40364",
+      "count_month": 12,
+      "tender_count_month": 12,
+      "practice_count_month": 0,
+      "monthly_evidence": [
+        {
+          "title": "مناقصة عامة توريد وتركيب وتشغيل كاميرات مراقبة للحرم الجامعى 15/12/2026",
+          "date": "2026-12-15",
+          "url": "https://www.zu.edu.eg/Contents/Details/40364",
+          "reference": "40364",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة محدودة عمل سلك اسلامى بفريم حديد لحماية مرضى المتوطنة 7/12/2026",
+          "date": "2026-12-07",
+          "url": "https://www.zu.edu.eg/Contents/Details/40343",
+          "reference": "40343",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة محدودة لعملية توريد وتركيب بوابة حديد للمدخل الرئيسى لقطاع السلام 7/12/2026",
+          "date": "2026-12-07",
+          "url": "https://www.zu.edu.eg/Contents/Details/40342",
+          "reference": "40342",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة محدودة انشاء غرفة لعمل منطقة غسيل الادوات قبل التعقيم بمستشفى القلب والصدر 3/12/2026",
+          "date": "2026-12-03",
+          "url": "https://www.zu.edu.eg/Contents/Details/40330",
+          "reference": "40330",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة محدودة لشراء 2 بساط جمباز ايروبيك قانونى بمشتملاته 29/11/2026",
+          "date": "2026-11-29",
+          "url": "https://www.zu.edu.eg/Contents/Details/40314",
+          "reference": "40314",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة عملية استكمال اعمال مقايسة تجديد دورات مياه ودهان واجهات واعمال الكهرباء 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40310",
+          "reference": "40310",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة عقد صيانة وتشغيل لنظام التكييف المركزى بمستشفى الجراحة 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40309",
+          "reference": "40309",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة تطوير ورفع كفاءة انظمة التكييف 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40307",
+          "reference": "40307",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة لتوفير ماكينات شفط وهواء بمشتملاتها لزوم شبكات الغازات 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40306",
+          "reference": "40306",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة لتجهيز مغسل مستشفى الطوارىء 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40305",
+          "reference": "40305",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة توريد وتركيب وتشغيل نظام كاميرات مراقبة للحرم الجامعى 26/11/2026",
+          "date": "2026-11-26",
+          "url": "https://www.zu.edu.eg/Contents/Details/40294",
+          "reference": "40294",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة محدودة تغيير الوحدات المتعددة الخاصة بالغازات بالاستقبال قطاع الحوادث 23/11/2026",
+          "date": "2026-11-23",
+          "url": "https://www.zu.edu.eg/Contents/Details/39290",
+          "reference": "39290",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.zu.edu.eg/Contents/Section/15",
+      "source_id": "SRC-087",
+      "source_name": "Zagazig University",
+      "original_url": "https://www.zu.edu.eg/Contents/Show/92",
+      "status": "COMPLETE REVIEW",
+      "frequency": "Weekly or more",
+      "exclusions": "In 31-day window: 60 direct orders (امر مباشر), 14 technical evaluation results (نتيجة البت الفنى), 4 auctions (مزاد علنى), 1 direct-order variant excluded from 91 dated announcements; 12 tenders counted. Annual dated set: 611 direct, 96 results, 23 auctions, 2 amendments/cancellations, 13 other excluded; 95 tenders + 4 practices = 99 qualifying minimum (82 undated/typo-dated rows in annual range could only add).",
+      "methods": "Supplied URL is a section shell; followed عطاءات ومناقصات to /Contents/Section/15, which renders all 3,301 announcements in one HTML page with title-embedded publication dates and session dates in excerpts. Parsed all articles, classified by title keywords, verified sample detail pages (40364, 40294, 40343) match listing dates. Two similar camera tenders (2026-11-26 and 2026-12-15, different sessions) counted as separate/reissued procedures.",
+      "archive_urls": [
+        "https://www.zu.edu.eg/Contents/Section/15"
+      ],
+      "limitations": "Publication date is embedded in titles (mixed formats/Arabic numerals, some typos); annual count is a verified minimum, already >52 so Weekly or more is conclusive. Month window fully dated except one direct-order typo row, so month count is exact.",
+      "errors_and_alternatives": "None.",
+      "extraction_notes": "Very high volume; single huge HTML page (8.8MB, 3,301 items) parseable without OCR; details are thin (title/date/session, occasional Google Drive links); classification filtering essential (mostly direct orders/results). Strong candidate if polled and filtered."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.gtai.de/en/meta/search/kfw-tenders/795748!search;eNqVU9FOwzAM_Bc_txKgqWL9AH4A3qY9uKk7MqVOcRy2Mu3fSYrg2TxedHfyneMbjKgE_Q2IR-g5h9CAIJ_oFyRF0R9wb2BCR5oqf8jJM6XUohDWB8dn6AF5hQbo6gL0h2ORUyCnVLwPoIIjwbHYSB7EO5tqv--6p03lYmaV1SSr_FRAlGTmB7zYvRdyHoOZTy5ynI2Zt7A5aZztw0-ekR2JrdTd7rnbOl3eMZF9qDgvhfJSFlH-jY9sz_9JrG_rQv_Ynniy5095OBds7yvKjGr1r03hiV79Vwnw-NDAx999xHoe0I40YQ7awv0b7PEUnQQ?facets%5Bcountry%5D.tf=4414"
+      ],
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "monthly_evidence": [],
+      "zero_reason": "Complete Egypt-filtered listing for the window contains only Tender Award/PQ-Result notices, no new qualifying tender/practice.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-095",
+      "source_name": "German Trade & Invest KfW tender search",
+      "original_url": "https://www.gtai.de/en/meta/search/kfw-tenders/795748!search;eNqVU9FOwzAM_Bc_txKgqWL9AH4A3qY9uKk7MqVOcRy2Mu3fSYrg2TxedHfyneMbjKgE_Q2IR-g5h9CAIJ_oFyRF0R9wb2BCR5oqf8jJM6XUohDWB8dn6AF5hQbo6gL0h2ORUyCnVLwPoIIjwbHYSB7EO5tqv--6p03lYmaV1SSr_FRAlGTmB7zYvRdyHoOZTy5ynI2Zt7A5aZztw0-ekR2JrdTd7rnbOl3eMZF9qDgvhfJSFlH-jY9sz_9JrG_rQv_Ynniy5095OBds7yvKjGr1r03hiV79Vwnw-NDAx999xHoe0I40YQ7awv0b7PEUnQQ?facets%5Bcountry%5D.tf=4414",
+      "status": "COMPLETE REVIEW",
+      "frequency": "None observed",
+      "exclusions": "All 4 Egypt/KfW notices in annual window excluded as award/evaluation results: 2026-12-16 Technical Equipment Belbeis (Tender Award), 2026-10-14 Architecture Design (PQ-Result), 2026-04-14 Risk Guarantee and Energy Efficiency consulting (Tender Award x2). Older notices (Nov 2025 and earlier) also Tender Award.",
+      "methods": "Egypt-filtered KfW search listing read in full (10 notices, newest first, spanning Dec 2026 back to Jan 2025); opened detail pages for Dec 2026 and Apr 2026 notices to verify type/date/reference. Direct scripted fetch was blocked by Radware CAPTCHA (not bypassed); listing/detail text was read via text-fetch of the exact supplied URL.",
+      "archive_urls": [],
+      "limitations": "Full notice text behind free GTAI login; type, date, country, financing and reference are public in listing, sufficient for classification. Scope preserved as Egypt-filtered KfW.",
+      "errors_and_alternatives": "Radware bot CAPTCHA on direct fetch (Incident ID de65fb7b-dgme-4a20-ab5f-08d9580fc919); not bypassed. No alternative URL needed.",
+      "extraction_notes": "Structured HTML search with facets; bot protection and login wall make scraping fragile; content is award notices, low value for new-opportunity extraction."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://etender.espeg.net/",
+        "https://etender.espeg.net/jobs.aspx/GetTenders"
+      ],
+      "annual_count": 20,
+      "annual_count_is_minimum": true,
+      "latest_date": "2026-11-13",
+      "latest_title": "GIZ-LMAP II_360 Filming and Immersive Video Production Equipment | Open Tender 10068006",
+      "latest_url": "https://etender.espeg.net/_details.aspx?id=280db866-9447-4c08-93f7-8511e9e995e3",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "monthly_evidence": [],
+      "zero_reason": "Complete current listing reviewed; no notice published 2026-11-16..2026-12-16 (latest 2026-11-13).",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-090",
+      "source_name": "GIZ Egypt eTender",
+      "original_url": "https://etender.espeg.net/",
+      "status": "PARTIAL REVIEW",
+      "frequency": "Unknown",
+      "exclusions": "Deadline-extension/Q&A updates inside notices not counted separately; 3 notices titled DEADLINE EXTENDED are original tenders with extended deadlines, counted once in annual minimum by their Published (OpeningDate) dates.",
+      "methods": "Inspected page JS (job_lists.js) and called public jobs.aspx/GetTenders endpoint: 20 notices with Title, Reference, OpeningDate (=Published in UI), ClosingDate. Sorted by published date: newest 2026-11-13 (two notices), oldest 2026-09-18. Searched web for Dec 2026 GIZ Cairo eTender notices; none on this portal.",
+      "archive_urls": [
+        "https://etender.espeg.net/jobs.aspx/GetTenders"
+      ],
+      "limitations": "Endpoint returns only current/recent notices (Sep-Nov 2026); earlier annual archive not exposed, so annual total is a verified minimum of 20 and frequency is Unknown (could reach Monthly or Weekly). Month window is complete because notices closing in late Nov/early Dec remain listed and newest publication is 2026-11-13.",
+      "errors_and_alternatives": "POST with empty JSON returned 500; GET on same endpoint returned data. No access controls bypassed.",
+      "extraction_notes": "Excellent JSON endpoint with published/closing dates and references; English HTML details; high recent volume (20 in ~2 months); poll frequently because archive truncates. Strong candidate."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "annual_count": 131,
+      "annual_count_is_minimum": true,
+      "latest_date": "2026-12-15",
+      "latest_title": "Electricity Supply for ILO DC projects located at 133 Ahmed Hishmat St.,",
+      "latest_url": "https://www.ungm.org/Public/Notice/325829",
+      "count_month": 5,
+      "tender_count_month": 5,
+      "practice_count_month": 0,
+      "monthly_evidence": [
+        {
+          "title": "Electricity Supply for ILO DC projects located at 133 Ahmed Hishmat St.,",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325829",
+          "reference": "rfx_15567_ROAF",
+          "type": "tender"
+        },
+        {
+          "title": "Event Management Service- ILO Cairo Office Donor Breakfast 13 December",
+          "date": "2026-11-30",
+          "url": "https://www.ungm.org/Public/Notice/324172",
+          "reference": "rfx_15115_ROAF",
+          "type": "tender"
+        },
+        {
+          "title": "supply and delivery of one new Apple iPhone 17",
+          "date": "2026-11-18",
+          "url": "https://www.ungm.org/Public/Notice/323005",
+          "reference": "rfx_14512_ROAF",
+          "type": "tender"
+        },
+        {
+          "title": "Request for Stationery Supplies",
+          "date": "2026-11-18",
+          "url": "https://www.ungm.org/Public/Notice/322980",
+          "reference": "rfx_14423_ROAF",
+          "type": "tender"
+        },
+        {
+          "title": "UNDSS Approved Hotels in Ismailia - Accommodation ONLY",
+          "date": "2026-11-17",
+          "url": "https://www.ungm.org/Public/Notice/322813",
+          "reference": "rfx_14447_ROAF",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ungm.org/Public/Notice",
+      "source_id": "SRC-274",
+      "source_name": "ILO Cairo Office",
+      "original_url": "https://www.ilo.org/sites/default/files/2024-09/Request%20for%20Quotation%20Cairo.pdf",
+      "status": "PARTIAL REVIEW",
+      "frequency": "Weekly or more",
+      "exclusions": "Month: 16 individual-consultant calls and multiple-destination notices excluded; 5 Egypt RFQs counted. Annual first 300 notices: 146 individual consultants, 6 implementing-partner calls, 118 multiple-destination excluded; 133 Egypt RFQ/RFP minus 2 same-day duplicate postings = 131 verified minimum.",
+      "methods": "Supplied URL is a single Sep 2024 RFQ PDF (downloaded/inspected). Located actual current channel: ILO Egypt procurement notices on UNGM. Used UNGM public notice search (agency ILO, beneficiary Egypt, published-date filters, sorted desc) for month window (22 notices, complete) and annual window (first 20 pages/300 notices; already >52 qualifying). Verified sample notice pages on UNGM.",
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "limitations": "Annual exact total not retrieved (pagination beyond 300 notices not needed: verified minimum 131 conclusively establishes Weekly or more). Egypt scope = beneficiary country Egypt; multiple-destination HQ consultant calls excluded. Original ilo.org PDF is not a listing.",
+      "errors_and_alternatives": "Original URL is one old PDF; alternative official procurement channel is UNGM ILO/Egypt search above.",
+      "extraction_notes": "UNGM public search is structured HTML with published dates, types, references; documents may need free UNGM account. Very high volume; filtering individual consultants essential. Strong candidate via UNGM polling."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://egypt.iom.int/do-business-us-procurement",
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "annual_count": 77,
+      "annual_count_is_minimum": false,
+      "latest_date": "2026-12-09",
+      "latest_title": "Provision of a Long-Term Agreement (LTA) for Accommodation & meeting facilities.",
+      "latest_url": "https://www.ungm.org/Public/Notice/325289",
+      "count_month": 8,
+      "tender_count_month": 8,
+      "practice_count_month": 0,
+      "monthly_evidence": [
+        {
+          "title": "Provision of a Long-Term Agreement (LTA) for Accommodation & meeting facilities.",
+          "date": "2026-12-09",
+          "url": "https://www.ungm.org/Public/Notice/325289",
+          "reference": "30000032118",
+          "type": "tender"
+        },
+        {
+          "title": "Short Video Production and Social Media Campaign on Climate Change, Public Healt",
+          "date": "2026-12-07",
+          "url": "https://www.ungm.org/Public/Notice/324940",
+          "reference": "30000038305",
+          "type": "tender"
+        },
+        {
+          "title": "Establishment of an Employment Facilitation Unit at Fayoum Advanced Hotel School",
+          "date": "2026-11-25",
+          "url": "https://www.ungm.org/Public/Notice/323703",
+          "reference": "30000037710",
+          "type": "tender"
+        },
+        {
+          "title": "Provision of Incubation Services for 10 Green Startups – CCMD Egypt",
+          "date": "2026-11-22",
+          "url": "https://www.ungm.org/Public/Notice/323105",
+          "reference": "30000037503,1",
+          "type": "tender"
+        },
+        {
+          "title": "Supply and Delivery of 15 Laptops – Local Suppliers in Egypt Only",
+          "date": "2026-11-18",
+          "url": "https://www.ungm.org/Public/Notice/322976",
+          "reference": "30000037337",
+          "type": "tender"
+        },
+        {
+          "title": "School kits",
+          "date": "2026-11-18",
+          "url": "https://www.ungm.org/Public/Notice/321074",
+          "reference": "30000037484",
+          "type": "tender"
+        },
+        {
+          "title": "RFQ for Development of the Hotline System and Case Management System",
+          "date": "2026-11-18",
+          "url": "https://www.ungm.org/Public/Notice/322927",
+          "reference": "30000036614",
+          "type": "tender"
+        },
+        {
+          "title": "Search and Rescue Equipment and Software",
+          "date": "2026-11-16",
+          "url": "https://www.ungm.org/Public/Notice/322685",
+          "reference": "30000033800",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ungm.org/Public/Notice",
+      "source_id": "SRC-091",
+      "source_name": "IOM Egypt procurement",
+      "original_url": "https://egypt.iom.int/do-business-us-procurement",
+      "status": "PARTIAL REVIEW",
+      "frequency": "Weekly or more",
+      "exclusions": "Month: 1 implementing-partner CEI (Distribution of Non-Food Items, 2026-12-02) excluded as partner/grant call; 8 RFQ/RFP counted, including 2 genuine reissues after prior deadlines expired (Hotline System ref 30000036614 republished 2026-11-18; Search and Rescue Equipment ref 30000033800 republished 2026-11-16). Annual: 2 implementing-partner calls and 12 multiple-destination notices excluded from 91.",
+      "methods": "Direct fetch of egypt.iom.int returned Akamai 403 Access Denied; cached text fetch shows procurement page table linking RFQs to ungm.org. Used UNGM public notice search (agency IOM, beneficiary Egypt, published-date filters): month 9 notices complete, annual 91 notices complete (7 pages). Verified reissue notice pages directly.",
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "limitations": "Original IOM Egypt page itself inaccessible (403) and its cached copy is from 2024; counts are from the official UNGM channel it links to, Egypt beneficiary scope. Annual count exact within UNGM search.",
+      "errors_and_alternatives": "403 Access Denied (Akamai, Reference #18.eda71002.1797510848.579ca845) on egypt.iom.int; not bypassed. Alternative: UNGM IOM/Egypt search.",
+      "extraction_notes": "UNGM structured search with dates/types/references; high volume (77/year); IOM site itself bot-blocked. Strong candidate via UNGM polling."
+    }
+  ]
+}

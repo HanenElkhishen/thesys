@@ -1,0 +1,677 @@
+{
+  "batch": "batch-19",
+  "sources": [
+    {
+      "source_id": "SRC-360",
+      "source_name": "UNODC Regional Office for the Middle East and North Africa",
+      "original_url": "https://www.unodc.org/documents/middleeastandnorthafrica/Vacancies/Procurement_Notice_TORs_for_hiring_TWO_national_consultants_to_produce_VAW_Manual_Prosecutors_final.pdf",
+      "actual_procurement_urls": [
+        "https://www.unodc.org/romena/index.html",
+        "https://www.unodc.org/romena/en/careers.html"
+      ],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Original PDF is a 13-Nov-2014 individual-consultant procurement notice (excluded type and far outside both windows). ROMENA careers page lists staff vacancies only (excluded).",
+      "methods": "Opened supplied PDF (pdftotext verified date 13 November 2014, Egypt, two national consultants); inspected ROMENA homepage navigation and careers page; site: search for ROMENA procurement/tender 2026 found no procurement section. UNODC publishes procurement on UNGM (agency id 68), but UNGM returned HTTP 429 during this batch and was not retried (rate-limit hard stop), and a global UNODC feed would exceed the ROMENA scope without country filtering.",
+      "archive_urls": [
+        "https://www.unodc.org/romena/en/careers.html"
+      ],
+      "limitations": "No official ROMENA procurement listing/archive located; annual and monthly activity cannot be established. Inaccessible/undisclosed is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Supplied URL is a single historical (2014) PDF, not a listing. Alternative: UNGM Public Notice filtered to agency UNODC + MENA beneficiary countries (unverified in this run due to UNGM 429).",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ungm.org/Public/Notice (filter Agency=UNODC, MENA countries) - verify scope before use",
+      "extraction_notes": "Static HTML/PDF; no structured feed. Poor source as listed: stale single PDF, no archive, dates only inside documents. OCR not needed (text PDF) but maintenance/discovery risk high. Not recommended without UNGM ROMENA filter."
+    },
+    {
+      "source_id": "SRC-359",
+      "source_name": "UNOPS",
+      "original_url": "https://www.unops.org/business-opportunities",
+      "actual_procurement_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 63,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "RETENDER - Provision of a Mini-Grid Power Station with Battery Energy Storage for Husswain – Al-Mahrah - YEEAP II",
+      "latest_url": "https://www.ungm.org/Public/Notice/325953",
+      "count_month": 154,
+      "tender_count_month": 32,
+      "practice_count_month": 122,
+      "exclusions": "Monthly window 170 UNGM notices total; excluded 16: Grant support-call for proposal 8, Request for information 6, Request for pre-qualification 1, Request for EOI 1. Qualifying = Invitation to bid 32 + Request for quotation 110 + Request for proposal 12 = 154. Genuine RETENDER counted.",
+      "methods": "UNOPS page directs current opportunities to UNGM. Used UNGM public search endpoint (POST /Public/Notice/Search) with Agencies=[30 UNOPS], PublishedFrom/To exactly 16-Nov-2026..16-Dec-2026, IsActive=false (includes expired), sorted DatePublished desc, paginated 15/page through page 11 (5 rows) = complete 170. Annual window 17-Dec-2025..16-Dec-2026 paginated until 63 qualifying verified in first 75 notices (>=52 band proof; stopped).",
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "limitations": "Monthly evidence list below is the first results page (15 rows, 13 qualifying shown) plus the reproducible UNGM filter above; full 154-row listing was harvested and counted by type but the raw dump was lost when UNGM returned HTTP 429 on a later agency query in the same batch, after which UNGM was not contacted again. Counts by notice type are exact from the completed pagination.",
+      "monthly_evidence": [
+        {
+          "title": "RETENDER - Provision of a Mini-Grid Power Station with Battery Energy Storage for Husswain – Al-Mahrah - YEEAP II",
+          "date": "2026-12-16",
+          "url": "https://www.ungm.org/Public/Notice/325953",
+          "reference": "RFQ/2026/66029",
+          "type": "practice"
+        },
+        {
+          "title": "RFQ Services - RFQ for STCW Basic Safety & Confined Space Training for Operations Team",
+          "date": "2026-12-16",
+          "url": "https://www.ungm.org/Public/Notice/325894",
+          "reference": "RFQ/2026/65789",
+          "type": "practice"
+        },
+        {
+          "title": "Request for Quotation for Supply and Delivery of Standard Office Tables and Mobile Drawers to UNOPS Office in Yangon, Myanmar",
+          "date": "2026-12-16",
+          "url": "https://www.ungm.org/Public/Notice/325874",
+          "reference": "RFQ/2026/66024",
+          "type": "practice"
+        },
+        {
+          "title": "Supply and delivery of Refrigerator, Coffee machine, Freezer and Chiller for UNOPS Myanmar",
+          "date": "2026-12-16",
+          "url": "https://www.ungm.org/Public/Notice/325858",
+          "reference": "RFQ/2026/66006",
+          "type": "practice"
+        },
+        {
+          "title": "Acuerdo a Largo Plazo (LTA) para el Suministro, Entrega e Instalación de Mobiliario General, Administrativo y Pedagógico en la República de Panamá.",
+          "date": "2026-12-16",
+          "url": "https://www.ungm.org/Public/Notice/325856",
+          "reference": "ITB/2026/65754",
+          "type": "tender"
+        },
+        {
+          "title": "Emergency Procurement: Provision of pickups (4 pcs.) and Specialized Canine Vehicle (SCV) to Ukraine",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325853",
+          "reference": "RFQ/2026/66009",
+          "type": "practice"
+        },
+        {
+          "title": "Knowledge, Attitudes, Practices, and Behaviour (KAPB) Survey – Endline",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325838",
+          "reference": "RFP/2026/65926",
+          "type": "practice"
+        },
+        {
+          "title": "Supply of Didactic Training Equipment: Robot Training Device, Machine Vision Training Device, Morocco",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325824",
+          "reference": "ITB/2026/65577",
+          "type": "tender"
+        },
+        {
+          "title": "Request For Quotation to Establish Blanket Purchase Agreement (BPA) for Provision of corporate Taxi services in Kenya",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325810",
+          "reference": "RFQ/2026/66003",
+          "type": "practice"
+        },
+        {
+          "title": "Acquisition de bancs hydrauliques, banc de climatisation, station de récupération et de rechargement de climatisation.",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325792",
+          "reference": "RFQ/2026/65854",
+          "type": "practice"
+        },
+        {
+          "title": "Supply, installation, commissioning and user training of sample preparation equipment, microbiology, culture, incubation and sterilization equipment to N'Djamena, Chad",
+          "date": "2026-12-15",
+          "url": "https://www.ungm.org/Public/Notice/325783",
+          "reference": "ITB/2026/65595",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "UNGM HTTP 429 occurred after UNOPS/WFP harvest, during WFP annual pagination; no further UNGM requests made in this task.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent: UNGM structured HTML search with agency/date/type filters, stable notice IDs/URLs, published+deadline dates. Easy HTML extraction, no OCR. Rate-limit risk: paginate slowly/cache. Strongest-source candidate."
+    },
+    {
+      "source_id": "SRC-119",
+      "source_name": "World Bank Group project procurement",
+      "original_url": "https://projects.worldbank.org/en/projects-operations/procurement?srce=both",
+      "actual_procurement_urls": [
+        "https://projects.worldbank.org/en/projects-operations/procurement?srce=both",
+        "https://search.worldbank.org/api/v2/procnotices"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 550,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Design and Construction of Infrastructure & Superstructure Works including Electrification under the Eastern Türkiye Middle Corridor Railway Development (ETMIC) Project, with three Lots",
+      "latest_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476726",
+      "count_month": 550,
+      "tender_count_month": 536,
+      "practice_count_month": 14,
+      "exclusions": "Window total 4,034 notices; excluded Contract Award 2,874, Request for Expression of Interest 583, General Procurement Notice 22, Invitation for Prequalification 5. Qualifying Invitation for Bids 550 (methods: Request for Bids 409, Request for Quotations 127, Request for Proposals 14). 550 unique notice IDs, no duplicates; amendment-titled check found only false positives (extension works/cords).",
+      "methods": "Page is JS-driven; extracted noticesApiUrl from page and used official search.worldbank.org/api/v2/procnotices JSON API (GET with browser headers; POST was WAF-blocked 403). Sorted noticedate desc, rows=500, paginated os=0..4000 until noticedate < 2026-11-16; filtered noticedate 2026-11-16..2026-12-16 exactly (0 after cutoff). Annual band proven by monthly window alone (550>=52, annual_count is verified minimum).",
+      "archive_urls": [
+        "https://search.worldbank.org/api/v2/procnotices?format=json&fl=id,bid_description,notice_type,noticedate&srt=noticedate%20desc,id%20asc&rows=500&os=0"
+      ],
+      "limitations": "Monthly evidence shows first 25 of 550 plus reproducible API query above. REOI/prequalification excluded as pre-bid stages per methodology; if BDI later counts REOI as practice, monthly would be 1,133.",
+      "monthly_evidence": [
+        {
+          "title": "Design and Construction of Infrastructure & Superstructure Works including Electrification under the Eastern Türkiye Middle Corridor Railway Development (ETMIC) Project, with three Lots",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476726",
+          "reference": "OP00476726",
+          "type": "practice"
+        },
+        {
+          "title": "Design, Supply and Installation of Equipment to Enhance Safety at Railway Level Crossings",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478583",
+          "reference": "OP00478583",
+          "type": "tender"
+        },
+        {
+          "title": "Project Vehicle",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485510",
+          "reference": "OP00485510",
+          "type": "tender"
+        },
+        {
+          "title": "Procurement of cybersecurity equipment and software tools for cybersecurity incident visibility, response and recovery.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487066",
+          "reference": "OP00487066",
+          "type": "tender"
+        },
+        {
+          "title": "Procurement of Vehicles for Domestic Waste Collection and Transfer in Wulong",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487538",
+          "reference": "OP00487538",
+          "type": "tender"
+        },
+        {
+          "title": "Procurement and Implementation of Comprehensive Public Key Infrastructure (PKI) System Upgrade with Enterprise-Grade Software Platform and High-Security Hardware Infrastructure for Rwanda's National Digital Identity System Enhancement",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487548",
+          "reference": "OP00487548",
+          "type": "tender"
+        },
+        {
+          "title": "ACTIVTY 247 (JAISINGHPUR) AMP Ropri to Nalhana Via Masand Basti road DRRP \nNo.HP0411VR 011912301, 02,03 (SH:- Providing and Laying Tack coat, 25 mm \nthick  Bituminous Concrete including profile correction and applying 2.5 mm \nthick hot Thermoplastic road.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487793",
+          "reference": "OP00487793",
+          "type": "tender"
+        },
+        {
+          "title": "ACTIVTY 248 (JAISINGHPUR)  AMP Link road to Village Malodan DRRP No. \nHP04 07 VR 013857301 (SH:- Providing and Laying 20 mm thick  premix \ncarpet with seal coat including profile correction and applying 2.5 mm \nthick hot Thermoplastic road marking strips.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487803",
+          "reference": "OP00487803",
+          "type": "tender"
+        },
+        {
+          "title": "Construction of 9 T12-type schools for the first cycle of secondary education in Benguela Province—6 lots.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487814",
+          "reference": "OP00487814",
+          "type": "tender"
+        },
+        {
+          "title": "ACTIVITY 249 (JAISINGHPUR) Dharamshala Dadh Palampur Holta \nChadhiar Sandhol road DRRP No.HP0411MDR07812310 (SH:- \nProviding and Laying Tack coat, 25 mm thick  Bituminous Concrete \nincluding profile correction and applying 2.5 mm thick hot Thermoplastic.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487825",
+          "reference": "OP00487825",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Garpahar 220 WDS, Garpahar 248 WDS, Ghatushol 157 WDS, Kuchaipal 392 WDS & Raspal 953 WDS Scheme under Raipur block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487834",
+          "reference": "OP00487834",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Benkakocha 574 WDS, Benkakocha 197 WDS, Bethuala 271WDS, Bethuala 326/896 WDS, Budhkhila 840 WDS, Budhkhila 196/1054 WDS & Budhkhila 867 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487839",
+          "reference": "OP00487839",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Keliapathar 21 WDS, Keliapathar 403 WDS & Keliapathar 582 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487842",
+          "reference": "OP00487842",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Komo 315 WDS, Komo 2402 WDS & Chilagara 563 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487846",
+          "reference": "OP00487846",
+          "type": "tender"
+        },
+        {
+          "title": "ACTIVITY 250 (JAISINGHPUR) Dharamshala Dadh Palampur Holta Chadhiar \nSandhole road  (SH:- P/L Laying Tack coat, 25 mm thick  Bituminous Concrete including profile correction \nand applying 2.5 mm thick hot Thermoplastic road marking strips.",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487853",
+          "reference": "OP00487853",
+          "type": "tender"
+        },
+        {
+          "title": "Construction of Low Voltage lines, service wire and Ready Boards in Peri-Urban and Rural Areas",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487859",
+          "reference": "OP00487859",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Chilagara 189 WDS, Chilagara 685 WDS, Rajakata 1654 WDS, Rajakata 960 WDS, Rajakata 316 WDS, Rajakata 1955 WDS & Rajakata 55 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487867",
+          "reference": "OP00487867",
+          "type": "tender"
+        },
+        {
+          "title": "Supply and Delivery of Transformer Combi Units",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487869",
+          "reference": "OP00487869",
+          "type": "tender"
+        },
+        {
+          "title": "Excavation of Shushunigeria 96 WDS, Shushunigeria 204/432 WDS, Shushunigeria 203 WDS & Shushunigeria 265 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487871",
+          "reference": "OP00487871",
+          "type": "tender"
+        },
+        {
+          "title": "Contratação de gráfica para a impressão de instrumentos de Avaliação Nacional 2027",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487901",
+          "reference": "OP00487901",
+          "type": "tender"
+        },
+        {
+          "title": "Supply and Delivery of Printed Mathematics Sets Support Materials for Early Grade Reading - Grade 1",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487922",
+          "reference": "OP00487922",
+          "type": "tender"
+        },
+        {
+          "title": "Supply and Delivery of Printed Siswati Sets Support Materials for Early Grade Reading - Grade 1",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487927",
+          "reference": "OP00487927",
+          "type": "tender"
+        },
+        {
+          "title": "Pre-insulated steel pipes and shaped products under expanded project scope (additional batch).",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487940",
+          "reference": "OP00487940",
+          "type": "tender"
+        },
+        {
+          "title": "Emergency repair vehicles and wheeled excavators",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487963",
+          "reference": "OP00487963",
+          "type": "tender"
+        },
+        {
+          "title": "Travaux d’aménagement des terrains municipaux à Daoudabougou en   commune V du District de Bamako",
+          "date": "2026-12-16",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487989",
+          "reference": "OP00487989",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "API POST returned 403 WAF block; GET with Referer/Accept headers succeeded. No login/CAPTCHA bypass.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent: official JSON API, noticedate/type/method/country/project fields, stable OP IDs. No OCR. High volume global borrower procurement. Strongest-source candidate; cache and paginate politely."
+    },
+    {
+      "source_id": "SRC-120",
+      "source_name": "World Food Programme (WFP)",
+      "original_url": "https://www.wfp.org/procurement",
+      "actual_procurement_urls": [
+        "https://www.wfp.org/do-business-with-wfp",
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Unknown: monthly UNGM result contained 12 notices total but their types were not preserved before the rate-limit stop, so qualifying/excluded split cannot be stated.",
+      "methods": "WFP procurement and do-business pages direct suppliers to UNGM and Coupa Supplier Portal (registration). UNGM public search Agencies=[27 WFP], Published 16-Nov-2026..16-Dec-2026 returned a single page of 12 notices (complete monthly listing, <15 page size). Annual pagination fetched 11 pages (165 notices) before UNGM returned HTTP 429; per rate-limit rule no further UNGM requests were made and the in-memory rows were lost, so types/dates cannot be verified.",
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "limitations": "Exact qualifying monthly count, latest date and annual frequency unverified due to UNGM 429 hard stop. Retry UNGM WFP filter in a later run at low rate. Not zero: 12 notices were observed in the monthly window.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "UNGM HTTP 429 Too Many Requests during annual pagination. Alternatives checked: wfp.org/procurement (awards/analytics links only), do-business-with-wfp (UNGM + Coupa registration, no public archive).",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ungm.org/Public/Notice (filter Agency=WFP)",
+      "extraction_notes": "UNGM structured HTML (agency/date/type) once rate limit clears; WFP site itself has no tender archive, awards in Tableau analytics. Medium maintenance risk due to UNGM rate limits; Coupa portal is registration-walled."
+    },
+    {
+      "source_id": "SRC-358",
+      "source_name": "World Health Organization (WHO)",
+      "original_url": "https://www.who.int/about/accountability/procurement",
+      "actual_procurement_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Implementing-partner/grant-letter RFPs (e.g. EM/ACO/JOR/P/0009895) would be excluded; full exclusion count unknown.",
+      "methods": "WHO procurement page has no tender listing; it directs suppliers to UNGM registration and WHO e-Tendering (In-Tend). UNGM agency id for WHO is 4, but UNGM returned HTTP 429 earlier in this batch (during WFP annual pagination) and was not contacted again. Web search discovery only: multiple WHO RFPs on UNGM published in window (e.g. 29-Nov-2026 Syria rehabilitation EM/ACO/SYR/P/0009843; 01-Dec-2026 Syria logistics EM/RGO/DAF/LSP/P/0009274; 06-Dec-2026 Jordan hotels EM/ACO/JOR/P/0009869; 15-Dec-2026 Palestine warehousing EM/RGO/DAF/LSP/P/0009902) - snippets are discovery, not count evidence.",
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "limitations": "Exact monthly count, annual frequency and latest date unverified due to UNGM 429 hard stop; observed activity proves not zero. Retry UNGM WHO filter later at low rate.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "UNGM HTTP 429 in this batch before WHO query. WHO page itself: reports, supplier registration, contract awards only.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.ungm.org/Public/Notice (filter Agency=WHO)",
+      "extraction_notes": "UNGM/In-Tend structured notices with references and published dates; documents behind e-tendering registration (CR access as listed). Extraction of listing easy via UNGM; document access harder. Rate-limit risk."
+    },
+    {
+      "source_id": "SRC-101",
+      "source_name": "Danish Refugee Council (DRC)",
+      "original_url": "https://drc.ngo/en/tenders/",
+      "actual_procurement_urls": [
+        "https://drc.ngo/en/tenders/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-11",
+      "latest_title": "External Financial Auditing Service (Middle East | Turkey)",
+      "latest_url": "https://drc.ngo/en/tenders/",
+      "count_month": 9,
+      "tender_count_month": 9,
+      "practice_count_month": 0,
+      "exclusions": "Monthly window: 10 listings published 2026-11-16..2026-12-16; excluded 1 GLOBAL CONSULTANCY ROSTER (16-Nov-2026, roster/registration, not a specific tender). A 17-Dec-2026 Ukraine listing is after cutoff; 13-Nov-2026 listings are before window. Annual EOI listings (e.g. 13-Mar-2026, 20-Apr-2026 Lebanon FSP) excluded from qualifying but band already proven.",
+      "methods": "Direct fetch blocked by Cloudflare challenge (403 'Just a moment'); used text-fetch of the official page, which returns the full archive (1,068 lines, 2022-2026) with publish and deadline dates per listing, sorted by deadline. Reviewed all entries with publish dates in annual window (approx. 100+ listings Dec-2025..Dec-2026, >52 qualifying, stopped at band proof; annual_count=52 is verified minimum) and enumerated monthly window exactly.",
+      "archive_urls": [
+        "https://drc.ngo/en/tenders/"
+      ],
+      "limitations": "Individual tender URLs not exposed in text fetch; evidence URLs point to the archive page. Tender/practice split not labelled on site; all 9 counted as tender (practice_count_month=0 means none separately identified).",
+      "monthly_evidence": [
+        {
+          "title": "Procurement of 50 laptops for DKHQ IT (tender for DK suppliers only) - Copenhagen",
+          "date": "2026-11-27",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Supply of Infrastructure Materials LAG - Venezuela",
+          "date": "2026-11-19",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Provision of Car Rental Services for DRC Sudan offices in Nertiti, Golo, Tawila and Umdukhun FY2026-2028",
+          "date": "2026-11-19",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Provision of Security Guard Services for DRC Offices, Guest Houses, and Warehouses in South Area - Yemen",
+          "date": "2026-11-19",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Prestation de Service Financier (Cash Transfert) - Niger",
+          "date": "2026-11-16",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "CLEANING AND UNBLOCKING WORKS OF CHANNELS AND DRAINS LAG - Venezuela",
+          "date": "2026-11-27",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Supply & Delivery of Water Supply System (Equipment and Material) - Afghanistan",
+          "date": "2026-11-26",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Supply & Delivery of Construction Material - Afghanistan",
+          "date": "2026-11-26",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "External Financial Auditing Service - Turkey",
+          "date": "2026-12-11",
+          "url": "https://drc.ngo/en/tenders/",
+          "reference": "",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Cloudflare bot challenge on direct requests (403); no bypass attempted. Text-fetch crawl of official page succeeded.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Single HTML archive page with publish/deadline dates, no pagination; easy parsing if bot protection allows, otherwise needs browser rendering. No OCR for listing; documents per tender. Maintenance risk: Cloudflare."
+    },
+    {
+      "source_id": "SRC-112",
+      "source_name": "FSD Africa procurement",
+      "original_url": "https://fsdafrica.org/procurement/",
+      "actual_procurement_urls": [
+        "https://fsdafrica.org/procurement/",
+        "https://supplier.fsdafrica.org/opportunities"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 35,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-16",
+      "latest_title": "Provision Of Staff Group Life Assurance (GLA), Group Personal Accident (GPA) And The Work Injury Benefits Act (WIBA) Insurance",
+      "latest_url": "https://supplier.fsdafrica.org/opportunities",
+      "count_month": 5,
+      "tender_count_month": 5,
+      "practice_count_month": 0,
+      "exclusions": "Monthly: 6 portal tenders in window, excluded 1 Expression of Interest (RFX00071, 2026-12-07). Annual: website table 19 posted in window minus 2 EOI (FSDA-TEN-9864, FSDA-TEN-9650) =17; supplier portal 20 public tenders 2026-08-07..2026-12-16 minus 2 EOI (RFX00071, RFX00064) =18; total 35. No overlap between table (latest 2026-08-10) and portal titles.",
+      "methods": "Parsed full procurement table on fsdafrica.org/procurement (41 rows with ref/posted/deadline/title/status). Site notice: all procurement moved exclusively to Supplier Portal effective 13-Jul-2026. Portal is Angular; located its public JSON endpoint GET https://supplier.fsdafrica.org/api/tenders/public (20 public tenders with advertStartDateTime/closing/status/method) - no login used; /api/tenders requires auth (401) and was not bypassed.",
+      "archive_urls": [
+        "https://fsdafrica.org/procurement/",
+        "https://supplier.fsdafrica.org/api/tenders/public"
+      ],
+      "limitations": "Restricted/non-public portal tenders (ID gaps) are not publicly published and not counted. Portal public list assumed complete for public tenders; it retains closed tenders back to Aug-2026.",
+      "monthly_evidence": [
+        {
+          "title": "Provision Of Staff Group Life Assurance (GLA) , Group Personal Accident (GPA) And The Work Injury Benefits Act (WIBA) Insurance",
+          "date": "2026-12-16",
+          "url": "https://supplier.fsdafrica.org/opportunities",
+          "reference": "RFX00072",
+          "type": "tender"
+        },
+        {
+          "title": "Provision of Staff Medical Insurance Cover ",
+          "date": "2026-12-03",
+          "url": "https://supplier.fsdafrica.org/opportunities",
+          "reference": "RFX00070",
+          "type": "tender"
+        },
+        {
+          "title": "Development of a Strategic Business Plan for the Proposed Zambia Dev. Finance Institution (DFI) ToR",
+          "date": "2026-11-19",
+          "url": "https://supplier.fsdafrica.org/opportunities",
+          "reference": "RFX00068",
+          "type": "tender"
+        },
+        {
+          "title": "R3Lab Sandbox to Scale Zambia & Morocco -Implementing Partner",
+          "date": "2026-11-16",
+          "url": "https://supplier.fsdafrica.org/opportunities",
+          "reference": "RFX00066",
+          "type": "tender"
+        },
+        {
+          "title": "BimaLab Uganda Programme -Implementing Partner",
+          "date": "2026-11-16",
+          "url": "https://supplier.fsdafrica.org/opportunities",
+          "reference": "RFX00065",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent now: public JSON API with ISO advert/closing dates, IDs, status. Legacy WordPress table also parseable. No OCR. Low maintenance risk; monitor API changes. Strong candidate."
+    },
+    {
+      "source_id": "SRC-356",
+      "source_name": "IFRC (International Federation of Red Cross and Red Crescent Societies)",
+      "original_url": "https://www.ifrc.org/our-promise/supply-chain-management/business-opportunities",
+      "actual_procurement_urls": [
+        "https://www.ifrc.org/our-promise/supply-chain-management/business-opportunities",
+        "https://www.ifrc.org/get-involved/partner-us/suppliers"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Corrigendum/extension notices (e.g. RFP-MY26006 extension) excluded as standalone; original RFP-MY26006 was published 30-Oct-2026 per the corrigendum text found in search index (outside monthly window).",
+      "methods": "Direct requests fail (chunked-encoding/proxy disconnect, curl exit 18); text-fetch of official page succeeded and shows exactly 1 current tender: RFQ-HU2611351 Water Treatment Items to Honduras, offers due 20-Dec-2026, no publication date. Suppliers page confirms page lists current opportunities only; no archive/pagination. Search discovery found an earlier RFP-MY26006 (Pacific cash FSP framework, published 30-Oct-2026, extended deadline 07-Dec-2026) no longer on page, proving expired tenders are removed.",
+      "archive_urls": [],
+      "limitations": "Current-only listing without publication dates or archive: exact monthly count, annual frequency and latest publish date cannot be established. Country-delegation tenders appear on third-party job sites, outside this source's scope, and were not counted.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Connection errors on direct fetch (retried); text-fetch worked. No alternative official archive located.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML current-tenders page, tender docs by email request; no dates, no archive, no API found. Poor extractability for activity measurement; would need frequent polling/snapshotting to build history. High maintenance risk."
+    },
+    {
+      "source_id": "SRC-357",
+      "source_name": "Plan International",
+      "original_url": "https://plan-international.org/calls-tender/",
+      "actual_procurement_urls": [
+        "https://plan-international.org/calls-tender/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-03",
+      "latest_title": "LBR_LTA_FY27_35 Vehicle Maintenance & Repair (Plan International Liberia)",
+      "latest_url": "https://plan-international.org/calls-tender/",
+      "count_month": 6,
+      "tender_count_month": 5,
+      "practice_count_month": 1,
+      "exclusions": "Active page lists 7 tenders; ITT FY27-0228 ChildData pack uploaded 2026-11-03 (before window, deadline extended to 30-Nov-2026) excluded from monthly. Annual media review excluded RFI/EOI packs, reports, policies and duplicate re-uploads (e.g. Liberia packs re-uploaded as ZIP 2026-12-10 counted once at first upload 2026-12-03).",
+      "methods": "Page highlights active tenders only (7 listed, deadlines 30-Nov-2026..18-Jan-2027, page modified 2026-12-10 via WP REST). Used WordPress REST media library (wp-json/wp/v2/media) as tender-pack register: complete window review (68 media items 2026-11-16..2026-12-16) found exactly 6 tender packs; annual media review (694 items) found roughly 45-50 distinct tender packs (ITT/RFQ/LC/RFP/LTA refs) - too close to the 52 band boundary with duplicate/annex ambiguity to classify frequency, hence Unknown. Pack upload date used as publication-date proxy, corroborated by active-page listing.",
+      "archive_urls": [
+        "https://plan-international.org/wp-json/wp/v2/media",
+        "https://plan-international.org/wp-json/wp/v2/pages?slug=calls-tender"
+      ],
+      "limitations": "No tender archive; expired tenders removed from page. Monthly count rests on complete media-library review + active page; a tender published without a media pack would be missed. Annual frequency Unknown (verified minimum approx. 40 distinct packs; possible range crosses 52). Latest date is pack-upload date; page update for Liberia packs may be 2026-12-10.",
+      "monthly_evidence": [
+        {
+          "title": "Licitación Internacional Nro. FY27-01 Suministros diversos - Plan International El Salvador",
+          "date": "2026-11-19",
+          "url": "https://plan-international.org/uploads/2026/11/Slv-Fy27_Invitacion_a_Licitar_Insumos_Varios_final-Spa-Nov26.pdf",
+          "reference": "FY27-01",
+          "type": "tender"
+        },
+        {
+          "title": "N° 006/Plan Int.TCD/CO/FY27 Supply, packaging and transport of food and non-food products to Adré - Plan International Chad",
+          "date": "2026-11-20",
+          "url": "https://plan-international.org/uploads/2026/11/Plan-Chad_Supply-Packaging-and-Transport-of-Food-and-Non-Food-Products.zip",
+          "reference": "006/Plan Int.TCD/CO/FY27",
+          "type": "tender"
+        },
+        {
+          "title": "ITT FY27-0230 Background Screening and Digital Right to Work",
+          "date": "2026-11-30",
+          "url": "https://plan-international.org/uploads/2026/11/ITT-FY27-0230-Background-Screening-and-Digital-Right-to-Work.zip",
+          "reference": "ITT FY27-0230",
+          "type": "tender"
+        },
+        {
+          "title": "RFQ FY27-225 Girls Identification and Release Guidance Consultant",
+          "date": "2026-12-02",
+          "url": "https://plan-international.org/uploads/2026/12/RFQ-FY27-225-Girls-Identification-and-Release-Guidance-Consultant.zip",
+          "reference": "RFQ FY27-225",
+          "type": "practice"
+        },
+        {
+          "title": "LBR_LTA_FY27_35 Vehicle Maintenance & Repair - Plan International Liberia",
+          "date": "2026-12-03",
+          "url": "https://plan-international.org/uploads/2026/12/LBR_LTA_FY27_35_Vehicule-Maintenance-repairs_Final.pdf",
+          "reference": "LBR_LTA_FY27_35",
+          "type": "tender"
+        },
+        {
+          "title": "LBR_LTA_FY27_08 Fuel Supply - Plan International Liberia",
+          "date": "2026-12-03",
+          "url": "https://plan-international.org/uploads/2026/12/LBR_LTA_FY27_08_Fue_Final.pdf",
+          "reference": "LBR_LTA_FY27_08",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "WP revisions endpoint requires auth (401), not bypassed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress: active-tender page HTML + WP REST media API gives pack upload dates/URLs; packs are PDF/ZIP (some scanned, OCR may be needed for details). No archive/dates on page itself, so polling + media monitoring needed. Medium maintenance risk."
+    }
+  ]
+}

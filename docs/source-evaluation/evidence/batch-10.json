@@ -1,0 +1,364 @@
+{
+  "batch": "batch-10",
+  "sources": [
+    {
+      "source_id": "SRC-254",
+      "source_name": "National Bank of Egypt (NBE)",
+      "original_url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22311%22%7D",
+      "actual_procurement_urls": [],
+      "status": "ACCESS FAILED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Auctions/mazayadat by NBE (asset/ATM/real-estate sales) would be excluded; none could be inspected on-source.",
+      "methods": "Opened supplied SPA URL (200, JS shell only, no server-rendered listing). Attempted to fetch its public JS config/init scripts to locate the CategoryID=311 data endpoint; site WAF returned 'Request Rejected' (244-245 byte stub) for script requests and then for /NBE/E/ itself. site:nbe.com.eg search for مناقصة returned no tender listing pages; general web search shows NBE tenders exist in 2026 (e.g. elevators, session 2026-10-14; Qena branch, session 2026-06-16; Cairo admin floors, session 2026-05-05, via aggregator) plus several auctions, but these are not on-source publication evidence and were not counted.",
+      "archive_urls": [],
+      "limitations": "WAF/bot rejection prevents reading the SPA data endpoint or verifying what CategoryID 311 contains, its archive, or any publication dates. Inaccessible is not zero: Frequency and Count/Month are Unknown and latest date is blank.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Initial shell fetch 200 (9359 bytes). Subsequent public script fetches (GeneratedScripts/InitData.js, AppSettings/PortalConfig.js, BusinessSchemas.js) and /NBE/E/ returned WAF 'Request Rejected' stub. No login/CAPTCHA bypass attempted. Retry from a normal browser session is needed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "JS SPA (ePortal) behind WAF; no static HTML/API access from scripts. High maintenance/access risk; likely needs browser automation with realistic session. Data format unverified (probably JSON product-category feed); OCR need unknown."
+    },
+    {
+      "source_id": "SRC-062",
+      "source_name": "New and Renewable Energy Authority",
+      "original_url": "https://nrea.gov.eg/ar/Investors/Tender/1",
+      "actual_procurement_urls": [
+        "https://nrea.gov.eg/ar/Investors/Tender/1",
+        "https://nrea.gov.eg/ar/Investors/Tender/2",
+        "https://nrea.gov.eg/ar/Investors/Tender/3",
+        "https://nrea.gov.eg/ar/Investors/Tender/4"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "No announcements were listed to exclude; supplier-qualification company lists on the site are not opportunities.",
+      "methods": "Opened all four Arabic tabs (المناقصات/الدعوات/الممارسات/الإعلانات) and the English equivalents: every tab states currently none ('حاليا لا توجد مناقصات/دعوات/ممارسات/إعلانات... وبمجرد الاعلان عن اى مناقصة سيتم عرضها'). No archive, pagination or date filter exists on these pages. site:nrea.gov.eg مناقصة 2026 search returned only news items, no tender announcements.",
+      "archive_urls": [
+        "https://nrea.gov.eg/ar/Investors/Tender/1",
+        "https://nrea.gov.eg/ar/Investors/Tender/3"
+      ],
+      "limitations": "The listing shows only currently-open items and retains no archive: an empty page on 2026-12-17 does not prove zero publications during 2025-12-17..2026-12-16 or in 2026-11-16..2026-12-16 (expired items may have been removed). Hence Frequency Unknown, Count/Month Unknown (not 0), latest date blank.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Server-rendered HTML (ASP.NET MVC), trivial to scrape when items exist; but no archive/dates visible in empty state, so historical extraction impossible and monitoring must be frequent/polling-based to catch items before removal. Low OCR need expected; maintenance risk medium (silent removal)."
+    },
+    {
+      "source_id": "SRC-063",
+      "source_name": "New Mansoura University",
+      "original_url": "https://nmu.edu.eg/ar/tenders",
+      "actual_procurement_urls": [
+        "https://nmu.edu.eg/ar/tenders",
+        "https://nmu.edu.eg/en/tenders"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 5,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-11-29",
+      "latest_title": "مناقصة عامة رقم (10 / 2026 / 2027) لتوريد مستلزمات السباكة والكهرباء لصالح السكن الجامعي وجامعة المنصورة الجديدة",
+      "latest_url": "https://nmu.edu.eg/ar/tender/7",
+      "count_month": 4,
+      "tender_count_month": 3,
+      "practice_count_month": 1,
+      "exclusions": "Excluded 2 tenders published after the cutoff (2026-12-20 tender 11/2026-2027 and 2026-12-23 tender 12/2026-2027) from all measurements; كراسة شروط PDF links in the menu are attachments of the same announcements, not separate counts. No auctions/amendments listed.",
+      "methods": "Full listing page shows 7 dated announcements (IDs 3-9) in descending date order; ?page=2 returns 'لا توجد بيانات'. Detail IDs are sequential: /ar/tender/2 is a 2024-01-17 tender (not in current listing), /ar/tender/1 and /10 redirect to the listing, confirming no missing IDs between Oct-Dec 2026 items. Annual window 2025-12-17..2026-12-16 contains 5 (2026-10-27, 11-22, 11-24 practice, 11-25, 11-29) = Quarterly. Monthly window 2026-11-16..2026-12-16 contains 4.",
+      "archive_urls": [
+        "https://nmu.edu.eg/ar/tenders",
+        "https://nmu.edu.eg/ar/tenders?page=2"
+      ],
+      "limitations": "Listing dates are taken as publication dates as displayed above each title (detail page for tender/2 shows the same date as معلومات المناقصة). Older items may drop off the listing (2024 item absent), so pre-2026 history is incomplete, but ID sequence shows no gaps in the annual window.",
+      "monthly_evidence": [
+        {
+          "title": "مناقصة عامة رقم (10 / 2026 / 2027) لتوريد مستلزمات السباكة والكهرباء لصالح السكن الجامعي وجامعة المنصورة الجديدة",
+          "date": "2026-11-29",
+          "url": "https://nmu.edu.eg/ar/tender/7",
+          "reference": "10/2026-2027",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة رقم (9) لسنة 2026/2027 بشأن توريد وتركيب لوكرات معدنية",
+          "date": "2026-11-25",
+          "url": "https://nmu.edu.eg/ar/tender/5",
+          "reference": "9/2026-2027",
+          "type": "tender"
+        },
+        {
+          "title": "ممارسة عامة رقم (2 / 2026 / 2027) بتوريد وتركيب عدد (5) أجهزة تكييف قدرة 4 حصان لعيادات كلية طب الأسنان بمبنى (7)",
+          "date": "2026-11-24",
+          "url": "https://nmu.edu.eg/ar/tender/6",
+          "reference": "2/2026-2027",
+          "type": "practice"
+        },
+        {
+          "title": "مناقصة عامة رقم (8) لسنة 2026/2027 لعملية تجهيز ملاعب جامعة المنصورة الجديدة",
+          "date": "2026-11-22",
+          "url": "https://nmu.edu.eg/ar/tender/4",
+          "reference": "8/2026-2027",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Clean server-rendered HTML listing with Arabic dates, sequential detail IDs and PDF كراسات شروط attachments. Very easy extraction, no OCR needed for listing; PDFs may need text extraction. Low maintenance risk; small volume (Quarterly)."
+    },
+    {
+      "source_id": "SRC-064",
+      "source_name": "New Urban Communities Authority",
+      "original_url": "http://www.newcities.gov.eg/Lists/17320191/AllItems.aspx",
+      "actual_procurement_urls": [
+        "http://www.newcities.gov.eg/Lists/17320191/AllItems.aspx"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 19,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-04-09",
+      "latest_title": "طرح أعمال النظافة طبقا للمنشور بالإعلان التالى بمدينة طيبة الجديدة",
+      "latest_url": "http://www.newcities.gov.eg/Lists/17320191/DispForm.aspx?ID=1103",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Combined list also contains occasional auctions (e.g. 2025-11-08 مزاد علني item, outside annual window) and استدراك items (2025-02, outside window); none in the annual window rows. Rows announcing عدد (2)/(3)/(4) مناقصات counted as that many announcements.",
+      "methods": "SharePoint list (100 items shown, IDs descending from 1103, تاريخ المناقصة descending). Detail pages confirm تاريخ المناقصة equals item creation/publication date (ID=1103: date 09/04/2026, created 10/04/2026; ID=1101: created 20/02/2026 matching list date; ID=1090: 03/12/2025). ID=1104 returns no item, confirming 1103 is newest. Annual window rows: 2025-12-24 x2 rows, 2026-01-06, 01-14 (1+2+4), 01-25 (2), 02-03, 02-20 (1+2+1+1), 04-09 = 19 announcements = Monthly. Nothing after 2026-04-09, so monthly window count is exactly 0.",
+      "archive_urls": [
+        "http://www.newcities.gov.eg/Lists/17320191/AllItems.aspx"
+      ],
+      "limitations": "Announcement details are in embedded images (الموضوع field) not extracted here; multiplicity taken from titles. Site appears to have stopped updating this list after 2026-04-09 (newer NUCA activity is on assign.newcities.gov.eg investment-opportunities portal, which is land/investment offers, not this tender list, and was not substituted).",
+      "monthly_evidence": [],
+      "zero_reason": "Complete descending list reviewed: newest item is 2026-04-09 (ID=1103, ID=1104 empty); no qualifying announcements published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "SharePoint HTML list, easy to scrape titles/dates/IDs; announcement body is an image requiring OCR for full details. HTTP only. Medium maintenance risk: list stale since Apr 2026, possible migration to new portals."
+    },
+    {
+      "source_id": "SRC-065",
+      "source_name": "North Cairo Electricity Distribution Company",
+      "original_url": "https://ncedc.gov.eg/Home/Tenders",
+      "actual_procurement_urls": [
+        "https://ncedc.gov.eg/Home/Tenders"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Supplier-registration page excluded (no opportunities). No auctions/practices section found; listing is المناقصات العامة only.",
+      "methods": "Listing page contains 97 dated tender links (2022-2026) with detail pages /Home/Tender_details?agree_id=N. Detail page for tender 227/2026 shows the listing date is the session/opening date ('مناقصة رقم 2026/227 جلسة 2026/12/05'), not a publication date; no publication date is shown anywhere. 41 listed tenders have session dates in the annual window and 4 have session dates in the monthly window (224 and 225 on 2026-12-03; 226 and 227 on 2026-12-05), but publication dates cannot be verified, so they are not counted. Tender numbering reaches 227/2026 while only ~35 tenders of 2026 are listed, indicating selective online publication; gap agree_ids (6460/6480/6500) return empty detail pages.",
+      "archive_urls": [
+        "https://ncedc.gov.eg/Home/Tenders"
+      ],
+      "limitations": "Only session (جلسة) dates are published; original publication dates are unverifiable, and the online listing is selective relative to tender numbering. Frequency Unknown, Count/Month Unknown, latest publish date blank (latest observed session 2026-12-05, tenders 226/227).",
+      "monthly_evidence": [
+        {
+          "title": "مناقصة عامة رقم (227) لتوريد وحدة توليد قدرة350 ك.ف أ بالكابينة العازلة للصوت واللوحات والملحقات (session date, publication date unverified - NOT counted)",
+          "date": "2026-12-05",
+          "url": "https://ncedc.gov.eg/Home/Tender_details?agree_id=6528",
+          "reference": "227/2026 جلسة",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة رقم (226) لتوريد الوح اكريلك شفاف (session date, NOT counted)",
+          "date": "2026-12-05",
+          "url": "https://ncedc.gov.eg/Home/Tender_details?agree_id=6527",
+          "reference": "226/2026 جلسة",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة رقم (225) للتعاقد السنوى للقيام باعمال النظافة لمبانى الشركة (session date, NOT counted)",
+          "date": "2026-12-03",
+          "url": "https://ncedc.gov.eg/Home/Tender_details?agree_id=6526",
+          "reference": "225/2026 جلسة",
+          "type": "tender"
+        },
+        {
+          "title": "مناقصة عامة رقم (224) لتوريد كاوتش خارجى وداخلى وطاقية (session date, NOT counted)",
+          "date": "2026-12-03",
+          "url": "https://ncedc.gov.eg/Home/Tender_details?agree_id=6525",
+          "reference": "224/2026 جلسة",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Server-rendered HTML listing + detail pages with structured items/prices; very extractable, no OCR. Main defect is missing publication dates (only session dates) and selective coverage vs numbering. If used, capture first-seen date by polling."
+    },
+    {
+      "source_id": "SRC-066",
+      "source_name": "North Sinai Governorate",
+      "original_url": "http://www.northsinai.gov.eg/citizens/advertisment/Monakasat.aspx",
+      "actual_procurement_urls": [
+        "http://www.northsinai.gov.eg/citizens/advertisment/Monakasat.aspx"
+      ],
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Top 4 undated items are مزايدات (auctions for rent/usufruct) - excluded. Throughout the list مزايدات/مزادات and direct-award items (بالاتفاق المباشر/بالأمر المباشر, e.g. 2024-03-27 and 2021-02-03) excluded announcement by announcement.",
+      "methods": "Single combined مناقصات و مزادات page lists all items descending from 2024 to 2015. Newest qualifying tenders are 7 Nakhl tenders with session dates 2024-09-23..2024-09-25; publication necessarily precedes session, so no qualifying tender can fall in the annual or monthly windows. The only items above them are 4 undated auctions (excluded regardless of date).",
+      "archive_urls": [
+        "http://www.northsinai.gov.eg/citizens/advertisment/Monakasat.aspx"
+      ],
+      "limitations": "No publication dates are shown (only جلسة session dates in titles), so the exact latest publication date cannot be established and is left blank; latest observed tender session is 2024-09-25. Zero counts rest on the complete descending list and session-date bound.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete list reviewed: newest qualifying tenders have Sep 2024 session dates; only newer-looking items are 4 undated auctions (excluded). No qualifying announcements in 2026-11-16..2026-12-16, and none in the annual window (None observed).",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Static HTML title list, easy to scrape but no detail links/dates structured; titles embed session dates. Site appears dormant for tenders since 2024. Low value; OCR not needed."
+    },
+    {
+      "source_id": "SRC-067",
+      "source_name": "Nuclear Power Plants Authority (NPPA)",
+      "original_url": "https://nppa.gov.eg/BidsFront",
+      "actual_procurement_urls": [
+        "https://nppa.gov.eg/BidsFront",
+        "https://nppa.gov.eg/Default"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Supplier-registration announcements (فتح باب القيد في سجل الموردين) excluded. The 2 homepage tender announcements are qualifying (general + limited tender) but undated as to publication.",
+      "methods": "Certificate verification failed for nppa.gov.eg (unable to get local issuer certificate); after verifying it is the official domain from the workbook, retried that domain only with TLS verification off (flagged here per authorization) and loaded pages public read-only. /BidsFront (مناقصات وعطاءات) contains a login form (frmLogin) and no public listing - consistent with workbook Access=Login; no login attempted. Homepage /Default publicly shows 2 current tenders: مناقصة عامة رقم (1) لسنة 2026-2027 للتأمين على سيارات الهيئة (technical opening 2026-12-13, image src/17-11-2026.jpg) and مناقصة محدودة رقم (1) لسنة 2026-2027 (opening 2026-12-22, image src/22-12-2026.jpg). No publication dates or archive are public; site: search found only old (2023/2024) bid detail pages.",
+      "archive_urls": [
+        "https://nppa.gov.eg/BidsFront",
+        "https://nppa.gov.eg/Default"
+      ],
+      "limitations": "Tender listing/archive is login-gated and homepage announcements carry only opening/session dates (image filenames are not reliable publication dates). Cannot establish exact annual/monthly counts or latest publication date: Frequency Unknown, Count/Month Unknown, latest blank. At least 2 qualifying tenders were open in Dec 2026.",
+      "monthly_evidence": [
+        {
+          "title": "المناقصة العامة رقم (1) لسنة 2026-2027 للتأمين على سيارات الهيئة (opening 2026-12-13; publication date unverified - NOT counted)",
+          "date": "2026-12-13",
+          "url": "https://nppa.gov.eg/Default",
+          "reference": "1/2026-2027 عامة",
+          "type": "tender"
+        },
+        {
+          "title": "المناقصة المحدودة رقم (1) لسنة 2026-2027 (opening 2026-12-22; publication date unverified - NOT counted)",
+          "date": "2026-12-22",
+          "url": "https://nppa.gov.eg/Default",
+          "reference": "1/2026-2027 محدودة",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "SSL certificate verification error on official domain; per-domain TLS-off retry succeeded (200). /bids-and-tenders (mentioned in an old notice) returns 404. BidsFront requires login - not bypassed.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "ASP.NET WebForms; homepage announcements are HTML text + image. Listing behind login and broken TLS chain = high access/maintenance risk. OCR needed for announcement images if details required."
+    },
+    {
+      "source_id": "SRC-068",
+      "source_name": "Operational Unit for Development Assistance (OUDA)",
+      "original_url": "https://ouda.org.eg/procurement/tenders/",
+      "actual_procurement_urls": [
+        "https://ouda.org.eg/procurement/tenders/",
+        "https://ouda.org.eg/procurement/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Jobs, courses, events and vendor/supplier registration excluded. RFPs for consultancy services are qualifying invitations to submit proposals.",
+      "methods": "Tenders page currently shows 'No Content Available'. WordPress REST API: no posts/pages in 2026; job-listings endpoint returns only 2 current jobs (expired listings are purged). Search discovery shows OUDA published numbered RFPs during 2026 under /procurement/tenders/ and job listings (RFP/2026/Marine Turtle/1 deadline 2026-02-16 - page now 404; RFP/2026/G-HRG/4 deadline 2026-06-21; /8 and /9 deadline 2026-09-27; /11 deadline 2026-10-08; RFP/2026/UNFPA/13 deadline 2026-11-08; RFP/2026/DSWAP/14 deadline 2026-11-22), i.e. at least 7 RFP references and numbering up to 14 in 2026, but expired items are removed and publication dates are not recoverable from the site. Snippets were used for discovery only, not as count evidence.",
+      "archive_urls": [
+        "https://ouda.org.eg/procurement/tenders/",
+        "https://ouda.org.eg/wp-json/wp/v2/job-listings"
+      ],
+      "limitations": "No retained archive: expired RFPs are deleted (verified 404 for the Feb 2026 RFP). Exact annual count, monthly count and latest publication date cannot be established: Frequency Unknown (numbering suggests possibly Monthly, unverified), Count/Month Unknown (RFP/14 with 2026-11-22 deadline may have been published inside the window), latest blank.",
+      "monthly_evidence": [
+        {
+          "title": "RFP/2026/DSWAP/14 (deadline 2026-11-22; publication date unverified, listing removed - NOT counted)",
+          "date": "2026-11-22",
+          "url": "https://ouda.org.eg/procurement/tenders/",
+          "reference": "RFP/2026/DSWAP/14",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Former RFP page https://ouda.org.eg/procurement/tenders/request-for-proposal-marine-turtle-conservation-action-plan-and-community-engagement-strategy/ returns 404 now.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress with public REST API (job-listings post type carries RFPs) - excellent extraction while items are live, but expired items are purged, so polling/archiving by the extractor is essential. Attachments (TOR PDFs) likely text-based; low OCR need."
+    },
+    {
+      "source_id": "SRC-367",
+      "source_name": "Port Said Governorate",
+      "original_url": "https://portsaid.gov.eg/Ads/13",
+      "actual_procurement_urls": [
+        "https://portsaid.gov.eg/Ads/13",
+        "https://portsaid.gov.eg/api/HomePageAPI/GetAds"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Homepage ads returned by the API are general announcements/jobs/training plans (adsTypeId 5 and 12), none qualifying tenders; excluded.",
+      "methods": "Supplied URL is a React SPA route /Ads/:id. Inspected the public JS bundle: data comes from https://portsaid.gov.eg/api (HomePageAPI/GetAds). GetAds currently returns 13 active homepage ads (12x type 5, 1x type 12, publishDates 2022-11-21..2026-10-11), none of type 13 and none tenders. No public endpoint for the full Ads archive by type was present in the bundle; GeneralSearch POST attempts with documented-shape payloads returned empty. site:portsaid.gov.eg مناقصة search returned no tender announcements.",
+      "archive_urls": [
+        "https://portsaid.gov.eg/Ads/13",
+        "https://portsaid.gov.eg/Ads/0"
+      ],
+      "limitations": "Cannot verify what adsTypeId 13 contains historically or retrieve its archive/dates; current API response contains no type-13 items, but that does not prove zero activity in the annual/monthly windows. Frequency Unknown, Count/Month Unknown, latest blank.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "React SPA + JSON API (publishDate/startDate/endDate fields exist) - very extractable if the Ads-by-type endpoint is identified; currently only homepage-focused ads are exposed. Medium-high maintenance risk (undocumented API, type semantics unclear)."
+    }
+  ]
+}

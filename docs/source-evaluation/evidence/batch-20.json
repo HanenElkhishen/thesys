@@ -1,0 +1,377 @@
+{
+  "batch": "batch-20",
+  "sources": [
+    {
+      "source_id": "SRC-102",
+      "source_name": "Save the Children International tenders",
+      "original_url": "https://www.savethechildren.net/tenders",
+      "actual_procurement_urls": [
+        "https://www.savethechildren.net/tenders"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 8,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-12-08",
+      "latest_title": "ITT-AFG-KNR-2026- PR-765802- ITT for Greenhouses- Supply and installation of 50 GH-SCI Kuner.",
+      "latest_url": "https://www.SaveTheChildren.net/tenders/itt-afg-knr-2026-pr-765802-itt-greenhouses-supply-and-installation-50-gh-sci-kuner",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "12 Nov 2026 Translation Services excluded from monthly window (before 16 Nov); Nepal re-publication 3 Dec not double-counted (first published 20 Nov). Country-news consultancy items outside /tenders not counted.",
+      "methods": "Opened supplied URL via text-fetch (direct script request got Cloudflare 403 'Just a moment'); listing showed only 4 open invitations sorted newest first: 8 Dec, 20 Nov, 19 Nov, 12 Nov 2026. Site: searches verified additional 2026 tenders (13 Jan, Mar, 27 May, 19 Aug etc.) for annual minimum.",
+      "archive_urls": [
+        "https://www.savethechildren.net/tenders"
+      ],
+      "limitations": "Listing shows OPEN tenders only; tenders published 16 Nov-16 Dec 2026 whose deadline passed before 17 Dec may already be removed, so exact monthly count and annual total cannot be established. At least 3 in monthly window. Latest date is latest observed on open listing; a short-deadline tender 9-16 Dec already removed cannot be ruled out.",
+      "monthly_evidence": [
+        {
+          "title": "ITT-AFG-KNR-2026- PR-765802- ITT for Greenhouses- Supply and installation of 50 GH-SCI Kuner.",
+          "date": "2026-12-08",
+          "url": "https://www.SaveTheChildren.net/tenders/itt-afg-knr-2026-pr-765802-itt-greenhouses-supply-and-installation-50-gh-sci-kuner",
+          "reference": "ITT-AFG-KNR-2026- PR-765802",
+          "type": "tender"
+        },
+        {
+          "title": "Tender Notice for Construction of a Health Post Facility in Syafrubesi, Rasuwa, Nepal",
+          "date": "2026-11-20",
+          "url": "https://www.savethechildren.net/tenders/tender-notice-construction-health-post-facility-syafrubesi-rasuwa-nepal",
+          "reference": "SCI-NEP-ITT-CO-2026-002",
+          "type": "tender"
+        },
+        {
+          "title": "TDR Servicios Consultoría Estrategia Regional de Alianzas Estratégicas con el Sector Privado para América Latina y el Caribe",
+          "date": "2026-11-19",
+          "url": "https://www.savethechildren.net/tenders",
+          "reference": "N/A",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Direct HTTP 403 Cloudflare challenge; readable via search-index text fetch of same official URL. No CAPTCHA bypass attempted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML listing with title/date/deadline/country/reference; easy structured scrape if Cloudflare allows, but open-only listing means daily polling needed to capture short-lived notices; documents often by email request. Medium maintenance risk."
+    },
+    {
+      "source_id": "SRC-187",
+      "source_name": "DevelopmentAid",
+      "original_url": "https://www.developmentaid.org/tenders/search?hiddenAdvancedFilters=0&locations=10,24,25,38,42,45,60,64,139,149,150,153,155,158,166,168,170,171,175,181,184,283,1,57",
+      "actual_procurement_urls": [
+        "https://www.developmentaid.org/tenders/search?hiddenAdvancedFilters=0&locations=10,24,25,38,42,45,60,64,139,149,150,153,155,158,166,168,170,171,175,181,184,283,1,57"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-22",
+      "latest_title": "Mission de prestation pour l'Unité de Gestion des Programmes du PEEB (locations include Egypt)",
+      "latest_url": "https://www.developmentaid.org/tenders/view/1751593/afd-mission-de-prestation-pour-lunite-de-gestion-des-programmes-du-peeb",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Grants, jobs, early-intelligence/approval/formulation pipeline items and award notices excluded; only open tender notices in the listed 24-location scope qualify. Search examples of approval/formulation Egypt items were not counted.",
+      "methods": "Supplied URL opened: direct request 403 Cloudflare 'Just a moment', text-fetch extracted no content. Site: searches verified in-scope activity incl. tender posted 22 Nov 2026 including Egypt, and Egypt tenders posted Feb/Mar/Jun 2026. Membership paywall blocks full details ('Member-only information').",
+      "archive_urls": [],
+      "limitations": "Cloudflare + membership prevent enumerating the filtered listing; neither 52 verified annual items nor exact monthly count could be audited, so Frequency and Count/Month are Unknown despite clearly high aggregator volume. Latest date is latest observed, not proven latest.",
+      "monthly_evidence": [
+        {
+          "title": "Mission de prestation pour l'Unité de Gestion des Programmes du PEEB",
+          "date": "2026-11-22",
+          "url": "https://www.developmentaid.org/tenders/view/1751593/afd-mission-de-prestation-pour-lunite-de-gestion-des-programmes-du-peeb",
+          "reference": "EGI-2026-0378",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Cloudflare on supplied URL (retried); no bypass, no account created. Alternative Egypt-only search URL seen in index: https://www.developmentaid.org/tenders/search?showAdvancedFilters=1&locations=25 but narrower than listed scope, not substituted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "Keep supplied filtered URL; requires membership/API agreement for reliable extraction.",
+      "extraction_notes": "Aggregator HTML search with posted dates/status/location; high volume and Egypt relevance, but Cloudflare + paywall make scraping high-risk/high-cost. Prefer official API/partnership or skip in favour of MangoFetch."
+    },
+    {
+      "source_id": "SRC-121",
+      "source_name": "MangoFetch",
+      "original_url": "https://www.mangofetch.com/",
+      "actual_procurement_urls": [
+        "https://www.mangofetch.com/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "RFP-9207831 (Provision of car hire services in North-East, Nigeria)",
+      "latest_url": "https://www.mangofetch.com/tenders/a344f4e5-5dc4-4c57-81d4-98e51b737853",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Raw monthly feed 5,363 notices includes non-qualifying items identified by title/type: 1 auction, 12 amendments, 3 addenda, 18 cancellations, award synopses, 26 'Grant support-call for proposal', 30 presolicitations, and duplicate titles (128 duplicate-title excess). Announcement-by-announcement adjudication of 5,363 items was not feasible, so exact qualifying count is Unknown; verified qualifying minimum is in the thousands.",
+      "methods": "Homepage filters (Posted After/Before) inspected; site's own public Supabase REST endpoint (publishable key in page JS, same query the UI runs) queried with posted_date gte 2026-11-16 lte 2026-12-16: exact raw count 5,363 (175 on 16 Dec alone); annual window raw count 55,219. All 5,363 monthly rows fetched in 6 pages and analysed by tender_type/notice_type/status/title keywords/duplicates.",
+      "archive_urls": [
+        "https://www.mangofetch.com/?postedAfter=2026-11-16&postedBefore=2026-12-16"
+      ],
+      "limitations": "Exact qualifying Count/Month Unknown due to mixed notice types/duplicates in raw feed; Frequency Weekly or more is conclusive (raw annual 55,219 >> 52 even after exclusions). Posted_date is aggregator posting date. Global scope preserved.",
+      "monthly_evidence": [
+        {
+          "title": "RFP-9207831 (Provision of car hire services in North-East, Nigeria)",
+          "date": "2026-12-16",
+          "url": "https://www.mangofetch.com/tenders/a344f4e5-5dc4-4c57-81d4-98e51b737853",
+          "reference": "RFP-9207831",
+          "type": "tender"
+        },
+        {
+          "title": "AMI - Tchad - Recrutement d'un Consultant pour la réalisation de l'audit environnemental, social et genre sensible - PASET",
+          "date": "2026-12-16",
+          "url": "https://www.mangofetch.com/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "GSAP-RFQ-Supply, delivery and install. of kitchen equip. for 3 public kitchens",
+          "date": "2026-12-16",
+          "url": "https://www.mangofetch.com/",
+          "reference": "",
+          "type": "tender"
+        },
+        {
+          "title": "Spare parts for Generators for WASH Operations (IOM, South Sudan)",
+          "date": "2026-12-16",
+          "url": "https://www.mangofetch.com/sector/water-sanitation",
+          "reference": "",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent extractability: Next.js + public Supabase REST with structured fields (title, posted_date, deadline, source, location, sector, tender_type, reference, official URL). No OCR. Filter by country=Egypt for relevance; deduplicate by content_hash/reference; exclude grant/award/amendment notice types. Low maintenance, strongest aggregator in batch."
+    },
+    {
+      "source_id": "SRC-122",
+      "source_name": "TendersMap",
+      "original_url": "https://tendersmap.com/category/tenders/",
+      "actual_procurement_urls": [
+        "https://tendersmap.com/category/tenders/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 30,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-10",
+      "latest_title": "شراء عدد (15) جهاز داتا شو وعدد (15) كابل وعدد (15) شاشة عرض للداتا شو",
+      "latest_url": "https://tendersmap.com/tenders/networking-and-communications-devices/%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b9%d8%af%d8%af-15-%d8%ac%d9%87%d8%a7%d8%b2-%d8%af%d8%a7%d8%aa%d8%a7-%d8%b4%d9%88-%d9%88%d8%b9%d8%af%d8%af-15-%d9%83%d8%a7%d8%a8%d9%84-%d9%88%d8%b9%d8%af%d8%af-15/",
+      "count_month": 5,
+      "tender_count_month": 5,
+      "practice_count_month": 0,
+      "exclusions": "Annual: 31 category posts in window minus 1 supplier-registration notice (فتح باب القيد في سجل الموردين, 7 Jun 2026) = 30 qualifying. Auctions are in separate مزادات category, not counted. Monthly: next post after window is 28 Oct 2026, previous boundary post 16 Nov included.",
+      "methods": "WordPress category pagination pages 1-3 inspected (40 posts/page, datetime stamps); page 1 spans 10 Dec 2026 back to 9 Dec 2025, fully covering both windows. All 5 monthly detail pages opened and verified as مناقصة عامة with reference numbers and envelope-opening dates (deadlines not used as publish dates). Aggregator posting date used.",
+      "archive_urls": [
+        "https://tendersmap.com/category/tenders/",
+        "https://tendersmap.com/category/tenders/page/2/"
+      ],
+      "limitations": "Low, irregular volume (bulk backfill batches in 2025); detail text is summarised, full documents behind download/login. Egypt scope.",
+      "monthly_evidence": [
+        {
+          "title": "شراء عدد (15) جهاز داتا شو وعدد (15) كابل وعدد (15) شاشة عرض للداتا شو",
+          "date": "2026-12-10",
+          "url": "https://tendersmap.com/tenders/networking-and-communications-devices/%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b9%d8%af%d8%af-15-%d8%ac%d9%87%d8%a7%d8%b2-%d8%af%d8%a7%d8%aa%d8%a7-%d8%b4%d9%88-%d9%88%d8%b9%d8%af%d8%af-15-%d9%83%d8%a7%d8%a8%d9%84-%d9%88%d8%b9%d8%af%d8%af-15/",
+          "reference": "مناقصة عامة رقم 124 (مصر للطيران)",
+          "type": "tender"
+        },
+        {
+          "title": "شراء عدد (12) جهاز تليفون محمول",
+          "date": "2026-12-10",
+          "url": "https://tendersmap.com/tenders/networking-and-communications-devices/%d8%b4%d8%b1%d8%a7%d8%a1-%d8%b9%d8%af%d8%af-12-%d8%ac%d9%87%d8%a7%d8%b2-%d8%aa%d9%84%d9%8a%d9%81%d9%88%d9%86-%d9%85%d8%ad%d9%85%d9%88%d9%84/",
+          "reference": "مناقصة عامة رقم 125 (مصر للطيران)",
+          "type": "tender"
+        },
+        {
+          "title": "تجهيزات توجيه التربية الزراعية",
+          "date": "2026-12-10",
+          "url": "https://tendersmap.com/tenders/agricultural-machines-and-supplies/%d8%aa%d8%ac%d9%87%d9%8a%d8%b2%d8%a7%d8%aa-%d8%aa%d9%88%d8%ac%d9%8a%d9%87-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9/",
+          "reference": "المناقصة العامة رقم 4 (كفر الشيخ)",
+          "type": "tender"
+        },
+        {
+          "title": "أعمال الحماية المدنية لمصنع البلاستيك",
+          "date": "2026-12-10",
+          "url": "https://tendersmap.com/tenders/firefighting-and-industrial-safety-equipment/%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9-%d9%84%d9%85%d8%b5%d9%86%d8%b9-%d8%a7%d9%84%d8%a8%d9%84%d8%a7%d8%b3%d8%aa%d9%8a/",
+          "reference": "مناقصة عامة رقم 10/2026/2027",
+          "type": "tender"
+        },
+        {
+          "title": "توريد مخرطة CNC بمشتملاتها",
+          "date": "2026-11-16",
+          "url": "https://tendersmap.com/tenders/industrial-equipment-and-machines/%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d9%85%d8%ae%d8%b1%d8%b7%d8%a9-cnc-%d8%a8%d9%85%d8%b4%d8%aa%d9%85%d9%84%d8%a7%d8%aa%d9%87%d8%a7/",
+          "reference": "المناقصة العامة رقم 15/2026/2027 (مصلحة الخزانة العامة)",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "WordPress HTML, easy scrape/WP-REST, Arabic structured summaries, no OCR for listing; attachments may need login. Very low volume vs Egyptian portals; low priority, high duplication risk with official sources."
+    },
+    {
+      "source_id": "SRC-279",
+      "source_name": "UN Jobs Network, consultancy search",
+      "original_url": "https://www.unjobnet.org/jobs",
+      "actual_procurement_urls": [
+        "https://www.unjobnet.org/jobs?apptypes%5B%5D=Consultancy"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Local Consultant CC-2026-26 (IOM)",
+      "latest_url": "https://www.unjobnet.org/jobs/detail/iom-local-consultant-cc202626-91565719",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Only AppType=Consultancy counted (staff/internship/volunteer/fellowship jobs excluded). Note scope ambiguity: many consultancy listings are individual-consultant procurement (e.g. UNDP IC via Quantum), others resemble vacancies; counted per source's consultancy-search designation in tenders sheet.",
+      "methods": "Consultancy filter applied (532 live listings, 27 pages); all pages enumerated (page 8 first returned 500, succeeded on retry): 513 unique live listings parsed with DatePosted; 419 live listings posted 16 Nov-16 Dec 2026, 489 posted in annual window, 46 on 16 Dec alone.",
+      "archive_urls": [
+        "https://www.unjobnet.org/jobs?apptypes%5B%5D=Consultancy"
+      ],
+      "limitations": "Listing shows live vacancies only; consultancy notices published in window and already closed/removed are missing, so exact Count/Month Unknown (verified minimum 419 live). Frequency Weekly or more conclusive from live annual minimum alone.",
+      "monthly_evidence": [
+        {
+          "title": "Local Consultant CC-2026-26",
+          "date": "2026-12-16",
+          "url": "https://www.unjobnet.org/jobs/detail/iom-local-consultant-cc202626-91565719",
+          "reference": "CC-2026-26",
+          "type": "tender"
+        },
+        {
+          "title": "National Consultancy for a Legal Advisor (UNDP Papua New Guinea)",
+          "date": "2026-11-27",
+          "url": "https://www.unjobnet.org/jobs/detail/undp-national-consultancy-for-a-legal-advisor-90997342",
+          "reference": "UNDP-PNG-00220",
+          "type": "tender"
+        },
+        {
+          "title": "IC-020/26 - National Consultant to Review of existing excise laws (UNDP Sierra Leone)",
+          "date": "2026-11-18",
+          "url": "https://www.unjobnet.org/jobs/detail/undp-ic02026-national-consultant-to-review-of-existing-excise-laws-90746005",
+          "reference": "UNDP-SLE-00349",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "One pagination request returned HTTP 500, succeeded on retry; no other access issues.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Server-rendered HTML with embedded JSON (JobID, Title, DatePosted, AppType, organisation, location); easy scrape, no OCR. High volume but job/consultancy boundary needs classification; filter Egypt location for relevance. Medium priority."
+    },
+    {
+      "source_id": "SRC-347",
+      "source_name": "Astore (Accor hospitality procurement)",
+      "original_url": "https://astoreprocurement.com/en/procurement",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Marketing content about procurement approach/categories excluded; no tender notices found.",
+      "methods": "Supplied page opened (200): describes procurement approach, categories (F&B, OS&E, FF&E, IT), supplier nomination; navigation has Log in only. Site: searches found support FAQs and tools/supplier-directory pages, no public tender/RFP listings or archive.",
+      "archive_urls": [],
+      "limitations": "Sourcing appears invitation/nominated-supplier based behind login; public activity cannot be measured. Unknown is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; no public procurement-opportunities section located on official domain.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Drupal marketing site, nothing to extract publicly. Not usable as tender source without supplier account/partnership. Drop."
+    },
+    {
+      "source_id": "SRC-326",
+      "source_name": "bp (bp Egypt)",
+      "original_url": "https://www.bp.com/en-US/about-us/community/supplying-to-bp/procurement-processes",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Supplier-registration/process guidance excluded; no public tender notices.",
+      "methods": "Supplied URL returned 403 error page on repeated attempts (also non-locale variant). Search-index copy of official page confirms process: bp selects suppliers and invites them to SAP Ariba sourcing events / Fairmarkit RFQs by email invitation; registration only after invitation. No public Egypt tender listing found.",
+      "archive_urls": [],
+      "limitations": "Invitation-only sourcing; public counts unmeasurable. Unknown is not zero. Access listed as CR in workbook.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "HTTP 403 'Something went wrong' from bp.com for both URL variants; content verified via search index of official page.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.bp.com/about-us/community/supplying-to-bp/procurement-processes (same invitation-only process page).",
+      "extraction_notes": "No public listings to extract; Ariba/Fairmarkit invitation-only. Not usable as public tender source. Drop."
+    },
+    {
+      "source_id": "SRC-331",
+      "source_name": "e& (Etisalat Egypt)",
+      "original_url": "https://etisalat.sourcing.mn1.ariba.com/ad/selfRegistration",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Supplier self-registration page excluded per methodology (registration without opportunities).",
+      "methods": "Supplied URL redirects to SAP Ariba self-registration (realm=etisalat); direct request failed via proxy/connection reset, redirect target confirmed. Searches found no public e& Egypt tender listing; procurement runs through Ariba for registered suppliers.",
+      "archive_urls": [],
+      "limitations": "CR/registration-gated; tender activity inside Ariba not publicly measurable. Unknown is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "302 to s1.mn1.ariba.com self-registration, then connection failure; no account created, no data submitted.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Ariba registration portal only; nothing public to extract. Not usable without supplier registration/CR. Drop."
+    },
+    {
+      "source_id": "SRC-342",
+      "source_name": "Enova (by Veolia) - Egypt",
+      "original_url": "https://www.enova-me.com/sites/default/files/2025-02/27.%20Vendor%20Management_Vendors.pdf",
+      "actual_procurement_urls": [],
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "Vendor-management manual and 'Become a Supplier' registration guidance excluded; no tender notices.",
+      "methods": "Supplied PDF downloaded and text-extracted: 55-page Vendor Management manual (rev. 15 Feb 2025) covering Dynamics 365 vendor registration, requests, and how invited vendors submit tender proposals. Official contact page 'Become a Supplier' section links vendor portal/manual (newer manual file dated 2026-11) and vendor@enova-me.com; site: searches found no public tender listings, only news/case studies.",
+      "archive_urls": [
+        "https://www.enova-me.com/contact-us"
+      ],
+      "limitations": "Tenders issued to registered vendors inside D365 portal; public activity unmeasurable. Unknown is not zero.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "PDF is readable text (no OCR needed) but is a procedures manual, not an announcement; 14 MB.",
+      "alternative_url_suggestion": "https://www.enova-me.com/contact-us#become-a-supplier (supplier registration entry, still no public tenders).",
+      "extraction_notes": "No public listings; PDF manual only. Not usable as tender source without vendor registration. Drop."
+    }
+  ]
+}

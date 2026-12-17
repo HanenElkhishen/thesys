@@ -1,0 +1,1048 @@
+{
+  "batch": "grants-09",
+  "category": "grants",
+  "sources": [
+    {
+      "source_id": "SRC-180",
+      "source_name": "PRIMA Mediterranean Research Grants",
+      "original_url": "https://prima-med.org/submit-your-project/",
+      "actual_urls": [
+        "https://prima-med.org/submit-your-project/",
+        "https://prima-med.org/news-events/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 7,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-03-20",
+      "latest_title": "PRIMA Calls 2026 (Section 1 topics 1.1.1/1.2.1/1.3.1, CSA 1.4.1, Section 2 topics 2.1.1/2.2.1/2.3.1) - opening date 20.03.2026",
+      "latest_url": "https://prima-med.org/submit-your-project/",
+      "count_month": 0,
+      "exclusions": "PRIMA Young Innovators Award 2026 (recognition prize/competition, opening 2026-03-20) excluded; Dec 2026 selected-projects/grantee announcements, info days, consortium partner-seeking posts and audit procurement bidding excluded.",
+      "methods": "Opened supplied page (lists all 2026 calls with opening dates/amounts/deadlines, states calls 2026 closed); WordPress REST API posts 2026-11-16..2026-12-16 reviewed in full (8 posts: grantee/winner/event/news only); WP search for 2026 calls. Each separately numbered topic counted as one call announcement (7 grant topics).",
+      "archive_urls": [
+        "https://prima-med.org/news-events/",
+        "https://prima-med.org/wp-json/wp/v2/posts?after=2026-11-15T00:00:00&before=2026-12-17T00:00:00"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Monthly window posts were only selected-project, winner, event and news items; 2026 calls opened 2026-03-20.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML topic cards + linked topic pages/PDF work programme; no OCR normally needed. Provides amount per topic, opening/deadline, thematic sector, official/application links; eligibility in call docs. Egypt is a PRIMA participating state (Mediterranean consortia; Egyptian winners/projects in 2026) - high Egypt relevance, check Section 1 vs 2 national funding rules per call. Low duplication, low maintenance (annual cycle), strong schema completeness."
+    },
+    {
+      "source_id": "SRC-165",
+      "source_name": "ProtectDefenders.eu",
+      "original_url": "https://protectdefenders.eu/protecting-defenders/",
+      "actual_urls": [
+        "https://protectdefenders.eu/protecting-defenders/",
+        "https://protectdefenders.eu/news-and-resources/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2023-03-20",
+      "latest_title": "Shelter Initiatives Programme | Call for concept notes by 5 April",
+      "latest_url": "https://protectdefenders.eu/shelter-initiatives-programme-call-for-concept-notes-by-5-april/",
+      "count_month": 0,
+      "exclusions": "Evergreen emergency/organisational support and temporary relocation pages (rolling, no dated new call), news/alerts, jobs/consultancies, grantee stories excluded.",
+      "methods": "Opened supplied page; WordPress REST API: all 57 posts 2025-12-17..2026-12-16 and all 6 posts in monthly window reviewed by title/date - none a new grant call; WP search 'grant call'/'call for proposals' for older dated calls (latest 2023-03-20; Turkey institutional call 2021-05-18).",
+      "archive_urls": [
+        "https://protectdefenders.eu/news-and-resources/",
+        "https://protectdefenders.eu/wp-json/wp/v2/posts?after=2025-12-16T00:00:00&before=2026-12-17T00:00:00&per_page=100"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Complete annual/monthly post review found no dated new grant call; support is rolling/evergreen via request forms.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML/WP API easy, no OCR. Evergreen page gives indicative amounts (individual max EUR 10,000 avg 3,000; organisational max 15,000, 40-50k partial) but no deadline/cycle fields - poor fit for dated import schema; better as static evergreen listing. Global incl. MENA/Egypt defenders eligible. Low duplication; monitor WP API for rare calls."
+    },
+    {
+      "source_id": "SRC-166",
+      "source_name": "Pulitzer Center, Global Reporting Grants",
+      "original_url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/global-reporting-grants",
+      "actual_urls": [
+        "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/global-reporting-grants"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Thematic grants (e.g. Gender Equality Grant listed by STGM 2026-07-20) are separate from the listed Global Reporting Grants source and not counted here; grantee stories excluded.",
+      "methods": "Supplied official URL returns HTTP 403 / Cloudflare 'Just a moment' challenge via direct fetch and sitemap; not bypassed. Secondary sources quoting the official page (checked Oct-Nov 2026) and STGM listing consistently describe Global Reporting Grants as rolling, no deadline, worldwide, typically USD 5,000-10,000 - i.e. evergreen with no dated new call observed, but official archive could not be reviewed to prove zero.",
+      "archive_urls": [],
+      "limitations": "Official site bot-blocked (403/Cloudflare); annual and monthly exact counts cannot be reliably established from secondary sources alone, hence Unknown (not zero).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 Forbidden on supplied URL and /sitemap.xml, Cloudflare challenge page. Alternative: STGM mirror summary https://www.stgm.org.tr/en/pulitzer-center-gender-equality-grant (thematic, not this programme). Needs live-browser check.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML grant page (when accessible); amount range, eligibility (staff/freelance journalists worldwide incl. Egypt/MENA, no topic/location restriction), rolling deadline field would be empty/rolling, application link provided. High Egypt eligibility but evergreen/rolling = weak dated-call source; duplication risk with aggregators reposting it. Maintenance: bot protection raises scraping cost."
+    },
+    {
+      "source_id": "SRC-147",
+      "source_name": "Spencer Foundation Small Research Grants",
+      "original_url": "https://www.spencer.org/grant_types/small-research-grant/",
+      "actual_urls": [
+        "https://www.spencer.org/grant_types/small-research-grant/",
+        "https://www.spencer.org/application-deadlines",
+        "https://www.spencer.org/news"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Occasional",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Other Spencer programmes (Large, Racial Equity, Vision, RPP, fellowships) excluded - source is Small Research Grants only; Oct 2026 strategic-refresh announcement is not a call.",
+      "methods": "Official programme page: up to USD 50,000, applications twice per year, now closed, no new competitions Jan-Jun 2027, refreshed approach expected Jun 2027. Application Deadlines page lists Small as closed; News page Nov-Dec 2026 has no call. External university listing (Yale) records 2026 cycle: applications open 2026-01-26, deadline 2026-04-15. Whether a second 2026 cycle opened could not be verified on official archive (no dated archive), so annual is a verified minimum of 1; twice-yearly cap keeps band Occasional (1-3) regardless. Latest date left empty because a possible second cycle cannot be excluded; observed opening 2026-01-26.",
+      "archive_urls": [
+        "https://www.spencer.org/application-deadlines",
+        "https://www.spencer.org/news"
+      ],
+      "limitations": "No official dated call archive; second 2026 cycle unverifiable. Monthly zero is firm: closed status + Oct 27 2026 refresh notice + no Nov-Dec news.",
+      "monthly_evidence": [],
+      "zero_reason": "Programme closed throughout monthly window; no new competition announced (pause through Jun 2027).",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML programme page + PDF + SmartSimple portal RFP; no OCR. Provides amount, eligibility (doctorate PI via nonprofit/public institution, international incl. Egypt/MENA, English/USD), sector=education research, deadline when open, official/application links - good schema completeness. Low volume, low duplication, low maintenance; monitor deadlines page."
+    },
+    {
+      "source_id": "SRC-159",
+      "source_name": "STGM Grant Announcements",
+      "original_url": "https://www.stgm.org.tr/en/grant-announcements",
+      "actual_urls": [
+        "https://www.stgm.org.tr/en/grant-announcements",
+        "https://www.stgm.org.tr/en/grant-announcements?field_basvuru_durumu_value=0"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 52,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-09",
+      "latest_title": "Ortaklaşa: Culture, Dialogue and Support Program Project Proposal Call",
+      "latest_url": "https://www.stgm.org.tr/en/ortaklasa-culture-dialogue-and-support-program-project-proposal-call",
+      "count_month": 3,
+      "exclusions": "In annual sample excluded scholarships/fellowships, awards/competitions, incubation without grant, implementing-partner/procurement calls (WFP/UNHCR), evergreen fund pages; Turkish duplicates not double-counted (English listing used).",
+      "methods": "Drupal listing: all 28 open announcements (pages 0-1) + closed pages 0-5 (108) fetched; each detail page article:published_time meta extracted (136 pages, slow site ~2-3s/page). Listing sorted by deadline; latest closed batch published 2026-11-09, latest open batch 2026-12-09, so monthly window contains exactly the 3 Dec-9 items. Annual sample Feb-Dec 2026 alone contains well over 52 qualifying grant announcements after exclusions, conclusively Weekly or more; exact annual total not counted (minimum reported). Card dates are deadlines, not publish dates - publish date taken from detail meta.",
+      "archive_urls": [
+        "https://www.stgm.org.tr/en/grant-announcements?field_basvuru_durumu_value=1",
+        "https://www.stgm.org.tr/en/grant-announcements?field_basvuru_durumu_value=0"
+      ],
+      "limitations": "Exact annual total not enumerated (closed archive has many pages); 52+ verified minimum establishes frequency. Export endpoint returned empty workbook.",
+      "monthly_evidence": [
+        {
+          "title": "Ortaklaşa: Culture, Dialogue and Support Program Project Proposal Call",
+          "date": "2026-12-09",
+          "url": "https://www.stgm.org.tr/en/ortaklasa-culture-dialogue-and-support-program-project-proposal-call",
+          "reference": "deadline 2026-12-18"
+        },
+        {
+          "title": "Applications for the Grant Assistance for Grassroots Projects Program of the Embassy of Japan are ongoing",
+          "date": "2026-12-09",
+          "url": "https://www.stgm.org.tr/en/applications-grant-assistance-grassroots-projects-program-embassy-japan-are-ongoing",
+          "reference": ""
+        },
+        {
+          "title": "The Third Cycle Applications for the STDV Organizational Empowerment Fund Have Started",
+          "date": "2026-12-09",
+          "url": "https://www.stgm.org.tr/en/third-cycle-applications-stdv-organizational-empowerment-fund-have-started",
+          "reference": ""
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "Site slow; /en/hibe-duyurulari/export returned empty XLSX. Detail-page meta used instead.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML cards + detail pages, structured subject/deadline/open-closed filters; no OCR. Detail pages usually give deadline, eligibility/geography, sector tags and official funder link; amount often only on funder site. Aggregator mainly Türkiye/global CSO calls - Egypt eligibility must be checked per call (many Turkey-only). High duplication risk vs official funders and other aggregators; batch publishing (~monthly batches) makes polling cheap. Strong discovery source, verify on official URL before import."
+    },
+    {
+      "source_id": "SRC-131",
+      "source_name": "The Pollination Project",
+      "original_url": "https://thepollinationproject.org/apply/",
+      "actual_urls": [
+        "https://thepollinationproject.org/apply/"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen rolling Daily Grants page excluded per methodology (no dated new call announcement); Nov 30 closing / Jan 1 reopening notices are reminders of the rolling intake, not a new call; grantee stories excluded.",
+      "methods": "Official apply page read in full (crawled 2026-12-17): rolling applications, brief year-end closure, closes Nov 30, reopens Jan 1 2027, monthly review. No dated 2026 call announcement; programme is continuous.",
+      "archive_urls": [],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "No new dated call in monthly window; intake closed Nov 30 for the year, reopening 2027-01-01.",
+      "errors_and_alternatives": "Direct fetch returned 403; official page content obtained via crawler fetch. Application portal: https://thepollinationproject.smapply.us/prog/daily_grants_program/",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "HTML evergreen page; amount not stated on apply page (seed grants up to USD 500 per programme descriptions), eligibility worldwide incl. Egypt (individuals/informal groups/early nonprofits, volunteer-led, project budget <USD 10,000), no fixed deadline (rolling, Nov 30 annual close), application link provided. Poor dated-schema fit; static evergreen listing. Low maintenance."
+    },
+    {
+      "source_id": "SRC-132",
+      "source_name": "The Rufford Foundation",
+      "original_url": "https://www.rufford.org/about/",
+      "actual_urls": [
+        "https://www.rufford.org/about/",
+        "https://apply.ruffordsmallgrants.org/help/faqs",
+        "https://apply.ruffordsmallgrants.org/help/eligibility"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen rolling Small Grants programme (4 stages) excluded - no dated new call; funded-project pages/news excluded.",
+      "methods": "About page + official application portal FAQ/criteria/country eligibility read: 'There are no deadlines, you can apply at any time of year', one application per 12 months, stages GBP 7,000/8,000/12,000/18,000. No dated call announcement in annual/monthly windows.",
+      "archive_urls": [
+        "https://apply.ruffordsmallgrants.org/help/faqs"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Rolling programme with no deadlines; no new dated call published in window.",
+      "errors_and_alternatives": "www.rufford.org/news/ returned Cloudflare 'Just a moment' challenge; grant programme pages and apply portal accessible, which are the relevant sections.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://apply.ruffordsmallgrants.org/help/faqs (programme rules) instead of /about/",
+      "extraction_notes": "HTML portal, Word form-questions download; no OCR. Provides amounts by stage, eligibility (early-career conservationists, project in eligible country - Egypt explicitly eligible), sector=conservation, no deadline (rolling), application link. Evergreen/static listing fit; low duplication, low maintenance."
+    },
+    {
+      "source_id": "SRC-151",
+      "source_name": "U.S. Grants.gov",
+      "original_url": "https://www.grants.gov/search-grants",
+      "actual_urls": [
+        "https://www.grants.gov/search-grants",
+        "https://api.grants.gov/v1/api/search2"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 127,
+      "annual_count_is_minimum": true,
+      "frequency": "Weekly or more",
+      "latest_date": "2026-12-16",
+      "latest_title": "Fiscal Year 2027 NOAA B-WET Program Competition for Multiple Regions",
+      "latest_url": "https://www.grants.gov/search-results-detail/364424",
+      "count_month": 127,
+      "exclusions": "Forecasted opportunities excluded (not yet open for application); procurement-contract instrument (PC) excluded - none in monthly window; duplicates checked by opportunity number (none). Grants, cooperative agreements and other assistance included per listed global scope.",
+      "methods": "Official public API POST api.grants.gov/v1/api/search2, oppStatuses=posted|closed|archived, fundingInstruments=G|CA|O, sortBy=openDate|desc, rows=3000; filtered openDate (posting date, verified against fetchOpportunity postingDate) 2026-11-16..2026-12-16 inclusive = 127 unique opportunity numbers (117 posted, 9 closed, 1 archived). Monthly subset alone exceeds 52, so Weekly or more conclusive; annual reported as verified minimum.",
+      "archive_urls": [
+        "https://www.grants.gov/search-grants"
+      ],
+      "limitations": "",
+      "monthly_evidence": [
+        {
+          "title": "Fiscal Year 2027 NOAA B-WET Program Competition for Multiple Regions",
+          "date": "2026-12-16",
+          "url": "https://www.grants.gov/search-results-detail/364424",
+          "reference": "NOAA-SEC-OED-2027-35058"
+        },
+        {
+          "title": "Upward Bound Program (UB)",
+          "date": "2026-12-16",
+          "url": "https://www.grants.gov/search-results-detail/364426",
+          "reference": "ED-GRANT-27-014"
+        },
+        {
+          "title": "Cooperative Agreement for Affiliated Partner with the South Florida and Caribbean Cooperative Ecosystem Studies Unit (CESU)",
+          "date": "2026-12-16",
+          "url": "https://www.grants.gov/search-results-detail/364425",
+          "reference": "G27AS00091"
+        },
+        {
+          "title": "Solid fuel Oxidation Leveraging Increased power and energy Density by Design (SOLIDD)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/364408",
+          "reference": "DE-FOA-0003669"
+        },
+        {
+          "title": "Solid fuel Oxidation Leveraging Increased power and energy Density by Design SBIR/STTR (SOLIDD SBIR/STTR)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/364409",
+          "reference": "DE-FOA-0003670"
+        },
+        {
+          "title": "INnovations in Qubit Science for Fault Tolerant Quantum Computing (INQS)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/364407",
+          "reference": "FA955027S003"
+        },
+        {
+          "title": "Centers of Excellence in Genomic Science (RM1 Clinical Trial Optional)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/360642",
+          "reference": "PAR-28-064"
+        },
+        {
+          "title": "Interdisciplinary Research Networks to Advance Biomedical Research on Resilience and Health Optimization (U24 Clinical Trial Not Allowed)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/360645",
+          "reference": "RFA-AT-28-001"
+        },
+        {
+          "title": "National Centers for Biomedical Imaging and Bioengineering (NCBIB) (P41 Clinical Trials Optional)",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/362722",
+          "reference": "PAR-28-096"
+        },
+        {
+          "title": "Nuclear Reactor Safety Training and Workforce Development Program",
+          "date": "2026-12-15",
+          "url": "https://www.grants.gov/search-results-detail/364410",
+          "reference": "DE-FOA-0003656"
+        },
+        {
+          "title": "Cultural Property Agreement Implementation Grants",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/364393",
+          "reference": "CPAIG2027"
+        },
+        {
+          "title": "Limited Competition for the Continuation of the National Consortium on Alcohol and Neurodevelopment in Adolescence (NCANDA) Research Project Sites  (U01 Clinical Trials Optional)",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/358940",
+          "reference": "RFA-AA-28-008"
+        },
+        {
+          "title": "Cancer Center Support Grants (CCSGs) for NCI-designated Cancer Centers (P30 Clinical Trial Optional)",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/361439",
+          "reference": "PAR-28-044"
+        },
+        {
+          "title": "Single Source for the Continuation of the National Consortium on Alcohol and Neurodevelopment in Adolescence (NCANDA)  Data Analysis Resource (U24 Clinical Trials Optional)",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/358942",
+          "reference": "RFA-AA-28-010"
+        },
+        {
+          "title": "Single Source for the Continuation of the National Consortium on Alcohol and Neurodevelopment in Adolescence (NCANDA) Administrative Resource (U24 Clinical Trials Optional)",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/358941",
+          "reference": "RFA-AA-28-009"
+        },
+        {
+          "title": "Strengthening Community Colleges Training Grants (Round 7)",
+          "date": "2026-12-14",
+          "url": "https://www.grants.gov/search-results-detail/364395",
+          "reference": "FOA-ETA-27-12"
+        },
+        {
+          "title": "Network of the National Library of Medicine Regional Medical Libraries (UG4 Clinical Trial Not Allowed)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/361284",
+          "reference": "RFA-LM-28-002"
+        },
+        {
+          "title": "Childhood Asthma in Urban Settings Clinical Research Network (UM1 Clinical Trial Required)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/362950",
+          "reference": "RFA-AI-28-007"
+        },
+        {
+          "title": "Limited Competition: NIMHD Initiative for Improving American Indian and Alaska Native Cancer Outcomes (U19 - Clinical Trial Optional)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/363217",
+          "reference": "RFA-MD-27-001"
+        },
+        {
+          "title": "WATER RESOURCES RESEARCH ACT PROGRAM NATIONAL COMPETITIVE GRANTS (PER &ndash; AND POLYFLUOROALKYL SUBSTANCES (PFAS))",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/364380",
+          "reference": "G27AS00172"
+        },
+        {
+          "title": "Data Sharing for Demographic Research Infrastructure Program (R24 Clinical Trial Not Allowed)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/360582",
+          "reference": "RFA-HD-28-007"
+        },
+        {
+          "title": "National Estuarine Research Reserve System (NERRS) Land Acquisition and Construction Program for Fiscal Year 2027",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/364383",
+          "reference": "NOAA-NOS-OCM-2027-35150"
+        },
+        {
+          "title": "FY 2026 Competitive Funding Opportunity: Accelerating Innovative Mobility Program",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/364376",
+          "reference": "FTA-2026-013-TRI-AIM"
+        },
+        {
+          "title": "Network of the National Library of Medicine Coordinating Center (U24 Clinical Trial Optional)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/361282",
+          "reference": "RFA-LM-28-003"
+        },
+        {
+          "title": "Network of the National Library of Medicine Training Center (U24 Clinical Trial Not Allowed)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/361281",
+          "reference": "RFA-LM-28-004"
+        },
+        {
+          "title": "OJP FY 2026 Special Attorneys Program Round 13",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/364375",
+          "reference": "O-BJA-2026-172838"
+        },
+        {
+          "title": "Chesapeake Bay Program 2027/28 Submerged Aquatic Vegetation Aerial Survey",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/364378",
+          "reference": "EPA-R3-CBP-26-04"
+        },
+        {
+          "title": "Integrated Viral Hepatitis Surveillance, Testing, Treatment, and Prevention Programs for Health Departments (IVH-STTP)",
+          "date": "2026-12-11",
+          "url": "https://www.grants.gov/search-results-detail/362731",
+          "reference": "CDC-RFA-PS-27-0009"
+        },
+        {
+          "title": "High-Priority Research in Tobacco Regulatory Science (R01 Clinical Trial Optional)",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/360546",
+          "reference": "RFA-OD-27-007"
+        },
+        {
+          "title": "NEA Grants for Arts Projects 1, FY 2028",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/364363",
+          "reference": "2027NEA01GAP1"
+        },
+        {
+          "title": "NEA Research Labs, FY 2028",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/364365",
+          "reference": "2027NEA01RESEARCHLABS"
+        },
+        {
+          "title": "NEA Research Grants in the Arts, FY 2028",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/364364",
+          "reference": "2027NEA01RESEARCHGRANTS"
+        },
+        {
+          "title": "Field Initiated Projects Program (Research)",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/363972",
+          "reference": "HHS-2027-ACL-NIDILRR-IFRE-0303"
+        },
+        {
+          "title": "Field Initiated Projects Program (Development)",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/363971",
+          "reference": "HHS-2027-ACL-NIDILRR-IFDV-0304"
+        },
+        {
+          "title": "HIV Care Grant Program - Part B States/Territories Formula and AIDS Drug Assistance Program Formula and AIDS Drug Assistance Program Supplemental Awards: Pacific Islands Jurisdictions",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/363275",
+          "reference": "HRSA-27-064"
+        },
+        {
+          "title": "HIV Care Grant Program - Part B States/Territories Formula and AIDS Drug Assistance Program Formula and AIDS Drug Assistance Program Supplemental Awards",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/363160",
+          "reference": "HRSA-27-063"
+        },
+        {
+          "title": "AIDS Drug Assistance Program (ADAP) Emergency Relief Funds (ERF)",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/363159",
+          "reference": "HRSA-27-077"
+        },
+        {
+          "title": "SMART FY26 Invited to Apply - Keep Young Athletes Safe Continuation",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/364370",
+          "reference": "O-SMART-2026-172840"
+        },
+        {
+          "title": "SMART FY 2026 Maintenance and Operation of the Dru Sjodin National Sex Offender Public Website (NSOPW) - Invited to Apply",
+          "date": "2026-12-10",
+          "url": "https://www.grants.gov/search-results-detail/364368",
+          "reference": "O-SMART-2026-172841"
+        },
+        {
+          "title": "OJJDP FY 2024 &amp; FY 2025 Invited to Apply - Prison Rape Elimination Act (PREA) Reallocation Program",
+          "date": "2026-12-09",
+          "url": "https://www.grants.gov/search-results-detail/364358",
+          "reference": "O-OJJDP-2025-172837"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+          "date": "2026-12-09",
+          "url": "https://www.grants.gov/search-results-detail/363421",
+          "reference": "HRSA-27-008"
+        },
+        {
+          "title": "FY 2027 Sports Visitor Program",
+          "date": "2026-12-09",
+          "url": "https://www.grants.gov/search-results-detail/364360",
+          "reference": "DFOP0020063"
+        },
+        {
+          "title": "21st Century Conservation Service Corps &ndash; National Youth and Veteran Cooperative Agreements",
+          "date": "2026-12-09",
+          "url": "https://www.grants.gov/search-results-detail/364361",
+          "reference": "P27AS00106"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+          "date": "2026-12-09",
+          "url": "https://www.grants.gov/search-results-detail/363777",
+          "reference": "HRSA-27-009"
+        },
+        {
+          "title": "Cooperative Program for Modeling Clinical Transplantation (CPMCT) (U01 Clinical Trial Not Allowed)",
+          "date": "2026-12-08",
+          "url": "https://www.grants.gov/search-results-detail/361831",
+          "reference": "RFA-AI-28-030"
+        },
+        {
+          "title": "The NIDDK Inflammatory Bowel Disease Genetics Consortium (IBDGC) Data Coordinating Center (U24 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/360622",
+          "reference": "RFA-DK-28-215"
+        },
+        {
+          "title": "The NIDDK Inflammatory Bowel Disease Genetics Consortium (IBDGC) Genomic Research Centers (U01 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/360621",
+          "reference": "RFA-DK-28-212"
+        },
+        {
+          "title": "Centers without Walls for mechanisms of neurodegeneration in Alzheimer's disease-related dementias (ADRD) (RM1 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/361452",
+          "reference": "RFA-NS-28-015"
+        },
+        {
+          "title": "Exposomic Contributions to ADRD Pathology and Resilience (R61/R33 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/361451",
+          "reference": "RFA-NS-28-018"
+        },
+        {
+          "title": "Integrative Neuroscience Initiative on Alcoholism (INIA) Consortia Administrative Resource Core (U24 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/358821",
+          "reference": "RFA-AA-28-005"
+        },
+        {
+          "title": "Integrative Neuroscience Initiative on Alcoholism (INIA) Consortia Research Resource (U24 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/358826",
+          "reference": "RFA-AA-28-006"
+        },
+        {
+          "title": "Integrative Neuroscience Initiative on Alcoholism (INIA) Consortia (U01 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/358827",
+          "reference": "RFA-AA-28-007"
+        },
+        {
+          "title": "BRAIN Initiative: Brain Behavior Quantification and Synchronization &ndash; Transformative Research on Behavior at the Organismal Level (U01 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/361205",
+          "reference": "RFA-DA-28-014"
+        },
+        {
+          "title": "NIH Blueprint Initiative: Tools for Germline Gene Editing in the Nervous System (U01 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/362313",
+          "reference": "RFA-DA-28-015"
+        },
+        {
+          "title": "Ancillary Studies to Ongoing Clinical Projects (RP1 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/359073",
+          "reference": "PAR-28-102"
+        },
+        {
+          "title": "NCI Research Specialist Award for Core and Laboratory-based Scientists (R50 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/362276",
+          "reference": "PAR-28-069"
+        },
+        {
+          "title": "F27AS00018 Sea Duck Joint Venture FY27 Competitive Grants",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/364351",
+          "reference": "F27AS00018"
+        },
+        {
+          "title": "NIDDK Disease Research and Translational Core Centers (P30 Clinical Trial Optional)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/363052",
+          "reference": "RFA-DK-28-112"
+        },
+        {
+          "title": "HEAL Initiative: Pain Management Effectiveness Research Network: Clinical Trial Planning and Implementation Cooperative Agreement (UG3/UH3 Clinical Trial Required)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/360385",
+          "reference": "RFA-NS-28-017"
+        },
+        {
+          "title": "Clinical Data, Safety, and Statistical Centers (CDSSC) (UM1 Clinical Trial Not Allowed)",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/362957",
+          "reference": "RFA-AI-28-006"
+        },
+        {
+          "title": "OJJDP FY 2026 Invited to Apply - Children's Advocacy Centers National Subgrants Program",
+          "date": "2026-12-07",
+          "url": "https://www.grants.gov/search-results-detail/364352",
+          "reference": "O-OJJDP-2026-172836"
+        },
+        {
+          "title": "Advancing Real-Time Control and Optimization in Small- and Medium- Size Water Treatment Systems Using Super Intelligence",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364346",
+          "reference": "EPA-OA-OASES-26-13"
+        },
+        {
+          "title": "Mechanistic Toxicology of METALS: Metal Exposure, Transport, Action, Localization, and Susceptibility (RP1 Clinical Trial Not Allowed)",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/363861",
+          "reference": "RFA-ES-27-009"
+        },
+        {
+          "title": "OJJDP FY 2026 Invited to Apply - Regional Children&rsquo;s Advocacy Centers Program",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364348",
+          "reference": "O-OJJDP-2026-172835"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 AmeriCorps State and National Native Nations Grants",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364241",
+          "reference": "AC-12-04-2026"
+        },
+        {
+          "title": "Clinical Trials Conducted within NIH-Funded Clinical Trial Research Networks (UG3/UH3 Clinical Trial Required)",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/361522",
+          "reference": "PAR-28-087"
+        },
+        {
+          "title": "Pragmatic Trials Conducted in Health Care and Public Health Settings (UG3/UH3 Clinical Trial Required)",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/362108",
+          "reference": "PAR-28-010"
+        },
+        {
+          "title": "BRAIN Initiative: Data Archives for the BRAIN Initiative (R24 Clinical Trial Optional)",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/361448",
+          "reference": "RFA-MH-28-100"
+        },
+        {
+          "title": "Annual Program Statement (APS) for Fiscal Year 2027",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364343",
+          "reference": "PDS-TUNIS-FY2027-01"
+        },
+        {
+          "title": "Designing Materials to Revolutionize and Engineer our Future (DMREF)",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364347",
+          "reference": "27-504"
+        },
+        {
+          "title": "National Priorities: Assessing the Occurrence and Characteristics of Micro- and Nanoplastics in Drinking Water",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364344",
+          "reference": "EPA-OA-OASES-26-11"
+        },
+        {
+          "title": "Recovery and Recycling of Critical Minerals from Waste Materials",
+          "date": "2026-12-04",
+          "url": "https://www.grants.gov/search-results-detail/364345",
+          "reference": "EPA-OA-OASES-26-12"
+        },
+        {
+          "title": "Innovation Grants to Nurture Initial Translational Efforts (IGNITE): Assay Development and Therapeutic Agent Identification (R61/R33 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/361369",
+          "reference": "PAR-28-054"
+        },
+        {
+          "title": "Research Resource for a National Swine Resource and Research Center (U42 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/362278",
+          "reference": "PAR-28-018"
+        },
+        {
+          "title": "Morris K. Udall Discovery Centers without Walls (DCWoW) for Parkinson's Disease Research (RM1 Clinical Trial Optional)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/356204",
+          "reference": "RFA-NS-28-016"
+        },
+        {
+          "title": "NEI Collaborative Clinical Vision Research (UG1 - Clinical Trial Optional)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/361394",
+          "reference": "PAR-28-068"
+        },
+        {
+          "title": "Early-Stage Investigator Visionary Award (DP2 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/360646",
+          "reference": "PAR-28-066"
+        },
+        {
+          "title": "NEI Center Core Grant for Vision Research (P30 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/361426",
+          "reference": "PAR-28-067"
+        },
+        {
+          "title": "English Speakers Job Fair &ndash; Third Edition",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364333",
+          "reference": "PAS-MOROCCO-FY27-01"
+        },
+        {
+          "title": "Innovation Grants to Nurture Initial Translational Efforts (IGNITE): Therapeutic Agent Characterization and Preclinical Efficacy Studies (R61/R33 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/361370",
+          "reference": "PAR-28-053"
+        },
+        {
+          "title": "ClinGen Genomic Curation Expert Panels (R24 Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/359827",
+          "reference": "PAR-28-030"
+        },
+        {
+          "title": "Feasibility Studies to Inform the Design of Future Clinical Trials (R34 Clinical Trial Required)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/362101",
+          "reference": "PAR-28-011"
+        },
+        {
+          "title": "Research Council of Finland (RCF) &ndash; National Institutes of Health (NIH) Partnership Program (R01 Clinical Trial Optional)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/360639",
+          "reference": "PA-28-023"
+        },
+        {
+          "title": "Single Source: Resource Center for the Support for Research Excellence (SuRE) Program (R24 - Clinical Trial Not Allowed)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/362575",
+          "reference": "PAR-28-025"
+        },
+        {
+          "title": "Port of Colombo Digitalization Project",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364308",
+          "reference": "DFOP0020022"
+        },
+        {
+          "title": "Data Driven Approaches to Crime and Traffic Safety (&ldquo;DDACTS&rdquo;) 2.0",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364340",
+          "reference": "NHTSA-693JJ927R000014-FY27"
+        },
+        {
+          "title": "Accelerated Bachelor's to PhD (AccelPhD)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364341",
+          "reference": "27-503"
+        },
+        {
+          "title": "NASA Innovative Advanced Concepts (NIAC) Phase III",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364332",
+          "reference": "NNH26ZTR001N-27NIAC-A3"
+        },
+        {
+          "title": "BJA FY 2026 Bridging Immigration-Related Deficits Experienced Nationwide Program: Memphis Safe Initiative Invitation to Apply (Tennessee Bureau of Investigation)",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/364342",
+          "reference": "O-BJA-2026-172834"
+        },
+        {
+          "title": "Tribal Maternal, Infant, and Early Childhood Home Visiting Program: Development and Implementation Grants",
+          "date": "2026-12-03",
+          "url": "https://www.grants.gov/search-results-detail/363222",
+          "reference": "HHS-2027-ACF-ECD-TH-0003"
+        },
+        {
+          "title": "Small Business Transition Grant for New Entrepreneurs (Parent R43/R44 Clinical Trial Optional)",
+          "date": "2026-12-02",
+          "url": "https://www.grants.gov/search-results-detail/362576",
+          "reference": "PAR-27-039"
+        },
+        {
+          "title": "Single Source: Coordinating Center (CC) for the Small Cell Lung Cancer (SCLC) Consortium (U24 Clinical Trial Not Allowed)",
+          "date": "2026-12-02",
+          "url": "https://www.grants.gov/search-results-detail/361606",
+          "reference": "PAR-28-032"
+        },
+        {
+          "title": "FSIS FERN Cooperative Agreement Program  - Proficiency Testing",
+          "date": "2026-12-02",
+          "url": "https://www.grants.gov/search-results-detail/364329",
+          "reference": "12022026"
+        },
+        {
+          "title": "Frontier Advancement in Scalable Technologies for Energy Resilience (FASTER)",
+          "date": "2026-12-02",
+          "url": "https://www.grants.gov/search-results-detail/364330",
+          "reference": "DE-FOA-0003642"
+        },
+        {
+          "title": "Small Business Transition Grant for New Entrepreneurs (Parent R41/R42 Clinical Trial Optional)",
+          "date": "2026-12-02",
+          "url": "https://www.grants.gov/search-results-detail/362577",
+          "reference": "PAR-27-040"
+        },
+        {
+          "title": "OJP FY 2026 Invited to Apply Kayla Hamilton Grant Program",
+          "date": "2026-12-01",
+          "url": "https://www.grants.gov/search-results-detail/364328",
+          "reference": "O-OVC-2026-172830"
+        },
+        {
+          "title": "FY26 (2) Congressional Directed Spending 2",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/364321",
+          "reference": "SB-OCFCS-26-002"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/363419",
+          "reference": "HRSA-27-006"
+        },
+        {
+          "title": "FY 2027 National Infrastructure Investments",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/364322",
+          "reference": "DOT-OST-27-A933-001"
+        },
+        {
+          "title": "Collaborations in Artificial Intelligence and Geosciences (CAIG)",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/364326",
+          "reference": "25-530"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/363420",
+          "reference": "HRSA-27-007"
+        },
+        {
+          "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+          "date": "2026-11-30",
+          "url": "https://www.grants.gov/search-results-detail/364299",
+          "reference": "HRSA-27-113"
+        },
+        {
+          "title": "U.S. Mission to the Kingdom of Bahrain Annual Program Statement (Public Diplomacy Small Grants Program)",
+          "date": "2026-11-25",
+          "url": "https://www.grants.gov/search-results-detail/364307",
+          "reference": "DOS-MANAMA-PD-2027-001"
+        },
+        {
+          "title": "NEA Jazz Masters Tribute Concert and Related Events, FY 2027",
+          "date": "2026-11-24",
+          "url": "https://www.grants.gov/search-results-detail/364303",
+          "reference": "NEAPS2605"
+        },
+        {
+          "title": "Cooperative Agreement for affiliated Partner with Rocky Mountain Cooperative Ecosystem Studies Unit",
+          "date": "2026-11-24",
+          "url": "https://www.grants.gov/search-results-detail/364305",
+          "reference": "G27AS00041"
+        },
+        {
+          "title": "ROSES 2025: E.3 Space Biology: Research Studies",
+          "date": "2026-11-24",
+          "url": "https://www.grants.gov/search-results-detail/364304",
+          "reference": "NNH25ZDA001N-SBR"
+        },
+        {
+          "title": "ROSES 2025: B.9 Heliophysics Flight Opportunities in Research and Technology",
+          "date": "2026-11-23",
+          "url": "https://www.grants.gov/search-results-detail/364302",
+          "reference": "NNH25ZDA001N-HFORT"
+        },
+        {
+          "title": "Food for Peace International Food Relief Partnership Shelf-Stable Food Commodity Production, Packaging, and Stockpiling",
+          "date": "2026-11-23",
+          "url": "https://www.grants.gov/search-results-detail/364301",
+          "reference": "USDA-FAS-10627-0700-25-26-P"
+        },
+        {
+          "title": "Facilitating Behavior Change Training for Trainers",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/364298",
+          "reference": "27CS30"
+        },
+        {
+          "title": "HIV/AIDS Clinical Trials Network Leadership and Operations Centers (UM1 Clinical Trial Required)",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/361815",
+          "reference": "RFA-AI-28-001"
+        },
+        {
+          "title": "FY 2027 Build to Scale Notice of Funding Opportunity",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/364206",
+          "reference": "EDA-B2S-2027"
+        },
+        {
+          "title": "HIV/AIDS Clinical Trials Network Statistical and Data Management Centers (UM1 Clinical Trial Required)",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/361816",
+          "reference": "RFA-AI-28-003"
+        },
+        {
+          "title": "HIV/AIDS Clinical Trials Network Laboratory Centers (UM1 Clinical Trial Required)",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/361820",
+          "reference": "RFA-AI-28-002"
+        },
+        {
+          "title": "HIV/AIDS Clinical Trials Network Clinical Trials Units (UM1 Clinical Trial Required)",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/361821",
+          "reference": "RFA-AI-28-004"
+        },
+        {
+          "title": "OJP FY 2026 Special Attorneys Program Round 12",
+          "date": "2026-11-20",
+          "url": "https://www.grants.gov/search-results-detail/364297",
+          "reference": "O-BJA-2026-172819"
+        },
+        {
+          "title": "Foundational Research in Robotics (FRR)",
+          "date": "2026-11-19",
+          "url": "https://www.grants.gov/search-results-detail/364294",
+          "reference": "27-501"
+        },
+        {
+          "title": "Addressing Uncertainties in the Evidence for Health Effects of Lower Air Pollution Exposures",
+          "date": "2026-11-19",
+          "url": "https://www.grants.gov/search-results-detail/364291",
+          "reference": "EPA-OA-OASES-26-10"
+        },
+        {
+          "title": "Research for PFAS Destruction in Environmental Media",
+          "date": "2026-11-19",
+          "url": "https://www.grants.gov/search-results-detail/364290",
+          "reference": "EPA-OA-OASES-26-09"
+        },
+        {
+          "title": "IVV-FT-OPP-11192026112006",
+          "date": "2026-11-19",
+          "url": "https://www.grants.gov/search-results-detail/364292",
+          "reference": "IVV-FT-OPP-11192026112006"
+        },
+        {
+          "title": "Facilitator Training for Victim Offender Dialogue",
+          "date": "2026-11-19",
+          "url": "https://www.grants.gov/search-results-detail/364293",
+          "reference": "27PR34C1"
+        },
+        {
+          "title": "Cooperative Agreement for affiliated Partner with Californian Cooperative Ecosystem Studies Unit",
+          "date": "2026-11-18",
+          "url": "https://www.grants.gov/search-results-detail/364288",
+          "reference": "G27AS00063"
+        },
+        {
+          "title": "ROSES 2025: D.11 U.S. Contributions to Ariel Preparatory Science",
+          "date": "2026-11-18",
+          "url": "https://www.grants.gov/search-results-detail/364280",
+          "reference": "NNH25ZDA001N-USCAPS"
+        },
+        {
+          "title": "WATER RESOURCES RESEARCH ACT PROGRAM ANNUAL BASE GRANTS",
+          "date": "2026-11-17",
+          "url": "https://www.grants.gov/search-results-detail/364278",
+          "reference": "G27AS00170"
+        },
+        {
+          "title": "Evidence-Informed Practices in the Management of Women&rsquo;s Prisons",
+          "date": "2026-11-17",
+          "url": "https://www.grants.gov/search-results-detail/364276",
+          "reference": "27PR30C1"
+        },
+        {
+          "title": "DOJ FY 2026 Invited to Apply &ndash; Model Cities Initiative (MCI)",
+          "date": "2026-11-17",
+          "url": "https://www.grants.gov/search-results-detail/364275",
+          "reference": "O-BJA-2026-172814"
+        },
+        {
+          "title": "Fiscal Years 2025 and 2026 Congestion Relief Program",
+          "date": "2026-11-17",
+          "url": "https://www.grants.gov/search-results-detail/364277",
+          "reference": "FHWA-CRPP-27-001"
+        },
+        {
+          "title": "Research Facilities Act Program",
+          "date": "2026-11-16",
+          "url": "https://www.grants.gov/search-results-detail/364271",
+          "reference": "USDA-NIFA-OP-012541"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "extraction_notes": "Excellent structured API (search2 + fetchOpportunity, no auth): amount ceiling/floor, deadline, eligible applicant types/countries text, category/sector, agency, official/application links - best schema completeness in batch, no OCR. Scope is US federal; Egypt/MENA eligibility only where notice permits foreign applicants (check eligibility text per notice; many US-only) - do not narrow source, filter at import. Very high volume; duplication low within source (unique numbers), maintenance low via API polling by openDate."
+    },
+    {
+      "source_id": "SRC-172",
+      "source_name": "UN Trust Fund to End Violence against Women and Girls",
+      "original_url": "https://grants.untf.unwomen.org/",
+      "actual_urls": [
+        "https://untf.unwomen.org/en/grant-giving/call-for-proposals"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "2025-09-18",
+      "latest_title": "2025 Call for Proposals: Resourcing Resilience - Investing in Civil Society Leadership to End Violence against Women and Girls",
+      "latest_url": "https://untf.unwomen.org/en/grant-giving/call-for-proposals",
+      "count_month": 0,
+      "exclusions": "2026 cohort/grantee announcements (Cycle 29, selected through 2025 call), portfolio briefs and news excluded.",
+      "methods": "Supplied GMS URL shows system-maintenance notice; official UNTF call-for-proposals page read in full: 2025 call opened 2025-09-18, closed 2025-11-19, outcomes May 2026, next call expected mid-2027. Hence no qualifying call in annual or monthly windows.",
+      "archive_urls": [
+        "https://untf.unwomen.org/en/grant-giving/call-for-proposals"
+      ],
+      "limitations": "",
+      "monthly_evidence": [],
+      "zero_reason": "Last call opened 2025-09-18 (before annual window); next expected mid-2027.",
+      "errors_and_alternatives": "https://grants.untf.unwomen.org/ returns maintenance notice (contact untfgms@unwomen.org); official programme page used instead.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://untf.unwomen.org/en/grant-giving/call-for-proposals",
+      "extraction_notes": "HTML call page + PDF guidelines; GMS portal for applications. Provides amount (up to USD 800,000 max grant in 2025 call, 4-year), deadline, eligibility (civil society/women-led orgs in eligible countries incl. Arab States/North Africa - Egypt eligibility per call country list), sector=VAW/G, official/application links. Very low frequency (multi-year cycle) but high value; low duplication/maintenance, poll call page."
+    }
+  ]
+}

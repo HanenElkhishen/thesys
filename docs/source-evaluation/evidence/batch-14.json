@@ -1,0 +1,335 @@
+{
+  "batch": "batch-14",
+  "sources": [
+    {
+      "actual_procurement_urls": [
+        "https://api.ted.europa.eu/v3/notices/search"
+      ],
+      "archive_urls": [
+        "https://ted.europa.eu/en/search/result?FT=egypt&search-scope=ALL&scope=ALL&onlyLatestVersions=false&facet.buyer-country=OTH"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Monthly API query 2026-11-16..2026-12-16 returned totalNoticeCount 0.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-085",
+      "source_name": "TED Egypt search",
+      "original_url": "https://ted.europa.eu/en/search/result?FT=egypt&search-scope=ALL&scope=ALL&onlyLatestVersions=false&facet.buyer-country=OTH&sortColumn=deadline-receipt-request&sortOrder=DESC&page=1&simpleSearchRef=true",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 9,
+      "annual_count_is_minimum": false,
+      "frequency": "Quarterly",
+      "latest_date": "2026-06-08",
+      "latest_title": "Property and personal protection services for the Embassy of Switzerland in Egypt",
+      "latest_url": "https://ted.europa.eu/en/notice/-/detail/389704-2026",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "5 contract-award notices (can-standard) excluded; 5 duplicate later versions of same procedure-identifier excluded (EU Water STARS x2, AEET x3, Al Tayba x2, Kafr Buhut x2 = 5 extra versions among 14 cn-standard). Scope preserved: FT=egypt + buyer-country OTH.",
+      "methods": "TED public Search API v3 POST expert query FT~(egypt) AND buyer-country IN (OTH) AND publication-date in window, scope ALL, fields incl. notice-type/procedure-identifier; deduplicated by procedure-identifier, earliest version kept. Monthly query returned 0 notices of any type.",
+      "limitations": "Workbook URL sorts by deadline and includes all versions/awards; API query replicates its FT+OTH scope. Latest qualifying original is 2026-06-08; a 2026-07-01 notice is a duplicate version of the 2026-05-27 EU Water procedure.",
+      "extraction_notes": "Excellent: free JSON API, no key, structured fields/dates/procedure IDs; no OCR. Strong candidate if Egypt-related EU-funded tenders wanted; low volume (9/yr), buyer-country OTH facet must be replicated carefully."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://egypt.unfpa.org/en/call-for-submissions",
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "archive_urls": [
+        "https://egypt.unfpa.org/en/call-for-submissions?page=1",
+        "https://egypt.unfpa.org/en/call-for-submissions?page=2"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Newest solicitation published 2026-10-18; monthly UNGM Egypt search returned no Egypt-office notice and site listing has no newer item.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-354",
+      "source_name": "UNFPA Egypt",
+      "original_url": "https://egypt.unfpa.org/en/call-for-submissions",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 15,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-10-18",
+      "latest_title": "RFP- Multiple Long Term Agreements LTAs For Logistics and Event Management (UNFPA-EGY-00023)",
+      "latest_url": "https://egypt.unfpa.org/en/submission/rfp-multiple-long-term-agreements-ltas-logistics-and-event-management",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Duplicate Hybrid Audio-Visual RFQ listing (same UNFPA-EGY-00013, listed twice) counted once; regional UNGM notices (UNFPA-R50/ASRO) and duplicate UNGM versions excluded from minimum; EOI/asset-sale items outside window excluded.",
+      "methods": "Opened listing pages 0-2 (dates shown are closing dates, not publication - verified against item pages); cross-checked UNGM public search (agency UNFPA, beneficiary Egypt, IsActive=false) for publication dates. Top site item published 2026-10-18 on UNGM (notice 318656), deadline extended to 2026-11-24; no site/UNGM Egypt-office item published in monthly window.",
+      "limitations": "Annual exact unknown: site listing (Jan-Apr email RFQs) and UNGM (May-Oct Quantum RFQs) overlap incompletely; verified minimum 15 unique Egypt-office solicitations in annual window, so band cannot be fixed per methodology (incomplete coverage). Listing calendar dates are deadlines - must not be used as publication dates.",
+      "extraction_notes": "HTML listing + PDF/Quantum documents; easy scrape of titles/deadlines but publication dates only via UNGM; submission via Quantum portal (login) for newer RFQs. Medium maintenance."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.ungm.org/Public/Notice",
+        "https://www.unhcr.org/eg/media/request-quotation-no-rfq-cai-017-2026-provision-renovation-services-unhcrs-mb-office-cairo"
+      ],
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "Request for Quotation: No. RFQ/CAI/017/2026 - Provision of Renovation Services for UNHCR's MB Office in Cairo, Egypt",
+          "date": "2026-11-23",
+          "url": "https://www.ungm.org/Public/Notice/323340",
+          "reference": "RFQ/CAI/017/2026",
+          "type": "tender"
+        },
+        {
+          "title": "FOR THE SUPPLY AND DELIVERY OF GENUINE OEM PRINTER TONERS AND SPARE PARTS (HP AND CANON)",
+          "date": "2026-11-27",
+          "url": "https://www.ungm.org/Public/Notice/323999",
+          "reference": "RFQ/CAI/016/2026",
+          "type": "tender"
+        },
+        {
+          "title": "FOR THE ESTABLISHMENT OF A FRAMEWORK AGREEMENT FOR THE SUPPLY AND DELIVERY OF OFFICE STATIONERY ITEMS (LOT 1) AND CHILD-FRIENDLY SUPPLIES",
+          "date": "2026-11-27",
+          "url": "https://www.ungm.org/Public/Notice/324001",
+          "reference": "ITB/CAI/002/2026",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use UNGM public notice search filtered agency=UNHCR, beneficiary=Egypt instead of the stale 2021 tenders page.",
+      "source_id": "SRC-353",
+      "source_name": "UNHCR Egypt",
+      "original_url": "https://www.unhcr.org/eg/get-involved/doing-business/tenders",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 20,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-11-27",
+      "latest_title": "FOR THE SUPPLY AND DELIVERY OF GENUINE OEM PRINTER TONERS AND SPARE PARTS (HP AND CANON) (RFQ/CAI/016/2026)",
+      "latest_url": "https://www.ungm.org/Public/Notice/323999",
+      "count_month": 3,
+      "tender_count_month": 3,
+      "practice_count_month": 0,
+      "exclusions": "2 RFI/market-assessment notices excluded; 2 duplicate/reissued versions excluded (RFQ/CAI/003/2026 Jan+Feb, RFQ/CAI/002/2026 + /2); multiple-destination/global UNHCR notices excluded (Egypt beneficiary only).",
+      "methods": "Supplied page is stale (only 2021 ITBs); located current official channel: UNGM public search agency=UNHCR beneficiary=Egypt IsActive=false, published-date windows, paginated fully (annual 45 rows, 24 Egypt-exact); cross-checked UNHCR Egypt media pages (same references RFQ/CAI/013,017, RFP/CAI/001, ITB/CAI/001).",
+      "limitations": "Counts are UNGM-published Egypt notices; supplied tenders page itself has not been updated since 2021 and must not be scraped. Media pages show deadlines/extensions only, no publication dates.",
+      "extraction_notes": "UNGM HTML search (POST, anti-forgery token) with structured published dates/references; documents often ZIP. Good volume (20/yr). Medium extractability, no OCR for metadata."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "archive_urls": [
+        "https://www.ungm.org/Public/Notice"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "9207406 Invitation to Bid for Printing and Visibility Items (later cancelled)",
+          "date": "2026-11-24",
+          "url": "https://www.ungm.org/Public/Notice/323510",
+          "reference": "9207406",
+          "type": "tender"
+        },
+        {
+          "title": "For Egyptian companies only LRFP-9207609 Establish LTA for transportation",
+          "date": "2026-12-09",
+          "url": "https://www.ungm.org/Public/Notice/325219",
+          "reference": "LRFP-9207609",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "Use UNGM public notice search filtered agency=UNICEF, beneficiary=Egypt; supplied page is a static no-open-tenders notice.",
+      "source_id": "SRC-352",
+      "source_name": "UNICEF Egypt",
+      "original_url": "https://www.unicef.org/egypt/supply-and-procurement",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 21,
+      "annual_count_is_minimum": false,
+      "frequency": "Monthly",
+      "latest_date": "2026-12-09",
+      "latest_title": "For Egyptian companies only LRFP-9207609 Establish LTA for transportation",
+      "latest_url": "https://www.ungm.org/Public/Notice/325219",
+      "count_month": 2,
+      "tender_count_month": 2,
+      "practice_count_month": 0,
+      "exclusions": "Multiple-destination/global UNICEF notices, EOI and RFI notices excluded (Egypt beneficiary only, RFP/ITB only). Cancelled solicitations (9207406, 9203780) counted once at original publication; cancellation not counted separately.",
+      "methods": "Supplied page states no open tenders and has no archive; UNICEF Egypt directs verification to ungm.org. UNGM public search agency=UNICEF beneficiary=Egypt IsActive=false, annual window split to paginate fully (Apr-Dec 17 Egypt-exact + Dec2025-Mar2026 4 = 21); monthly search 12 rows, 2 Egypt-exact.",
+      "limitations": "Counts are UNGM-published Egypt notices, not the static UNICEF Egypt page. 9207406 notice title was later changed to cancellation; UNGM published date 2026-11-24 retained.",
+      "extraction_notes": "UNGM structured HTML, published dates/references, PDF attachments; good volume (21/yr). Medium extractability (search POST + token), no OCR for metadata."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://care.org.eg/?post_type=job_listing"
+      ],
+      "archive_urls": [
+        "https://care.org.eg/?post_type=job_listing&paged=2",
+        "https://care.org.eg/?post_type=job_listing&paged=3"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "Newest-first archive: all items above the October tender reissue are jobs; no tender/RFP published 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "wp-json job_listing returned 404; sitemap 403 via script. Used paginated HTML archive + site search.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-088",
+      "source_name": "CARE Egypt Foundation",
+      "original_url": "https://care.org.eg/?post_type=job_listing",
+      "status": "PUBLICATION DATES UNVERIFIABLE",
+      "annual_count": 16,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "المناقصة العامة رقم (5) لسنة 2026 إعادة طرح - توريد وتركيب شبكات ري بالتنقيط (observed, deadline 2026-10-14, publication date not shown)",
+      "latest_url": "https://care.org.eg/?post_type=job_listing",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "Jobs excluded throughout (mixed job_listing archive); individual facilitator/consultant job-like calls excluded; extensions of RFQ deadlines not counted separately. Tender 5 original (Sep) and genuine reissue (Oct) both counted in annual minimum.",
+      "methods": "Opened job_listing pages 1-3 (newest first): page 1 top items are Nov/Dec-deadline jobs, newest qualifying item is tender 5 reissue with 2026-10-11 site visit / 2026-10-14 deadline; no qualifying item published in monthly window. Site search for مناقصة found tenders 2,4,5/2026 and consultancy RFQs. Listing shows deadlines only, no publication dates; WP REST job_listing endpoint 404.",
+      "limitations": "Annual exact/frequency unknown: archive mixes jobs and procurement with no publication dates and many pages; verified minimum 16 qualifying in annual window. Latest publication date cannot be reliably established, left blank.",
+      "extraction_notes": "WordPress HTML, Arabic/English mixed, PDF TORs; no dates in listing, jobs must be filtered by content. High maintenance / low date reliability; OCR sometimes needed for scanned TOR PDFs."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://www.57357.org/ar/supplier"
+      ],
+      "archive_urls": [],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "No access error; procurement section not located on official site. Registration/CR required to participate.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-335",
+      "source_name": "Children's Cancer Hospital Egypt 57357 Foundation",
+      "original_url": "https://www.57357.org/ar/supplier",
+      "status": "PROCUREMENT SECTION NOT LOCATED",
+      "annual_count": 7,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "الممارسة العامة 2026/24 لشراء أكياس بلاستيك وأدوات نظافة (observed via newspaper aggregator, session 2026-10-29, publication date unverified)",
+      "latest_url": "https://www.57357.org/ar/supplier",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "December 2026 scrap/asset auction (مزاد علني 2026/9) excluded; deadline extensions for tenders 2026/2, 2026/3 and practices 2026/6, 2026/10 not counted separately; supplier registration excluded.",
+      "methods": "Supplied page is supplier-registration only, no tender listing/archive. Site search found no مناقصة/ممارسة announcements (only clinical ممارسة). External newspaper-aggregator evidence shows practices 2026/5,6,10,24 and tenders 2026/2,3 in 2026, requiring prior supplier registration and paper booklet purchase.",
+      "limitations": "No public procurement archive; announcements appear in newspapers / registered-supplier system. Annual/monthly exact counts and latest publication date cannot be established from official public pages; annual_count is verified named minimum only (numbering reaches practice 2026/24).",
+      "extraction_notes": "Registration form only; tenders in newspaper ads (image/OCR) and offline booklets. Poor extractability, high maintenance; not recommended as automated source without supplier account."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://lifemakers.org/contracts",
+        "https://lifemakers.org/api/tenders/GetAllTenders"
+      ],
+      "archive_urls": [
+        "https://lifemakers.org/api/tenders/GetAllTenders"
+      ],
+      "monthly_evidence": [
+        {
+          "title": "التعاقد لتنظيم وتنفيذ ملتقى التوظيف – مشروع خطوات للأمام (Steps Forward)",
+          "date": "2026-11-23",
+          "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/d6b47293-0e99-4cdf-8419-2adbc03ba4f6.pdf",
+          "reference": "API id 28",
+          "type": "practice"
+        },
+        {
+          "title": "التعاقد مع مزود حلول أعمال معتمد من شركة ميتا لتوفير وتشغيل منصة واتساب للأعمال",
+          "date": "2026-11-24",
+          "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/3ab41357-28a2-4417-963a-33988d230c74.pdf",
+          "reference": "API id 29",
+          "type": "practice"
+        },
+        {
+          "title": "مناقصة محدودة رقم (8) للاستشاريين الأفراد والشركات والفرق الاستشارية لتنفيذ استشارة فنية",
+          "date": "2026-11-29",
+          "url": "https://lifemakers.org/Public/Dashboard/tenders/attachments/98e7767c-ed86-4f01-b2b2-6afe676cebe7.pdf",
+          "reference": "API id 30 / limited tender 8",
+          "type": "tender"
+        }
+      ],
+      "zero_reason": "",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-089",
+      "source_name": "Life Makers Foundation Egypt",
+      "original_url": "https://lifemakers.org/contracts",
+      "status": "PARTIAL REVIEW",
+      "annual_count": 18,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "2026-11-29",
+      "latest_title": "مناقصة محدودة رقم (8) لتنفيذ استشارة فنية لتطوير (limited tender No. 8)",
+      "latest_url": "https://lifemakers.org/contracts",
+      "count_month": 3,
+      "tender_count_month": 1,
+      "practice_count_month": 2,
+      "exclusions": "1 job-like item in API (Communication Assistant, 2026-11-04) excluded; supplier registration excluded. Contract/RFP items counted as practices, tender-type items as tenders.",
+      "methods": "Contracts page is a JS app; located its public API /api/tenders/GetAllTenders (19 items, startDate=publication, 2026-09-24..2026-11-29, with PDF attachments). Monthly window items: 2026-11-23, 11-24, 11-29. Earlier general tenders 1,3,4,5/2026 found via search are no longer in API, so annual coverage is incomplete.",
+      "limitations": "API appears to retain only recent items (Sep-Nov); annual exact/frequency unknown, verified minimum 18 qualifying in API alone plus earlier numbered tenders not retained. Monthly exact relies on retention (Sep items still present on 2026-12-17).",
+      "extraction_notes": "Excellent JSON API with start/end dates, type, Arabic titles/descriptions and PDF attachments; no OCR for metadata. Risk: API drops older items, so poll frequently and archive locally. Strong candidate."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://supplychain.mekeg.org/login"
+      ],
+      "archive_urls": [],
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Login wall at supplychain.mekeg.org/login; alternative domain supplychain.mekportal.org mentioned in ads also portal-based. No public archive located.",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-362",
+      "source_name": "Masr El Kheir Foundation - supply-chain / vendor portal",
+      "original_url": "https://supplychain.mekeg.org/login",
+      "status": "ACCESS FAILED",
+      "annual_count": 26,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "المناقصة العامة رقم 26 لسنة 2026-2027 لتوريد مراوح حائط (observed via newspaper aggregator, deadline 2026-12-20, publication date unverified)",
+      "latest_url": "https://supplychain.mekeg.org/login",
+      "count_month": "Unknown",
+      "tender_count_month": null,
+      "practice_count_month": null,
+      "exclusions": "News/competitions/events on mekeg.org excluded; no auction evidence counted.",
+      "methods": "Portal is login-only (no public listing); did not bypass login or create account. Official site search found no tender announcements. Newspaper-aggregator evidence: general tenders numbered 1-26 in FY2026/27 (Jul-Dec 2026), incl. No.24 (deadline 2026-12-14) and No.26 (deadline 2026-12-20), submission via supply-chain portal, booklets sold at HQ.",
+      "limitations": "Inaccessible is not zero: monthly at least 2 observed (Nos.24,26) but exact count, latest publication date and annual frequency cannot be established without portal access; annual_count is numbering-based minimum for FY2026/27 only.",
+      "extraction_notes": "Login portal + newspaper ads (OCR) + paper booklets. High volume but poor public extractability; needs vendor account/partnership. Not recommended for automated public scraping."
+    },
+    {
+      "actual_procurement_urls": [
+        "https://egyptpetrol.com/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA"
+      ],
+      "archive_urls": [
+        "https://egyptpetrol.com/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA?page=2"
+      ],
+      "monthly_evidence": [],
+      "zero_reason": "مناقصات category contains no announcements; no qualifying publication in monthly or annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "",
+      "source_id": "SRC-097",
+      "source_name": "EgyptPetrol",
+      "original_url": "https://egyptpetrol.com/%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA",
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "tender_count_month": 0,
+      "practice_count_month": 0,
+      "exclusions": "All tender-mentioning articles found are general news/plans/awards (e.g. planned LNG tenders, ADNOC sales tenders, award news) - excluded per methodology; no announcement with submission details in the مناقصات category.",
+      "methods": "Opened مناقصات category (pages 1-2): no article listings, only sidebar/suggested 2022 items. Site search مناقصة 2026 returned news articles only, none qualifying as tender/practice announcements.",
+      "limitations": "Category appears empty/unmaintained; evaluation covers the listed category and tender-mentioning news, which are excluded as general news.",
+      "extraction_notes": "News site HTML, easy to scrape but no qualifying tender announcements; category empty. Not recommended as tender source."
+    }
+  ]
+}

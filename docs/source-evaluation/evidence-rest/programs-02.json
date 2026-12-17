@@ -1,0 +1,276 @@
+{
+  "batch": "programs-02",
+  "category": "programs",
+  "sources": [
+    {
+      "source_id": "SRC-263",
+      "source_name": "Cairo University — FEPS Business Incubator Unit (FEPS BI)",
+      "original_url": "http://www.feps.edu.eg/enn/units/msme.php",
+      "actual_urls": [
+        "https://www.feps.edu.eg/enn/units/msme.php",
+        "https://www.feps.edu.eg/enn/news/fepsnews/index.php",
+        "https://mcit.gov.eg/ar/Media_Center/Latest_News/Announcement/99029"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen incubator description (Awareness/Incubation/Business Clinic) excluded; FEPS Events list items are seminars/workshops/honours, undated, none is an incubator cohort call; X Challenge is a competition (excluded category).",
+      "methods": "Opened supplied URL (redirects to HTTPS), read full incubator page, FEPS Events listing (~70 undated items, titles scanned for incubator/cyber/startup), Arabic+English web search for FEPS BI calls 2026.",
+      "archive_urls": [
+        "https://www.feps.edu.eg/enn/news/fepsnews/index.php"
+      ],
+      "limitations": "At least 1 qualifying call observed in annual window: Cybersecurity Pioneers incubation cycle 12 (NTRA + FEPS BI), applications open, deadline 10 April 2026, reported 2026-03-03 in press and announced on MCIT site (page shows no publication date) and republished by EiTESAL 2026-03-09. No dated call archive exists on feps.edu.eg; incubator page links to Facebook (facebook.com/FEPSBI) as its channel, which could not be exhaustively date-verified, so annual total, latest date and exact monthly count cannot be established. Observed-only latest: cycle 12 call, March 2026.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Arabic mirror guess /arn/... returned 404. No certificate or access errors on official domain.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.facebook.com/FEPSBI (linked from official incubator page; actual announcements channel) and MCIT announcements for NTRA co-run cycles.",
+      "extraction_notes": "Static HTML evergreen page, easy fetch, no OCR; but no dates/deadline/duration/fund/cohort fields published on site (schema completeness near zero). Egypt-only (students/graduates 18-35). High maintenance/manual monitoring via Facebook; weak extraction source despite real annual cycle."
+    },
+    {
+      "source_id": "SRC-256",
+      "source_name": "CIB Egypt — FinTech Partner Programs",
+      "original_url": "https://www.cibeg.com/en/newsroom/news/fintech-accelerator",
+      "actual_urls": [
+        "https://www.cibeg.com/en/newsroom/news/fintech-accelerator",
+        "https://www.cibeg.com/en/newsroom/news"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Supplied article is a first-cycle graduation/Demo Day story (partnership announced July 2016) - alumni/graduation news excluded. CIB newsroom items in window (awards, listing anniversary, HSBC due diligence, board changes) are corporate news, not program calls.",
+      "methods": "Direct fetch hit Incapsula bot wall (212-byte challenge page) on all cibeg.com paths incl. sitemap; read supplied article and dated newsroom listing via text-fetch crawler; web search for CIB/AUC V-Lab FinTech Accelerator calls 2026.",
+      "archive_urls": [
+        "https://www.cibeg.com/en/newsroom/news"
+      ],
+      "limitations": "Dated CIB newsroom listing (latest 2026-10-06, then Aug/Jul/Feb 2026, Dec/Nov 2025) contains no FinTech accelerator call in either window, but actual cycle calls are published by partner AUC Venture Lab (e.g. Cycle 28 Startup+Fintech Accelerators open late Nov 2026, deadline 2026-12-29, Fintech track supported by CIB) not on cibeg.com. Counting partner-channel calls under CIB would duplicate the AUC source; CIB-published annual/monthly activity therefore cannot be reliably determined. Latest CIB-published qualifying call not established.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Incapsula anti-bot challenge blocks scripted fetching (no CAPTCHA solved/bypassed); text-fetch crawler retrieved pages. Alternative official channel is AUC Venture Lab.",
+      "document_issues": "",
+      "alternative_url_suggestion": "AUC Venture Lab accelerator pages (actual call publisher); keep CIB URL only as partner evidence.",
+      "extraction_notes": "Bot-walled corporate site, poor extractability for automation, no OCR need; article gives duration (12 weeks) and stage only, no deadline/fund/cohort. Egypt fintech startups. Very high duplication risk with AUC Venture Lab source; weak as standalone extraction source."
+    },
+    {
+      "source_id": "SRC-255",
+      "source_name": "CIB Egypt — Women in Business Hub & EBRD Advisory",
+      "original_url": "https://www.cibeg.com/en/business/women-in-business",
+      "actual_urls": [
+        "https://www.cibeg.com/en/business/women-in-business",
+        "https://www.cibeg.com/en/business/women-entrepreneurs-business-program",
+        "https://www.cibeg.com/en/newsroom/news"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Evergreen hub page (lending, EBRD advisory, training descriptions) excluded; Jul 26 2026 newsletter welcome post is not a call; She's Next is a competition (excluded); lending products excluded.",
+      "methods": "Incapsula wall on direct fetch; read hub page, Women Entrepreneurs Business program page and newsroom via text-fetch; searched CIB/EBRD Women in Business launch and 2026 trainings.",
+      "archive_urls": [
+        "https://www.cibeg.com/en/newsroom/news"
+      ],
+      "limitations": "Women in Business Empowerment Programme with EBRD/EU launched November 2025 (announced ~2025-12-15, just before annual window; CIB clients only, advisory up to 80% funded). In-window observed qualifying training: AI Content Creation Accelerator, 4-day online, 27-30 September (year not printed on page, presumably 2026), apply by SMS - page carries no publication date, so latest publish date unverifiable and annual/monthly totals cannot be exact (undated page updates may hide further cohorts/trainings).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "Incapsula anti-bot challenge on scripted fetch; text-fetch crawler worked. No login attempted (program restricted to CIB clients).",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.cibeg.com/en/business/women-entrepreneurs-business-program (current program page; still undated).",
+      "extraction_notes": "Bot-walled, undated evergreen pages replaced in place - poor for dated extraction, no OCR. Fields: duration/cost/eligibility sometimes present, deadline/fund/cohort usually absent. Egypt women-led SMEs, CIB-client restriction limits eligibility. High maintenance, low schema completeness."
+    },
+    {
+      "source_id": "SRC-229",
+      "source_name": "CREATIVA Innovation Hubs (MCIT / ITIDA)",
+      "original_url": "https://creativa.gov.eg/",
+      "actual_urls": [
+        "https://creativa.gov.eg/",
+        "https://mcit.gov.eg/ar/Media_Center/Latest_News/News/121628",
+        "https://tiec.gov.eg/English/MediaCenter/News/Pages/Creativa-launches-fifth-round-with-$201,600-to-incubate-Egyptian-startups.aspx"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": true,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Hub visit/news stories, hackathons/competitions (IMPACT Hackathon), standalone events and info sessions excluded; sector-reminder reposts of Cohort 5 counted once.",
+      "methods": "Opened supplied URL http+https (403 hosting error page), www variant unreachable; verified Cohort 5 launch on official MCIT and TIEC/ITIDA pages via text-fetch; searched Arabic/English for Creativa calls (incubation, Venture Ready, Tech Launchpad) 2026.",
+      "archive_urls": [
+        "https://mcit.gov.eg/ar/Media_Center/Latest_News/News/121628"
+      ],
+      "limitations": "creativa.gov.eg itself is down (403 'Something's Wrong Here' hosting page), so no complete dated archive could be reviewed. Verified at least 1 annual qualifying call: Creativa Incubation Programme Cohort 5, EGP 10.8m total, up to EGP 360k/startup (180k cash+180k in-kind), 12 months, 0% equity, pre-seed Egyptian startups <=3 years with MVP, deadline 2026-11-30; applications opened November 2026 and were already republished by EiTESAL ICT News on 2026-11-09, i.e. before the monthly window, but exact official publication date is not printed on MCIT/TIEC pages. Other hub programs (e.g. Venture Ready Cohort 2, deadline 2026-12-31) surfaced only via LinkedIn reposts without verifiable publication dates, so frequency, latest date and exact monthly count are Unknown.",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "403 hosting-provider error on creativa.gov.eg (http and https); www.creativa.gov.eg DNS/proxy failure. Official alternatives MCIT + TIEC used; TIEC direct fetch failed via proxy, text-fetch succeeded.",
+      "document_issues": "",
+      "alternative_url_suggestion": "MCIT Latest News + TIEC Media Center Creativa items until creativa.gov.eg is restored; EgyptInnovate challenge page carries deadline-structured copy.",
+      "extraction_notes": "When up, likely HTML listings; currently broken - highest maintenance risk in batch. Schema completeness excellent when announced via MCIT/TIEC (deadline, duration 12mo, fund EGP 360k, stage, eligibility, equity). Egypt-wide, 16+ hubs, strong relevance; duplication risk with TIEC/ITIDA and EgyptInnovate sources. Strong program, weak website."
+    },
+    {
+      "source_id": "SRC-239",
+      "source_name": "EdVentures & Mastercard Foundation — EdTech Fellowship",
+      "original_url": "https://www.nmedventures.com/mastercardfdnedtechfellowship/",
+      "actual_urls": [
+        "https://www.nmedventures.com/programs/partner-programs",
+        "https://www.nmedventures.com/insights",
+        "https://www.nmedventures.com/insights/building-on-impact-edventures-and-mastercard-foundation-kick-off-cohort-3-of-the-edtech-fellowship-further-deepening-edtech-innovations-in-egypt"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 1,
+      "annual_count_is_minimum": false,
+      "frequency": "Occasional",
+      "latest_date": "2026-06-09",
+      "latest_title": "Building on Impact: EdVentures and Mastercard Foundation Kick-off Cohort 3 of the EdTech Fellowship, further deepening EdTech innovations in Egypt",
+      "latest_url": "https://www.nmedventures.com/insights/building-on-impact-edventures-and-mastercard-foundation-kick-off-cohort-3-of-the-edtech-fellowship-further-deepening-edtech-innovations-in-egypt",
+      "count_month": 0,
+      "exclusions": "Cohort 2 showcase (2026-02-15) excluded as showcase/alumni story; award news and investment news excluded; Cohort 3 applications-open coverage (Feb 2026, third-party) deduplicated with the official Cohort 3 cohort announcement - same cohort counted once.",
+      "methods": "Supplied URL now 404 on redesigned site; located partner-programs page and complete dated Insights archive (5 items, 2025-04-16..2026-06-09) plus sitemap; opened Cohort 3 article; searched applications-open dates.",
+      "archive_urls": [
+        "https://www.nmedventures.com/insights",
+        "https://www.nmedventures.com/sitemap.xml"
+      ],
+      "limitations": "Official site published no dated applications-open post for Cohort 3 (third parties reported it open 2026-02-20/24; 7-8 months, up to USD 60k equity-free, Egypt-incorporated growth-stage EdTech, 13 startups selected); counted once via official cohort kick-off announcement 2026-06-09. Insights archive is complete and current, so monthly zero is exact.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated Insights archive reviewed: newest item 2026-06-09, no qualifying Fellowship announcement 2026-11-16..2026-12-16.",
+      "errors_and_alternatives": "Original /mastercardfdnedtechfellowship/ returns 404 after site redesign; replaced by /programs/partner-programs + /insights.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.nmedventures.com/insights (dated announcements) with https://www.nmedventures.com/programs/partner-programs for program details.",
+      "extraction_notes": "Clean server-rendered HTML, dated insights list, easy extraction, no OCR. Schema fields good via partner page + call coverage (duration, fund USD, cohort size 13, stage, eligibility) but deadline often unstated. Egypt EdTech only. Low duplication (unique fellowship), low maintenance; annual cadence 1 cohort."
+    },
+    {
+      "source_id": "SRC-238",
+      "source_name": "EdVentures — 3-Month EdTech Acceleration Program",
+      "original_url": "https://www.nmedventures.com/",
+      "actual_urls": [
+        "https://www.nmedventures.com/programs",
+        "https://www.nmedventures.com/programs/apply",
+        "https://www.nmedventures.com/insights"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen acceleration description and rolling Apply page excluded (no dated cohort call); EDVS partner-program expansion (2025-04-16, pre-window, separate partner program) and LRNOVA investment news excluded; Fellowship items belong to SRC-239.",
+      "methods": "Opened homepage, /programs (incubation/acceleration/investment sections), /programs/apply (rolling intake, program selector), complete dated Insights archive and sitemap; searched for 2026 acceleration cohort calls.",
+      "archive_urls": [
+        "https://www.nmedventures.com/insights"
+      ],
+      "limitations": "Acceleration intake is rolling/evergreen with no dated cohort announcements in the annual or monthly window on the complete Insights archive; absence is of published calls, not of program activity.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated Insights archive (newest 2026-06-09) plus programs/apply pages contain no qualifying acceleration cohort/call announcement 2026-11-16..2026-12-16, and none in the annual window.",
+      "errors_and_alternatives": "",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.nmedventures.com/programs (acceleration section) + /insights for dated announcements.",
+      "extraction_notes": "Easy HTML extraction, no OCR; schema fields partial (stage/benefits, investment up to USD 500k on investment track; no deadline/cohort/duration dated fields for acceleration). Egypt/MENA EdTech. Rolling intake makes it a poor dated-opportunity source; monitor Insights only."
+    },
+    {
+      "source_id": "SRC-237",
+      "source_name": "EdVentures — EdTech Incubation Program",
+      "original_url": "https://www.nmedventures.com/apply-now/",
+      "actual_urls": [
+        "https://www.nmedventures.com/programs",
+        "https://www.nmedventures.com/programs/apply",
+        "https://www.nmedventures.com/insights"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "Evergreen incubation description and rolling Apply page excluded; Creativa Sohag partner hub and USAID concluded initiative on partner page are separate programs; Fellowship items belong to SRC-239.",
+      "methods": "Supplied /apply-now/ now 404; located /programs incubation section, /programs/apply rolling intake, complete dated Insights archive and sitemap; searched 2026 incubation cohort calls.",
+      "archive_urls": [
+        "https://www.nmedventures.com/insights"
+      ],
+      "limitations": "Incubation intake is rolling/evergreen; no dated cohort/call announcement in annual or monthly window in the complete Insights archive.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated Insights archive and programs/apply pages show no qualifying incubation announcement 2026-11-16..2026-12-16 or in the annual window.",
+      "errors_and_alternatives": "Original /apply-now/ returns 404 after redesign; current apply route is /programs/apply.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.nmedventures.com/programs/apply (rolling) + https://www.nmedventures.com/insights (dated).",
+      "extraction_notes": "Easy HTML, no OCR; fields limited to stage/benefits, no deadline/fund/cohort. Egypt/MENA early-stage EdTech. Weak dated source; same domain/archive as SRC-238/239 so one monitor covers all three rows - deduplicate by program."
+    },
+    {
+      "source_id": "SRC-259",
+      "source_name": "EiTESAL — EBNI Hardware & IoT Incubator",
+      "original_url": "https://www.eitesal.org/en/innovation-progression",
+      "actual_urls": [
+        "https://www.eitesal.org/en/innovation-progression",
+        "https://www.eitesal.org/en/innovation-progression/projects/project-info/1/ebni",
+        "https://www.eitesal.org/en/our-community"
+      ],
+      "status": "COMPLETE REVIEW",
+      "annual_count": 0,
+      "annual_count_is_minimum": false,
+      "frequency": "None observed",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": 0,
+      "exclusions": "All 18 monthly-window news items excluded: 16 ICT NEWS republications of other organisations (Cyber Plus/ابداع مصر, Creativa hackathon, Innovators Support Fund, معًا initiative, events/policies) and 2 EiTESAL NEWS items (training-content RFP = procurement; minister meeting). Annual EiTESAL own items (IDEA training program 2026-08-25, AI diploma/camps, Semiconductor Challenge) are different programs/competitions, not EBNI cohort calls. EBNI Demo Day graduation 2022-12-11 excluded as alumni news.",
+      "methods": "Opened innovation-progression and EBNI project page (evergreen: seed fund varies, co-working/prototyping lab, 36 startups supported); parsed complete Community News archive in one page: 576 dated items 2022-09-04..2026-12-13, 226 in annual window, 18 in monthly window; filtered EBNI/إبني and EiTESAL NEWS categories.",
+      "archive_urls": [
+        "https://www.eitesal.org/en/our-community"
+      ],
+      "limitations": "No EBNI cohort/application call in the complete dated archive for either window; latest EBNI-specific item is the 2022-12-11 demo-day graduation (excluded), so no verified latest qualifying date. Scope kept to EBNI as named; EiTESAL-wide training calls would be a different source definition.",
+      "monthly_evidence": [],
+      "zero_reason": "Complete dated news archive reviewed item-by-item for 2026-11-16..2026-12-16 (18 items, listed in exclusions): zero EBNI qualifying announcements; likewise zero in annual window (226 items).",
+      "errors_and_alternatives": "One projects-list fetch failed via proxy; EBNI detail page and news archive fetched successfully on retry paths.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.eitesal.org/en/our-community (dated archive) - useful as ICT aggregator but duplicates primary sources.",
+      "extraction_notes": "Excellent extractability: single-page dated archive, clean HTML, no OCR, easy parsing. But EBNI itself dormant as a call publisher; archive is mostly third-party ICT republication = very high duplication risk if used as aggregator. Schema fields on EBNI page partial (no deadline/cohort/fund amount). Egypt ICT/hardware/IoT. Not a strongest source for EBNI; possible aggregator only with strict dedup."
+    },
+    {
+      "source_id": "SRC-251",
+      "source_name": "Endeavor Egypt — Entrepreneur Selection & XceleRise",
+      "original_url": "https://www.endeavoreg.org/",
+      "actual_urls": [
+        "https://www.endeavoreg.org/blog/",
+        "https://www.xcelerise.net/",
+        "https://www.endeavoreg.org/xcelerise-program/"
+      ],
+      "status": "PARTIAL REVIEW",
+      "annual_count": null,
+      "annual_count_is_minimum": false,
+      "frequency": "Unknown",
+      "latest_date": "",
+      "latest_title": "",
+      "latest_url": "",
+      "count_month": "Unknown",
+      "exclusions": "Blog items (board appointments, KSA roadshow, Catalyst dinner, Outliers, portfolio fundraising/selection welcomes) excluded as news/alumni; XceleRise masterclass/workshop posts excluded as program activities, not new calls; evergreen selection form and XceleRise 1.0/2.0 description pages excluded as undated.",
+      "methods": "Opened homepage (What's New newest 2024-12-24), full blog listing (newest 2024-12-24, page 2 older), sitemap, xcelerise.net program page (2.0 eligibility: pre-Series A, USD 250k+ raised, USD 250-500k revenue, USD 1,000 commitment fee, ~20 companies, undated); searched XceleRise 2.0 launch/applications.",
+      "archive_urls": [
+        "https://www.endeavoreg.org/blog/"
+      ],
+      "limitations": "Official blog has published nothing since Dec 2024 while the program is active on social channels: XceleRise 2.0 applications launched 2025-09-10 via Instagram (before annual window), masterclasses ran through 2026. No dated call archive exists on endeavoreg.org/xcelerise.net and social channels could not be exhaustively date-verified, so annual frequency, latest qualifying date and exact monthly count are Unknown (observed-only latest call: XceleRise 2.0, 2025-09-10, social).",
+      "monthly_evidence": [],
+      "zero_reason": "",
+      "errors_and_alternatives": "wp-json and /feed/ return 404 on redesigned site; blog HTML listing works.",
+      "document_issues": "",
+      "alternative_url_suggestion": "https://www.xcelerise.net/ for program details plus Endeavor Egypt Instagram/LinkedIn for dated calls.",
+      "extraction_notes": "HTML evergreen + stale blog, easy fetch, no OCR, but no dated calls to extract. Schema fields good on xcelerise.net (stage, revenue/raised thresholds, cohort ~20, cost USD 1,000; no deadline/duration). Egypt scale-ups, highly selective. High maintenance via social monitoring; weak website source."
+    }
+  ]
+}

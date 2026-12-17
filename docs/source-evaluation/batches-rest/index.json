@@ -1,0 +1,388 @@
+[
+  {
+    "id": "grants-01",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-01.json",
+    "source_ids": [
+      "SRC-205",
+      "SRC-174",
+      "SRC-200",
+      "SRC-179",
+      "SRC-208",
+      "SRC-144",
+      "SRC-178",
+      "SRC-202",
+      "SRC-150"
+    ]
+  },
+  {
+    "id": "grants-02",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-02.json",
+    "source_ids": [
+      "SRC-149",
+      "SRC-206",
+      "SRC-143",
+      "SRC-190",
+      "SRC-207",
+      "SRC-201",
+      "SRC-203",
+      "SRC-204",
+      "SRC-187"
+    ]
+  },
+  {
+    "id": "grants-03",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-03.json",
+    "source_ids": [
+      "SRC-191",
+      "SRC-189",
+      "SRC-155",
+      "SRC-157",
+      "SRC-185",
+      "SRC-183",
+      "SRC-154",
+      "SRC-153",
+      "SRC-184"
+    ]
+  },
+  {
+    "id": "grants-04",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-04.json",
+    "source_ids": [
+      "SRC-156",
+      "SRC-175",
+      "SRC-193",
+      "SRC-129",
+      "SRC-152",
+      "SRC-125",
+      "SRC-127",
+      "SRC-173",
+      "SRC-158"
+    ]
+  },
+  {
+    "id": "grants-05",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-05.json",
+    "source_ids": [
+      "SRC-146",
+      "SRC-169",
+      "SRC-192",
+      "SRC-134",
+      "SRC-128",
+      "SRC-136",
+      "SRC-124",
+      "SRC-170",
+      "SRC-167"
+    ]
+  },
+  {
+    "id": "grants-06",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-06.json",
+    "source_ids": [
+      "SRC-161",
+      "SRC-160",
+      "SRC-110",
+      "SRC-176",
+      "SRC-140",
+      "SRC-138",
+      "SRC-135",
+      "SRC-188",
+      "SRC-194"
+    ]
+  },
+  {
+    "id": "grants-07",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-07.json",
+    "source_ids": [
+      "SRC-130",
+      "SRC-197",
+      "SRC-198",
+      "SRC-199",
+      "SRC-168",
+      "SRC-148",
+      "SRC-133",
+      "SRC-195",
+      "SRC-182"
+    ]
+  },
+  {
+    "id": "grants-08",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-08.json",
+    "source_ids": [
+      "SRC-162",
+      "SRC-141",
+      "SRC-126",
+      "SRC-196",
+      "SRC-123",
+      "SRC-137",
+      "SRC-186",
+      "SRC-181",
+      "SRC-163"
+    ]
+  },
+  {
+    "id": "grants-09",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-09.json",
+    "source_ids": [
+      "SRC-180",
+      "SRC-165",
+      "SRC-166",
+      "SRC-147",
+      "SRC-159",
+      "SRC-131",
+      "SRC-132",
+      "SRC-151",
+      "SRC-172"
+    ]
+  },
+  {
+    "id": "grants-10",
+    "category": "grants",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/grants-10.json",
+    "source_ids": [
+      "SRC-145",
+      "SRC-171",
+      "SRC-164",
+      "SRC-177",
+      "SRC-142",
+      "SRC-139"
+    ]
+  },
+  {
+    "id": "events-01",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-01.json",
+    "source_ids": [
+      "SRC-224",
+      "SRC-316",
+      "SRC-211",
+      "SRC-210",
+      "SRC-225",
+      "SRC-209",
+      "SRC-315",
+      "SRC-215",
+      "SRC-313"
+    ]
+  },
+  {
+    "id": "events-02",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-02.json",
+    "source_ids": [
+      "SRC-216",
+      "SRC-220",
+      "SRC-221",
+      "SRC-213",
+      "SRC-219",
+      "SRC-314",
+      "SRC-317",
+      "SRC-214",
+      "SRC-217"
+    ]
+  },
+  {
+    "id": "events-03",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-03.json",
+    "source_ids": [
+      "SRC-295",
+      "SRC-287",
+      "SRC-264",
+      "SRC-288",
+      "SRC-096",
+      "SRC-294",
+      "SRC-283",
+      "SRC-200",
+      "SRC-284"
+    ]
+  },
+  {
+    "id": "events-04",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-04.json",
+    "source_ids": [
+      "SRC-289",
+      "SRC-208",
+      "SRC-298",
+      "SRC-305",
+      "SRC-222",
+      "SRC-014",
+      "SRC-286",
+      "SRC-285",
+      "SRC-308"
+    ]
+  },
+  {
+    "id": "events-05",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-05.json",
+    "source_ids": [
+      "SRC-300",
+      "SRC-309",
+      "SRC-302",
+      "SRC-022",
+      "SRC-293",
+      "SRC-307",
+      "SRC-223",
+      "SRC-303",
+      "SRC-311"
+    ]
+  },
+  {
+    "id": "events-06",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-06.json",
+    "source_ids": [
+      "SRC-291",
+      "SRC-290",
+      "SRC-306",
+      "SRC-043",
+      "SRC-301",
+      "SRC-299",
+      "SRC-201",
+      "SRC-297",
+      "SRC-292"
+    ]
+  },
+  {
+    "id": "events-07",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-07.json",
+    "source_ids": [
+      "SRC-212",
+      "SRC-276",
+      "SRC-312",
+      "SRC-218",
+      "SRC-277",
+      "SRC-265",
+      "SRC-296",
+      "SRC-084",
+      "SRC-310"
+    ]
+  },
+  {
+    "id": "events-08",
+    "category": "events",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/events-08.json",
+    "source_ids": [
+      "SRC-304",
+      "SRC-266"
+    ]
+  },
+  {
+    "id": "programs-01",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-01.json",
+    "source_ids": [
+      "SRC-246",
+      "SRC-262",
+      "SRC-261",
+      "SRC-260",
+      "SRC-264",
+      "SRC-231",
+      "SRC-230",
+      "SRC-253",
+      "SRC-265"
+    ]
+  },
+  {
+    "id": "programs-02",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-02.json",
+    "source_ids": [
+      "SRC-263",
+      "SRC-256",
+      "SRC-255",
+      "SRC-229",
+      "SRC-239",
+      "SRC-238",
+      "SRC-237",
+      "SRC-259",
+      "SRC-251"
+    ]
+  },
+  {
+    "id": "programs-03",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-03.json",
+    "source_ids": [
+      "SRC-267",
+      "SRC-245",
+      "SRC-257",
+      "SRC-271",
+      "SRC-272",
+      "SRC-031",
+      "SRC-235",
+      "SRC-236",
+      "SRC-303"
+    ]
+  },
+  {
+    "id": "programs-04",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-04.json",
+    "source_ids": [
+      "SRC-232",
+      "SRC-233",
+      "SRC-258",
+      "SRC-190",
+      "SRC-249",
+      "SRC-248",
+      "SRC-247",
+      "SRC-269",
+      "SRC-043"
+    ]
+  },
+  {
+    "id": "programs-05",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-05.json",
+    "source_ids": [
+      "SRC-250",
+      "SRC-252",
+      "SRC-244",
+      "SRC-243",
+      "SRC-254",
+      "SRC-240",
+      "SRC-242",
+      "SRC-241",
+      "SRC-371"
+    ]
+  },
+  {
+    "id": "programs-06",
+    "category": "programs",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/programs-06.json",
+    "source_ids": [
+      "SRC-270",
+      "SRC-084",
+      "SRC-268",
+      "SRC-266",
+      "SRC-191",
+      "SRC-273",
+      "SRC-275",
+      "SRC-274"
+    ]
+  },
+  {
+    "id": "competitions-01",
+    "category": "competitions",
+    "path": "/home/hatch/workspace/projects/bdi-source-evaluation/batches-rest/competitions-01.json",
+    "source_ids": [
+      "SRC-271",
+      "SRC-276",
+      "SRC-277",
+      "SRC-227",
+      "SRC-228",
+      "SRC-226"
+    ]
+  }
+]
