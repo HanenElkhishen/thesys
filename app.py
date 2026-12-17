@@ -30,7 +30,8 @@ from tender_excel import build_tender_workbook
 from tender_import import AGGREGATOR_COLUMN, DOCUMENTS_COLUMN, IMPORT_COLUMNS, REQUIRED_TITLE, normalize_import_row
 from tender_scope import is_amendment_row, is_in_scope_row
 from tender_sectors import SECTOR_COLUMN
-from pipeline import export_batch, export_excel, export_json, run_source
+from pipeline import export_batch, export_excel, export_json, ingest_rows, run_source
+from registry import Source
 from registry import load_registry
 from schemas import CATEGORIES
 from store import Store
@@ -130,29 +131,67 @@ def read_export_payload():
 
 
 def import_rows(records, *, amendments_only=False):
+    """Split Hot Information rows; one bad row never fails the export.
+
+    Returns (rows, held) where held=[(row, reasons)] auto-held rows.
+    Amendments are returned separately by the amendments endpoint.
+    """
     if not isinstance(records, list):
         raise ValueError("تنزيل Excel متاح لنتائج الاستخراج المنظّم.")
-    rows = []
+    rows, held = [], []
     for record in records:
         if not isinstance(record, dict):
-            raise ValueError("ملف الاستيراد فيه عملية بصيغة غير صالحة.")
-        # The scanner has already applied the default for an unstated currency.
-        row = normalize_import_row(record, default_bond_currency="Bid Bond Currency" not in record)
-        if not row[REQUIRED_TITLE]:
-            raise ValueError("عنوان المناقصة مطلوب لكل عملية.")
-        if is_in_scope_row(row):
-            if amendments_only:
-                if is_amendment_row(row):
-                    links = [*row[DOCUMENTS_COLUMN].splitlines(), row[AGGREGATOR_COLUMN], row["Tender URL"]]
-                    row[DOCUMENTS_COLUMN] = "\n".join(dict.fromkeys(link for link in links if link))
-                    rows.append(row)
-                continue
-            if not row[APPLICANT_CATEGORY_COLUMN]:
-                raise ValueError(f"راجع تصنيف المتقدمين في الصف {len(rows) + 2}. القيم المعتمدة Company أو Individual أو Ngo أو Institute.")
-            if not row[SECTOR_COLUMN]:
-                raise ValueError(f"تصنيف قطاع معتمد مطلوب في الصف {len(rows) + 2}. اعمل الفحص تاني لو النتيجة قديمة.")
-            rows.append(row)
-    return rows
+            held.append(({}, ["invalid_record:not_an_object"]))
+            continue
+        row = normalize_import_row(record)
+        if not is_in_scope_row(row):
+            continue
+        if amendments_only:
+            if is_amendment_row(row):
+                links = [*row[DOCUMENTS_COLUMN].splitlines(), row[AGGREGATOR_COLUMN], row["Tender URL"]]
+                row[DOCUMENTS_COLUMN] = "\n".join(dict.fromkeys(link for link in links if link))
+                rows.append(row)
+            continue
+        if is_amendment_row(row):
+            held.append((row, ["amendment:use_amendments_workbook"]))
+            continue
+        rows.append(row)
+    return rows, held
+
+
+def hot_information_source():
+    return Source.from_dict({
+        "id": "SRC-HOT", "name": "Hot Information", "category": "tenders",
+        "url": "https://hotinformation.news", "adapter": "hot_information",
+        "publisher_type": "Aggregator", "priority": 1,
+        "config": {"verification_status": "needs-review", "ocr_detail": True},
+    })
+
+
+_hot_export_cache = {}
+
+
+def gated_hot_export(records):
+    """Route Hot Information through store+decision+dedup+ledger (same
+    path as multi-source). Returns (accepted_rows, held)."""
+    import hashlib as _hashlib
+    cache_key = _hashlib.sha256(json.dumps(records, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()
+    if cache_key in _hot_export_cache:
+        # Same scan downloaded as JSON and Excel is one ledger batch,
+        # not a duplicate export.
+        return _hot_export_cache[cache_key]
+    rows, held = import_rows(records)
+    store = opportunities_store()
+    _, ingest_held = ingest_rows(store, "tenders", rows, hot_information_source(),
+                                 ocr_verified=True)
+    batch = export_batch(store, "tenders", fmt="json")
+    held = held + ingest_held + [({}, q["issues"]) for q in batch["quarantined"]
+                                 if q["issues"] and not any(q["issues"] == h[1] for h in ingest_held)]
+    result = (batch["rows"], held, batch)
+    if len(_hot_export_cache) > 50:
+        _hot_export_cache.clear()
+    _hot_export_cache[cache_key] = result
+    return result
 
 
 @app.post("/results.json")
@@ -161,7 +200,7 @@ def download_results():
     try:
         report = read_export_payload()
         if isinstance(report, list):
-            report = import_rows(report)
+            report, _held, _batch = gated_hot_export(report)
     except ValueError as error:
         return {"error": str(error)}, 400
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
@@ -186,21 +225,27 @@ def download_amendments():
 
 def excel_download(*, amendments_only=False):
     try:
-        rows = import_rows(read_export_payload(), amendments_only=amendments_only)
+        payload = read_export_payload()
+        if amendments_only:
+            rows, _held = import_rows(payload, amendments_only=True)
+            if not rows:
+                return {"error": "مفيش تأجيلات أو استدراكات في نتائج الفحص."}, 422
+            held = []
+        else:
+            rows, held, _batch = gated_hot_export(payload)
     except ValueError as error:
         return {"error": str(error)}, 400
-    if amendments_only and not rows:
-        return {"error": "مفيش تأجيلات أو استدراكات في نتائج الفحص."}, 422
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
     prefix = "tender-amendments" if amendments_only else "opportunity-import-tender"
     response = send_file(
-        build_tender_workbook(rows, amendments_only=amendments_only),
+        build_tender_workbook(rows, amendments_only=amendments_only, held=held),
         mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         as_attachment=True,
         download_name=f"{prefix}-{timestamp}.xlsx",
     )
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Auto-Held-Count"] = str(len(held))
     return response
 
 
@@ -616,7 +661,10 @@ def source_scan_job(job_id):
 
 @app.get("/api/review")
 def review_queue():
-    return jsonify({"results": opportunities_store().review_queue(request.args.get("category"))})
+    """Audit-only view of auto-held records. No manual review is required;
+    export proceeds with zero human decisions."""
+    return jsonify({"audit_only": True, "manual_review_required": False,
+                    "results": opportunities_store().review_queue(request.args.get("category"))})
 
 
 @app.post("/api/review/<int:opp_id>")

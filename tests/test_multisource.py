@@ -270,12 +270,14 @@ class StorePipelineTests(unittest.TestCase):
         stats = run_source(source, self.store,
                            fetcher=Fetcher(session=Session(), min_interval=0, sleep=lambda s: None))
         self.assertEqual(stats["inserted"], 1)
-        results = self.store.search("servers", category="tenders")
+        # Incomplete record (no org/sectors/applicant) is auto-held by the
+        # system, never assigned for manual review, and excluded from export.
+        self.assertEqual(stats["auto_held"], 1)
+        results = self.store.search("servers", category="tenders", status="auto_held")
         self.assertEqual(len(results), 1)
         self.assertEqual(self.store.search("", category="tenders", deadline_to="2027-01-01"), [])
-
         exported = json.loads(export_json(self.store, "tenders"))
-        self.assertEqual(list(exported[0]), list(CATEGORIES["tenders"]["columns"]))
+        self.assertEqual(exported, [])
         from openpyxl import load_workbook
         workbook = load_workbook(io.BytesIO(export_excel(self.store, "tenders")))
         headers = [c.value for c in workbook.active[1]]
@@ -337,7 +339,8 @@ class AppendOnlyExportTests(unittest.TestCase):
         row.update({"Tender Title(required)": title, "Organization": org,
                     "Description": "Full tender description", "Deadline": deadline,
                     "Deadline Type": "Fixed Date", "Tender URL": url,
-                    "Organization Type": "Government", "Sectors": "Technology"})
+                    "Organization Type": "Government", "Sectors": "Technology",
+                    "Eligible Applicant Category": "Company"})
         return row
 
     def test_incremental_export_and_ledger_prevents_reexport(self):
@@ -407,7 +410,7 @@ class AppendOnlyExportTests(unittest.TestCase):
         export_batch(self.store, "tenders")
         near = {"id": 101, "reference": "",
                 "row": self.good_row(title="Supply and installation of laptops for school",
-                                     url="https://example.org/t/3", deadline="2027-03-01")}
+                                     url="https://example.org/t/3", deadline="2027-01-15")}
         accepted, blocked = duplicate_gate(self.store, "tenders", [near])
         self.assertEqual(accepted, [])
         self.assertIn("near-duplicate", blocked[0][1])

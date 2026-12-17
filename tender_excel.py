@@ -17,7 +17,7 @@ from tender_import import (
 from tender_sectors import SECTOR_COLUMN, SECTORS
 
 
-def build_tender_workbook(records, *, amendments_only=False):
+def build_tender_workbook(records, *, amendments_only=False, held=()):
     workbook = Workbook()
     sheet = workbook.active
     sheet.title = "Opportunities"
@@ -40,7 +40,10 @@ def build_tender_workbook(records, *, amendments_only=False):
                 continue
             cell = sheet.cell(row=row_index, column=index)
             if isinstance(value, str):
-                cell.value = ILLEGAL_CHARACTERS_RE.sub("", value)
+                text = ILLEGAL_CHARACTERS_RE.sub("", value)
+                if text[:1] in ("=", "+", "-", "@", "\t", "\r"):
+                    text = "'" + text  # formula-injection escape
+                cell.value = text
                 cell.data_type = "s"
                 if amendments_only and column in (AGGREGATOR_COLUMN, DOCUMENTS_COLUMN, "Tender URL"):
                     target = value.partition("\n")[0].strip()
@@ -98,6 +101,19 @@ def build_tender_workbook(records, *, amendments_only=False):
     )
     apply_column_validation(sheet, SECTOR_COLUMN, sector_validation)
 
+    if held:
+        # Auto-held rows with machine reasons. Audit-only: NOT a task
+        # assigned to anyone; valid rows above export regardless.
+        review = workbook.create_sheet("Review")
+        review.append((*IMPORT_COLUMNS, "Auto-Held Reasons"))
+        for record, reasons in held:
+            review.append([("'"+str(record.get(c,""))) if str(record.get(c,""))[:1] in ("=","+","-","@","\t","\r")
+                           else record.get(c, "") for c in IMPORT_COLUMNS]
+                          + ["; ".join(reasons)])
+        for row_cells in review.iter_rows(min_row=2):
+            for cell in row_cells:
+                if isinstance(cell.value, str):
+                    cell.data_type = "s"
     output = BytesIO()
     workbook.save(output)
     output.seek(0)

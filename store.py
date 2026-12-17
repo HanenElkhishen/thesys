@@ -20,10 +20,15 @@ from schemas import category_schema, validate_row
 
 _TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
 _ARABIC_MARKS = re.compile(r"[\u064b-\u0652\u0640]")
+# Amendment detection requires tender/practice context; a single generic
+# word ("Home extension works") is never an amendment.
 _AMENDMENT_MARKERS = (
     "تأجيل", "استدراك", "تصويب", "تعديل موعد", "مد موعد", "إعادة طرح", "اعادة طرح",
-    "postponement", "corrigendum", "extension", "amendment", "reissue", "re-issue",
+    "postponement", "corrigendum", "amendment", "addendum", "reissue", "re-issue",
+    "deadline extension", "extension of deadline", "tender extension",
 )
+_TENDER_CONTEXT = ("مناقصة", "مناقصه", "ممارسة", "ممارسه", "tender", "practice",
+                   "فتح المظاريف", "bid opening", "submission deadline")
 
 
 def canonical_url(url):
@@ -54,22 +59,25 @@ def normalize_title(title):
 
 def is_amendment(title, text=""):
     haystack = f"{title} {text}".lower()
-    return any(marker in haystack for marker in _AMENDMENT_MARKERS)
+    if not any(marker in haystack for marker in _AMENDMENT_MARKERS):
+        return False
+    return any(context in haystack for context in _TENDER_CONTEXT)
 
 
 def fingerprint(category, row, *, reference=""):
+    """Identity = URL + normalized title + organization + deadline/date
+    (+ reference when present). URL alone never identifies a record:
+    different opportunities on one page/file (Excel/CSV rows sharing a
+    file URL) must not collide. Reference alone never identifies either:
+    tender no.1/2026 vs no.1/2027 differ by deadline year, and an empty
+    organization does not merge distinct references."""
     schema = category_schema(category)
     org = normalize_title(row.get(schema["organization"], "") or row.get("Organization (Arabic)", ""))
+    title = normalize_title(row.get(schema["title"], "") or row.get("Title (Arabic)", ""))
     deadline = str(row.get(schema["deadline"], "") or "")
-    if reference:
-        basis = f"{category}|ref|{normalize_title(reference)}|{org}"
-    else:
-        url = canonical_url(row.get(schema["official_link"], ""))
-        if url:
-            basis = f"{category}|url|{url}"
-        else:
-            title = normalize_title(row.get(schema["title"], "") or row.get("Title (Arabic)", ""))
-            basis = f"{category}|title|{title}|{org}|{deadline}"
+    url = canonical_url(row.get(schema["official_link"], ""))
+    basis = "|".join((category, url, title, org, deadline,
+                      normalize_title(reference) if reference else ""))
     return hashlib.sha256(basis.encode("utf-8")).hexdigest()
 
 
@@ -155,6 +163,7 @@ class Store:
             "lifecycle": "TEXT DEFAULT 'new'", "source_url": "TEXT",
             "extracted_at": "TEXT", "adapter": "TEXT", "model_version": "TEXT",
             "raw_hash": "TEXT", "quality_issues": "TEXT DEFAULT ''",
+            "decision_json": "TEXT DEFAULT '{}'",
         }.items():
             if column not in existing:
                 self.connection.execute(f"ALTER TABLE opportunities ADD COLUMN {column} {decl}")
@@ -259,6 +268,29 @@ class Store:
         if amendment:
             original = self.connection.execute(
                 "SELECT * FROM opportunities WHERE fingerprint=?", (print_,)).fetchone()
+            if original is None:
+                # Amendment title/deadline differ from the original, so the
+                # strict fingerprint cannot match: fall back to same
+                # canonical URL + organization, else strong title overlap.
+                schema_ = category_schema(category)
+                url_ = canonical_url(row.get(schema_["official_link"], ""))
+                org_ = normalize_title(row.get(schema_["organization"], "") or row.get("Organization (Arabic)", ""))
+                title_tokens = set(normalize_title(row.get(schema_["title"], "") or row.get("Title (Arabic)", "")).split())
+                best, best_score = None, 0.0
+                for cand in self.connection.execute(
+                        "SELECT * FROM opportunities WHERE category=? AND amendment_of IS NULL", (category,)):
+                    if org_ and normalize_title(cand["organization"]) != org_:
+                        continue
+                    if url_ and cand["canonical_url"] == url_:
+                        best, best_score = cand, 1.0
+                        break
+                    cand_tokens = set(normalize_title(cand["title"]).split())
+                    if title_tokens and cand_tokens:
+                        score = len(title_tokens & cand_tokens) / max(len(title_tokens), len(cand_tokens))
+                        if score > best_score:
+                            best, best_score = cand, score
+                if best is not None and best_score >= 0.5:
+                    original = best
             if original is not None and original["exported_at"]:
                 # Append-only main site: never export this as a new record.
                 # Emit a manual-update alert with old -> new field changes.
@@ -376,10 +408,13 @@ class Store:
     # -- search / review / export ----------------------------------------
     def search(self, query="", *, category=None, sector=None, organization_type=None,
                country=None, city=None, deadline_from=None, deadline_to=None,
-               status="ready", limit=50, offset=0):
+               status=None, limit=50, offset=0):
         limit = max(1, min(int(limit), 200))
         offset = max(0, int(offset))
-        clauses, params = ["o.status=?"], [status]
+        if status:
+            clauses, params = ["o.status=?"], [status]
+        else:
+            clauses, params = ["o.status IN ('auto_approved','ready')"], []
         if category:
             clauses.append("o.category=?"); params.append(category)
         for column, value in (("sector", sector), ("organization_type", organization_type),
@@ -410,18 +445,29 @@ class Store:
         return data
 
     def review_queue(self, category=None):
-        return self.search(category=category, status="review", limit=200)
+        """Audit-only view of auto-held records; never a required task."""
+        rows = self.search(category=category, status="auto_held", limit=200)
+        rows += self.search(category=category, status="review", limit=200)
+        return rows
+
+    def set_decision(self, opp_id, decision):
+        self.connection.execute(
+            "UPDATE opportunities SET status=?, decision_json=?, quality_issues=?, updated_at=? WHERE id=?",
+            (decision["status"], json.dumps(decision, ensure_ascii=False),
+             "; ".join(decision.get("reasons", [])), _now(), opp_id))
+        self.connection.commit()
 
     def set_status(self, opp_id, status):
-        if status not in {"ready", "review", "rejected"}:
-            raise ValueError("status must be ready, review or rejected")
+        if status not in {"ready", "review", "rejected", "auto_approved", "auto_held"}:
+            raise ValueError("unknown status")
         self.connection.execute("UPDATE opportunities SET status=?, updated_at=? WHERE id=?",
                                 (status, _now(), opp_id))
         self.connection.commit()
 
     def export_rows(self, category):
         rows = self.connection.execute(
-            "SELECT row_json FROM opportunities WHERE category=? AND status='ready'"
+            "SELECT row_json FROM opportunities WHERE category=?"
+            " AND status IN ('auto_approved','ready') AND COALESCE(lifecycle,'new')<>'expired'"
             " AND amendment_of IS NULL ORDER BY deadline='' , deadline, id", (category,))
         return [validate_row(category, json.loads(r["row_json"])) for r in rows]
 
@@ -429,7 +475,8 @@ class Store:
     def export_candidates(self, category, *, override=False):
         clause = "" if override else " AND exported_at IS NULL"
         rows = self.connection.execute(
-            f"""SELECT * FROM opportunities WHERE category=? AND status='ready'
+            f"""SELECT * FROM opportunities WHERE category=?
+                AND status IN ('auto_approved','ready','auto_held')
                 AND amendment_of IS NULL{clause} ORDER BY deadline='' , deadline, id""",
             (category,))
         return [self._present(r) for r in rows]
@@ -479,10 +526,11 @@ class Store:
         self.connection.commit()
 
     def quarantine(self, opp_id, issues):
-        self.connection.execute(
-            "UPDATE opportunities SET status='review', quality_issues=? WHERE id=?",
-            ("; ".join(issues), opp_id))
-        self.connection.commit()
+        """Auto-hold (never assign manual review) with machine reasons."""
+        decision = {"status": "auto_held", "reasons": list(issues),
+                    "rule_version": "auto-decision-v1", "decided_by": "system",
+                    "decided_at": _now()}
+        self.set_decision(opp_id, decision)
 
     def set_lifecycle(self, opp_id, lifecycle):
         if lifecycle not in {"new", "amended", "deadline-extended", "cancelled", "expired"}:

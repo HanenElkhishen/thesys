@@ -51,7 +51,7 @@ COLUMN_DESCRIPTIONS = {
     "Official Contacts": "Published phone numbers, emails, or other official contact details.",
     "Tender URL": "Direct URL to this tender only if printed in the notice. Otherwise empty.",
     "Bid Bond Amount": "The primary bid bond (التأمين الابتدائي) as a JSON number without formatting. Do not use the booklet fee or the final bond. Null if absent.",
-    "Bid Bond Currency": "The stated currency for the primary bond, if EGP, USD, or EUR. Default to EGP for an Egyptian tender with a bond amount and no stated currency. Empty when no amount is present.",
+    "Bid Bond Currency": "The stated currency for the primary bond, if EGP, USD, or EUR. Empty when unstated or no amount is present; never default or infer a currency.",
     "Application URL (if exists)": "URL expressly used to submit the bid or application if printed in the notice. Otherwise empty.",
     APPLICATION_METHOD_COLUMN: (
         "Use Offline for physical submission, Online for submission via a portal or email, and Hybrid "
@@ -59,7 +59,7 @@ COLUMN_DESCRIPTIONS = {
         "Electronic document purchase, a contact email, or an informational website alone is not online submission. "
         "Leave empty if unclear."
     ),
-    "Application Language": "Language required for the application, in English. Default to Arabic when unspecified.",
+    "Application Language": "Language required for the application, in English, only if stated. Empty when unspecified; never default.",
     "Country/Countries": "ISO 3166-1 alpha-2 code, e.g. EG for an Egyptian entity. Separate multiple codes with a comma. Leave empty if unknown.",
     SECTOR_COLUMN: "Approved sectors supported by actual deliverables, most relevant first. Return an empty array for manual review when the procurement scope is unclear.",
     DOCUMENTS_COLUMN: "Image URL from the scraper.",
@@ -137,10 +137,9 @@ def normalize_import_row(values, *, default_bond_currency=True):
     row[APPLICANT_CATEGORY_COLUMN] = canonical_applicant_category(row[APPLICANT_CATEGORY_COLUMN])
 
     if row["Deadline"]:
-        try:
-            row["Deadline"] = date.fromisoformat(row["Deadline"].replace("/", "-")).isoformat()
-        except ValueError:
-            row["Deadline"] = ""
+        from quality import parse_date_strict
+        parsed = parse_date_strict(row["Deadline"])
+        row["Deadline"] = parsed.isoformat() if parsed else ""
     if row["Deadline"]:
         row["Deadline Type"] = "Fixed Date"
     elif row["Deadline Type"].casefold() == "upcoming":
@@ -150,7 +149,7 @@ def normalize_import_row(values, *, default_bond_currency=True):
 
     method = row[APPLICATION_METHOD_COLUMN].casefold()
     row[APPLICATION_METHOD_COLUMN] = APPLICATION_METHOD_BY_NAME.get(method, "")
-    row["Application Language"] = row["Application Language"] or "Arabic"
+    # Unknown policy: unstated language stays blank, never a fake default.
 
     country = row["Country/Countries"]
     currency = row["Bid Bond Currency"].upper()
@@ -160,10 +159,12 @@ def normalize_import_row(values, *, default_bond_currency=True):
     codes = [code.strip().upper() for code in re.split(r"[,،]", country)]
     if all(re.fullmatch(r"[A-Z]{2}", code) for code in codes):
         row["Country/Countries"] = ", ".join(dict.fromkeys(codes))
-    elif country.casefold() in {"egypt", "مصر", "مصر العربية"} or currency == "EGP" or re.search(
+    elif country.casefold() in {"egypt", "مصر", "مصر العربية"} or re.search(
         r"\b(?:Egypt|Egyptian|Cairo|Giza|Alexandria)\b|مصري|\b(?:مصر|القاهرة|الجيزة|الإسكندرية)\b", location, re.I,
     ):
         row["Country/Countries"] = "EG"
+        note = "Country EG inferred from organization/address evidence (not stated as a country field)"
+        row["Custom Fields"] = " | ".join(x for x in (row["Custom Fields"], note) if x)
     else:
         row["Country/Countries"] = ""
 
@@ -172,7 +173,7 @@ def normalize_import_row(values, *, default_bond_currency=True):
     elif currency in BID_BOND_CURRENCIES:
         row["Bid Bond Currency"] = currency
     else:
-        row["Bid Bond Currency"] = "EGP" if default_bond_currency and not currency and row["Country/Countries"] == "EG" else ""
+        row["Bid Bond Currency"] = ""  # unstated currency stays Unknown
     enrich_organization(row)
     return row
 

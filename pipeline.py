@@ -12,6 +12,7 @@ from difflib import SequenceMatcher
 from extractors import FetchError, Fetcher, discover, ocr_image
 from schemas import category_schema, empty_row, validate_row
 from quality import quality_gate
+from decision import decide
 from store import is_amendment, normalize_title
 
 _ARABIC = re.compile(r"[\u0600-\u06FF]")
@@ -119,7 +120,7 @@ def run_source(source, store, *, fetcher=None, provider=None, api_key=None, reco
         ocr = lambda image, mime: ocr_image(image, mime, provider=provider, api_key=api_key)
     stats = {"source": source.id, "category": source.category, "discovered": 0,
              "inserted": 0, "duplicate": 0, "replaced_aggregator": 0,
-             "amendment": 0, "review": 0}
+             "amendment": 0, "auto_approved": 0, "auto_held": 0}
     try:
         records = discover(source, fetcher, ocr=ocr)
     except FetchError as error:
@@ -131,15 +132,16 @@ def run_source(source, store, *, fetcher=None, provider=None, api_key=None, reco
         raw_id = store.add_raw(source.category, source.id, record)
         row = structure_record(source.category, record, source)
         schema = category_schema(source.category)
-        status = "ready"
-        if not row[schema["title"]] or record.needs_ocr:
-            status = "review"
-            stats["review"] += 1
         # Canonical exported organization name; original stays in raw record.
         org_column = schema["organization"]
         if row.get(org_column):
             row[org_column] = store.canonical_organization(row[org_column])
-        _, action = store.upsert_opportunity(
+        decision = decide(source.category, row, source=source,
+                          needs_ocr=record.needs_ocr,
+                          ocr_verified=bool(ocr) and not record.needs_ocr)
+        status = decision["status"]
+        stats[status] = stats.get(status, 0) + 1
+        opp_id, action = store.upsert_opportunity(
             source.category, row, source=source, raw_id=raw_id,
             reference=record_reference(record),
             amendment=is_amendment(record.title, record.text[:200]),
@@ -148,6 +150,8 @@ def run_source(source, store, *, fetcher=None, provider=None, api_key=None, reco
                         "model_version": provider or "", "raw_hash": str(raw_id or "")},
         )
         stats[action] = stats.get(action, 0) + 1
+        if action in ("inserted", "replaced_aggregator", "amendment"):
+            store.set_decision(opp_id, decision)
     store.upsert_source(source, status="ok", error="", count=stats["discovered"])
     return stats
 
@@ -159,12 +163,24 @@ def run_registry(sources, store, *, fetcher=None, provider=None, api_key=None, r
 
 
 def export_json(store, category):
-    return json.dumps(store.export_rows(category), ensure_ascii=False, indent=2) + "\n"
+    """Same gates + ledger as export-batch; no bypass path."""
+    return export_batch(store, category, fmt="json")["content"].decode("utf-8")
 
 
 def export_excel(store, category):
-    """Excel export with exactly the locked schema columns, in order."""
-    return _excel_bytes(category, store.export_rows(category))
+    """Same gates + ledger as export-batch; no bypass path."""
+    return export_batch(store, category, fmt="xlsx")["content"]
+
+
+def export_csv(store, category):
+    return export_batch(store, category, fmt="csv")["content"]
+
+
+def escape_formula(value):
+    """Neutralize spreadsheet formula injection from scraped values."""
+    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
 
 
 
@@ -221,6 +237,18 @@ def duplicate_gate(store, category, candidates, *, override=False):
                     prior_org = prior.get("organization", "")
                 if normalize_title(prior_org) != key[1] or not key[0]:
                     continue
+                # Differing numbers/references/deadlines = distinct
+                # opportunities (طلمبات رقم 1 vs رقم 2), not near-duplicates.
+                prior_deadline = str(prior["row"].get(schema["deadline"], "") if "row" in prior
+                                     else prior.get("deadline", "") or "")
+                prior_ref = str(prior.get("reference", "") or "")
+                nums = lambda t: re.findall(r"\d+", normalize_title(t))
+                if nums(key[0]) != nums(prior_title):
+                    continue
+                if reference and prior_ref and normalize_title(reference) != normalize_title(prior_ref):
+                    continue
+                if deadline and prior_deadline and deadline != prior_deadline:
+                    continue
                 similarity = SequenceMatcher(None, key[0], normalize_title(prior_title)).ratio()
                 if 0.88 <= similarity < 1.0:
                     reason = f"near-duplicate title within same organization (similarity {similarity:.0%})"
@@ -233,27 +261,65 @@ def duplicate_gate(store, category, candidates, *, override=False):
     return accepted, blocked
 
 
-def export_batch(store, category, *, fmt="xlsx", override=False, url_checker=None):
-    """Incremental append-only export: only approved, quality-gate-passed,
-    never-exported records. Re-export requires explicit override and is
-    flagged in the ledger. Returns dict with file bytes + batch metadata."""
+def export_batch(store, category, *, fmt="xlsx", override=False, url_checker=None, today=None):
+    """Incremental append-only export with NO manual review.
+
+    Candidates (including previously auto-held, re-evaluated automatically)
+    pass the automatic decision policy + quality gates + title+organization
+    ledger dedup + expiry check. Uncertain records are auto-held with
+    machine-readable reasons and never block the batch. Only auto-approved,
+    never-exported records enter the batch (override re-export is explicit
+    and ledger-flagged).
+    """
+    from datetime import date as _date
+    today = today or _date.today().isoformat()
+    schema = category_schema(category)
     candidates = store.export_candidates(category, override=override)
     passed, quarantined = [], []
     for candidate in candidates:
-        ok, issues, _ = quality_gate(category, candidate["row"], url_checker=url_checker)
-        if ok:
+        row = candidate["row"]
+        deadline = str(row.get(schema["deadline"], "") or "")
+        if candidate.get("lifecycle") == "expired" or (deadline and deadline < today):
+            store.quarantine(candidate["id"], [f"expired:deadline={deadline}"])
+            quarantined.append({"id": candidate["id"], "issues": ["expired"]})
+            continue
+        # Source config for decision: stored provenance only; a record that
+        # was auto-approved at ingest keeps that decision, others are
+        # re-decided now (data may have improved since hold).
+        prior = {}
+        try:
+            prior = json.loads(candidate.get("decision_json") or "{}")
+        except ValueError:
+            prior = {}
+        if candidate.get("status") == "auto_approved" and prior.get("status") == "auto_approved":
+            ok, issues, _ = quality_gate(category, row, url_checker=url_checker)
+            if not ok:
+                store.quarantine(candidate["id"], [f"quality_gate:{i}" for i in issues])
+                quarantined.append({"id": candidate["id"], "issues": issues})
+                continue
+            passed.append(candidate)
+            continue
+        decision = decide(category, row, url_checker=url_checker)
+        # Legacy/unverified-source rows: quality+completeness decide; the
+        # source-verification component was applied at ingest when known.
+        if decision["status"] != "auto_approved" and prior.get("verification_status") in ("verified", "needs-review"):
+            decision = {**decision, "status": "auto_held"}
+        store.set_decision(candidate["id"], decision)
+        if decision["status"] == "auto_approved":
+            candidate["row"] = row
             passed.append(candidate)
         else:
-            store.quarantine(candidate["id"], issues)
-            quarantined.append({"id": candidate["id"], "issues": issues})
+            quarantined.append({"id": candidate["id"], "issues": decision["reasons"]})
     accepted, blocked = duplicate_gate(store, category, passed, override=override)
     for candidate, reason in blocked:
-        store.quarantine(candidate["id"], [reason])
+        store.quarantine(candidate["id"], [f"duplicate_risk:{reason}"])
         quarantined.append({"id": candidate["id"], "issues": [reason]})
 
     rows = [c["row"] for c in accepted]
     if fmt == "json":
         content = (json.dumps(rows, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    elif fmt == "csv":
+        content = _csv_bytes(category, rows)
     else:
         content = _excel_bytes(category, rows)
     batch_id = f"{category}-{uuid.uuid4().hex[:12]}"
@@ -262,13 +328,54 @@ def export_batch(store, category, *, fmt="xlsx", override=False, url_checker=Non
     store.record_export_batch(batch_id, category, fmt, record_ids, checksum, override=override)
     return {
         "batch_id": batch_id, "category": category, "format": fmt,
-        "record_ids": record_ids, "record_count": len(record_ids),
+        "record_ids": record_ids, "record_count": len(record_ids), "rows": rows,
         "checksum": checksum, "content": content, "quarantined": quarantined,
+        "auto_held": quarantined,
         "override": override,
         "warning": ("OVERRIDE: batch may contain already-exported records; "
                     "main-site append-only import will reject duplicates."
                     if override else ""),
     }
+
+
+def _csv_bytes(category, rows):
+    import csv as _csv
+    schema = category_schema(category)
+    buffer = io.StringIO()
+    writer = _csv.writer(buffer)
+    writer.writerow(schema["columns"])
+    for record in rows:
+        writer.writerow([escape_formula(record[c]) for c in schema["columns"]])
+    return buffer.getvalue().encode("utf-8-sig")
+
+
+def ingest_rows(store, category, rows, source, *, ocr_verified=False):
+    """Route externally-structured rows (e.g. Hot Information scan results)
+    through the same store + decision + dedup + ledger path. Returns
+    (approved_ids, held[(row, reasons)])."""
+    approved, held = [], []
+    store.upsert_source(source)
+    for row in rows:
+        decision = decide(category, row, source=source, ocr_verified=ocr_verified)
+        reference = ""
+        match = re.search(r"(?:رقم المناقصة أو العملية|reference)[:：]\s*([^|]+)",
+                          str(row.get("Custom Fields", "")) + str(row.get("Description (Arabic)", "")), re.I)
+        if match:
+            reference = match.group(1).strip()
+        opp_id, action = store.upsert_opportunity(
+            category, row, source=source, reference=reference,
+            status=decision["status"],
+            provenance={"source_url": row.get("Aggregator Link (invisible)", "") or source.url,
+                        "adapter": source.adapter})
+        if action == "duplicate":
+            held.append((row, ["duplicate:already_in_store"]))
+            continue
+        store.set_decision(opp_id, decision)
+        if decision["status"] == "auto_approved":
+            approved.append(opp_id)
+        else:
+            held.append((row, decision["reasons"]))
+    return approved, held
 
 
 def _excel_bytes(category, rows):
@@ -288,8 +395,12 @@ def _excel_bytes(category, rows):
         sheet.column_dimensions[header.column_letter].width = max(18, min(40, len(header.value) + 3))
     sheet.row_dimensions[1].height = 32
     for record in rows:
-        sheet.append([ILLEGAL_CHARACTERS_RE.sub("", v) if isinstance(v, str) else v
+        sheet.append([escape_formula(ILLEGAL_CHARACTERS_RE.sub("", v)) if isinstance(v, str) else v
                       for v in (record[c] for c in schema["columns"])])
+    for row_cells in sheet.iter_rows(min_row=2):
+        for cell in row_cells:
+            if isinstance(cell.value, str):
+                cell.data_type = "s"
     buffer = io.BytesIO()
     workbook.save(buffer)
     return buffer.getvalue()

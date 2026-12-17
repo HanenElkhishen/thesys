@@ -109,7 +109,7 @@ class ScanFeaturesTests(unittest.TestCase):
         def operation(kind, english, arabic):
             sector = "Maintenance & Facility Services" if kind == "practice" else "General Goods & Supplies"
             return {"opportunity_type": kind, "Tender Title(required)": english, "Title (Arabic)": arabic,
-                    "Eligible Applicant Category": "Company",
+                    "Eligible Applicant Category": "Company", "Organization": "Example Authority", "Deadline": "2027-02-01", "Tender URL": "https://example.org/" + kind,
                     "applicant_evidence": [{"category": "Company", "basis": "commercial_scope",
                                             "quote": "maintenance" if kind == "practice" else "supplies"}],
                     "Sectors": [sector],
@@ -143,7 +143,7 @@ class ScanFeaturesTests(unittest.TestCase):
         self.assertTrue(all(tuple(row) == IMPORT_COLUMNS for row in rows))
         exported = app.app.test_client().post("/results.json", data={"report": json.dumps(rows)})
         self.assertEqual(exported.status_code, 200)
-        self.assertEqual(len(exported.get_json()), 3)
+        self.assertEqual(len(exported.get_json()), 2)  # duplicate practice exported once (ledger dedup)
         excel = app.app.test_client().post("/results.xlsx", data={"report": json.dumps(rows)})
         self.assertEqual(excel.status_code, 200)
         with io.BytesIO(excel.data) as stream:
@@ -167,7 +167,7 @@ class ScanFeaturesTests(unittest.TestCase):
 
     def test_retry_clears_unreadable_notice_when_the_same_operation_is_fully_read(self):
         operation = {"opportunity_type": "tender", "Tender Title(required)": "Public Tender — supplies",
-                     "Title (Arabic)": "مناقصة عامة للتوريد", "Eligible Applicant Category": "Company",
+                     "Title (Arabic)": "مناقصة عامة للتوريد", "Eligible Applicant Category": "Company", "Organization": "Example Authority", "Deadline": "2027-02-01", "Tender URL": "https://example.org/retry-tender",
                      "applicant_evidence": [{"category": "Company", "basis": "commercial_scope", "quote": "supplies"}],
                      "Sectors": ["General Goods & Supplies"],
                      "sector_evidence": [{"sector": "General Goods & Supplies", "quote": "supplies"}],

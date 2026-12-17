@@ -111,7 +111,7 @@ def merge_amendment_row(original, update, *, language_stated=False):
         row["Deadline Type"] = original.get("Deadline Type") or update.get("Deadline Type", "")
     elif update.get("Deadline Type") == "Upcoming":
         row["Deadline"] = ""
-    if not language_stated and update.get("Application Language") == "Arabic" and original.get("Application Language"):
+    if not language_stated and update.get("Application Language") in ("", "Arabic") and original.get("Application Language"):
         row["Application Language"] = original["Application Language"]
     row[AGGREGATOR_COLUMN] = update.get(AGGREGATOR_COLUMN, "")
     row["Tender URL"] = update.get("Tender URL") or original.get("Tender URL") or original.get(AGGREGATOR_COLUMN, "")

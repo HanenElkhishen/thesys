@@ -116,7 +116,7 @@ class OrganizationLinkTests(unittest.TestCase):
     def test_json_and_excel_preserve_the_27_columns_and_same_link(self):
         row = {**self.row, "Tender Title(required)": "Public Tender — office supplies",
                "Eligible Applicant Category": "Company", "Sectors": "Trade & Tourism",
-               "Tender URL": "https://hotinformation.news/tender-example"}
+               "Tender URL": "https://hotinformation.news/tender-example", "Organization": "Alexandria Water Company", "Deadline": "2027-02-01", "Description": "Office supplies tender"}
         data = {"report": json.dumps([row])}
         with app.test_client() as client, patch("organization_links.checked_website", return_value=CHILD):
             json_response = client.post("/results.json", data=data)
@@ -144,7 +144,7 @@ class OrganizationLinkTests(unittest.TestCase):
             "Organization": f"{directorate} - {authority} - {ministry}",
             "Organization (Arabic)": "الإدارة العامة لصرف جنوب المنيا",
             "Eligible Applicant Category": "Company",
-            "Sectors": "Real Estate, Construction & Infrastructure",
+            "Sectors": "Real Estate, Construction & Infrastructure", "Deadline": "2027-02-01", "Tender URL": "https://example.org/drainage", "Description": "Drainage works tender",
         }
         data = {"report": json.dumps([row])}
         with app.test_client() as client, patch("organization_links.checked_website", side_effect=lambda url, _: url):

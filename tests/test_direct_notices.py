@@ -47,8 +47,8 @@ class DirectNoticeTests(unittest.TestCase):
         scan.assert_not_called()
 
     def test_uploaded_image_exports_without_inventing_an_article_url_or_publication_date(self):
-        row = normalize_import_row({"Tender Title(required)": "Public Tender — supplies",
-                                    "Sectors": "General Goods & Supplies", "Eligible Applicant Category": "Company"})
+        row = normalize_import_row({"Tender Title(required)": "Public Tender — uploaded notice supplies",
+                                    "Sectors": "General Goods & Supplies", "Eligible Applicant Category": "Company", "Organization": "Uploaded Notice Authority", "Deadline": "2027-02-01", "Tender URL": "https://example.org/supplies", "Description": "Supplies tender"})
         extraction = {"opportunities": [{"import_row": row}], "ocr_model": "fixture", "issues": []}
         with (patch("scanner.posts_published_on") as archive, patch("scanner.get_source") as source,
               patch("scanner.extract_opportunities", return_value=extraction)):

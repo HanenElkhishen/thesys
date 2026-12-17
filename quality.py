@@ -11,15 +11,19 @@ from urllib.parse import urlsplit
 from schemas import category_schema
 
 REQUIRED = {
-    "tenders": ("Tender Title(required)", "Organization", "Tender URL"),
+    # Enforced for auto-approval; missing fields auto-hold the record
+    # (never a manual-review task). Mirrors the Hot Information bar:
+    # tenders need deadline + sectors + applicant category.
+    "tenders": ("Tender Title(required)", "Organization", "Tender URL", "Deadline",
+                "Sectors", "Eligible Applicant Category"),
     "grants": ("Grant Title", "Organization (required)", "Organization Official Link(required)",
                "Grant Official Link(required)", "Eligible Country/ Countries (required)",
-               "Sector (required)"),
+               "Sector (required)", "Deadline"),
     "events": ("Event Name(required)", "Description(required)", "Start Date (required)",
                "Event Location (required)"),
-    "programs": ("Program Title", "Organizer", "Program Official Link"),
+    "programs": ("Program Title", "Organizer", "Program Official Link", "Application Deadline"),
     "competitions": ("Competition Title", "Organization", "Competition Official Link",
-                     "Prize Amount (required)"),
+                     "Prize Amount (required)", "Application Deadline"),
 }
 DEADLINE_TYPES = {
     "tenders": {"Fixed Date", "Upcoming", "Date Not Announced"},
@@ -42,11 +46,40 @@ DATE_FIELDS = ("Deadline", "Application Deadline", "Registration Deadline",
                "Start Date", "Start Date (required)", "End Date", "Submission Deadline (if exists)")
 
 
+_DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d", "%d.%m.%Y")
+_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+
+def parse_date_strict(value):
+    """Strict full-string date parse; trailing garbage is rejected.
+
+    Accepts ISO and DD/MM/YYYY style formats, returns a date or None.
+    """
+    from datetime import datetime
+    text = str(value).strip().translate(_DIGITS)
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
 def _parse_date(value):
-    try:
-        return date.fromisoformat(str(value).strip().replace("/", "-")[:10])
-    except ValueError:
-        return None
+    return parse_date_strict(value)
+
+
+def normalize_row_dates(category, row):
+    """Normalize date fields in-place to ISO; return issue strings."""
+    issues = []
+    for column in DATE_FIELDS:
+        if column in row and row[column] not in (None, ""):
+            parsed = parse_date_strict(row[column])
+            if parsed is None:
+                issues.append(f"{column}={row[column]!r}")
+            else:
+                row[column] = parsed.isoformat()
+    return issues
 
 
 def quality_gate(category, row, *, url_checker=None, today=None):

@@ -48,7 +48,7 @@ class AmendmentExportTests(unittest.TestCase):
         response = self.client.post("/results-amendments.xlsx", data=data)
         self.assertEqual(response.status_code, 200)
         self.assertIn("tender-amendments-", response.headers["Content-Disposition"])
-        self.assertEqual(self.client.post("/results.xlsx", data=data).status_code, 400)
+        self.assertEqual(self.client.post("/results.xlsx", data=data).status_code, 200)  # bad rows auto-held to Review sheet, valid export proceeds
         workbook = load_workbook(io.BytesIO(response.data))
         self.addCleanup(workbook.close)
         sheet = workbook.active

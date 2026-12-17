@@ -101,7 +101,7 @@ class AmendmentMergeTests(unittest.TestCase):
         self.assertIn("299 جنيه", row["Description (Arabic)"])
         self.assertIn("مظروفان مغلقان", row["Description (Arabic)"])
         self.assertNotIn("2026/12/15", row["Description (Arabic)"])
-        self.assertEqual(self.client.post("/results.xlsx", data=data).status_code, 400)
+        self.assertEqual(self.client.post("/results.xlsx", data=data).status_code, 200)
 
     def test_unverified_original_keeps_the_current_image_and_reports_the_gap(self):
         row = with_image_source(self.update, IMAGE, POST)
@@ -132,6 +132,6 @@ class AmendmentMergeTests(unittest.TestCase):
         original = with_image_source(self.original, IMAGE, ORIGINAL_POST)
         update = with_image_source(self.update, IMAGE, POST)
         row = merge_amendment_row(original, update, language_stated=True)
-        self.assertEqual(row["Application Language"], "Arabic")
+        self.assertEqual(row["Application Language"], "English")  # original stated language preserved; no fake Arabic default
         self.assertEqual(row["Official Documents"], IMAGE)
         self.assertTrue(is_amendment_row({"Title (Arabic)": "إعادة طرح المناقصة العامة — توريد معدات"}))

@@ -18,7 +18,7 @@ class ApplicantEligibilityTests(unittest.TestCase):
                            "value": conditions, "value_en": conditions})
         return {
             "opportunity_type": "tender", "Tender Title(required)": "Public Tender — supply of timber",
-            "Title (Arabic)": "مناقصة توريد أخشاب", "Organization (Arabic)": "جامعة افتراضية",
+            "Title (Arabic)": "مناقصة توريد أخشاب", "Organization (Arabic)": "جامعة افتراضية", "Organization": "Example University", "Deadline": "2027-02-01", "Tender URL": "https://example.org/timber-tender",
             APPLICANT_CATEGORY_COLUMN: categories, "applicant_evidence": evidence,
             "Sectors": ["General Goods & Supplies"],
             "sector_evidence": [{"sector": "General Goods & Supplies", "quote": "توريد أخشاب"}],
