@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>{{ schema.label_ar }} | نظام ذكاء الفرص — Opportunity Intelligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='workflow.css', v=1) }}">
+  <script>
+    window.WORKFLOW = {
+      category: {{ category|tojson }},
+      columns: {{ schema.columns|list|tojson }}
+    };
+  </script>
+  <script defer src="{{ url_for('static', filename='workflow.js', v=2) }}"></script>
+</head>
+<body data-category="{{ category }}">
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#dashboard">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>نظام ذكاء الفرص</strong>
+          <small dir="ltr">Opportunity Intelligence System</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="أقسام الفرص">
+        <a class="side-link" href="#dashboard">
+          <span>لوحة المتابعة</span><small dir="ltr">Dashboard</small>
+        </a>
+        {% for key, item in categories.items() %}
+        <a class="side-link{% if key == category %} is-active{% endif %}"
+           href="/sections/{{ key }}"
+           {% if key == category %}aria-current="page"{% endif %}>
+          <span>{{ item.label_ar }}</span><small dir="ltr">{{ item.label_en }}</small>
+        </a>
+        {% endfor %}
+      </nav>
+
+      <p class="side-note">
+        الاستخراج والفرز يتمّان تلقائيًا. السجلات غير المؤكدة تُحتجَز تلقائيًا
+        ولا تُسنَد إليك أي مهمة مراجعة يدوية.
+      </p>
+    </aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>{{ schema.label_ar }} <span class="head-en" dir="ltr">{{ schema.label_en }}</span></h1>
+          <p>استخرج الفرص من موقع أو رابط واحد أو ملفات، وراجع النتيجة الإجمالية ثم نزّل ملف Excel الجاهز للرفع.</p>
+        </div>
+        <span class="schema-badge" title="عدد أعمدة قالب الاستيراد المعتمد لهذا القسم">
+          قالب الاستيراد: {{ schema.columns|length }} عمودًا
+        </span>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="card" aria-labelledby="dashboard-title">
+        <div class="card-head">
+          <h2 id="dashboard-title">لوحة المتابعة <small dir="ltr">Dashboard</small></h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="dashboard-refresh">تحديث</button>
+        </div>
+        <div class="dash-grid">
+          {% for key, item in categories.items() %}
+          <a class="dash-card{% if key == category %} is-active{% endif %}" href="/sections/{{ key }}"
+             data-dash-category="{{ key }}">
+            <strong>{{ item.label_ar }}</strong>
+            <small dir="ltr">{{ item.label_en }}</small>
+            <dl>
+              <div><dt>المصادر</dt><dd data-stat="sources">—</dd></div>
+              <div><dt>المفعّلة</dt><dd data-stat="enabled">—</dd></div>
+              <div><dt>أعمدة القالب</dt><dd data-stat="columns">—</dd></div>
+            </dl>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Workflow setup -->
+      <section class="card" aria-labelledby="setup-title">
+        <div class="card-head">
+          <h2 id="setup-title">تشغيل الاستخراج <small dir="ltr">Extraction Workflow</small></h2>
+        </div>
+
+        <form id="workflow-form" novalidate>
+          <fieldset class="group">
+            <legend>مزوّد الذكاء الاصطناعي</legend>
+            <div class="grid grid-3">
+              <div class="field">
+                <label for="provider">المزوّد <span dir="ltr">Provider</span></label>
+                <select id="provider" name="provider">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="google_cloud_vision">Google Cloud Vision</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">الموديل <span dir="ltr">Model</span></label>
+                <input id="model" name="model" type="text" dir="ltr" list="model-suggestions"
+                       placeholder="اتركه فارغًا للموديل الافتراضي" autocomplete="off" spellcheck="false">
+                <datalist id="model-suggestions"></datalist>
+              </div>
+              <div class="field">
+                <label for="api-key">مفتاح API <span dir="ltr">API Key</span></label>
+                <div class="key-wrap">
+                  <input id="api-key" name="api_key" type="password" dir="ltr"
+                         placeholder="الصق المفتاح هنا" autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn-ghost btn-sm key-toggle"
+                          data-toggle-key="api-key" aria-pressed="false">إظهار</button>
+                </div>
+                <span class="hint">يُحفظ في جلسة المتصفح الحالية فقط، ويُمسح عند إغلاق التبويب.</span>
+              </div>
+            </div>
+
+            <details class="fallback">
+              <summary>مزوّد احتياطي (اختياري) <span dir="ltr">Fallback Provider</span></summary>
+              <div class="grid grid-3">
+                <div class="field">
+                  <label for="fallback-provider">المزوّد الاحتياطي</label>
+                  <select id="fallback-provider" name="fallback_provider">
+                    <option value="">بدون مزوّد احتياطي</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openrouter">OpenRouter</option>
+                    <option value="google_cloud_vision">Google Cloud Vision</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fallback-model">الموديل الاحتياطي</label>
+                  <input id="fallback-model" name="fallback_model" type="text" dir="ltr"
+                         list="fallback-model-suggestions" placeholder="اتركه فارغًا للافتراضي"
+                         autocomplete="off" spellcheck="false">
+                  <datalist id="fallback-model-suggestions"></datalist>
+                </div>
+                <div class="field">
+                  <label for="fallback-api-key">مفتاح API الاحتياطي</label>
+                  <div class="key-wrap">
+                    <input id="fallback-api-key" name="fallback_api_key" type="password" dir="ltr"
+                           placeholder="الصق المفتاح الاحتياطي" autocomplete="off" spellcheck="false">
+                    <button type="button" class="btn btn-ghost btn-sm key-toggle"
+                            data-toggle-key="fallback-api-key" aria-pressed="false">إظهار</button>
+                  </div>
+                  <span class="hint">يُستخدم تلقائيًا فقط إذا فشل المزوّد الأساسي.</span>
+                </div>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>مصدر الإدخال</legend>
+            <div class="tabs" role="tablist" aria-label="طريقة الإدخال">
+              <button type="button" class="tab is-active" role="tab" id="tab-website"
+                      aria-selected="true" aria-controls="panel-website" data-mode="website">
+                رابط موقع <small dir="ltr">Website URL</small>
+              </button>
+              <button type="button" class="tab" role="tab" id="tab-single"
+                      aria-selected="false" aria-controls="panel-single" data-mode="single">
+                رابط واحد <small dir="ltr">Single URL</small>
+              </button>
+              <button type="button" class="tab" role="tab" id="tab-upload"
+                      aria-selected="false" aria-controls="panel-upload" data-mode="upload">
+                رفع ملفات <small dir="ltr">Upload Files</small>
+              </button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-website" aria-labelledby="tab-website">
+              <div class="field">
+                <label for="website-url">رابط صفحة المصدر (قائمة الفرص)</label>
+                <input id="website-url" type="url" dir="ltr" inputmode="url"
+                       placeholder="https://example.com/opportunities" autocomplete="off" spellcheck="false">
+                <span class="hint">سيكتشف النظام روابط الفرص داخل الصفحة ويستخرج كل فرصة على حدة.</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-single" aria-labelledby="tab-single" hidden>
+              <div class="field">
+                <label for="single-url">رابط فرصة واحدة</label>
+                <input id="single-url" type="url" dir="ltr" inputmode="url"
+                       placeholder="https://example.com/opportunity/123" autocomplete="off" spellcheck="false">
+                <span class="hint">استخدم هذا الوضع لاستخراج فرصة واحدة من صفحة محددة.</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" hidden>
+              <div class="field">
+                <label for="files">الملفات (يمكن اختيار أكثر من ملف)</label>
+                <input id="files" type="file" multiple
+                       accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.tif,.tiff,.docx,.doc,.xlsx,.xls,.csv,.txt">
+                <span class="hint">يدعم PDF والصور وWord وExcel وCSV والنصوص. تُعالج الملفات الممسوحة ضوئيًا بقراءة الصور OCR.</span>
+                <ul class="file-list" id="file-list" aria-live="polite"></ul>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="alert alert-error" id="form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="start-btn">بدء الاستخراج</button>
+            <span class="hint">لن تُصدَّر إلا السجلات التي تجتاز بوابات الجودة تلقائيًا.</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Progress -->
+      <section class="card" id="progress-card" aria-labelledby="progress-title" hidden>
+        <div class="card-head">
+          <h2 id="progress-title">تقدّم المهمة</h2>
+          <span class="status-pill" id="job-status">—</span>
+        </div>
+        <div class="progress-row">
+          <div class="progress" role="progressbar" id="progress-bar"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="نسبة اكتمال المهمة">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <strong class="progress-pct" id="progress-pct">0%</strong>
+        </div>
+        <p class="progress-meta">
+          <span>العناصر المكتشفة: <strong id="discovered-count">0</strong></span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="job-message">جارٍ التحضير…</span>
+        </p>
+        <p class="alert alert-error" id="job-error" role="alert" hidden></p>
+      </section>
+
+      <!-- Summary + actions -->
+      <section class="card" id="results-card" aria-labelledby="results-title" hidden>
+        <div class="card-head">
+          <h2 id="results-title">ملخص النتائج <small dir="ltr">Results Summary</small></h2>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat"><strong id="count-total">0</strong><span>الإجمالي</span><small dir="ltr">Total</small></div>
+          <div class="stat stat-ok"><strong id="count-success">0</strong><span>استُخرجت بنجاح</span><small dir="ltr">Successfully Extracted</small></div>
+          <div class="stat stat-held"><strong id="count-held">0</strong><span>محتجزة تلقائيًا</span><small dir="ltr">Needs Review (Auto-Held)</small></div>
+          <div class="stat stat-fail"><strong id="count-failed">0</strong><span>فشلت</span><small dir="ltr">Failed</small></div>
+          <div class="stat stat-dup"><strong id="count-duplicates">0</strong><span>مكررة</span><small dir="ltr">Duplicates</small></div>
+        </div>
+        <p class="held-note">
+          السجلات «المحتجزة تلقائيًا» استُبعدت من التصدير بقرار النظام لأنها لم تجتز بوابات الجودة.
+          هذا ليس إجراءً مطلوبًا منك ولا مهمة مراجعة يدوية — التقرير للاطّلاع والتدقيق فقط عند الحاجة.
+        </p>
+
+        <div class="result-actions">
+          <a class="btn btn-primary is-disabled" id="download-excel" href="#" download aria-disabled="true">
+            تنزيل Excel <small dir="ltr">Download Excel</small>
+          </a>
+          <a class="btn btn-secondary is-disabled" id="download-review" href="#" download aria-disabled="true">
+            تقرير المحتجزة <small dir="ltr">Review Report</small>
+          </a>
+          <button type="button" class="btn btn-secondary" id="retry-failed" disabled>
+            إعادة محاولة الفاشلة <small dir="ltr">Retry Failed</small>
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">العنوان</th>
+                <th scope="col">الجهة</th>
+                <th scope="col">الموعد النهائي</th>
+                <th scope="col">الحالة</th>
+                <th scope="col">المصدر</th>
+                <th scope="col"><span class="sr-only">التفاصيل</span></th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+          <p class="empty" id="results-empty">لا توجد نتائج بعد. شغّل الاستخراج أو اختر مهمة سابقة من القائمة بالأسفل.</p>
+        </div>
+      </section>
+
+      <!-- Recent jobs -->
+      <section class="card" aria-labelledby="recent-title">
+        <div class="card-head">
+          <h2 id="recent-title">المهام الأخيرة في هذا القسم <small dir="ltr">Recent Jobs</small></h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="recent-refresh">تحديث</button>
+        </div>
+        <ul class="job-list" id="job-list"></ul>
+        <p class="empty" id="recent-empty">لا توجد مهام سابقة في هذا القسم بعد.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Item detail -->
+  <dialog id="item-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h3 id="dialog-title">تفاصيل الفرصة</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="dialog-close">إغلاق</button>
+    </div>
+    <p class="dialog-meta" id="dialog-meta"></p>
+    <div id="dialog-reasons-wrap" hidden>
+      <h4>أسباب الاحتجاز / الملاحظات</h4>
+      <ul id="dialog-reasons"></ul>
+    </div>
+    <div class="table-wrap">
+      <table class="detail-table">
+        <tbody id="dialog-row"></tbody>
+      </table>
+    </div>
+  </dialog>
+</body>
+</html>

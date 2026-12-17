@@ -442,6 +442,61 @@ python app.py
 - **قيم غير مذكورة تفضل Unknown:** لا لغة افتراضية ولا عملة افتراضية، والدولة مش بتستنتج من العملة لوحدها؛ أي استنتاج بدليل جهة/عنوان بيتميّز في Custom Fields كمستنتج مش كحقيقة مصدر.
 
 
+## تشغيل PostgreSQL المحلي على جهازك
+
+النظام مصمم يشتغل بقاعدة PostgreSQL مركزية على جهازك (أو سيرفر الشركة)، وSQLite للتجربة والتطوير بس.
+
+### 1) المتطلبات
+- PostgreSQL مثبّت وشغال على جهازك (الافتراضي `localhost:5432`).
+- Python واعتماديات المشروع: `pip install -r requirements.txt`
+
+### 2) إنشاء قاعدة البيانات والمستخدم
+من `psql` كمستخدم مدير (postgres):
+```sql
+CREATE USER thesys_user WITH PASSWORD 'حط-كلمة-سر-قوية-هنا';
+CREATE DATABASE thesys OWNER thesys_user;
+```
+
+### 3) ملف الإعدادات .env
+انسخ `.env.example` باسم `.env` وحط كلمة السر الحقيقية عندك بس (الملف مستثنى من Git، ما ترفعوش أبدًا):
+```
+DATABASE_URL=postgresql://thesys_user:CHANGE_ME@localhost:5432/thesys
+THE_SYSTEM_SECRET_KEY=نص-عشوائي-طويل
+THE_SYSTEM_MASTER_KEY=
+```
+`THE_SYSTEM_MASTER_KEY` لتشفير مفاتيح API المحفوظة: ولّده مرة واحدة بـ`python -c "import infra; print(infra.generate_master_key())"` وحطه في `.env` بس.
+
+### 4) فحص الاتصال وتهيئة الجداول
+```bash
+python scripts/db_check.py          # فحص الاتصال بس، برسائل عربية واضحة لو فيه مشكلة
+python scripts/db_check.py --init   # إنشاء/تحديث الجداول (آمن يتكرر)
+```
+
+### 5) نقل البيانات الحالية من SQLite (لو عندك opportunities.db)
+```bash
+python scripts/migrate_sqlite_to_postgres.py --sqlite opportunities.db --init
+```
+النقل idempotent (يتكرر من غير تكرار) وبيتحقق من كل صف؛ أي صف ما اتنقلش بيظهر كخطأ صريح مش بيضيع في صمت.
+
+### 6) تشغيل النظام
+```bash
+python run_local.py
+```
+وافتح `http://127.0.0.1:3000/dashboard`، واختار القسم، وادخل مفتاح API، واختار مصدر البيانات، واضغط بدء، وبعدين نزّل Excel. أول مرة: أنشئ حساب المدير من `POST /api/auth/bootstrap` أو من الواجهة، وبعدها تسجيل الدخول والصلاحيات (admin/operator/viewer) بتتفعّل تلقائيًا.
+
+### 7) النسخ الاحتياطي والاستعادة
+```bash
+python scripts/backup.py --database-url "$DATABASE_URL" --out backups/
+python scripts/restore.py --database-url "$DATABASE_URL" --in backups/<ملف-النسخة>
+```
+جرّب الاستعادة على قاعدة تجريبية الأول وتأكد من الأعداد قبل ما تعتمد عليها.
+
+### 8) مشاكل شائعة
+- **"PostgreSQL مش شغال"**: تأكد إن خدمة PostgreSQL شغالة وإن المنفذ 5432.
+- **"كلمة السر غلط"**: راجع `DATABASE_URL` في `.env` وإن المستخدم `thesys_user` موجود.
+- **"قاعدة البيانات مش موجودة"**: نفّذ خطوة إنشاء `thesys` في (2).
+- **Docker اختياري**: `docker-compose.yml` موجود كبديل (app + worker + PostgreSQL + MinIO) لو حبيت تشغيل معزول، لكنه مش مطلوب لو PostgreSQL عندك محليًا.
+
 ## الأمان والترخيص وملاحظات المستودع
 
 - **التشغيل الافتراضي محلي** على `127.0.0.1` من غير مصادقة. لو هتغيّر `HOST` لعنوان غير محلي (مثل `0.0.0.0`)، لازم تضبط متغير البيئة `THE_SYSTEM_API_TOKEN` أولًا: وقتها نقاط الفحص والتصدير والمراجعة والمزامنة بتطلب ترويسة `Authorization: Bearer <token>` (أو `X-API-Token`). التشغيل على عنوان غير محلي من غير رمز بيطبع تحذير أمني واضح عند البدء، لأن أي حد على الشبكة يقدر يوصل لنقاط التعديل والتصدير.

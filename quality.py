@@ -135,8 +135,10 @@ def quality_gate(category, row, *, url_checker=None, today=None):
         elif url_checker is not None and not url_checker(link):
             issues.append(f"official link not live: {link}")
 
+    description_col = next((c for c in ("Description", "Description(required)")
+                            if c in schema["columns"]), "Description")
     key_fields = [schema["title"], schema["organization"], schema["official_link"],
-                  schema["deadline"], "Description"]
+                  schema["deadline"], description_col]
     present = sum(1 for c in key_fields if row.get(c) not in (None, ""))
     completeness = present / len(key_fields)
     if completeness < 0.6:

@@ -1,0 +1,102 @@
+# The System — production compose: app + worker + PostgreSQL + MinIO
+# (findings 12, 15, 18). Required env (put in .env, never commit):
+#   POSTGRES_PASSWORD, MINIO_ROOT_PASSWORD, THE_SYSTEM_MASTER_KEY
+#   (generate: python -c "import infra; print(infra.generate_master_key())")
+#   THE_SYSTEM_API_TOKEN  (shared token until login UI is wired to RBAC)
+# First boot: apply schema + migrate existing SQLite data with
+#   docker compose run --rm app python scripts/migrate_sqlite_to_postgres.py --init
+# The MinIO bucket is created by S3ObjectStorage.ensure_bucket() on first use.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-thesystem}
+      POSTGRES_USER: ${POSTGRES_USER:-thesystem}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-thesystem} -d ${POSTGRES_DB:-thesystem}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-thesystem}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "127.0.0.1:9001:9001"   # console, loopback only
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-thesystem}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-thesystem}
+      OPPORTUNITIES_DB: /data/opportunities.db
+      THE_SYSTEM_MASTER_KEY: ${THE_SYSTEM_MASTER_KEY:?set THE_SYSTEM_MASTER_KEY in .env}
+      THE_SYSTEM_API_TOKEN: ${THE_SYSTEM_API_TOKEN:-}
+      S3_BUCKET: ${S3_BUCKET:-the-system-objects}
+      S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-thesystem}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      OBJECT_STORAGE_DIR: /data/objects
+    volumes:
+      - appdata:/data
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: .
+    # Durable-queue worker. Handlers are registered by the parent at
+    # integration; with none registered it only recovers stale leases and
+    # never consumes jobs it cannot run (infra.run_worker).
+    command: >
+      python -c "import os, infra;
+      infra.run_worker(os.getenv('OPPORTUNITIES_DB', '/data/opportunities.db'))"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-thesystem}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-thesystem}
+      OPPORTUNITIES_DB: /data/opportunities.db
+      THE_SYSTEM_MASTER_KEY: ${THE_SYSTEM_MASTER_KEY:?set THE_SYSTEM_MASTER_KEY in .env}
+      S3_BUCKET: ${S3_BUCKET:-the-system-objects}
+      S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-thesystem}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      OBJECT_STORAGE_DIR: /data/objects
+    volumes:
+      - appdata:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import infra"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  miniodata:
+  appdata:

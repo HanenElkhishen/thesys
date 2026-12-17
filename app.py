@@ -15,7 +15,7 @@ from threading import Event, Thread
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import requests
-from flask import Flask, Response, jsonify, render_template, request, send_file
+from flask import Flask, Response, jsonify, render_template, request, send_file, session
 from waitress import serve
 from werkzeug.exceptions import RequestEntityTooLarge
 
@@ -35,9 +35,13 @@ from registry import Source
 from registry import load_registry
 from schemas import CATEGORIES
 from store import Store
+import workflow as workflow_engine
+import infra
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8192
+app.secret_key = os.getenv("THE_SYSTEM_SECRET_KEY", "dev-only-change-me")
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 REPORT_LIMIT = 16 * 1024 * 1024
 MAX_FALLBACKS = 3
 SCAN_HEARTBEAT_SECONDS = 10
@@ -553,8 +557,22 @@ def _category_or_404(category):
     return category if category in CATEGORIES else None
 
 
+@app.get("/dashboard")
+def dashboard_page():
+    return render_template("workflow.html", category="tenders",
+                           schema=CATEGORIES["tenders"], categories=CATEGORIES)
+
+
 @app.get("/sections/<category>")
 def section_page(category):
+    if not _category_or_404(category):
+        return {"error": "قسم غير معروف."}, 404
+    return render_template("workflow.html", category=category,
+                           schema=CATEGORIES[category], categories=CATEGORIES)
+
+
+@app.get("/sections/<category>/search")
+def section_search_page(category):
     if not _category_or_404(category):
         return {"error": "قسم غير معروف."}, 404
     return render_template("sections.html", category=category,
@@ -741,6 +759,223 @@ def manual_alerts():
 def resolve_manual_alert(alert_id):
     opportunities_store().resolve_alert(alert_id)
     return jsonify({"ok": True})
+
+
+# -- multi-user auth / RBAC ------------------------------------------------
+def _infra_conn():
+    conn = opportunities_store().connection
+    infra.ensure_infra_schema(conn)
+    infra.seed_rbac(conn)
+    return conn
+
+
+def _current_user():
+    user_id = session.get("user_id")
+    if not user_id:
+        return None
+    return infra.get_user(_infra_conn(), user_id)
+
+
+def require_permission(permission):
+    """RBAC guard. Active once at least one user exists (or
+    THE_SYSTEM_REQUIRE_AUTH=1); before bootstrap, local single-user mode
+    stays usable with a clear warning in /api/auth/me."""
+    def decorator(view):
+        @functools.wraps(view)
+        def wrapped(*args, **kwargs):
+            conn = _infra_conn()
+            users_exist = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] > 0
+            if users_exist or os.getenv("THE_SYSTEM_REQUIRE_AUTH") == "1":
+                user = _current_user()
+                if user is None:
+                    return {"error": "سجّل الدخول أولًا."}, 401
+                if not infra.has_permission(conn, user["id"], permission):
+                    return {"error": "صلاحياتك لا تسمح بهذا الإجراء."}, 403
+            return view(*args, **kwargs)
+        return wrapped
+    return decorator
+
+
+@app.post("/api/auth/bootstrap")
+def auth_bootstrap():
+    """Create the first admin (only while no users exist)."""
+    request.max_content_length = 64 * 1024
+    data = request.get_json(silent=True) or {}
+    conn = _infra_conn()
+    if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
+        return {"error": "تم إنشاء المستخدمين بالفعل."}, 409
+    try:
+        user = infra.bootstrap_admin(conn, data.get("username", ""),
+                                     data.get("password", ""))
+    except Exception as error:
+        return {"error": str(error)}, 400
+    session["user_id"] = user["id"]
+    return jsonify({"user": user}), 201
+
+
+@app.post("/api/auth/login")
+def auth_login():
+    request.max_content_length = 64 * 1024
+    data = request.get_json(silent=True) or {}
+    user = infra.authenticate(_infra_conn(), data.get("username", ""),
+                              data.get("password", ""),
+                              ip_address=request.remote_addr or "")
+    if user is None:
+        return {"error": "اسم المستخدم أو كلمة المرور غير صحيحة."}, 401
+    session["user_id"] = user["id"]
+    return jsonify({"user": user})
+
+
+@app.post("/api/auth/logout")
+def auth_logout():
+    session.pop("user_id", None)
+    return jsonify({"ok": True})
+
+
+@app.get("/api/auth/me")
+def auth_me():
+    conn = _infra_conn()
+    users_exist = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] > 0
+    user = _current_user()
+    return jsonify({"user": user, "auth_required": users_exist,
+                    "warning": None if users_exist else
+                    "وضع مستخدم واحد محلي: أنشئ حساب مدير لتفعيل الصلاحيات."})
+
+
+@app.get("/api/audit")
+@require_permission("audit:read")
+def audit_log():
+    return jsonify({"entries": infra.list_audit(_infra_conn(), limit=100)})
+
+
+# -- unified per-section workflow (website | single | upload) -------------
+_workflow_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="workflow")
+
+
+def _provider_payload(data, prefix=""):
+    provider = data.get(f"{prefix}provider") or ""
+    api_key = data.get(f"{prefix}api_key") or ""
+    if not provider and not api_key:
+        return None
+    if provider not in PROVIDERS:
+        raise ValueError("مزوّد الذكاء الاصطناعي غير معروف.")
+    return {"provider": provider, "model": data.get(f"{prefix}model") or "",
+            "api_key": api_key}
+
+
+@app.get("/api/workflow/dashboard")
+def workflow_dashboard():
+    sources, registry_error = registry_state()
+    data = workflow_engine.dashboard(opportunities_store(), sources)
+    data["registry_error"] = registry_error
+    return jsonify(data)
+
+
+@app.get("/api/workflow/jobs")
+def workflow_jobs():
+    return jsonify({"jobs": workflow_engine.list_jobs(
+        opportunities_store(), request.args.get("category"))})
+
+
+@app.post("/api/workflow/<category>/jobs")
+@require_api_token
+@require_permission("scans:run")
+def workflow_create_job(category):
+    if not _category_or_404(category):
+        return {"error": "قسم غير معروف."}, 404
+    store = opportunities_store()
+    sources, _ = registry_state()
+    if request.mimetype == "multipart/form-data":
+        request.max_content_length = 64 * 1024 * 1024
+        data = request.form
+        mode = data.get("mode", "upload")
+        files = [(f.filename, f.read(), f.mimetype or "")
+                 for f in request.files.getlist("files") if f.filename]
+        if mode == "upload" and not files:
+            return {"error": "اختار ملفًا واحدًا على الأقل للرفع."}, 400
+        url = data.get("url", "")
+    else:
+        request.max_content_length = 1024 * 1024
+        data = request.get_json(silent=True) or {}
+        mode, url, files = data.get("mode", ""), data.get("url", ""), None
+    if mode not in workflow_engine.MODES:
+        return {"error": "اختار طريقة إدخال: موقع، رابط إعلان، أو رفع ملفات."}, 400
+    if mode in {"website", "single"} and not url:
+        return {"error": "أدخل الرابط أولًا."}, 400
+    try:
+        primary = _provider_payload(data)
+        fallback = _provider_payload(data, "fallback_")
+    except ValueError as error:
+        return {"error": str(error)}, 400
+    job_id = workflow_engine.create_job(
+        store, category, mode, url or ", ".join(f[0] for f in files or []),
+        provider=(primary or {}).get("provider", ""),
+        model=(primary or {}).get("model", ""))
+    # Keys live only in this closure; never persisted or logged.
+    _workflow_pool.submit(workflow_engine.run_job, store, job_id, url=url,
+                          files=files, primary=primary, fallback=fallback,
+                          registry_sources=sources)
+    return jsonify({"job_id": job_id, "status": "queued",
+                    "poll": f"/api/workflow/jobs/{job_id}"}), 202
+
+
+@app.get("/api/workflow/jobs/<job_id>")
+def workflow_job(job_id):
+    job = workflow_engine.job_snapshot(opportunities_store(), job_id)
+    if job is None:
+        return {"error": "مهمة الفحص مش موجودة."}, 404
+    return jsonify(job)
+
+
+@app.post("/api/workflow/jobs/<job_id>/retry-failed")
+@require_api_token
+@require_permission("scans:run")
+def workflow_retry(job_id):
+    store = opportunities_store()
+    if workflow_engine.job_snapshot(store, job_id, with_items=False) is None:
+        return {"error": "مهمة الفحص مش موجودة."}, 404
+    request.max_content_length = 1024 * 1024
+    data = request.get_json(silent=True) or {}
+    try:
+        primary = _provider_payload(data)
+        fallback = _provider_payload(data, "fallback_")
+    except ValueError as error:
+        return {"error": str(error)}, 400
+    _workflow_pool.submit(workflow_engine.retry_failed, store, job_id,
+                          primary=primary, fallback=fallback)
+    return jsonify({"job_id": job_id, "status": "running"}), 202
+
+
+@app.get("/api/workflow/jobs/<job_id>/export.xlsx")
+@require_api_token
+@require_permission("exports:create")
+def workflow_export(job_id):
+    store = opportunities_store()
+    job = workflow_engine.job_snapshot(store, job_id, with_items=False)
+    if job is None:
+        return {"error": "مهمة الفحص مش موجودة."}, 404
+    content, count = workflow_engine.job_excel(store, job_id)
+    response = send_file(
+        io.BytesIO(content),
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        as_attachment=True,
+        download_name=f"opportunities-{job['category']}-{job_id}.xlsx")
+    response.headers["X-Export-Count"] = str(count)
+    return response
+
+
+@app.get("/api/workflow/jobs/<job_id>/review.xlsx")
+@require_api_token
+@require_permission("exports:create")
+def workflow_review(job_id):
+    store = opportunities_store()
+    if workflow_engine.job_snapshot(store, job_id, with_items=False) is None:
+        return {"error": "مهمة الفحص مش موجودة."}, 404
+    return send_file(
+        io.BytesIO(workflow_engine.review_report_excel(store, job_id)),
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        as_attachment=True, download_name=f"review-{job_id}.xlsx")
+
 
 
 if __name__ == "__main__":
