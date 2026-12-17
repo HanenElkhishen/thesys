@@ -1,0 +1,522 @@
+[
+  {
+    "category": "grants",
+    "id": "SRC-169",
+    "name": "British Library Endangered Archives Programme (EAP)",
+    "url_checked": "https://eap.bl.uk/announcements/apply-eap-grant-0",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "held"
+      },
+      "adapter_note": "UNTESTED: live fetch returns AWS WAF JS challenge (HTTP 202, 2471 bytes, AwsWafIntegration) - no bypass attempted; selectors cannot be tuned until WAF clears"
+    },
+    "live_http_status": 202,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Apply for an EAP grant (Round 22)",
+        "published": "2026-09-04",
+        "deadline": "2026-11-06",
+        "org": "British Library Endangered Archives Programme",
+        "url": "https://eap.bl.uk/announcements/apply-eap-grant-0",
+        "match": false
+      }
+    ],
+    "precision_note": "0/0 live records; precision unmeasurable behind WAF. Annual Sep-Nov call only.",
+    "status": "blocked",
+    "reason": "Live fetch blocked by AWS WAF bot challenge (202 + challenge.js, empty body); generic adapter 0 records. Search-index copy of official page shows Round 22 opened 2026-09-04, preliminary deadline 2026-11-06 midday London (already closed at check), so sample is index-verified only, not live-verified (match=false). No bypass per policy.",
+    "egypt_filter_note": "Egypt not named; eligibility is archival material located outside UK/Western Europe/North America, which includes Egypt - keep egypt_filter_at_import=true, subset only if a future round is reachable and Egypt evidence is in record text.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "demote3: WAF-blocked from pipeline egress + single annual call now closed; recheck next Sep round, do not poll monthly while blocked"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-177",
+    "name": "Wellcome Research Funding",
+    "url_checked": "https://wellcome.org/research-funding/schemes",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": ".c-text-card--scheme",
+      "title_selector": ".c-text-card__title",
+      "link_include": "/research-funding/schemes/",
+      "follow_detail": true,
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "subset"
+      }
+    },
+    "live_http_status": 200,
+    "records_found": 9,
+    "samples_verified": [
+      {
+        "title": "Wellcome Early-Career Awards",
+        "published": null,
+        "deadline": null,
+        "org": "Wellcome",
+        "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards",
+        "match": true
+      },
+      {
+        "title": "Wellcome Career Development Awards",
+        "published": null,
+        "deadline": null,
+        "org": "Wellcome",
+        "url": "https://wellcome.org/research-funding/schemes/wellcome-career-development-awards",
+        "match": true
+      },
+      {
+        "title": "Wellcome Discovery Awards",
+        "published": null,
+        "deadline": null,
+        "org": "Wellcome",
+        "url": "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards",
+        "match": true
+      }
+    ],
+    "precision_note": "Tuned selector extracts exactly 9/9 scheme cards (generic adapter: 0). Only 3/9 are Egypt-relevant and open: Early-Career/Career Development/Discovery = 'Apply anytime', administering org in UK or LMIC in Africa/South/South-East Asia. 2 closed (Mental Health, Climate Impacts), 4 UK-only/various-dates (Accelerator, PhD Fellowships, Springboard, Starter Grants) must be auto-held. No dated deadline exists for the 3 rolling schemes (deadline=null verified on cards), so needs-review deadline gate auto-holds them - evergreen/rolling, not a dated call.",
+    "status": "needs-review",
+    "reason": "Clean extraction and Egypt eligibility proven, but no dated call/deadline and 6/9 cards closed or UK-only; uncertain records auto-held, no manual review.",
+    "egypt_filter_note": "Egypt explicit on Wellcome official LMIC list (cms.wellcome.org/.../low-and-middle-income-countries lists Egypt) and cards state LMIC-in-Africa eligibility; keep egypt_filter_at_import=true so only records whose text carries Egypt/LMIC-Africa evidence can pass, UK-only cards held.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: high-value funder, clean cards, but rolling/no-deadline and majority UK-only/closed - weekly monitor for new dated one-off/annual schemes, not P1 volume"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-178",
+    "name": "Canada Fund for Local Initiatives, Egypt",
+    "url_checked": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "adapter_note": "Single Egypt call page, not a listing: html_detail; export only when page shows a future concept-note deadline and status not Closed (stale closed page must auto-hold)",
+      "auto_policy": {
+        "mode": "subset"
+      }
+    },
+    "live_http_status": null,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "The Canada Fund for Local Initiatives – Egypt (2026)",
+        "published": "2026-04-24",
+        "deadline": "2026-05-10",
+        "org": "Global Affairs Canada / Embassy of Canada in Egypt",
+        "url": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
+        "match": true
+      }
+    ],
+    "precision_note": "Direct live fetch from VM failed twice (egress ProxyError, international.gc.ca) so adapter could not be executed live; official page verified via text-fetch crawl 2026-12-03: status Closed, concept-note deadline 2026-05-10 23:59 Cairo, date modified 2026-04-24, CAD 30k-100k, local Egyptian CSOs. 1 dated Egypt-specific call/year; currently closed so 0 exportable.",
+    "status": "needs-review",
+    "reason": "Egypt-specific dated call proven on official page, but direct pipeline fetch fails (proxy) and current round is closed; auto-hold until a future-dated round is fetchable. No manual review.",
+    "egypt_filter_note": "Egypt-specific by design (Embassy of Canada in Egypt, projects in Egypt, Cairo deadline) - no egypt_filter needed.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: annual Egypt-specific call worth monthly monitor; not P1 (1 call/year, closed, fetch path unreliable from VM)"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-188",
+    "name": "Global Affairs Canada, open calls",
+    "url_checked": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "table_selector": "table",
+      "title_exclude": "(?i)canadabuys|contract opportunities",
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "held"
+      },
+      "adapter_note": "UNTESTED live (proxy failure); table shape confirmed via 2026-12-03 crawl: current table (opportunity/status/closing/geographic focus/eligibility) + long closed table back to 2019 - closed rows must be date-filtered/auto-held"
+    },
+    "live_http_status": null,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "Apply for funding through an unsolicited proposal",
+        "published": null,
+        "deadline": null,
+        "org": "Global Affairs Canada",
+        "url": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+        "match": true
+      },
+      {
+        "title": "Innovative Finance Programs",
+        "published": null,
+        "deadline": null,
+        "org": "Global Affairs Canada",
+        "url": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+        "match": true
+      },
+      {
+        "title": "Canada Fund for Local Initiatives",
+        "published": null,
+        "deadline": null,
+        "org": "Global Affairs Canada",
+        "url": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+        "match": true
+      },
+      {
+        "title": "Canadian Climate Partnerships",
+        "published": null,
+        "deadline": "2026-11-24",
+        "org": "Global Affairs Canada",
+        "url": "https://www.international.gc.ca/world-monde/funding-financement/open_calls-appels_ouverts.aspx?lang=eng",
+        "match": true
+      }
+    ],
+    "precision_note": "Direct fetch failed twice (egress ProxyError). Crawl 2026-12-03 (modified 2026-11-23): only 4 current rows, all evergreen/ongoing or 'varies by country' with N/A closing dates, plus 1 CanadaBuys contract row (tender, exclude) and ~25 closed rows (2019-2026, mostly Afghanistan/Benin/Tanzania/Jordan etc., none Egypt). No open dated Egypt call. CFLI row duplicates SRC-178.",
+    "status": "needs-review",
+    "reason": "No dated Egypt-eligible call; evergreen ODA rows + closed archive + duplicate of CFLI Egypt; all auto-held. Fetch path also unreliable from VM.",
+    "egypt_filter_note": "Egypt never named; only 'All ODA-eligible countries' generic scope - unconfirmed Egypt evidence, keep egypt_filter_at_import=true and held mode.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "demote3: low Egypt precision, evergreen/closed mix, duplicates SRC-178, proxy fetch failures; P3 monitor-disabled"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-193",
+    "name": "AmplifyChange grants",
+    "url_checked": "https://amplifychange.org/apply/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": ".grant-box",
+      "title_selector": "h3",
+      "link_include": "/grant-type/",
+      "follow_detail": true,
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "subset"
+      }
+    },
+    "live_http_status": 200,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "Opportunity grant",
+        "published": null,
+        "deadline": null,
+        "org": "AmplifyChange",
+        "url": "https://amplifychange.org/grant-type/opportunity-grant/",
+        "match": true
+      },
+      {
+        "title": "Network grant",
+        "published": null,
+        "deadline": null,
+        "org": "AmplifyChange",
+        "url": "https://amplifychange.org/grant-type/network-grant/",
+        "match": true
+      },
+      {
+        "title": "Strengthening grant",
+        "published": null,
+        "deadline": null,
+        "org": "AmplifyChange",
+        "url": "https://amplifychange.org/grant-type/strengthening-grant/",
+        "match": true
+      },
+      {
+        "title": "Partnership grant",
+        "published": null,
+        "deadline": null,
+        "org": "AmplifyChange",
+        "url": "https://amplifychange.org/grant-type/partnership-grant/",
+        "match": true
+      }
+    ],
+    "precision_note": "Tuned selector extracts exactly 4/4 grant types (generic: 0, 'Learn more' anchors). Detail pages verified record-by-record: Opportunity 'Grant opens in 2028', Strengthening 'Grant opens 2028', Network 'Grant opens in 2027', Partnership 'Grant opens in 2028' + invitation-only. No open window, no deadline dates - evergreen grant-type pages at check, 0 exportable now.",
+    "status": "needs-review",
+    "reason": "Clean adapter + Egypt subset proven, but no open dated call (next Network 2027, others 2028); auto-hold until detail page shows an open window with deadline.",
+    "egypt_filter_note": "Egypt explicit in eligible-country lists for Opportunity and Network grants only; Egypt is ABSENT from Strengthening and Partnership lists (verified full lists) - subset+egypt_filter_at_import=true is mandatory, follow_detail required so Egypt evidence is in record text.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: Egypt-eligible subset is real but next opening 2027; monthly monitor, not P1"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-194",
+    "name": "Global EbA Fund small grants",
+    "url_checked": "https://globalebafund.org/small-size-grants/",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://globalebafund.org/news/",
+    "config_tuned": {
+      "item_selector": ".geba-res__row",
+      "title_selector": ".geba-res__title",
+      "title_include": "(?i)call(s)? for proposals",
+      "follow_detail": true,
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "subset"
+      },
+      "adapter_note": "Original /small-size-grants/ returns 404 after call closure (page removed); monitor /news/ Fund Updates rows instead and follow_detail for window/deadline"
+    },
+    "live_http_status": 404,
+    "records_found": 2,
+    "samples_verified": [
+      {
+        "title": "Global EbA Fund Calls for Proposals Now Closed",
+        "published": "2026-11-23",
+        "deadline": "2026-10-26",
+        "org": "Global EbA Fund",
+        "url": "https://globalebafund.org/news/global-eba-fund-calls-for-proposals-now-closed/",
+        "match": true
+      },
+      {
+        "title": "New Calls for Proposals – Informative Webinars",
+        "published": "2026-09-15",
+        "deadline": "2026-10-26",
+        "org": "Global EbA Fund",
+        "url": "https://globalebafund.org/news/new-calls-for-proposals-informative-webinars/",
+        "match": true
+      }
+    ],
+    "precision_note": "Original URL 404 live; corrected /news/ 200 and tuned selector extracts exactly 2 call rows from 72 news items. Both describe the now-closed 2026 round: small-size submission 2026-09-28..2026-10-26, medium-size 2026-10-12..2026-11-16 (detail pages verified). Webinar row is an announcement of the call, not a separate grant - dedupe by deadline/org. 0 open calls at check.",
+    "status": "needs-review",
+    "reason": "Dated calls proven but closed and original URL dead; corrected news monitor + subset auto-hold until next call announcement with future deadline.",
+    "egypt_filter_note": "Egypt not named; scope is primarily ODA-eligible SIDS/LDCs, other ODA-eligible countries only where exceptional ambition/scaling shown. Egypt is ODA-eligible but not explicit/priority - keep egypt_filter_at_import=true, subset only.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: real annual dated calls (up to USD 250k small / 500k medium) but closed, URL unstable, Egypt non-priority; monthly news monitor"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-198",
+    "name": "Grand Challenges Canada",
+    "url_checked": "https://www.grandchallenges.ca/apply-for-funding/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": ".wp-block-group.is-style-corner-wrapper",
+      "title_selector": "h3",
+      "link_selector": "a[href*='grandchallenges.ca/']",
+      "link_include": "(funding-opportunity|rfp-)",
+      "follow_detail": true,
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "subset"
+      }
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "Nexa Funding Opportunity: Africa, Latin America and the Caribbean",
+        "published": null,
+        "deadline": "2026-08-12",
+        "org": "Grand Challenges Canada",
+        "url": "https://www.grandchallenges.ca/funding-opportunity-nexa/",
+        "match": true
+      },
+      {
+        "title": "Nexa Lighthouse Funding Opportunity: Asia and the Pacific",
+        "published": null,
+        "deadline": "2026-12-08",
+        "org": "Grand Challenges Canada",
+        "url": "https://www.grandchallenges.ca/funding-opportunity-nexa-lighthouse/",
+        "match": true
+      },
+      {
+        "title": "Being Initiative",
+        "published": "2026-03-31",
+        "deadline": null,
+        "org": "Grand Challenges Canada",
+        "url": "https://www.grandchallenges.ca/rfp-being/",
+        "match": true
+      }
+    ],
+    "precision_note": "Page states 'We do not have any open funding opportunities at the moment' - all 3 are Past Opportunities. Tuned selector extracts exactly 3/3 with real titles (generic gave 3x 'View full details'). Nexa PoC closed 2026-07-22, Transition-to-Scale closed 2026-08-12; Nexa Lighthouse closed 2026-12-08; Being closed by 2026-03-31 update. 0 open/exportable now; past cards must auto-hold via deadline/status.",
+    "status": "needs-review",
+    "reason": "Clean adapter and one Egypt-eligible track proven, but zero open calls; subset auto-hold until a new Egypt-eligible opportunity appears under Current Opportunities.",
+    "egypt_filter_note": "Egypt explicit in Nexa RFP Appendix B eligible countries for BOTH Proof-of-Concept and Transition-to-Scale (PDF verified). Nexa Lighthouse is Asia-Pacific only and Being is 12 named countries without Egypt - both Egypt-ineligible; subset+egypt_filter_at_import=true mandatory.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: strong funder + Egypt-eligible Nexa track, but currently no open call and 2/3 cards Egypt-ineligible; monthly monitor"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-199",
+    "name": "GSMA Innovation Fund",
+    "url_checked": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "link_include": "gsma-innovation-fund/[^/]+/?$",
+      "follow_detail": true,
+      "egypt_filter_at_import": true,
+      "auto_policy": {
+        "mode": "subset"
+      },
+      "adapter_note": "UNTESTED live: direct fetch failed (proxy/chunked-encoding) twice; main fund page is evergreen and current round lives on a child page (…/the-gsma-innovation-fund-for-ai-enabled-financial-health/) - listing must surface child call pages + follow_detail/FAQ for deadline and Egypt list; verify selector on first successful fetch"
+    },
+    "live_http_status": null,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "The GSMA Innovation Fund for AI-Enabled Financial Health",
+        "published": "2026-11-09",
+        "deadline": "2026-12-17",
+        "org": "GSMA",
+        "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/the-gsma-innovation-fund-for-ai-enabled-financial-health/",
+        "match": true
+      }
+    ],
+    "precision_note": "Direct VM fetch failed; official pages verified via text-fetch crawled 2026-12-17 (today): main page evergreen (no deadline), current round GBP 100k-250k for-profit SMEs, applications close 2026-12-17 23:59 UTC (today - effectively closed for export), launch blog 2026-11-09. Adapter selector unproven live, hence needs-review not verified.",
+    "status": "needs-review",
+    "reason": "Real dated Egypt-eligible round proven on official pages, but deadline is today, main URL is evergreen, and pipeline fetch/selector untested; subset auto-hold, re-verify on next round. No manual review.",
+    "egypt_filter_note": "Egypt explicit in official FAQ eligible-country list as 'Egypt*' (extra due diligence; must be registered/operating in Egypt) - keep egypt_filter_at_import=true with follow_detail so Egypt evidence is captured per round (country lists change per round).",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: Egypt-eligible recurring rounds with real deadlines, but fetch unreliable and current round closing today; not P1 until adapter proven live"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-205",
+    "name": "Academy of Scientific Research and Technology (ASRT)",
+    "url_checked": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://mohesr.gov.eg/en/all-news",
+    "config_tuned": {
+      "item_selector": "h2",
+      "link_include": "/en/all-news/",
+      "title_include": "(?i)research call|funding program|grant|call for|innovation",
+      "follow_detail": true,
+      "auto_policy": {
+        "mode": "subset"
+      },
+      "adapter_note": "Configured URL is a single stale 2026-03-25 news article, not a listing; monitor /en/all-news (item_selector h2 extracts 4/4 current items, title_include correctly yields 0 grant items today) + follow_detail. Article-level extraction proven: item_selector p,li + link_include asrt.sci.eg/(open-calls|international-grants) + title_exclude ^Application Link$ extracts 6 ASRT calls from the package article. ASRT site itself unreachable via VM proxy."
+    },
+    "live_http_status": 200,
+    "records_found": 6,
+    "samples_verified": [
+      {
+        "title": "1. RESPECT Program – Cycle 3 (2026)",
+        "published": "2026-03-25",
+        "deadline": "2026-03-31",
+        "org": "Academy of Scientific Research and Technology (ASRT)",
+        "url": "http://www.asrt.sci.eg/open-calls-ar/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-respect-%D9%81%D9%89-%D8%AF%D9%88%D8%B1%D8%AA%D9%87-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%B9%D8%A7%D9%852026/?lang=ar",
+        "match": true
+      },
+      {
+        "title": "Master’s & PhD Grants – Step By Step (Cycle 2) | GROWTH 2026",
+        "published": "2026-03-25",
+        "deadline": "2026-05-31",
+        "org": "Academy of Scientific Research and Technology (ASRT)",
+        "url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+        "match": true
+      },
+      {
+        "title": "3. National Deep Technology Call (NDTC) – 2026",
+        "published": "2026-03-25",
+        "deadline": "2026-04-15",
+        "org": "Academy of Scientific Research and Technology (ASRT)",
+        "url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+        "match": true
+      },
+      {
+        "title": "4. Green Innovation Call",
+        "published": "2026-03-25",
+        "deadline": "2026-04-14",
+        "org": "Academy of Scientific Research and Technology (ASRT)",
+        "url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+        "match": true
+      },
+      {
+        "title": "5. PRISM Program – 2026",
+        "published": "2026-03-25",
+        "deadline": "2026-04-15",
+        "org": "Academy of Scientific Research and Technology (ASRT)",
+        "url": "http://www.asrt.sci.eg/open-calls/national-program-for-research-and-innovation-in-health-and-biomedical-sciences-prism/",
+        "match": true
+      }
+    ],
+    "precision_note": "Article extraction 6 records (RESPECT, PhD, Master's split of one GROWTH call, NDTC, Green Innovation, PRISM) - all deadlines 2026-03-31..2026-05-31, all expired; article also mixes scholarships/training/jobs (ICGEB, SESAME, JINR positions) which must be excluded from grants. Deadlines are 'Deadline: 31 March 2026' text (numeric-date deadline regex will miss - detail/LLM parse needed). Corrected all-news listing is general ministry news (latest items Jul 2026, 0 grant items today) - low precision, subset only.",
+    "status": "needs-review",
+    "reason": "Egypt-specific dated calls proven, but configured URL is one expired package article and the listing is noisy general news; auto-hold everything without a future deadline in detail text.",
+    "egypt_filter_note": "Egypt-specific (ASRT/MoHESR national calls, EGP funding, Egyptian researchers) - no egypt_filter needed; exclude international scholarship/training/job items mixed into package articles.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: high Egypt relevance and real annual cycles, but poor source shape (stale article/noisy news, ASRT unreachable); weekly monitor of corrected listing, not P1"
+  },
+  {
+    "category": "grants",
+    "id": "SRC-206",
+    "name": "GEF Small Grants Programme Egypt",
+    "url_checked": "https://www.gefsgpegypt.org/en/apply",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://www.gefsgpegypt.org/en/news",
+    "config_tuned": {
+      "item_selector": "a.news-item",
+      "title_include": "(?i)call for|deadline.*proposals|proposals.*deadline",
+      "follow_detail": true,
+      "auto_policy": {
+        "mode": "subset"
+      },
+      "adapter_note": "Configured /en/apply page is evergreen how-to-apply (0 records, no deadline); dated calls are announced as news items - monitor /en/news with title_include + follow_detail for deadline"
+    },
+    "live_http_status": 200,
+    "records_found": 2,
+    "samples_verified": [
+      {
+        "title": "Small Grants Programme Launches First Call for Projects in the Eighth Phase",
+        "published": null,
+        "deadline": null,
+        "org": "GEF Small Grants Programme Egypt",
+        "url": "https://www.gefsgpegypt.org/en/news-details/27",
+        "match": true
+      },
+      {
+        "title": "Extension of the Deadline for Submitting Proposals under the Second Call for Projects in the Seventh Operational Phase",
+        "published": null,
+        "deadline": "2024-03-28",
+        "org": "GEF Small Grants Programme Egypt",
+        "url": "https://www.gefsgpegypt.org/en/news-details/25",
+        "match": true
+      }
+    ],
+    "precision_note": "Tuned news selector extracts exactly 2 call items from 28 news items (rest are project stories/events/competitions). Eighth-Phase first-call article announces the call for Egyptian CSOs but publishes NO deadline/date on the official page (deadline=null verified) - cannot export without dated deadline; Seventh-Phase extension deadline 2024-03-28 is long expired. Apply page confirms Egypt mechanics (EGP budget, Cairo submission, info@gefsgpegypt.org) but is evergreen. 0 exportable dated calls at check.",
+    "status": "needs-review",
+    "reason": "Egypt-specific programme with real calls, but no current dated deadline on official pages; subset auto-hold until a news call item carries a future deadline in detail text.",
+    "egypt_filter_note": "Egypt-specific by design (GEF/SGP Egypt, Egyptian CSOs registered with Ministry of Social Solidarity, EGP/Cairo) - no egypt_filter needed.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "stay2: Egypt-specific recurring calls worth monthly news monitor; not P1 while deadlines are not published on official pages"
+  }
+]

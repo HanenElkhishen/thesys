@@ -1,0 +1,463 @@
+[
+  {
+    "category": "events",
+    "id": "SRC-200",
+    "name": "AUC Open Day",
+    "url_checked": "https://www.aucegypt.edu/openday",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "note": "No config testable: live fetch 403 Access Denied (no bypass attempted). Single annual evergreen detail page, not a listing."
+    },
+    "live_http_status": 403,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "AUC Open Day 2026",
+        "published": "unknown (search-index evidence only, not live-fetched)",
+        "deadline": "event 2026-12-01 10:00-16:00 AUC New Cairo",
+        "org": "The American University in Cairo",
+        "url": "https://www.aucegypt.edu/openday",
+        "match": false
+      }
+    ],
+    "precision_note": "Blocked to fetcher; indexed copy shows the 2026 edition already held 2026-12-01 (past at check 2026-12-17), no 2027 date. Future-date gate feasible only if access restored and event date parsed from page.",
+    "status": "blocked",
+    "reason": "HTTP 403 + past annual event, no upcoming edition.",
+    "egypt_filter_note": "Egypt (New Cairo) by definition; no filter needed.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold all until fetch succeeds AND parsed event date > today; uncertain=held, no manual review."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Blocked + stale/evergreen annual page with no upcoming date."
+  },
+  {
+    "category": "events",
+    "id": "SRC-208",
+    "name": "Bibliotheca Alexandrina — Events Calendar",
+    "url_checked": "https://www.bibalex.org/en//News//Index",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://www.bibalex.org/en/Events/ShowEvents.aspx",
+    "config_tuned": {
+      "item_selector": "article.relation-event",
+      "deadline_selector": "time[datetime]",
+      "news_fallback": {
+        "url": "https://www.bibalex.org/en/News/Index",
+        "item_selector": "div.news",
+        "title_selector": "h3"
+      },
+      "note": "Tuned live: events page yields 1 article.relation-event with machine datetime 20261217000000-20261222000000; news page yields 5 div.news with Posted-on publish dates. WARNING: generic _extract_dates also copies time[datetime] into published_at on events page - pipeline must remap that to event date and set published=unknown, never publish=event date."
+    },
+    "live_http_status": 200,
+    "records_found": 6,
+    "samples_verified": [
+      {
+        "title": "Information Literacy Program",
+        "published": "unknown",
+        "deadline": "event 2026-12-17 to 2026-12-22",
+        "org": "Bibliotheca Alexandrina - Library Sector - Information Services Department",
+        "url": "https://www.bibalex.org/en/events/EventDetails.aspx?ID=86593",
+        "match": true
+      },
+      {
+        "title": "Lecture: “Writings and Inscriptions on Coins and Banknotes in Modern Egypt”",
+        "published": "2026-12-15",
+        "deadline": "event 2026-12-17 12:00",
+        "org": "Bibliotheca Alexandrina Writing and Scripts Center",
+        "url": "https://www.bibalex.org/en/News/Details.aspx?DocumentID=46445&",
+        "match": true
+      },
+      {
+        "title": "BA Opens “Arabic Lexicon” Seminar in Celebration of World Arabic Language Day",
+        "published": "2026-12-16",
+        "deadline": "recap/inaugurated - no future event date",
+        "org": "Bibliotheca Alexandrina",
+        "url": "https://www.bibalex.org/en/News/Details.aspx?DocumentID=46447&",
+        "match": false
+      },
+      {
+        "title": "BA Opens 12 th International Bienniale for Artist’s Book",
+        "published": "2026-12-15",
+        "deadline": "recap/inaugurated",
+        "org": "Bibliotheca Alexandrina",
+        "url": "https://www.bibalex.org/en/News/Details.aspx?DocumentID=46446&",
+        "match": false
+      },
+      {
+        "title": "Workshop and Scientific Forum: \"Quantum AI Frontier: Quantum Artificial Intelligence: Foundations, Models, and Hands-on Practice\"",
+        "published": "2026-12-15",
+        "deadline": "no explicit future event date in listing excerpt",
+        "org": "Bibliotheca Alexandrina ICT Sector",
+        "url": "https://www.bibalex.org/en/News/Details.aspx?DocumentID=46444&",
+        "match": false
+      }
+    ],
+    "precision_note": "Registry URL is News, not Events Calendar (corrected). Events listing precision high but only 1 current event shown; News is frequent (5 in 2 days) but mostly recaps (Opens/Celebrates/inaugurated). Upcoming gate very feasible: events page time[datetime] >= today; news only with explicit future event date in text and no recap verbs.",
+    "status": "verified",
+    "reason": "Live 200 on both pages, tuned selectors extract title/publish-or-event dates/org/detail URL record-by-record.",
+    "egypt_filter_note": "Alexandria, Egypt by definition.",
+    "auto_policy": {
+      "mode": "subset",
+      "gate": "Auto-approve ONLY article.relation-event with event datetime >= today (published=unknown) or news items with explicit future event date != publish date; auto-hold recaps/undated."
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Verified and current, but events page volume low (1) and news precision needs subset gate; not P1."
+  },
+  {
+    "category": "events",
+    "id": "SRC-285",
+    "name": "Cairo University — Faculty of Medicine (Kasr Al Ainy) Events",
+    "url_checked": "https://medicine.cu.edu.eg/faculty-events/",
+    "adapter_recommended": "wordpress_api",
+    "url_correction": "https://medicine.cu.edu.eg/wp-json/wp/v2/posts?categories=240",
+    "config_tuned": {
+      "wordpress_categories": [
+        240
+      ],
+      "discovery_endpoint": "https://medicine.cu.edu.eg/wp-json/wp/v2/posts",
+      "per_page": 20,
+      "note": "WP categories live: Upcoming=240 (count 1), Conferences=239 (count 28), Dean News=238 (454). Generic html_listing found 0; WP API gives exact publish dates. Category 239 is recap/news, exclude."
+    },
+    "live_http_status": 200,
+    "records_found": 21,
+    "samples_verified": [
+      {
+        "title": "Towards an Innovative Medical Community",
+        "published": "2025-05-10",
+        "deadline": "unknown in excerpt (annual scientific conference invitation)",
+        "org": "Faculty of Medicine, Cairo University (Kasr Al Ainy)",
+        "url": "https://medicine.cu.edu.eg/towards-an-innovative-medical-community/",
+        "match": false
+      },
+      {
+        "title": "تحت رعاية عميد كلية الطب قصر العيني  المركز القومي للسموم ينظم يومًا علميًا مشتركًا حول المظاهر العصبية في حالات التسمم الحاد",
+        "published": "2026-02-18",
+        "deadline": "recap (نظم = held)",
+        "org": "Kasr Al Ainy / National Toxicology Center",
+        "url": "https://medicine.cu.edu.eg/%d8%aa%d8%ad%d8%aa-%d8%b1%d8%b9%d8%a7%d9%8a%d8%a9-%d8%b9%d9%85%d9%8a%d8%af-%d9%83%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b7%d8%a8-%d9%82%d8%b5%d8%b1-%d8%a7%d9%84%d8%a7%d9%8a%d9%86%d9%8a-%d8%a7%d9%84%d9%85/",
+        "match": false
+      },
+      {
+        "title": "«العلاج المصمم خصيصًا»… مؤتمر الفارماكولوجي الطبية يفتح آفاق الطب الدقيق بقصر العيني",
+        "published": "2026-02-11",
+        "deadline": "recap (عقد مؤتمره = held)",
+        "org": "Kasr Al Ainy Pharmacology Department",
+        "url": "https://medicine.cu.edu.eg/%d8%a7%d9%84%d8%b9%d9%84%d8%a7%d8%ac-%d8%a7%d9%84%d9%85%d8%b5%d9%85%d9%85-%d8%ae%d8%b5%d9%8a%d8%b5%d9%86%d8%a7-%d9%85%d8%a4%d8%aa%d9%85%d8%b1-%d8%a7%d9%84%d9%81%d8%a7%d8%b1%d9%85/",
+        "match": false
+      }
+    ],
+    "precision_note": "Latest Conferences post 2026-02-18 (~10 months stale at 2026-12-17) and all sampled are recaps/celebrations/graduations; sole Upcoming post is 2025-05-10 with no event date in excerpt. Future gate feasible via WP publish date + explicit future event date in body, but nothing currently passes.",
+    "status": "needs-review",
+    "reason": "Extractable via WP API but stale, recap-dominated, zero upcoming verified.",
+    "egypt_filter_note": "Cairo, Egypt by definition.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold all; re-enable only if category 240 gains a post with explicit event date > today."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Stale (latest Feb 2026), no upcoming, recap precision low."
+  },
+  {
+    "category": "events",
+    "id": "SRC-287",
+    "name": "Ain Shams University — Annual International Conference",
+    "url_checked": "https://conferences.asu.edu.eg/",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "note": "Single-conference detail site, not a listing (generic listing=0). Event date/venue in header text: Sun 19th - Mon 20th April 2026, Triumph Katameya Hotel, Cairo. No publish date."
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "14th International Ain Shams University Conference",
+        "published": "unknown",
+        "deadline": "event 2026-04-19 to 2026-04-20",
+        "org": "Ain Shams University",
+        "url": "https://conferences.asu.edu.eg/",
+        "match": false
+      }
+    ],
+    "precision_note": "One past annual conference (Apr 2026); Previous Conferences/Recordings links confirm archive. Future gate feasible by parsing header date, currently fails.",
+    "status": "needs-review",
+    "reason": "Live but past single event, no 2027 edition announced.",
+    "egypt_filter_note": "Cairo, Egypt.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold until header event date > today (new edition)."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Stale annual single-event site, no upcoming."
+  },
+  {
+    "category": "events",
+    "id": "SRC-289",
+    "name": "Benha University — Conferences",
+    "url_checked": "https://bu.edu.eg/research/Conferences.php",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": "div.col-lg-4",
+      "link_include": "bu\\.edu\\.eg|conferences\\.ekb\\.eg",
+      "note": "Tuned live: 17 cards (generic=1, cross-subdomain links filtered). Each card: title link + الميعاد (event date, Arabic) + المكان (venue); NO publish date. Duplicate yearly titles with same subdomain URL (pghsc/pgasc) risk title+org duplicate rejection - year must be in title."
+    },
+    "live_http_status": 200,
+    "records_found": 17,
+    "samples_verified": [
+      {
+        "title": "المؤتمر السنوي الخامس للدرسات العليا للعلوم الإنسانية",
+        "published": "unknown",
+        "deadline": "event 2026-10-14 to 2026-10-15",
+        "org": "Benha University",
+        "url": "https://pghsc.bu.edu.eg/",
+        "match": false
+      },
+      {
+        "title": "المؤتمر السنوي الخامس للدرسات العليا للعلوم التطبيقية",
+        "published": "unknown",
+        "deadline": "event 2026-05-05 to 2026-05-06",
+        "org": "Benha University",
+        "url": "https://pgasc.bu.edu.eg/",
+        "match": false
+      },
+      {
+        "title": "المؤتمر السنوي الرابع للدرسات العليا للعلوم الإنسانية",
+        "published": "unknown",
+        "deadline": "event 2025-10-14 to 2025-10-16",
+        "org": "Benha University",
+        "url": "https://pghsc.bu.edu.eg/",
+        "match": false
+      },
+      {
+        "title": "مؤتمر مستقبل التراث بين الرؤى والتحديات",
+        "published": "unknown",
+        "deadline": "event 2025-04-12 to 2025-04-13",
+        "org": "Benha University",
+        "url": "https://fhvc2025.conferences.ekb.eg/",
+        "match": false
+      }
+    ],
+    "precision_note": "Clean structured cards, Arabic event-date gate feasible (parse الميعاد), but all 17 past (latest Oct 2026), no publish dates, recurring identical titles/URLs across years.",
+    "status": "needs-review",
+    "reason": "Extractable but zero upcoming; publish date unknown.",
+    "egypt_filter_note": "Benha/Egypt venues.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold all; approve only card with الميعاد start > today and year-disambiguated title."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No upcoming conference; archive listing."
+  },
+  {
+    "category": "events",
+    "id": "SRC-290",
+    "name": "German University in Cairo (GUC) — Conferences & Symposiums",
+    "url_checked": "https://www.guc.edu.eg/en/home/events/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": ".mediaItem",
+      "title_selector": ".itemTitle",
+      "date_selector": ".itemDate",
+      "follow_detail": true,
+      "note": "Tuned live: 10 items (generic=0) with explicit 'post date:' publish dates distinct from event dates in .itemSummary/detail. Detail 382 fetched 200."
+    },
+    "live_http_status": 200,
+    "records_found": 10,
+    "samples_verified": [
+      {
+        "title": "GUC Hosts the 10th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA2027)",
+        "published": "2026-10-07",
+        "deadline": "event 2027-05-05 to 2027-05-07 (hybrid)",
+        "org": "German University in Cairo (GUC)",
+        "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=382",
+        "match": true
+      },
+      {
+        "title": "GUC to Host Final Day of the 20th International Conference of the Arab Chemists Union (ICACU 2026)",
+        "published": "2025-11-24",
+        "deadline": "event 2026-04-20 to 2026-04-22",
+        "org": "German University in Cairo (GUC)",
+        "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=381",
+        "match": false
+      },
+      {
+        "title": "Humboldt Kolleg International Conference",
+        "published": "2025-05-29",
+        "deadline": "event 2025-06-02 to 2025-06-04",
+        "org": "German University in Cairo (GUC)",
+        "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=372",
+        "match": false
+      },
+      {
+        "title": "German University in Cairo (GUC) Awards Full Scholarships to Outstanding Students from Egyptian Governorates",
+        "published": "2024-09-04",
+        "deadline": "news/recap, not an event",
+        "org": "German University in Cairo (GUC)",
+        "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=371",
+        "match": false
+      },
+      {
+        "title": "S24 Orientation Session on Wednesday 31st of Jan 2024 at 3:00 Pm",
+        "published": "2024-01-30",
+        "deadline": "event 2024-01-31",
+        "org": "German University in Cairo (GUC) / GIU Berlin",
+        "url": "https://www.guc.edu.eg/en/home/events/event_details.aspx?eventID=366",
+        "match": false
+      }
+    ],
+    "precision_note": "Publish vs event date cleanly separated. Only 1/10 upcoming; rest past events + scholarship news. Low frequency (~1 qualifying/yr) but the one future record is exact. Future gate feasible: parse event date from summary/detail, require > today and conference/event keywords, exclude scholarship/honors news.",
+    "status": "verified",
+    "reason": "Tuned selector extracts 10/10 title+publish+URL; top record verified future event record-by-record incl. detail fetch.",
+    "egypt_filter_note": "New Cairo, Egypt; hybrid ICCAUA2027 still GUC-hosted.",
+    "auto_policy": {
+      "mode": "subset",
+      "gate": "Auto-approve only items with explicit event date > today in summary/detail; auto-hold past/news/undated."
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Verified future record but very low volume; stay P2 monthly."
+  },
+  {
+    "category": "events",
+    "id": "SRC-301",
+    "name": "National Radio Science Conference (NRSC / ASRT)",
+    "url_checked": "https://nrsc2026.horus.edu.eg/wp-json/wp/v2/pages?per_page=100",
+    "adapter_recommended": "html_detail",
+    "url_correction": "https://nrsc2026.horus.edu.eg/conference-information/",
+    "config_tuned": {
+      "note": "Registry WP pages endpoint HTTP 500 (BunkerWeb); wp/v2/posts returns [] (0 posts). Homepage/information/dates pages 200. Single-conference detail site; no listing/publish dates. Submission deadlines on /important-dates/ all closed Apr 2026."
+    },
+    "live_http_status": 500,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "43rd National Radio Science Conference (NRSC 2026)",
+        "published": "unknown",
+        "deadline": "event 2026-05-05 to 2026-05-07; paper deadline extended 2026-03-25 (closed)",
+        "org": "ASRT National Radio Science Committee + Horus University-Egypt (URSI/IEEE)",
+        "url": "https://nrsc2026.horus.edu.eg/conference-information/",
+        "match": false
+      }
+    ],
+    "precision_note": "Configured endpoint broken (500) though site up; conference held May 2026 in New Damietta, all deadlines closed, no NRSC2027. Future gate feasible via information-page date parse once new edition site appears.",
+    "status": "blocked",
+    "reason": "Adapter endpoint 500 + past single conference, no upcoming.",
+    "egypt_filter_note": "New Damietta, Egypt.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold; re-check only for a new-edition domain/page with event date > today."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Broken WP endpoint, stale annual single event."
+  },
+  {
+    "category": "events",
+    "id": "SRC-302",
+    "name": "Egypt Forum (Cabinet NFPD)",
+    "url_checked": "https://egyptforum.gov.eg/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "note": "React SPA shell only (1868 bytes, empty #root); content embedded in JS bundle /assets/index-DMCwZln-.js, no /api endpoint found in bundle. html_listing extracts 0. Needs JS rendering or bundle parsing - not viable as configured."
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "منتدى مصر 2026",
+        "published": "unknown",
+        "deadline": "event 2026-10-19 to 2026-10-24 (bundle strings; venue stated inconsistently St. Regis New Capital vs Egypt International Exhibition Center)",
+        "org": "رئاسة مجلس الوزراء / مركز المعلومات ودعم اتخاذ القرار (Cabinet IDSC)",
+        "url": "https://egyptforum.gov.eg/",
+        "match": false
+      }
+    ],
+    "precision_note": "Single past forum (Oct 2026); bundle news items are Aug/Sep 2026 recaps. No publish date, conflicting venue strings. Future gate not feasible without renderer/API.",
+    "status": "needs-review",
+    "reason": "SPA-only, past single event, no extractable listing.",
+    "egypt_filter_note": "Egypt national forum.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold all; no auto-approval path as configured."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Stale single-event SPA, no upcoming, not extractable."
+  },
+  {
+    "category": "competitions",
+    "id": "SRC-277",
+    "name": "Techne Summit",
+    "url_checked": "https://technesummit.com/2027/compete",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": "h3.fs-30",
+      "note": "Page is /2027/compete but content is Techne Summit 2026 competitions (past). 5 competition h3 cards + duplicated modal detail text; Learn More links are '#', no per-competition URL, no publish date, no application deadline (only 'Applications are now closed' + competition day Oct 4). Generic listing extracted only Privacy Policy."
+    },
+    "live_http_status": 200,
+    "records_found": 5,
+    "samples_verified": [
+      {
+        "title": "V-Lab AI & Deep Tech Challenge",
+        "published": "unknown",
+        "deadline": "competition day 2026-10-04; applications closed; prize EGP 50,000 x3 + AUC Venture Lab fast-track",
+        "org": "Techne + AUC Venture Lab",
+        "url": "https://technesummit.com/2027/compete",
+        "match": false
+      },
+      {
+        "title": "Startup World Cup Regional Competition in Techne Summit Alexandria",
+        "published": "unknown",
+        "deadline": "competition day 2026-10-04; applications closed",
+        "org": "Techne Summit / Pegasus Tech Ventures",
+        "url": "https://technesummit.com/2027/compete",
+        "match": false
+      },
+      {
+        "title": "Techne AI Startup Competition — Powered by the Swedish Embassy in Egypt",
+        "published": "unknown",
+        "deadline": "competition day 2026-10-04",
+        "org": "Techne Summit / Swedish Embassy in Egypt",
+        "url": "https://technesummit.com/2027/compete",
+        "match": false
+      },
+      {
+        "title": "SANAD ElevateHer Regional Competition",
+        "published": "unknown",
+        "deadline": "2026 edition, no future deadline shown",
+        "org": "Techne Summit",
+        "url": "https://technesummit.com/2027/compete",
+        "match": false
+      },
+      {
+        "title": "UNIDO Cleantech Egypt Pitch Showcase 2026",
+        "published": "unknown",
+        "deadline": "2026 edition, no future deadline shown",
+        "org": "Techne Summit / UNIDO Cleantech Egypt",
+        "url": "https://technesummit.com/2027/compete",
+        "match": false
+      }
+    ],
+    "precision_note": "All 5 competitions past (Oct 3-5 2026 summit, Bibliotheca Alexandrina), applications closed, recap framing ('Missed the action'). No deadlines/publish dates/per-item URLs; duplicated card+modal text risks duplicates. Future gate feasible only when 2027 content replaces 2026 with explicit application deadline > today.",
+    "status": "needs-review",
+    "reason": "Live and structured, but zero open/upcoming competitions; stale 2026 content under 2027 URL.",
+    "egypt_filter_note": "Alexandria, Egypt (Bibliotheca Alexandrina); Egypt/MENA startups.",
+    "auto_policy": {
+      "mode": "held",
+      "gate": "Auto-hold all until page shows competition with application deadline > today and applications open; dedupe card vs modal."
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No open competition, stale past edition despite 2027 URL; monitor for 2027 relaunch."
+  }
+]

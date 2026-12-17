@@ -1,0 +1,329 @@
+[
+  {
+    "category": "programs",
+    "id": "SRC-229",
+    "name": "CREATIVA Innovation Hubs (MCIT / ITIDA)",
+    "url_checked": "https://creativa.gov.eg/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {},
+    "live_http_status": 403,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Plain fetch returned hosting error page ('Something's Wrong Here', 151 chars text); generic extractor 0 records. External search shows real dated calls exist elsewhere (e.g. CIP Cohort 5 deadline 2026-11-30 via EgyptInnovate/TIEC/LinkedIn) but not verifiable on this URL.",
+    "status": "blocked",
+    "reason": "Official site down/blocked (403 hosting error) at check time; no dated cohort call verifiable record-by-record from source URL.",
+    "egypt_filter_note": "Egypt-only initiative (MCIT/ITIDA) if site recovers.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Blocked/down official site; demote to monitor until creativa.gov.eg serves real content, then re-verify."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-233",
+    "name": "Flat6Labs Egypt — Circular Industry Support Program (Tadweer)",
+    "url_checked": "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+    "adapter_recommended": "html_listing (browser-rendered; no WP REST)",
+    "url_correction": "https://flat6labs.com/Location/egypt/",
+    "config_tuned": {
+      "link_include": "/program/",
+      "note": "Card links use /programs/<slug>/ which 404; detail pages are /program/<slug>/; apply href empty on cards. Plain fetch gets bot-verification page, so requires browser render (fragile)."
+    },
+    "live_http_status": 403,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Circular Industry Support Program for Egyptian SMEs (Tadweer) Cycle 1",
+        "published": "unknown",
+        "deadline": "unknown",
+        "org": "Flat6Labs Egypt",
+        "url": "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+        "match": false
+      }
+    ],
+    "precision_note": "Plain fetch: bot-verification interstitial (403-style, 0 records). Live-browser evidence (parent): site loads in real browser with no bot check; Egypt page has 14 cards (2 ACTIVE, 12 NOT ACTIVE), only 3 dated, no application deadlines; Tadweer Cycle 1 ran 01 Sep-15 Dec 2026 (ended) yet still flagged ACTIVE (stale); GGJAP undated regional. No open dated Egypt call verified. Context SRC-232 shares same Flat6Labs fragility.",
+    "status": "blocked",
+    "reason": "Monitor/auto-held only: plain-fetch blocked, browser render feasible but fragile, ACTIVE flag stale, no application deadline published — never fabricate deadline from program end date.",
+    "egypt_filter_note": "Use Egypt location page; exclude regional/undated programs (e.g. GGJAP) unless Egypt eligibility + dated deadline explicit.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No open dated Egypt call; stale ACTIVE status and bot-walled plain fetch. Demote to monitor, recheck via browser when new cycle announced."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-239",
+    "name": "EdVentures & Mastercard Foundation — EdTech Fellowship",
+    "url_checked": "https://www.nmedventures.com/insights",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": "a.fx-card[href^='/insights/']",
+      "link_include": "/insights/",
+      "title_include": "(?i)(applications? (are )?open|apply now|call for applications)",
+      "title_exclude": "(?i)(kick-off|showcase|wins|invests)"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Building on Impact: EdVentures and Mastercard Foundation Kick-off Cohort 3 of the EdTech Fellowship",
+        "published": "2026-06-09",
+        "deadline": "unknown",
+        "org": "EdVentures / Mastercard Foundation",
+        "url": "https://www.nmedventures.com/insights/building-on-impact-edventures-and-mastercard-foundation-kick-off-cohort-3-of-the-edtech-fellowship-further-deepening-edtech-innovations-in-egypt",
+        "match": false
+      },
+      {
+        "title": "EdVentures and Mastercard Foundation EdTech Fellowship Showcase Cohort 2 Startups",
+        "published": "2026-02-15",
+        "deadline": "unknown",
+        "org": "EdVentures / Mastercard Foundation",
+        "url": "https://www.nmedventures.com/insights/edventures-and-mastercard-foundation-edtech-fellowship-showcase-cohort-2-startups-driving-education-impact-at-scale",
+        "match": false
+      }
+    ],
+    "precision_note": "Insights listing extracts cleanly (5 cards with a.fx-card) but all are news: cohort kick-off/showcase/award/investment/report. Strict call filter yields 0 — correct precision. /programs and /programs/apply are evergreen (rolling apply form, no cohort dates/deadline).",
+    "status": "needs-review",
+    "reason": "No dated application call on source; only post-selection cohort news and evergreen apply page.",
+    "egypt_filter_note": "Egypt EdTech only; no filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Evergreen/news-only at check time; demote to monitor for a future dated Fellowship call announcement."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-253",
+    "name": "Banque Misr — TEQDAR Fintech Accelerator",
+    "url_checked": "https://www.banquemisr.com/Home/Pages/TEQDAR",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "title_include": "(?i)(teqdar).*(cycle|cohort|apply|applications)",
+      "note": "Detail page is evergreen offering/eligibility/FAQ with JOIN button to third-party Babele; no dates. Dated calls historically appear as BM News items (e.g. 3rd cycle deadline 2024-07-04), not on this page."
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "TEQDAR Offering and Eligibility (evergreen program page)",
+        "published": "unknown",
+        "deadline": "unknown",
+        "org": "Banque Misr",
+        "url": "https://www.banquemisr.com/Home/Pages/TEQDAR",
+        "match": false
+      }
+    ],
+    "precision_note": "Generic extractor 0 records; page text contains no publish date, cohort, or application deadline. Last dated cycle found via search ended 2024; TEQDAR Go Green cohort 1 closed Sep 2025 (news coverage).",
+    "status": "needs-review",
+    "reason": "Evergreen program page without dated cohort call.",
+    "egypt_filter_note": "Egypt bank program; no filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Evergreen-only, no current dated call; demote to monitor (watch BM News for next cycle announcement)."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-257",
+    "name": "Entlaq — Startup & Corporate Innovation Programs",
+    "url_checked": "https://www.entlaq.com/newsroom",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://www.entlaq.com/programs",
+    "config_tuned": {
+      "item_selector": "a[href^='/programs/']",
+      "title_include": "(?i)applications open",
+      "follow_detail": true
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "Women in Tech Egypt Accelerator — Applications open",
+        "published": "unknown",
+        "deadline": "unknown",
+        "org": "Standard Chartered Bank / Entlaq Holding / Village Capital",
+        "url": "https://www.entlaq.com/programs/women-in-tech-egypt",
+        "match": false
+      },
+      {
+        "title": "Raya Future Tech EV Accelerator Program (Completed)",
+        "published": "unknown",
+        "deadline": "unknown",
+        "org": "Entlaq / Raya FutureTECH",
+        "url": "https://www.entlaq.com/programs/rayaft-ev-accelerator-program",
+        "match": false
+      }
+    ],
+    "precision_note": "Newsroom URL: 19 generic records, all press/reports/events, 0 calls (strict filter 0). Corrected /programs URL: 8 program cards, 7 Completed, 1 'Applications open' (Women in Tech Egypt, Egypt-HQ eligibility, up to USD 35k/yr) — but detail page has apply form with NO publish date and NO application deadline, so cannot auto-approve.",
+    "status": "needs-review",
+    "reason": "One genuinely open Egypt cohort call verified, but undated (no publish/deadline) — auto-held per no-manual-review policy; uncertain dates never guessed.",
+    "egypt_filter_note": "Egypt-based eligibility explicit on detail page; exclude Completed cards via title_include.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No dated call (open but deadline unknown) and original newsroom URL is press-only; demote to monitor with corrected /programs URL, re-promote if deadline published."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-261",
+    "name": "Acasia Group & Dar Ventures — DarE Incubator",
+    "url_checked": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "note": "Single dated cohort detail page; html_listing yields 0. Use html_detail and parse timeline: Applications Open Sep 24, Applications Close Oct 24 (footer: October 23, 2026 — 1-day discrepancy, take earlier/conservative), Selection Oct 2026, Kick-off Nov 2026, Expo Mar 2027. Auto-approve only when 'Applications Open' present AND close date in future."
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "DarE Program — Accelerating the Next Generation of Built Environment Technology",
+        "published": "2026-09-24",
+        "deadline": "2026-10-24",
+        "org": "Dar Ventures / Plug and Play",
+        "url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
+        "match": true
+      }
+    ],
+    "precision_note": "Verified dated cohort call record-by-record, but applications now Closed (deadline passed Oct 2026; footer says Oct 23 vs timeline Oct 24). 12-week hybrid, Pre-Seed to Pre-Series A AEC-tech. Name in registry (Acasia Group) not on page — page orgs are Dar Ventures + Plug and Play.",
+    "status": "verified",
+    "reason": "Dated call structure verified on official page; current cohort closed, so subset policy for next cohort only.",
+    "egypt_filter_note": "Not Egypt-specific: open to Europe/Middle East/Africa + international startups — Egypt-eligible but must be flagged regional, not Egypt-only.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Real dated cohort call with clean timeline extraction; stay P2 enabled as monitor for next cohort, auto-approve only future open dated call."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-263",
+    "name": "Cairo University — FEPS Business Incubator Unit (FEPS BI)",
+    "url_checked": "https://www.facebook.com/FEPSBI",
+    "adapter_recommended": "none_blocked_facebook",
+    "url_correction": null,
+    "config_tuned": {},
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Facebook page returns login-walled shell (31 chars visible text: page title only); 0 records extractable without login. No bypass attempted per instructions.",
+    "status": "blocked",
+    "reason": "Login-walled Facebook source; cannot verify any dated cohort call publicly.",
+    "egypt_filter_note": "Egypt university incubator if a public channel is found.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Blocked (Facebook login wall); demote to monitor, needs non-Facebook official URL to re-verify."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-270",
+    "name": "Startup Egypt — F&B Tech Accelerator",
+    "url_checked": "https://startupegypt.org.eg/news",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": "div.group",
+      "link_selector": "a[href^='/news/']",
+      "title_selector": "h2,h3",
+      "title_include": "(?i)(applications? (are )?open|apply now|call for applications|deadline)"
+    },
+    "live_http_status": 200,
+    "records_found": 8,
+    "samples_verified": [
+      {
+        "title": "Startup Egypt and Domty Sign Protocol to Launch Equity-Free F&B Accelerator",
+        "published": "2026-06-16",
+        "deadline": "unknown",
+        "org": "Startup Egypt / Domty",
+        "url": "https://startupegypt.org.eg/news/startup-egypt-and-domty-sign-protocol-to-launch-equity-free-f-b-accelerator",
+        "match": false
+      },
+      {
+        "title": "Startup Egypt and Simplex Sign Protocol to Launch Industrial Technology Accelerator",
+        "published": "2026-06-16",
+        "deadline": "unknown",
+        "org": "Startup Egypt / Simplex",
+        "url": "https://startupegypt.org.eg/news/startup-egypt-and-simplex-sign-protocol-to-launch-industrial-technology-accelerator",
+        "match": false
+      }
+    ],
+    "precision_note": "Tuned card selector extracts 8 news cards cleanly (all dated 2026-06-16 launch/protocol-signing news, no deadlines). F&B first cohort already selected (9 startups, per Nov 2026 announcement); Simplex detail URL returned 404 and F&B detail fetch flaky — detail links unreliable. /programs is evergreen membership benefits, no dated calls.",
+    "status": "needs-review",
+    "reason": "Protocol-signing/launch news only; no dated application call with deadline on source.",
+    "egypt_filter_note": "Egypt-only; no filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No dated call; demote to monitor for next accelerator application announcement."
+  },
+  {
+    "category": "programs",
+    "id": "SRC-371",
+    "name": "Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs)",
+    "url_checked": "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&after=2025-12-17T00:00:00&before=2026-12-17T00:00:00",
+    "adapter_recommended": "wordpress_api",
+    "url_correction": "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&search=Egypt",
+    "config_tuned": {
+      "search": "Egypt",
+      "per_page": 100,
+      "note": "WP payload has no categories field; global feed 88 posts/yr. search=Egypt narrows to 52 but still mostly alumni/partnership/news. Egypt hub page https://www.orangecorners.com/country/egypt-2/ states APPLICATIONS CLOSED, next cohorts Jan 2026 (stale at Dec 2026 check), form opens 1 month per 6-month cycle with no published deadline."
+    },
+    "live_http_status": 200,
+    "records_found": 88,
+    "samples_verified": [
+      {
+        "title": "Orange Corners Egypt signs partnership with MSMEDA",
+        "published": "2026-06-03",
+        "deadline": "unknown",
+        "org": "Orange Corners Egypt / MSMEDA",
+        "url": "https://www.orangecorners.com/orange-corners-egypt-signs-partnership-with-msmeda/",
+        "match": false
+      },
+      {
+        "title": "Orange Corners Egypt visits the NL (alumni)",
+        "published": "2026-05-13",
+        "deadline": "unknown",
+        "org": "Orange Corners Egypt",
+        "url": "https://www.orangecorners.com/orange-corners-egypt-visits-the-nl/",
+        "match": false
+      },
+      {
+        "title": "Apply now for the 2026 Enterprising Futures scholarship!",
+        "published": "2026-01-22",
+        "deadline": "unknown",
+        "org": "Orange Corners / One Young World",
+        "url": "https://www.orangecorners.com/apply-now-for-the-2026-enterprising-futures-scholarship/",
+        "match": false
+      }
+    ],
+    "precision_note": "88 global posts in window; only 7 mention Egypt/Cairo, none is an Egypt hub cohort application call (partnership, alumni visit, IWD spotlight, multi-country scholarship incl. Egypt). Precision for Egypt program calls = 0/88 without strict Egypt+call filtering, and even then 0 qualifying.",
+    "status": "needs-review",
+    "reason": "Global news feed, Egypt applications closed with no dated next call; no qualifying dated Egypt cohort call verified.",
+    "egypt_filter_note": "Mandatory: search=Egypt plus title must contain Egypt hub + applications/cohort call; exclude alumni/partnership/scholarship and other-country posts.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "No dated Egypt call and very low precision global feed; demote to monitor (watch Egypt country page for next cycle)."
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "category": "tenders",
+    "id": "SRC-076",
+    "name": "Sharqia Governorate",
+    "url_checked": "http://sharkia.gov.eg/portal_services/monqsa/Archive/archive.aspx",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "ocr_detail": true,
+      "verification_status": "blocked",
+      "auto_policy": {
+        "mode": "held"
+      }
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "discover() with current config returned 0 records. Page is an archive index linking only to 2021 and 2022 archive pages (أرشيف المناقصات والمزايدات عدد 2021/2022); 2022 page is a SharePoint month dropdown (postback), no current tender listing. Archive mixes tenders with auctions (مزايدات), which must be excluded.",
+    "status": "blocked",
+    "reason": "No current/live tender section: only 2021-2022 archive, stale by ~4 years, auctions mixed in, month selection requires ASP.NET postback. Nothing extractable for current opportunities.",
+    "egypt_filter_note": "Egyptian governorate (inherently Egypt), but no current records to filter.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "demote3+disable: dead archive only (2021/2022), no current section, auction contamination."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-093",
+    "name": "Hutchison Ports Alexandria (AICT)",
+    "url_checked": "https://www.aict.com.eg/wp-json/wp/v2/posts?per_page=100&search=tender",
+    "adapter_recommended": "wordpress_api",
+    "url_correction": "https://www.aict.com.eg/wp-json/wp/v2/posts?categories=18&per_page=100&_embed=wp:featuredmedia",
+    "config_tuned": {
+      "follow_detail": true,
+      "verification_status": "needs-review",
+      "auto_policy": {
+        "mode": "subset"
+      },
+      "note": "Category 18 = 'Published Tenders' (count=3, verified via /wp-json/wp/v2/categories/18). Do NOT use wordpress_categories config: discover() returns early in that branch and ignores follow_detail. Putting categories=18 in the URL + follow_detail=True yields 3/3 records with 13/11/10 attachment documents. Deadline exists only inside the 'Tender Invitation' PDF attachment; pipeline does not parse documents, so records without an extracted deadline auto-hold via decision.py (needs-review deadline missing)."
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "Medical Insurance Services (T/HUT/HR/01/2026)",
+        "published": "2026-09-23",
+        "deadline": "2026-10-04 13:00",
+        "org": "Hutchison Ports Alexandria (AICT/AQCT/RSCT)",
+        "url": "https://www.aict.com.eg/medical-insurance-services-t-hut-hr-01-2026/",
+        "match": true
+      },
+      {
+        "title": "Supply, Commissioning, and Testing of F5 Web Application Firewall (WAF) and Local Traffic Manager (LTM) Replacement for AICT&AQCT (T/HUT/IT/ 02/2026)",
+        "published": "2026-08-10",
+        "deadline": "2026-08-23 13:00",
+        "org": "Hutchison Ports Alexandria (AICT & AQCT)",
+        "url": "https://www.aict.com.eg/supply-commissioning-and-testing-of-f5-web-application-firewall-waf-and-local-traffic-manager-ltm-replacement-for-aictaqct-t-hut-it-02-2026/",
+        "match": true
+      },
+      {
+        "title": "Nutanix Solution Warranty Support renewal (T/AICT/IT/03/2026)",
+        "published": "2026-06-30",
+        "deadline": "2026-07-19 16:00",
+        "org": "Alexandria International Container Terminals (AICT)",
+        "url": "https://www.aict.com.eg/nutanix-solution-warranty-support-renewal-t-aict-it-03-2026/",
+        "match": true
+      }
+    ],
+    "precision_note": "3/3 category-18 posts are genuine tenders with reference numbers; no auctions/awards/jobs. Title/published/url exact from WP API; deadline verified record-by-record in each Tender Invitation PDF ('not later than ...'). Publish date != deadline in all 3. All 3 deadlines already past at check date (2026-12-17) - source is low-volume (3 in 2026) but real and current-year. Note: parse_pdf needs PyMuPDF (in requirements.txt, not installed in this env); deadlines verified via pdftotext.",
+    "status": "needs-review",
+    "reason": "Listing extraction proven exact with tuned config, but deadline/org are only inside PDF attachments, not structured fields, so auto-approval must be subset-gated on deadline extraction; otherwise decision.py auto-holds.",
+    "egypt_filter_note": "Egyptian terminals (Alexandria/Dekheila/Abu Qir/Ain Sokhna); inherently Egypt, no filter needed.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "stay2: proven precise but low volume (3/year) and PDF-only deadlines; not exceptional enough to promote."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-094",
+    "name": "INNODEV",
+    "url_checked": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "verification_status": "needs-review",
+      "auto_policy": {
+        "mode": "held"
+      },
+      "note": "Remove api_available_needs_endpoint_config (Framer static page, no API). Generic discover() returned 3 wrong records (Annex A/B tender forms + Invitation to Tender docx/pdf). title_exclude for annex/invitation yields 0. No item_selector works: tender blocks are Framer hashed-class divs with no per-record anchor/URL; item_selector path requires an anchor. Needs a page-segmentation adapter (split on h2/h1 tender headings, parse DEADLINE/Published labels) before enabling."
+    },
+    "live_http_status": 200,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "SheEmpower – Tender She/04/2026: Corrigendum No. 1, Clarifications and Extended Deadline",
+        "published": "2026-09-24",
+        "deadline": "2026-10-30 13:00 Cairo Time",
+        "org": "INNODEV",
+        "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+        "match": true
+      },
+      {
+        "title": "e-Store Platform Development for Women-Led Businesses in Alexandria",
+        "published": "",
+        "deadline": "2026-10-15 13:00 Cairo Time",
+        "org": "INNODEV",
+        "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+        "match": false
+      },
+      {
+        "title": "Training & Mentorship Services for Female Entrepreneurs in Alexandria",
+        "published": "",
+        "deadline": "2026-08-26 (extended; block also prints DEADLINE: 10 Aug 2026)",
+        "org": "INNODEV",
+        "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+        "match": false
+      },
+      {
+        "title": "INNODEV is seeking goods (Equipment) provider, extended deadline 15/04/2026 at 20:00 TOR",
+        "published": "",
+        "deadline": "2026-04-15 20:00",
+        "org": "INNODEV",
+        "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+        "match": false
+      }
+    ],
+    "precision_note": "Page holds 4 tender blocks but block 1 (corrigendum, deadline 30 Oct) is an amendment of block 2 (e-Store, deadline 15 Oct) - duplicate/amendment pair, not 2 opportunities. Training block prints two conflicting deadlines (extended 26 Aug vs 10 Aug). No per-record URLs, published date only on corrigendum. All deadlines past at 2026-12-17. Generic adapter precision 0/3 (annex documents).",
+    "status": "needs-review",
+    "reason": "Real Egypt (Alexandria) tenders, but existing adapters cannot segment the single Framer page; amendment duplication and conflicting deadlines make auto-approval unsafe. Auto-held until a segmentation adapter exists.",
+    "egypt_filter_note": "Alexandria, Egypt delivery; inherently Egypt-relevant (international bidders allowed).",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "demote3+disable for now: unextractable with current adapters, amendment duplicates, all current deadlines expired, low volume."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-096",
+    "name": "American Chamber of Commerce in Egypt tender search",
+    "url_checked": "https://www.amcham.org.eg/tas/search?status=Active&typeID=888&sortType=desc&sortBy=3",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "ocr_detail": false,
+      "verification_status": "needs-review",
+      "auto_policy": {
+        "mode": "held"
+      },
+      "link_include": "/tas/tender-details/",
+      "note": "Remove ocr_detail (detail pages are HTML text). Adapter could NOT be live-tested: every direct fetch (https search, http search, homepage) failed with proxy connection reset (RemoteDisconnected) from this egress, while search-index crawl (hours old) shows the site live. Detail URL pattern proven: /tas/tender-details/<token>. Contact info is subscription-gated and TAS carries a reproduction copyright notice - permission/subscription question must be resolved before scraping at volume; do not bypass."
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Supply of bulk printer ink, replacement parts, and printer-compatible consumable chips for The Attorney General's Office",
+        "published": "2026-12-15",
+        "deadline": "2026-12-30",
+        "org": "",
+        "url": "https://www.amcham.org.eg/tas/tender-details/VElHWHY3Y242N3dhYlA3cnYwMmg0Zz09",
+        "match": false
+      },
+      {
+        "title": "Rehabilitation and renovation of 2 groundwater wells serving the fire-protection water supply system at the Presidential Retreat in El-Qanater El-Khairiya City",
+        "published": "2026-12-15",
+        "deadline": "2026-12-29",
+        "org": "",
+        "url": "https://www.amcham.org.eg/tas/tender-details/NVVkWDhSM0VnQjJ0MzN3ODd1RmszUT09",
+        "match": false
+      },
+      {
+        "title": "Construction of an academic and administrative facility for the Faculty of Information Technology at East Port Said University of Technology (EPUT)",
+        "published": "2026-12-14",
+        "deadline": "2026-12-28",
+        "org": "",
+        "url": "https://www.amcham.org.eg/tas/tender-details/NlNEUlBYNWVYZHRPc0RCYmhrbXJOdz09",
+        "match": false
+      },
+      {
+        "title": "Supply of plastic packaging bags for EgyptAir",
+        "published": "2026-12-13",
+        "deadline": "2026-12-27",
+        "org": "",
+        "url": "https://www.amcham.org.eg/tas/tender-details/b2pVVkhBcFI0OGxuVE84TU91L0c3dz09",
+        "match": false
+      },
+      {
+        "title": "Provision of hospital catering services, including the preparation and supply of meals for patients and staff at Bahtim, Banha, and El-Nile Hospitals in Kalioubiya Governorate",
+        "published": "2026-12-09",
+        "deadline": "2027-01-04",
+        "org": "",
+        "url": "https://www.amcham.org.eg/tas/tender-details/TU9maTB4VHh6NzdUYUpVZ0NMTmFIdz09",
+        "match": false
+      }
+    ],
+    "precision_note": "Samples are search-index verified (crawled hours before check), NOT live-adapter verified: title/publish/deadline/location/sector/fees/bonds are public, publish != deadline, tender vs momarsa typed, but beneficiary organization is not published (contact gated behind subscription) so org cannot be verified and title+org dedup key would be weak. High volume and very current (Dec 2026 postings). Aggregator of Egyptian public tenders - high duplication risk vs Hot Information/government sources.",
+    "status": "needs-review",
+    "reason": "Direct fetch unreachable from this egress (connection reset x3) so adapter unproven; subscription-gated contacts + TAS copyright notice; org missing. Auto-held until fetch works from production egress and permission is settled.",
+    "egypt_filter_note": "All Egypt governorates; inherently Egypt.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "stay2",
+    "retier_reason": "stay2 (not promote despite high volume): adapter unproven live, subscription/copyright constraints, aggregator duplication risk."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-102",
+    "name": "Save the Children International tenders",
+    "url_checked": "https://www.savethechildren.net/tenders",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "egypt_filter_at_import": true,
+      "verification_status": "blocked",
+      "auto_policy": {
+        "mode": "held"
+      },
+      "note": "Direct fetch HTTP 403 (also /robots.txt 403) - bot block, not bypassed. Listing structure from crawler copy: each tender shows title, publish date, deadline, country, reference - Egypt filter would be country==Egypt, but it cannot be run while fetch is blocked."
+    },
+    "live_http_status": 403,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "ITT-AFG-KNR-2026- PR-765802- ITT for Greenhouses- Supply and installation of 50 GH-SCI Kuner.",
+        "published": "2026-12-08",
+        "deadline": "2026-12-17 16:00 UTC",
+        "org": "Save the Children International",
+        "url": "https://www.savethechildren.net/tenders",
+        "match": true
+      },
+      {
+        "title": "Tender Notice for Construction of a Health Post Facility in Syafrubesi, Rasuwa, Nepal",
+        "published": "2026-11-20",
+        "deadline": "2026-12-09 11:15 UTC",
+        "org": "Save the Children International",
+        "url": "https://www.savethechildren.net/tenders",
+        "match": true
+      },
+      {
+        "title": "Translation Services for Save the Children International",
+        "published": "2026-11-12",
+        "deadline": "2026-12-04 17:00 UTC",
+        "org": "Save the Children International",
+        "url": "https://www.savethechildren.net/tenders",
+        "match": true
+      }
+    ],
+    "precision_note": "Crawler copy of listing (2026-12-17) shows exactly 4 open tenders: Afghanistan, Nepal, Worldwide (Latin America consultancy), United Kingdom. Zero Egypt tenders. Fields are clean (publish != deadline, country explicit) but none pass an Egypt filter today.",
+    "status": "blocked",
+    "reason": "HTTP 403 bot block on direct fetch (no bypass attempted) and current listing contains no Egypt-eligible tender.",
+    "egypt_filter_note": "Egypt filter NOT proven in production because fetch is 403-blocked; on current listing it would yield 0/4 (Afghanistan/Nepal/Worldwide/UK). Held per instruction: prove filter or held.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "demote3+disable: persistent 403 block and zero Egypt records in current listing."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-187",
+    "name": "DevelopmentAid",
+    "url_checked": "https://www.developmentaid.org/tenders/search?hiddenAdvancedFilters=0&locations=10,24,25,38,42,45,60,64,139,149,150,153,155,158,166,168,170,171,175,181,184,283,1,57",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "egypt_filter_at_import": true,
+      "verification_status": "blocked",
+      "auto_policy": {
+        "mode": "held"
+      },
+      "note": "Remove api_available_needs_endpoint_config (no public API proven). Direct fetch HTTP 403 on search URL and homepage - bot/subscription wall, not bypassed. URL locations param lists 24 country codes, not Egypt-only, so the URL itself is not an Egypt filter."
+    },
+    "live_http_status": 403,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "RFP/58/2025/JOG/ Freelancing Programme (training & mentoring) for Refugees and Host Communities in Egypt",
+        "published": "2026-02-05",
+        "deadline": "2026-03-02 17:00",
+        "org": "ILO",
+        "url": "https://www.developmentaid.org/tenders/view/1605158/rfp582025jog-freelancing-programme-training-mentoring-for-refugees-and-host-communities-in-egypt",
+        "match": false
+      },
+      {
+        "title": "For Egyptian companies only . LRFP 9203186 for the Medical equipment for Ministry of Health",
+        "published": "2026-04-01",
+        "deadline": "2026-04-22 15:00",
+        "org": "UNICEF",
+        "url": "https://www.developmentaid.org/tenders/view/1631388/for-egyptian-companies-only-lrfp-9203186-for-the-medical-equipment-for-ministry-of-health",
+        "match": false
+      },
+      {
+        "title": "Awareness Campaign on Climate Related DRR Plan for Damietta, Egypt",
+        "published": "2026-04-08",
+        "deadline": "2026-04-23 08:00",
+        "org": "UNDP-EGY",
+        "url": "https://www.developmentaid.org/tenders/view/1634365/awareness-campaign-on-climate-related-drr-plan-for-damietta-egypt",
+        "match": false
+      }
+    ],
+    "precision_note": "Samples are stale search-index records (Feb-Apr 2026, all expired), not live-verified. Index snippets show 'Member-only information. Become a member to access' - full details subscription-gated. Aggregator reposting UNGM/ILO/UNICEF/UNDP notices: high duplication vs primary sources.",
+    "status": "blocked",
+    "reason": "HTTP 403 block, member-only full information, aggregator duplication, Egypt filter unproven (24-country locations param).",
+    "egypt_filter_note": "Egypt filter NOT proven: fetch blocked and URL covers 24 locations; beneficiary-country field exists in index snippets but cannot be extracted live. Held per instruction.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "demote3+disable: persistent 403, subscription-gated aggregator, duplication of primary UN/donor sources."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-278",
+    "name": "Italian Chamber of Commerce in Egypt tenders",
+    "url_checked": "https://cci-egypt.org/en/services",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "verification_status": "blocked",
+      "auto_policy": {
+        "mode": "held"
+      },
+      "note": "No selector tuning can fix this: /en/services is an evergreen services page. 'Public Procurement & Government Tenders Monitoring in Egypt' is a service description ('Contact the Secretariat'), not a tender listing. Checked /en/news (market-intelligence news, no tenders) and /en/b2b (B2B portal: 'No B2B Opportunities Published Yet', 0 listings). Generic discover() returned 1 false record (Trade Fair Delegations -> /en/events)."
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "0 tender records on services/news/B2B pages; generic adapter's single record is a false positive. No tender section exists on the site.",
+    "status": "blocked",
+    "reason": "No tender listing section: tenders monitoring is an offline member service via the Secretariat; B2B portal empty.",
+    "egypt_filter_note": "Egypt-focused chamber, but no records to filter.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "demote3+disable: evergreen services page, no tender section, adapter false positives only."
+  }
+]

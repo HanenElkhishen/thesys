@@ -1,0 +1,291 @@
+Adapter verification report — remaining P2 (54 score<60) + 3 retries
+========================================================================
+
+54 remaining P2: {'verified': 9, 'needs-review': 32, 'blocked': 13}  auto_policy={'verified': 1, 'subset': 19, 'held': 34}  enabled=20
+tenders: {'verified': 1, 'needs-review': 7, 'blocked': 7}
+grants: {'needs-review': 15, 'verified': 5, 'blocked': 1}
+events: {'blocked': 2, 'verified': 2, 'needs-review': 4}
+programs: {'blocked': 3, 'needs-review': 5, 'verified': 1}
+competitions: {'needs-review': 1}
+Retries (MCIT/British Council/ICGEB): {'blocked': 2, 'verified': 1}
+Cumulative after integration: 152 live-checked = 55 verified / 78 needs-review / 19 blocked; tiers P1=47 P2=55 P3=210; enabled=94; unverified P2=0.
+Promotions: none (no exceptional proven yield in this band).
+Demotions P2->P3: 28
+
+Re-tier / enable / adapter / URL changes:
+- tenders SRC-032 Fayoum University: P2->P3 enabled True->False adapter html_listing->html_listing :: Dead archive (latest 2021); demote to P3 monitor-disabled.
+- tenders SRC-037 Giza Water and Wastewater Company: P2->P2 enabled True->False adapter html_listing->html_listing :: Proven high yield (weekly tenders through Dec-2026) but engine-blocked today; keep P2 for retest, do not promote (unverified extraction, OCR titles) and do not demote on one session's connectivity failure.
+- tenders SRC-057 Ministry of Military Production and affiliates: P2->P2 enabled True->False adapter html_listing->html_listing :: Official ministry tender list exists but unverifiable today; keep P2 for retest rather than demote on one session's connectivity failure.
+- tenders SRC-060 Misr Petroleum Company: P2->P2 enabled True->False adapter image_ocr->html_listing :: 16 listed tenders prove yield; stay P2 (disabled/held) pending engine br-split+OCR, not demoted.
+- tenders SRC-068 Operational Unit for Development Assistance (OUDA): P2->P3 enabled True->False adapter wordpress_api->html_listing url->https://ouda.org.eg/procurement/tenders/ :: Jobs-only endpoint + empty tenders page; demote to P3 monitor-disabled.
+- tenders SRC-076 Sharqia Governorate: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3+disable: dead archive only (2021/2022), no current section, auction contamination.
+- tenders SRC-093 Hutchison Ports Alexandria (AICT): P2->P2 enabled True->True adapter wordpress_api->wordpress_api url->https://www.aict.com.eg/wp-json/wp/v2/posts?categories=18&per_page=100&_embed=wp:featuredmedia :: stay2: proven precise but low volume (3/year) and PDF-only deadlines; not exceptional enough to promote.
+- tenders SRC-094 INNODEV: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3+disable for now: unextractable with current adapters, amendment duplicates, all current deadlines expired, low volume.
+- tenders SRC-096 American Chamber of Commerce in Egypt tender search: P2->P2 enabled True->False adapter html_listing->html_listing :: stay2 (not promote despite high volume): adapter unproven live, subscription/copyright constraints, aggregator duplication risk.
+- tenders SRC-102 Save the Children International tenders: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3+disable: persistent 403 block and zero Egypt records in current listing.
+- tenders SRC-187 DevelopmentAid: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3+disable: persistent 403, subscription-gated aggregator, duplication of primary UN/donor sources.
+- tenders SRC-278 Italian Chamber of Commerce in Egypt tenders: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3+disable: evergreen services page, no tender section, adapter false positives only.
+- grants SRC-124 Doria Feminist Fund: P2->P3 enabled True->False adapter html_listing->html_detail :: Demote 2->3: evergreen-only/no dated call live.
+- grants SRC-127 Arab Fund for Arts and Culture (AFAC): P2->P2 enabled True->True adapter html_listing->html_detail :: Stay 2: strong Egypt/Arab relevance and dated calls, but listing extraction broken; seeded-detail subset only.
+- grants SRC-128 Culture Resource (Mawred) Production Awards: P2->P2 enabled True->True adapter html_listing->html_detail :: Stay 2: one dated call/year, Egypt/Arab eligible; export only when dated call present.
+- grants SRC-136 Darwin Initiative: P2->P3 enabled True->False adapter html_listing->html_detail :: Demote 2->3: Egypt not in Round 32 eligible-country list.
+- grants SRC-141 Mama Cash: P2->P2 enabled True->False adapter html_listing->html_detail :: Stay 2: dated windows exist; held until Egypt eligibility + close date confirmed automatically from official page.
+- grants SRC-145 UNESCO International Fund for Cultural Diversity (IFCD): P2->P2 enabled True->False adapter html_listing->html_detail :: Stay 2: dated annual call and likely Egypt-eligible, but direct access blocked at check.
+- grants SRC-147 Spencer Foundation Small Research Grants: P2->P3 enabled True->False adapter html_listing->html_detail :: Demote 2->3: no dated call, closed/paused until at least June 2027 announcement.
+- grants SRC-167 Endangered Languages Documentation Programme (ELDP): P2->P3 enabled True->False adapter html_listing->html_detail :: Demote 2->3: evergreen/recurring-month-only, no dated call live.
+- grants SRC-168 Honor Frost Foundation: P2->P2 enabled True->True adapter html_listing->html_detail :: Stay 2: Egypt-explicit, multiple schemes, but recurring month/day deadlines need cycle-year logic.
+- grants SRC-169 British Library Endangered Archives Programme (EAP): P2->P3 enabled True->False adapter html_listing->html_listing :: demote3: WAF-blocked from pipeline egress + single annual call now closed; recheck next Sep round, do not poll monthly while blocked
+- grants SRC-178 Canada Fund for Local Initiatives, Egypt: P2->P2 enabled True->True adapter html_listing->html_detail :: stay2: annual Egypt-specific call worth monthly monitor; not P1 (1 call/year, closed, fetch path unreliable from VM)
+- grants SRC-188 Global Affairs Canada, open calls: P2->P3 enabled True->False adapter html_listing->html_listing :: demote3: low Egypt precision, evergreen/closed mix, duplicates SRC-178, proxy fetch failures; P3 monitor-disabled
+- grants SRC-194 Global EbA Fund small grants: P2->P2 enabled True->True adapter html_listing->html_listing url->https://globalebafund.org/news/ :: stay2: real annual dated calls (up to USD 250k small / 500k medium) but closed, URL unstable, Egypt non-priority; monthly news monitor
+- grants SRC-205 Academy of Scientific Research and Technology (ASRT): P2->P2 enabled True->True adapter html_listing->html_listing url->https://mohesr.gov.eg/en/all-news :: stay2: high Egypt relevance and real annual cycles, but poor source shape (stale article/noisy news, ASRT unreachable); weekly monitor of corrected listing, not P1
+- grants SRC-206 GEF Small Grants Programme Egypt: P2->P2 enabled True->True adapter html_listing->html_listing url->https://www.gefsgpegypt.org/en/news :: stay2: Egypt-specific recurring calls worth monthly news monitor; not P1 while deadlines are not published on official pages
+- events SRC-200 AUC Open Day: P2->P3 enabled True->False adapter html_listing->html_detail :: Blocked + stale/evergreen annual page with no upcoming date.
+- events SRC-208 Bibliotheca Alexandrina — Events Calendar: P2->P2 enabled True->True adapter html_listing->html_listing url->https://www.bibalex.org/en/Events/ShowEvents.aspx :: Verified and current, but events page volume low (1) and news precision needs subset gate; not P1.
+- events SRC-285 Cairo University — Faculty of Medicine (Kasr Al Ainy) Events: P2->P3 enabled True->False adapter html_listing->wordpress_api url->https://medicine.cu.edu.eg/wp-json/wp/v2/posts?categories=240 :: Stale (latest Feb 2026), no upcoming, recap precision low.
+- events SRC-287 Ain Shams University — Annual International Conference: P2->P3 enabled True->False adapter html_listing->html_detail :: Stale annual single-event site, no upcoming.
+- events SRC-289 Benha University — Conferences: P2->P3 enabled True->False adapter html_listing->html_listing :: No upcoming conference; archive listing.
+- events SRC-301 National Radio Science Conference (NRSC / ASRT): P2->P3 enabled True->False adapter wordpress_api->html_detail url->https://nrsc2026.horus.edu.eg/conference-information/ :: Broken WP endpoint, stale annual single event.
+- events SRC-302 Egypt Forum (Cabinet NFPD): P2->P3 enabled True->False adapter html_listing->html_listing :: Stale single-event SPA, no upcoming, not extractable.
+- competitions SRC-277 Techne Summit: P2->P3 enabled True->False adapter html_listing->html_listing :: No open competition, stale past edition despite 2027 URL; monitor for 2027 relaunch.
+- programs SRC-229 CREATIVA Innovation Hubs (MCIT / ITIDA): P2->P3 enabled True->False adapter html_listing->html_listing :: Blocked/down official site; demote to monitor until creativa.gov.eg serves real content, then re-verify.
+- programs SRC-233 Flat6Labs Egypt — Circular Industry Support Program (Tadweer): P2->P3 enabled True->False adapter html_listing->html_listing url->https://flat6labs.com/Location/egypt/ :: No open dated Egypt call; stale ACTIVE status and bot-walled plain fetch. Demote to monitor, recheck via browser when new cycle announced.
+- programs SRC-239 EdVentures & Mastercard Foundation — EdTech Fellowship: P2->P3 enabled True->False adapter html_listing->html_listing :: Evergreen/news-only at check time; demote to monitor for a future dated Fellowship call announcement.
+- programs SRC-253 Banque Misr — TEQDAR Fintech Accelerator: P2->P3 enabled True->False adapter html_listing->html_listing :: Evergreen-only, no current dated call; demote to monitor (watch BM News for next cycle announcement).
+- programs SRC-257 Entlaq — Startup & Corporate Innovation Programs: P2->P3 enabled True->False adapter html_listing->html_listing url->https://www.entlaq.com/programs :: No dated call (open but deadline unknown) and original newsroom URL is press-only; demote to monitor with corrected /programs URL, re-promote if deadline published.
+- programs SRC-261 Acasia Group & Dar Ventures — DarE Incubator: P2->P2 enabled True->True adapter html_listing->html_detail :: Real dated cohort call with clean timeline extraction; stay P2 enabled as monitor for next cohort, auto-approve only future open dated call.
+- programs SRC-263 Cairo University — FEPS Business Incubator Unit (FEPS BI): P2->P3 enabled True->False adapter html_listing->html_listing :: Blocked (Facebook login wall); demote to monitor, needs non-Facebook official URL to re-verify.
+- programs SRC-270 Startup Egypt — F&B Tech Accelerator: P2->P3 enabled True->False adapter html_listing->html_listing :: No dated call; demote to monitor for next accelerator application announcement.
+- programs SRC-371 Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs): P2->P3 enabled True->False adapter wordpress_api->wordpress_api url->https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&search=Egypt :: No dated Egypt call and very low precision global feed; demote to monitor (watch Egypt country page for next cycle).
+- grants SRC-162 International Centre for Genetic Engineering and Biotechnology (ICGEB): P2->P2 enabled False->True adapter wordpress_api->wordpress_api url->https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content :: stay P2, enable: verified live 4/4 clean via WP API; low volume/annual cycle and all current deadlines expired, so no promotion
+
+Per-source (54):
+[needs-review] competitions SRC-277 Techne Summit records=5 samples=5 policy=held enabled=False priority=demote3
+  precision: All 5 competitions past (Oct 3-5 2026 summit, Bibliotheca Alexandrina), applications closed, recap framing ('Missed the action'). No deadlines/publish dates/per-item URLs; duplicated card+modal text risks duplicates. Future gate feasible only when 2027 content replaces 2026 with explicit application deadline > today.
+  reason: Live and structured, but zero open/upcoming competitions; stale 2026 content under 2027 URL.
+  egypt: Alexandria, Egypt (Bibliotheca Alexandrina); Egypt/MENA startups.
+[blocked] events SRC-200 AUC Open Day records=0 samples=1 policy=held enabled=False priority=demote3
+  precision: Blocked to fetcher; indexed copy shows the 2026 edition already held 2026-12-01 (past at check 2026-12-17), no 2027 date. Future-date gate feasible only if access restored and event date parsed from page.
+  reason: HTTP 403 + past annual event, no upcoming edition.
+  egypt: Egypt (New Cairo) by definition; no filter needed.
+[verified] events SRC-208 Bibliotheca Alexandrina — Events Calendar records=6 samples=5 policy=subset enabled=True priority=stay2
+  precision: Registry URL is News, not Events Calendar (corrected). Events listing precision high but only 1 current event shown; News is frequent (5 in 2 days) but mostly recaps (Opens/Celebrates/inaugurated). Upcoming gate very feasible: events page time[datetime] >= today; news only with explicit future event date in text and no recap verbs.
+  reason: Live 200 on both pages, tuned selectors extract title/publish-or-event dates/org/detail URL record-by-record.
+  egypt: Alexandria, Egypt by definition.
+[needs-review] events SRC-285 Cairo University — Faculty of Medicine (Kasr Al Ainy) Events records=21 samples=3 policy=held enabled=False priority=demote3
+  precision: Latest Conferences post 2026-02-18 (~10 months stale at 2026-12-17) and all sampled are recaps/celebrations/graduations; sole Upcoming post is 2025-05-10 with no event date in excerpt. Future gate feasible via WP publish date + explicit future event date in body, but nothing currently passes.
+  reason: Extractable via WP API but stale, recap-dominated, zero upcoming verified.
+  egypt: Cairo, Egypt by definition.
+[needs-review] events SRC-287 Ain Shams University — Annual International Conference records=1 samples=1 policy=held enabled=False priority=demote3
+  precision: One past annual conference (Apr 2026); Previous Conferences/Recordings links confirm archive. Future gate feasible by parsing header date, currently fails.
+  reason: Live but past single event, no 2027 edition announced.
+  egypt: Cairo, Egypt.
+[needs-review] events SRC-289 Benha University — Conferences records=17 samples=4 policy=held enabled=False priority=demote3
+  precision: Clean structured cards, Arabic event-date gate feasible (parse الميعاد), but all 17 past (latest Oct 2026), no publish dates, recurring identical titles/URLs across years.
+  reason: Extractable but zero upcoming; publish date unknown.
+  egypt: Benha/Egypt venues.
+[verified] events SRC-290 German University in Cairo (GUC) — Conferences & Symposiums records=10 samples=5 policy=subset enabled=True priority=stay2
+  precision: Publish vs event date cleanly separated. Only 1/10 upcoming; rest past events + scholarship news. Low frequency (~1 qualifying/yr) but the one future record is exact. Future gate feasible: parse event date from summary/detail, require > today and conference/event keywords, exclude scholarship/honors news.
+  reason: Tuned selector extracts 10/10 title+publish+URL; top record verified future event record-by-record incl. detail fetch.
+  egypt: New Cairo, Egypt; hybrid ICCAUA2027 still GUC-hosted.
+[blocked] events SRC-301 National Radio Science Conference (NRSC / ASRT) records=1 samples=1 policy=held enabled=False priority=demote3
+  precision: Configured endpoint broken (500) though site up; conference held May 2026 in New Damietta, all deadlines closed, no NRSC2027. Future gate feasible via information-page date parse once new edition site appears.
+  reason: Adapter endpoint 500 + past single conference, no upcoming.
+  egypt: New Damietta, Egypt.
+[needs-review] events SRC-302 Egypt Forum (Cabinet NFPD) records=0 samples=1 policy=held enabled=False priority=demote3
+  precision: Single past forum (Oct 2026); bundle news items are Aug/Sep 2026 recaps. No publish date, conflicting venue strings. Future gate not feasible without renderer/API.
+  reason: SPA-only, past single event, no extractable listing.
+  egypt: Egypt national forum.
+[needs-review] grants SRC-124 Doria Feminist Fund records=0 samples=0 policy=held enabled=False priority=3
+  precision: Generic html_listing returned 1 nav record (Our Programmes); grantmaking/programmes pages are evergreen scheme descriptions with no open-call dates. News latest items are grantee/cohort/anniversary posts, excluded.
+  reason: No dated call live at check; evergreen-only. Auto-held, no manual review.
+  egypt: MENA explicit: 'feminist groups across the Middle East and North Africa' and 'any feminist organization or collective in the MENA region is welcome to apply'; programmes: 'Based in a MENA country'. Egypt within MENA, but no dated call to export.
+[verified] grants SRC-127 Arab Fund for Arts and Culture (AFAC) records=3 samples=3 policy=subset enabled=True priority=2
+  precision: Listing generic=1 (View All Special Programs) and no /program/ links in static HTML, so listing adapter fails; detail pages verified record-by-record: header 'Opens 15 Jan / Closes 19 Mar' + Key Dates '15 January 2027 Next open call' => deadline 2027-03-19 (year from next-open-call). Published field = next open-call date, not deadline.
+  reason: Dated next calls verified on official detail pages; requires seeded detail adapter, not listing.
+  egypt: Arab region explicit: 'AFAC welcomes proposals from individuals from all Arab countries (22 member states of the Arab League)' — Egypt is an Arab League member.
+[verified] grants SRC-128 Culture Resource (Mawred) Production Awards records=1 samples=1 policy=subset enabled=True priority=2
+  precision: Generic html_listing=0; html_detail title='Production Grants', text contains exact open-call and deadline dates (deadline != publish/open). Single annual call.
+  reason: Dated annual call verified on official page.
+  egypt: Arab region explicit: 'supports young artists and writers below the age of 35 ... from the Arab region' and 'Applicants who originate from an Arab country regardless of ethnicity and citizenship status'.
+[verified] grants SRC-129 Arab Council for the Social Sciences (ACSS) records=9 samples=4 policy=subset enabled=True priority=2
+  precision: Tuned item_selector .col-md-9 yields 9 call cards with title+deadline in item text, but anchor text is 'Learn More' so detail-title enrichment is mandatory; generic returned Learn More/More Details + nav. Listing vs detail discrepancies auto-hold that record: NewGen Cycle 7 listing deadline 2026-07-20 vs detail header 2026-08-20; SGP9 listing 2026-02-12 vs detail extended 2026-03-12 (detail used). Export open/future-deadline subset only.
+  reason: Multiple dated calls verified listing->detail; subset = open calls with detail-confirmed dates.
+  egypt: Arab explicit per call: 'Citizens of an Arab country (defined as a country belonging to the League of Arab States)'; NewGen also names Egypt partner universities. Egypt eligible.
+[needs-review] grants SRC-136 Darwin Initiative records=3 samples=3 policy=held enabled=False priority=3
+  precision: Generic returned guidance PDFs/privacy only. Scheme detail pages verified: round opened 22 May 2026, Stage-1 deadlines as sampled (Stage-2 invite-only excluded). All Round 32 closed.
+  reason: Egypt ineligible in Round 32; auto-held/disabled. Re-check only if a future round's Annex A adds Egypt.
+  egypt: EGYPT INELIGIBLE: Round 32 Guidance Annex A lists 36 eligible countries (Bolivia...Zimbabwe); Egypt is not listed. Page: 'All project activities must take place within an eligible country' and 'significant changes to the geographic eligibility this year'.
+[needs-review] grants SRC-141 Mama Cash records=2 samples=2 policy=held enabled=False priority=2
+  precision: Generic listing=0. Resilience: 'Grantmaking Window will Open on 17 February 2027' but no close date found => incomplete, auto-held. Spark Fund 2026-08-20/2026-09-20 excluded: Netherlands/ABCSSS islands only. Solidarity women's-funds-only.
+  reason: Egypt eligibility unconfirmed explicitly and next eligible-ish window lacks deadline; auto-held.
+  egypt: UNCONFIRMED for Egypt: Resilience says groups 'around the world' / 'in every corner of the world' and excludes 'Groups based in the Global North', but no Egypt/MENA/Africa eligible-country evidence quoted on pages checked. Spark explicitly Netherlands/ABCSSS only. egypt_filter_at_import required.
+[needs-review] grants SRC-145 UNESCO International Fund for Cultural Diversity (IFCD) records=1 samples=1 policy=held enabled=False priority=2
+  precision: Direct fetch of unesco.org failed repeatedly via proxy (no HTTP status, not 429); official article text verified via browser fetch: opens 23 March 2026, closes 6 May 2026 noon Paris. Adapter could not be live-tested against target URL, so auto-held.
+  reason: Blocked direct fetch + eligible-country list PDF not readable; uncertain = auto-held.
+  egypt: Official article: applicants from 'eligible countries' (developing countries Party to 2005 Convention); secondary reproduction of 2026 list gives 'Arab States: Egypt, Morocco, Palestine, Tunisia', but official list PDF could not be read live, so Egypt treated as unconfirmed for auto-export; egypt_filter_at_import required.
+[needs-review] grants SRC-147 Spencer Foundation Small Research Grants records=0 samples=0 policy=held enabled=False priority=3
+  precision: Generic returned jobs/news noise. Page: 'Applications Open Now closed', 'will not open new competitions for this program between January and June 2027', refreshed approach expected June 2027. No dated deadline; evergreen scheme page excluded.
+  reason: No dated call; programme paused for strategic refresh. Auto-held.
+  egypt: International explicit in principle: 'Proposals are accepted from the U.S. and internationally' and non-US nonprofit equivalent allowed; no Egypt-specific evidence and no dated call, so egypt_filter_at_import if revived.
+[verified] grants SRC-157 naturefunding.org, Middle East records=91 samples=4 policy=subset enabled=True priority=2
+  precision: Tuned table selector yields 91 Egypt-page records (generic also 91); listing text carries deadline/org but adapter Deadline field empty, so detail enrichment required. Many records are rolling/no-date/paid-partnership/'Check the place' and must be auto-excluded; e.g. TDARFAC (primate range countries, Egypt unconfirmed) appeared on Egypt page and was excluded from samples. Aggregator: verify against funder page before export, dedupe vs official sources.
+  reason: Dated subset verified detail-by-detail; only dated + Egypt-confirmed records auto-export.
+  egypt: Per-record: IKI Small/Medium detail lists ODA/DAC countries including 'Egypt'; HawkWatch 'Outside the USA, Canada and Europe'; Sophie Danforth 'Worldwide'. Middle East/Egypt listing alone is NOT sufficient evidence — egypt_filter_at_import + detail check required.
+[needs-review] grants SRC-167 Endangered Languages Documentation Programme (ELDP) records=0 samples=0 policy=held enabled=False priority=3
+  precision: Generic returned grant-type PDF only. Page gives recurring window only: 'grant round is open each year from mid-June to 1st October, 5pm CEST'; Rapid Grants anytime/rolling. No year-specific dated call live; evergreen scheme excluded.
+  reason: No dated (year-specific) call; auto-held until cycle page carries year.
+  egypt: Global explicit: 'grants for the linguistic documentation of endangered languages worldwide' and 'no restrictions on the nationality of the applicant or on the location of the host institution'; Egypt not named, keep egypt_filter_at_import.
+[verified] grants SRC-168 Honor Frost Foundation records=4 samples=4 policy=subset enabled=True priority=2
+  precision: Generic listing=0. Scheme pages give recurring deadlines (Small May 1/Oct 1; Medium Apr 1/Sep 1; Large Jul 1; Scholarships Mar 16 annually, with a specific 16 March 2026 instance on page). Sample deadlines are next occurrence after 2026-12-17; auto-export only if cycle-year assignment rule is implemented, otherwise hold. Published = page modified date where present.
+  reason: Egypt-explicit schemes with recurring deadlines verified; subset excludes UK-lead BA scheme and awarded/grantee pages.
+  egypt: Egypt explicit: 'focus on work carried out in the eastern Mediterranean, primarily Syria, Egypt, Cyprus and Lebanon'; scholarships 'students and scholars from the region (Lebanon, Cyprus, Syria and Egypt)' and 'You must be a national of Cyprus, Lebanon, Egypt or Syria'.
+[blocked] grants SRC-169 British Library Endangered Archives Programme (EAP) records=0 samples=1 policy=held enabled=False priority=3
+  precision: 0/0 live records; precision unmeasurable behind WAF. Annual Sep-Nov call only.
+  reason: Live fetch blocked by AWS WAF bot challenge (202 + challenge.js, empty body); generic adapter 0 records. Search-index copy of official page shows Round 22 opened 2026-09-04, preliminary deadline 2026-11-06 midday London (already closed at check), so sample is index-verified only, not live-verified (match=false). No bypass per policy.
+  egypt: Egypt not named; eligibility is archival material located outside UK/Western Europe/North America, which includes Egypt - keep egypt_filter_at_import=true, subset only if a future round is reachable and Egypt evidence is in record text.
+[needs-review] grants SRC-177 Wellcome Research Funding records=9 samples=3 policy=subset enabled=True priority=2
+  precision: Tuned selector extracts exactly 9/9 scheme cards (generic adapter: 0). Only 3/9 are Egypt-relevant and open: Early-Career/Career Development/Discovery = 'Apply anytime', administering org in UK or LMIC in Africa/South/South-East Asia. 2 closed (Mental Health, Climate Impacts), 4 UK-only/various-dates (Accelerator, PhD Fellowships, Springboard, Starter Grants) must be auto-held. No dated deadline exists for the 3 rolling schemes (deadline=null verified on cards), so needs-review deadline gate auto-holds them - evergreen/rolling, not a dated call.
+  reason: Clean extraction and Egypt eligibility proven, but no dated call/deadline and 6/9 cards closed or UK-only; uncertain records auto-held, no manual review.
+  egypt: Egypt explicit on Wellcome official LMIC list (cms.wellcome.org/.../low-and-middle-income-countries lists Egypt) and cards state LMIC-in-Africa eligibility; keep egypt_filter_at_import=true so only records whose text carries Egypt/LMIC-Africa evidence can pass, UK-only cards held.
+[needs-review] grants SRC-178 Canada Fund for Local Initiatives, Egypt records=1 samples=1 policy=subset enabled=True priority=2
+  precision: Direct live fetch from VM failed twice (egress ProxyError, international.gc.ca) so adapter could not be executed live; official page verified via text-fetch crawl 2026-12-03: status Closed, concept-note deadline 2026-05-10 23:59 Cairo, date modified 2026-04-24, CAD 30k-100k, local Egyptian CSOs. 1 dated Egypt-specific call/year; currently closed so 0 exportable.
+  reason: Egypt-specific dated call proven on official page, but direct pipeline fetch fails (proxy) and current round is closed; auto-hold until a future-dated round is fetchable. No manual review.
+  egypt: Egypt-specific by design (Embassy of Canada in Egypt, projects in Egypt, Cairo deadline) - no egypt_filter needed.
+[needs-review] grants SRC-188 Global Affairs Canada, open calls records=4 samples=4 policy=held enabled=False priority=3
+  precision: Direct fetch failed twice (egress ProxyError). Crawl 2026-12-03 (modified 2026-11-23): only 4 current rows, all evergreen/ongoing or 'varies by country' with N/A closing dates, plus 1 CanadaBuys contract row (tender, exclude) and ~25 closed rows (2019-2026, mostly Afghanistan/Benin/Tanzania/Jordan etc., none Egypt). No open dated Egypt call. CFLI row duplicates SRC-178.
+  reason: No dated Egypt-eligible call; evergreen ODA rows + closed archive + duplicate of CFLI Egypt; all auto-held. Fetch path also unreliable from VM.
+  egypt: Egypt never named; only 'All ODA-eligible countries' generic scope - unconfirmed Egypt evidence, keep egypt_filter_at_import=true and held mode.
+[needs-review] grants SRC-193 AmplifyChange grants records=4 samples=4 policy=subset enabled=True priority=2
+  precision: Tuned selector extracts exactly 4/4 grant types (generic: 0, 'Learn more' anchors). Detail pages verified record-by-record: Opportunity 'Grant opens in 2028', Strengthening 'Grant opens 2028', Network 'Grant opens in 2027', Partnership 'Grant opens in 2028' + invitation-only. No open window, no deadline dates - evergreen grant-type pages at check, 0 exportable now.
+  reason: Clean adapter + Egypt subset proven, but no open dated call (next Network 2027, others 2028); auto-hold until detail page shows an open window with deadline.
+  egypt: Egypt explicit in eligible-country lists for Opportunity and Network grants only; Egypt is ABSENT from Strengthening and Partnership lists (verified full lists) - subset+egypt_filter_at_import=true is mandatory, follow_detail required so Egypt evidence is in record text.
+[needs-review] grants SRC-194 Global EbA Fund small grants records=2 samples=2 policy=subset enabled=True priority=2
+  precision: Original URL 404 live; corrected /news/ 200 and tuned selector extracts exactly 2 call rows from 72 news items. Both describe the now-closed 2026 round: small-size submission 2026-09-28..2026-10-26, medium-size 2026-10-12..2026-11-16 (detail pages verified). Webinar row is an announcement of the call, not a separate grant - dedupe by deadline/org. 0 open calls at check.
+  reason: Dated calls proven but closed and original URL dead; corrected news monitor + subset auto-hold until next call announcement with future deadline.
+  egypt: Egypt not named; scope is primarily ODA-eligible SIDS/LDCs, other ODA-eligible countries only where exceptional ambition/scaling shown. Egypt is ODA-eligible but not explicit/priority - keep egypt_filter_at_import=true, subset only.
+[needs-review] grants SRC-198 Grand Challenges Canada records=3 samples=3 policy=subset enabled=True priority=2
+  precision: Page states 'We do not have any open funding opportunities at the moment' - all 3 are Past Opportunities. Tuned selector extracts exactly 3/3 with real titles (generic gave 3x 'View full details'). Nexa PoC closed 2026-07-22, Transition-to-Scale closed 2026-08-12; Nexa Lighthouse closed 2026-12-08; Being closed by 2026-03-31 update. 0 open/exportable now; past cards must auto-hold via deadline/status.
+  reason: Clean adapter and one Egypt-eligible track proven, but zero open calls; subset auto-hold until a new Egypt-eligible opportunity appears under Current Opportunities.
+  egypt: Egypt explicit in Nexa RFP Appendix B eligible countries for BOTH Proof-of-Concept and Transition-to-Scale (PDF verified). Nexa Lighthouse is Asia-Pacific only and Being is 12 named countries without Egypt - both Egypt-ineligible; subset+egypt_filter_at_import=true mandatory.
+[needs-review] grants SRC-199 GSMA Innovation Fund records=1 samples=1 policy=subset enabled=True priority=2
+  precision: Direct VM fetch failed; official pages verified via text-fetch crawled 2026-12-17 (today): main page evergreen (no deadline), current round GBP 100k-250k for-profit SMEs, applications close 2026-12-17 23:59 UTC (today - effectively closed for export), launch blog 2026-11-09. Adapter selector unproven live, hence needs-review not verified.
+  reason: Real dated Egypt-eligible round proven on official pages, but deadline is today, main URL is evergreen, and pipeline fetch/selector untested; subset auto-hold, re-verify on next round. No manual review.
+  egypt: Egypt explicit in official FAQ eligible-country list as 'Egypt*' (extra due diligence; must be registered/operating in Egypt) - keep egypt_filter_at_import=true with follow_detail so Egypt evidence is captured per round (country lists change per round).
+[needs-review] grants SRC-205 Academy of Scientific Research and Technology (ASRT) records=6 samples=5 policy=subset enabled=True priority=2
+  precision: Article extraction 6 records (RESPECT, PhD, Master's split of one GROWTH call, NDTC, Green Innovation, PRISM) - all deadlines 2026-03-31..2026-05-31, all expired; article also mixes scholarships/training/jobs (ICGEB, SESAME, JINR positions) which must be excluded from grants. Deadlines are 'Deadline: 31 March 2026' text (numeric-date deadline regex will miss - detail/LLM parse needed). Corrected all-news listing is general ministry news (latest items Jul 2026, 0 grant items today) - low precision, subset only.
+  reason: Egypt-specific dated calls proven, but configured URL is one expired package article and the listing is noisy general news; auto-hold everything without a future deadline in detail text.
+  egypt: Egypt-specific (ASRT/MoHESR national calls, EGP funding, Egyptian researchers) - no egypt_filter needed; exclude international scholarship/training/job items mixed into package articles.
+[needs-review] grants SRC-206 GEF Small Grants Programme Egypt records=2 samples=2 policy=subset enabled=True priority=2
+  precision: Tuned news selector extracts exactly 2 call items from 28 news items (rest are project stories/events/competitions). Eighth-Phase first-call article announces the call for Egyptian CSOs but publishes NO deadline/date on the official page (deadline=null verified) - cannot export without dated deadline; Seventh-Phase extension deadline 2024-03-28 is long expired. Apply page confirms Egypt mechanics (EGP budget, Cairo submission, info@gefsgpegypt.org) but is evergreen. 0 exportable dated calls at check.
+  reason: Egypt-specific programme with real calls, but no current dated deadline on official pages; subset auto-hold until a news call item carries a future deadline in detail text.
+  egypt: Egypt-specific by design (GEF/SGP Egypt, Egyptian CSOs registered with Ministry of Social Solidarity, EGP/Cairo) - no egypt_filter needed.
+[blocked] programs SRC-229 CREATIVA Innovation Hubs (MCIT / ITIDA) records=0 samples=0 policy=held enabled=False priority=demote3
+  precision: Plain fetch returned hosting error page ('Something's Wrong Here', 151 chars text); generic extractor 0 records. External search shows real dated calls exist elsewhere (e.g. CIP Cohort 5 deadline 2026-11-30 via EgyptInnovate/TIEC/LinkedIn) but not verifiable on this URL.
+  reason: Official site down/blocked (403 hosting error) at check time; no dated cohort call verifiable record-by-record from source URL.
+  egypt: Egypt-only initiative (MCIT/ITIDA) if site recovers.
+[blocked] programs SRC-233 Flat6Labs Egypt — Circular Industry Support Program (Tadweer) records=0 samples=1 policy=held enabled=False priority=demote3
+  precision: Plain fetch: bot-verification interstitial (403-style, 0 records). Live-browser evidence (parent): site loads in real browser with no bot check; Egypt page has 14 cards (2 ACTIVE, 12 NOT ACTIVE), only 3 dated, no application deadlines; Tadweer Cycle 1 ran 01 Sep-15 Dec 2026 (ended) yet still flagged ACTIVE (stale); GGJAP undated regional. No open dated Egypt call verified. Context SRC-232 shares same Flat6Labs fragility.
+  reason: Monitor/auto-held only: plain-fetch blocked, browser render feasible but fragile, ACTIVE flag stale, no application deadline published — never fabricate deadline from program end date.
+  egypt: Use Egypt location page; exclude regional/undated programs (e.g. GGJAP) unless Egypt eligibility + dated deadline explicit.
+[needs-review] programs SRC-239 EdVentures & Mastercard Foundation — EdTech Fellowship records=0 samples=2 policy=held enabled=False priority=demote3
+  precision: Insights listing extracts cleanly (5 cards with a.fx-card) but all are news: cohort kick-off/showcase/award/investment/report. Strict call filter yields 0 — correct precision. /programs and /programs/apply are evergreen (rolling apply form, no cohort dates/deadline).
+  reason: No dated application call on source; only post-selection cohort news and evergreen apply page.
+  egypt: Egypt EdTech only; no filter needed.
+[needs-review] programs SRC-253 Banque Misr — TEQDAR Fintech Accelerator records=0 samples=1 policy=held enabled=False priority=demote3
+  precision: Generic extractor 0 records; page text contains no publish date, cohort, or application deadline. Last dated cycle found via search ended 2024; TEQDAR Go Green cohort 1 closed Sep 2025 (news coverage).
+  reason: Evergreen program page without dated cohort call.
+  egypt: Egypt bank program; no filter needed.
+[needs-review] programs SRC-257 Entlaq — Startup & Corporate Innovation Programs records=1 samples=2 policy=held enabled=False priority=demote3
+  precision: Newsroom URL: 19 generic records, all press/reports/events, 0 calls (strict filter 0). Corrected /programs URL: 8 program cards, 7 Completed, 1 'Applications open' (Women in Tech Egypt, Egypt-HQ eligibility, up to USD 35k/yr) — but detail page has apply form with NO publish date and NO application deadline, so cannot auto-approve.
+  reason: One genuinely open Egypt cohort call verified, but undated (no publish/deadline) — auto-held per no-manual-review policy; uncertain dates never guessed.
+  egypt: Egypt-based eligibility explicit on detail page; exclude Completed cards via title_include.
+[verified] programs SRC-261 Acasia Group & Dar Ventures — DarE Incubator records=1 samples=1 policy=subset enabled=True priority=stay2
+  precision: Verified dated cohort call record-by-record, but applications now Closed (deadline passed Oct 2026; footer says Oct 23 vs timeline Oct 24). 12-week hybrid, Pre-Seed to Pre-Series A AEC-tech. Name in registry (Acasia Group) not on page — page orgs are Dar Ventures + Plug and Play.
+  reason: Dated call structure verified on official page; current cohort closed, so subset policy for next cohort only.
+  egypt: Not Egypt-specific: open to Europe/Middle East/Africa + international startups — Egypt-eligible but must be flagged regional, not Egypt-only.
+[blocked] programs SRC-263 Cairo University — FEPS Business Incubator Unit (FEPS BI) records=0 samples=0 policy=held enabled=False priority=demote3
+  precision: Facebook page returns login-walled shell (31 chars visible text: page title only); 0 records extractable without login. No bypass attempted per instructions.
+  reason: Login-walled Facebook source; cannot verify any dated cohort call publicly.
+  egypt: Egypt university incubator if a public channel is found.
+[needs-review] programs SRC-270 Startup Egypt — F&B Tech Accelerator records=8 samples=2 policy=held enabled=False priority=demote3
+  precision: Tuned card selector extracts 8 news cards cleanly (all dated 2026-06-16 launch/protocol-signing news, no deadlines). F&B first cohort already selected (9 startups, per Nov 2026 announcement); Simplex detail URL returned 404 and F&B detail fetch flaky — detail links unreliable. /programs is evergreen membership benefits, no dated calls.
+  reason: Protocol-signing/launch news only; no dated application call with deadline on source.
+  egypt: Egypt-only; no filter needed.
+[needs-review] programs SRC-371 Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs) records=88 samples=3 policy=held enabled=False priority=demote3
+  precision: 88 global posts in window; only 7 mention Egypt/Cairo, none is an Egypt hub cohort application call (partnership, alumni visit, IWD spotlight, multi-country scholarship incl. Egypt). Precision for Egypt program calls = 0/88 without strict Egypt+call filtering, and even then 0 qualifying.
+  reason: Global news feed, Egypt applications closed with no dated next call; no qualifying dated Egypt cohort call verified.
+  egypt: Mandatory: search=Egypt plus title must contain Egypt hub + applications/cohort call; exclude alumni/partnership/scholarship and other-country posts.
+[verified] tenders SRC-015 Cairo Metro records=2 samples=2 policy=verified enabled=True priority=stay2
+  precision: Generic adapter found 0 (المزيد anchors are generic titles); tuned selectors tested via parse_html_listing = 2/2 clean, both future-dated Jan-2027, subject in title. Do NOT detail_fetch: parse_html_detail title falls back to site title مترو القاهرة | المناقصات and would overwrite listing title in discover merge. No publication date shown on listing.
+  reason: Clean dated qualifying subset extractable with tuned selectors; both records verified record-by-record on detail pages. Low volume (2) so not exceptional/promote-worthy.
+  egypt: Egyptian official publisher (Cairo Metro); no Egypt filter needed.
+[needs-review] tenders SRC-025 Egyptian Electricity Holding Company records=3 samples=5 policy=subset enabled=True priority=stay2
+  precision: Raw listing 28 items (2021-2026 archive, no pagination seen); generic adapter 28 with polluted titles (whole card). Tuned selectors = 28 clean h5/date, title_include مناقص keeps clean subset 3 (2 recent + 1 from 2021) and drops 25 org-name-only titles that would collide on title+organization. Latest published 28/01/2026, latest session 04/02/2026: nothing current. Engine Deadline value carries label 'تاريخ الجلسة : DD/MM/YYYY' which fails quality.parse_date_strict, so records auto-hold until engine strips labels - do not detail_fetch (same labels).
+  reason: Extractable and dated, but stale (no tender since Jan-2026), archive org-only titles, and deadline-label strict-parse failure. Subset auto-classification only; uncertain/expired auto-held, no manual review.
+  egypt: Egyptian official publisher; no Egypt filter needed.
+[needs-review] tenders SRC-032 Fayoum University records=5 samples=5 policy=held enabled=False priority=demote3
+  precision: Generic adapter 0 (table inside ASP.NET form = chrome-excluded); tuned item_selector tested = 5/5 clean title+date. But AdsArch is a dead archive: newest 16/6/2021, all expired, no newer ads page found in site nav (الاعلانات points here) or web search. Listing date = تاريخ البدء; deadline only on detail.
+  reason: Extractable cleanly but no qualifying current section: archive ends 2021. Auto-held and disabled; re-enable only if page shows a post-2021 tender.
+  egypt: Egyptian official publisher; no Egypt filter needed.
+[blocked] tenders SRC-037 Giza Water and Wastewater Company records=0 samples=3 policy=held enabled=False priority=stay2
+  precision: Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage (http non-www 404); tls_warning_verified=true already set but failure is connection, not TLS, so no unverified retry applies. Independent crawl cache (2026-12-17) shows a very high-volume image-notice listing (tenders 1-46 in 2026/2027 alone, weekly+), titles = date+tender number only, subject/deadline inside images = OCR-dependent and generic-title duplicate risk. Selectors cannot be tuned without live HTML.
+  reason: Unreachable via engine fetcher in this session despite correct official URL and proven active section in crawl cache. Auto-held, disabled until fetcher can reach host; then tune selectors + OCR.
+  egypt: Egyptian official publisher; no Egypt filter needed.
+[needs-review] tenders SRC-041 Hydro Power Plants Generation Company records=3 samples=3 policy=subset enabled=True priority=stay2
+  precision: Homepage المناقصات والمزايدات block: generic adapter 4 (incl. supplier-registration JPG); tuned config tested = 3 tender PDFs, supplier registration excluded. No listing dates, titles carry no subject (subject+deadline only inside PDF). Do NOT detail_fetch as-is: parse_pdf title = first PDF line (الشركة القابضة لكهرباء مصر) would overwrite listing title, and deadline stays unstructured text; PyMuPDF also missing in this env so repo PDF path untestable here (text layer confirmed via pdftotext). Records therefore auto-hold on missing deadline until engine extracts PDF deadline/subject.
+  reason: Extractable subset (3 tender docs) but undated listing, expired samples, scanned postponement, deadline/subject only in PDF. Subset policy; uncertain auto-held.
+  egypt: Egyptian official publisher; no Egypt filter needed.
+[blocked] tenders SRC-057 Ministry of Military Production and affiliates records=0 samples=0 policy=held enabled=False priority=stay2
+  precision: Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage. Crawl cache (2026-12-13) shows المناقصات page with قائمة المناقصات (0) and جاري تحميل المناقصات... i.e. JS/API-loaded list, columns المناقصة/النوع/الحالة/آخر موعد/التأمين; API endpoint could not be discovered without live HTML/JS. No sample could be verified; none invented.
+  reason: Unreachable via engine fetcher and list is JS/API-loaded with unknown endpoint. Auto-held, disabled until host reachable and endpoint identified from live page source.
+  egypt: Egyptian official publisher; no Egypt filter needed. Note supplier-registration/security-approval gate for participation does not affect public listing extraction.
+[needs-review] tenders SRC-060 Misr Petroleum Company records=0 samples=5 policy=held enabled=False priority=stay2
+  precision: Listing has 16 tender titles under مناقصات خارجية, each followed by الملف PDF link, all inside ONE <p> separated by <br>; anchor text الملف is generic so tuned html_listing tested = 0 records, and current image_ocr adapter returns 1 bogus whole-page record. Engine has no br-split item mode, so titles are not extractable by config alone. Sampled PDFs (7) all scanned/no text layer; one (supply.pdf) is a 2011/2012 postponement, so list mixes stale items; duplicate computer-parts titles. Adapter should be html_listing (not image_ocr) once br-split + OCR detail exist.
+  reason: Real high-volume tender list but unextractable with current engine (br-separated titles, generic anchors, scanned PDFs, no dates). Auto-held and disabled until br-split listing + OCR; no manual review.
+  egypt: Egyptian official publisher; مناقصات خارجية still issued by Egyptian company, no Egypt filter needed.
+[blocked] tenders SRC-068 Operational Unit for Development Assistance (OUDA) records=0 samples=2 policy=held enabled=False priority=demote3
+  precision: Configured wordpress_api job-listings endpoint returns 2 current jobs, 0 tenders. Real tenders page /procurement/tenders/ exists (200) but body is 'No Content Available' (WP page 7825, modified 2025-06-10); generic html_listing there = 0. WP search tender/procurement finds only that empty page + jobs; مناقصة search = []. No qualifying tender section content.
+  reason: No qualifying section: endpoint is jobs, official tenders page empty. Auto-held, disabled; url_correction to tenders page so a future posting is detectable on retest.
+  egypt: Egypt-based unit, but no tender content to filter.
+[blocked] tenders SRC-076 Sharqia Governorate records=0 samples=0 policy=held enabled=False priority=demote3
+  precision: discover() with current config returned 0 records. Page is an archive index linking only to 2021 and 2022 archive pages (أرشيف المناقصات والمزايدات عدد 2021/2022); 2022 page is a SharePoint month dropdown (postback), no current tender listing. Archive mixes tenders with auctions (مزايدات), which must be excluded.
+  reason: No current/live tender section: only 2021-2022 archive, stale by ~4 years, auctions mixed in, month selection requires ASP.NET postback. Nothing extractable for current opportunities.
+  egypt: Egyptian governorate (inherently Egypt), but no current records to filter.
+[needs-review] tenders SRC-093 Hutchison Ports Alexandria (AICT) records=3 samples=3 policy=subset enabled=True priority=stay2
+  precision: 3/3 category-18 posts are genuine tenders with reference numbers; no auctions/awards/jobs. Title/published/url exact from WP API; deadline verified record-by-record in each Tender Invitation PDF ('not later than ...'). Publish date != deadline in all 3. All 3 deadlines already past at check date (2026-12-17) - source is low-volume (3 in 2026) but real and current-year. Note: parse_pdf needs PyMuPDF (in requirements.txt, not installed in this env); deadlines verified via pdftotext.
+  reason: Listing extraction proven exact with tuned config, but deadline/org are only inside PDF attachments, not structured fields, so auto-approval must be subset-gated on deadline extraction; otherwise decision.py auto-holds.
+  egypt: Egyptian terminals (Alexandria/Dekheila/Abu Qir/Ain Sokhna); inherently Egypt, no filter needed.
+[needs-review] tenders SRC-094 INNODEV records=4 samples=4 policy=held enabled=False priority=demote3
+  precision: Page holds 4 tender blocks but block 1 (corrigendum, deadline 30 Oct) is an amendment of block 2 (e-Store, deadline 15 Oct) - duplicate/amendment pair, not 2 opportunities. Training block prints two conflicting deadlines (extended 26 Aug vs 10 Aug). No per-record URLs, published date only on corrigendum. All deadlines past at 2026-12-17. Generic adapter precision 0/3 (annex documents).
+  reason: Real Egypt (Alexandria) tenders, but existing adapters cannot segment the single Framer page; amendment duplication and conflicting deadlines make auto-approval unsafe. Auto-held until a segmentation adapter exists.
+  egypt: Alexandria, Egypt delivery; inherently Egypt-relevant (international bidders allowed).
+[needs-review] tenders SRC-096 American Chamber of Commerce in Egypt tender search records=0 samples=5 policy=held enabled=False priority=stay2
+  precision: Samples are search-index verified (crawled hours before check), NOT live-adapter verified: title/publish/deadline/location/sector/fees/bonds are public, publish != deadline, tender vs momarsa typed, but beneficiary organization is not published (contact gated behind subscription) so org cannot be verified and title+org dedup key would be weak. High volume and very current (Dec 2026 postings). Aggregator of Egyptian public tenders - high duplication risk vs Hot Information/government sources.
+  reason: Direct fetch unreachable from this egress (connection reset x3) so adapter unproven; subscription-gated contacts + TAS copyright notice; org missing. Auto-held until fetch works from production egress and permission is settled.
+  egypt: All Egypt governorates; inherently Egypt.
+[blocked] tenders SRC-102 Save the Children International tenders records=4 samples=3 policy=held enabled=False priority=demote3
+  precision: Crawler copy of listing (2026-12-17) shows exactly 4 open tenders: Afghanistan, Nepal, Worldwide (Latin America consultancy), United Kingdom. Zero Egypt tenders. Fields are clean (publish != deadline, country explicit) but none pass an Egypt filter today.
+  reason: HTTP 403 bot block on direct fetch (no bypass attempted) and current listing contains no Egypt-eligible tender.
+  egypt: Egypt filter NOT proven in production because fetch is 403-blocked; on current listing it would yield 0/4 (Afghanistan/Nepal/Worldwide/UK). Held per instruction: prove filter or held.
+[blocked] tenders SRC-187 DevelopmentAid records=0 samples=3 policy=held enabled=False priority=demote3
+  precision: Samples are stale search-index records (Feb-Apr 2026, all expired), not live-verified. Index snippets show 'Member-only information. Become a member to access' - full details subscription-gated. Aggregator reposting UNGM/ILO/UNICEF/UNDP notices: high duplication vs primary sources.
+  reason: HTTP 403 block, member-only full information, aggregator duplication, Egypt filter unproven (24-country locations param).
+  egypt: Egypt filter NOT proven: fetch blocked and URL covers 24 locations; beneficiary-country field exists in index snippets but cannot be extracted live. Held per instruction.
+[blocked] tenders SRC-278 Italian Chamber of Commerce in Egypt tenders records=0 samples=0 policy=held enabled=False priority=demote3
+  precision: 0 tender records on services/news/B2B pages; generic adapter's single record is a false positive. No tender section exists on the site.
+  reason: No tender listing section: tenders monitoring is an offline member service via the Secretariat; B2B portal empty.
+  egypt: Egypt-focused chamber, but no records to filter.
+
+Retries:
+[blocked] tenders SRC-054 Ministry of Communications and Information Technology records=0 policy=held enabled=False priority=3
+  precision: Direct adapter fetch extracted 0 records (blocked). Samples above are content-verified only via a fresh crawler copy of the listing/detail pages on 2026-12-17 (match=false = NOT adapter-extracted); listing shows 9 dated Invitation to Bid items on page 1, detail pattern /en/Tenders/{id}, deadline only inside PDF Tender Document (not extracted). Adapter precision unproven.
+  reason: Still unreachable from this network: listing and homepage both dropped by proxy/remote disconnect (16.3s each, no HTTP response, not a TLS/certificate issue). Site itself is alive per crawler copy, so retry from another network/egress; do not enable or promote until direct fetch + tuned config proven.
+[blocked] grants SRC-144 British Council Egypt funding calls records=0 policy=held enabled=False priority=2
+  precision: Direct adapter fetch extracted 0 records (blocked). Samples content-verified only via fresh crawler copy 2026-12-17 (match=false = NOT adapter-extracted): listing table has 5 rows (2 marked 'Call is open', 3 'No calls open'), but both open calls' detail deadlines already passed (2026-09-17, 2026-07-06) so listing status is stale; Researcher Connect detail link is broken (/en/en/... HTTP 404). Adapter precision unproven; even when reachable, deadline/status gating must auto-hold expired/closed rows.
+  reason: Still unreachable from this network: read timeout at 90s on both listing and homepage alternate (no HTTP response). Site alive per crawler copy; retry later/other egress. Do not enable until direct fetch + tuned table config proven.
+[verified] grants SRC-162 International Centre for Genetic Engineering and Biotechnology (ICGEB) records=4 policy=verified enabled=True priority=2
+  precision: Recovered: direct API fetch 200 in 1.0s (1528 bytes as-registered) and 2.1s with content (45092 bytes); parse_wordpress_posts returned exactly 4/4 records, titles/dates/links exact vs API, deadline '30 APRIL 2026' present in content text 4/4, no nav/noise records. All 4 current deadlines expired 2026-04-30, so 0 exportable now; enabling is for the next (2027) call and expired records must auto-hold. Enable ONLY together with url_correction.
+  reason: Cloudflare 520 gone; public WP REST custom post type grants reachable and cleanly parsed live with content. Proven extraction; recommend enable at P2 with url_correction + egypt_filter_at_import, no detail fetch (robot challenge on HTML detail, not bypassed).
+
+Flat6Labs browser evidence: Egypt page 14 cards (2 ACTIVE/12 NOT ACTIVE), 3 dated, no application deadlines; Tadweer Cycle 1 01 Sep-15 Dec 2026 ended yet ACTIVE (stale); GGJAP undated regional; card /programs/<slug>/ 404 vs detail /program/<slug>/; empty apply href; plain fetch 403, browser render feasible but fragile. SRC-233 monitor/auto-held P3 disabled; no deadline fabricated.

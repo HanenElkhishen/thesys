@@ -1,0 +1,136 @@
+[
+  {
+    "id": "SRC-015",
+    "name": "Cairo Metro",
+    "category": "tenders",
+    "url": "https://cairometro.gov.eg/ar/tenders",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {},
+    "notes": "tier=P2 score=45.9 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-025",
+    "name": "Egyptian Electricity Holding Company",
+    "category": "tenders",
+    "url": "https://eehc.gov.eg/CMSEehc/المناقصات/",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "monthly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true,
+      "api_available_needs_endpoint_config": true
+    },
+    "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-28 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-032",
+    "name": "Fayoum University",
+    "category": "tenders",
+    "url": "https://fymweb.fayoum.edu.eg/mpsfu/AdsArch.aspx",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {},
+    "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-037",
+    "name": "Giza Water and Wastewater Company",
+    "category": "tenders",
+    "url": "https://www.gcww.com.eg/Tenders.aspx",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": true,
+    "config": {
+      "ocr_detail": true
+    },
+    "notes": "tier=P2 score=56.5 freq=Weekly or more count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-041",
+    "name": "Hydro Power Plants Generation Company",
+    "category": "tenders",
+    "url": "https://www.hpgc.com.eg/",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true,
+      "api_available_needs_endpoint_config": true
+    },
+    "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-057",
+    "name": "Ministry of Military Production and affiliates",
+    "category": "tenders",
+    "url": "https://www.momp.gov.eg/Tenders/index",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "api_available_needs_endpoint_config": true
+    },
+    "notes": "tier=P2 score=50.7 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-060",
+    "name": "Misr Petroleum Company",
+    "category": "tenders",
+    "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html",
+    "adapter": "image_ocr",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true
+    },
+    "notes": "tier=P2 score=54.0 freq=Unknown count_month=0 latest=2026-10-04 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-068",
+    "name": "Operational Unit for Development Assistance (OUDA)",
+    "category": "tenders",
+    "url": "https://ouda.org.eg/wp-json/wp/v2/job-listings",
+    "adapter": "wordpress_api",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true
+    },
+    "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  }
+]

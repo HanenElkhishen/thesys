@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SRC-144",
+    "name": "British Council Egypt funding calls",
+    "category": "grants",
+    "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "monthly",
+    "enabled": false,
+    "tls_warning_verified": false,
+    "config": {
+      "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+      "adapter_note": "html_listing (as registered) - UNVERIFIED live this batch",
+      "verification_status": "blocked",
+      "verified_records_found": 0,
+      "verified_samples": 0,
+      "precision_note": "No live extraction possible: read timeout at 90s on both attempts (registry fetch + retry).",
+      "promotion_recommendation": "stay",
+      "promotion_reason": "Stay P2 (do not disable: Egypt-specific, evidence shows real 2026 Egypt calls); blocked live, cannot promote unverified.",
+      "retier_reason": "blocked live timeout x2, retry later",
+      "verification_notes": {
+        "note": "retry with 90s timeout + pacing; if persistent, try Egypt site search/RSS discovery - do not bypass any wall",
+        "evidence_baseline": "2026 calls: Researcher Challenges Grants 2026 (published 2026-07-22, UK lead + Egypt partner), TNE Exploratory Grants 2026 (deadline 2026-07-06, Egypt among 15)"
+      },
+      "auto_policy": {
+        "mode": "held"
+      }
+    },
+    "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-07-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  }
+]

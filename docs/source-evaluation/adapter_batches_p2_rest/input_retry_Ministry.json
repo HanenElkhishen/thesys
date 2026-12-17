@@ -1,0 +1,35 @@
+[
+  {
+    "id": "SRC-054",
+    "name": "Ministry of Communications and Information Technology",
+    "category": "tenders",
+    "url": "https://mcit.gov.eg/en/Tenders",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 3,
+    "schedule": "weekly",
+    "enabled": false,
+    "tls_warning_verified": true,
+    "config": {
+      "ocr_detail": true,
+      "item_selector": "UNKNOWN - could not fetch live HTML to inspect; do not guess selectors",
+      "detail_fetch": true,
+      "adapter_note": "html_listing (unverified - blocked live)",
+      "verification_status": "blocked",
+      "verified_records_found": 0,
+      "verified_samples": 0,
+      "precision_note": "No live records extracted in this batch. Prior evidence (crawler copy 2026-12-17) showed structured listing with dated Invitation to Bid items and PDF dossiers, but that was not re-verified live here.",
+      "retier_reason": "demoted: unreachable live x3+, retry other network",
+      "verification_notes": {
+        "listing_url": "https://mcit.gov.eg/en/Tenders",
+        "pagination": "per prior evidence: pages 1-6, JS/postback pagination; detail pattern /en/Tenders/{id} e.g. /5495",
+        "tls_note": "Registry tls_warning_verified=true but failure is connection drop, not certificate; no TLS proceed attempted/needed."
+      },
+      "auto_policy": {
+        "mode": "held"
+      }
+    },
+    "notes": "tier=P1 score=65.5 freq=Monthly count_month=0 latest=2026-11-08 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
+  }
+]

@@ -1,0 +1,281 @@
+[
+ {
+  "category": "tenders",
+  "id": "SRC-054",
+  "name": "Ministry of Communications and Information Technology",
+  "url_checked": "https://mcit.gov.eg/en/Tenders",
+  "adapter_recommended": "html_listing",
+  "url_correction": null,
+  "config_tuned": {
+   "_tested": false,
+   "_note": "Proposed only; could not test live because direct fetch still blocked. Remove the literal UNKNOWN item_selector (invalid selector) before any enable.",
+   "item_selector": null,
+   "link_include": "/en/Tenders/\\d+$",
+   "title_include": "Invitation to Bid",
+   "detail_fetch": true,
+   "ocr_detail": true
+  },
+  "live_http_status": null,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "Invitation to Bid No. 4 of FY 2026–27 for the Procurement of Batteries and Wheels for MCIT Headquarters Vehicles",
+    "published": "2026-11-08",
+    "deadline": "",
+    "org": "Ministry of Communications and Information Technology",
+    "url": "https://mcit.gov.eg/en/Tenders/5495",
+    "match": false
+   },
+   {
+    "title": "Invitation to Bid No. 3 of FY 2026–27 for the Procurement of Oils and Lubricants for MCIT Headquarters Vehicles",
+    "published": "2026-11-08",
+    "deadline": "",
+    "org": "Ministry of Communications and Information Technology",
+    "url": "https://mcit.gov.eg/en/Tenders/5494",
+    "match": false
+   },
+   {
+    "title": "Invitation to Bid No. 2 of FY 2026–27 for the Supply, Operation, and Warranty of Audio-Visual Equipment for the Meeting Halls and Auditorium at the Federation of Egyptian Chambers of Commerce Building in Fifth Settlement – Phase Two",
+    "published": "2026-09-17",
+    "deadline": "",
+    "org": "Ministry of Communications and Information Technology",
+    "url": "https://mcit.gov.eg/en/Tenders/5493",
+    "match": false
+   },
+   {
+    "title": "Invitation to Bid No. 1 of FY 2026–27 for the Renewal of Antivirus Software Licenses for the Judicial Information Center and Courts at the Ministry of Justice",
+    "published": "2026-09-17",
+    "deadline": "",
+    "org": "Ministry of Communications and Information Technology",
+    "url": "https://mcit.gov.eg/en/Tenders/5492",
+    "match": false
+   },
+   {
+    "title": "Invitation to Bid No. 40 of FY 2025–26 for the Provision of Services for the Digital Business Incubator for Empowering Egyptian Women",
+    "published": "2026-05-21",
+    "deadline": "",
+    "org": "Ministry of Communications and Information Technology",
+    "url": "https://mcit.gov.eg/en/Tenders/5491",
+    "match": false
+   }
+  ],
+  "precision_note": "Direct adapter fetch extracted 0 records (blocked). Samples above are content-verified only via a fresh crawler copy of the listing/detail pages on 2026-12-17 (match=false = NOT adapter-extracted); listing shows 9 dated Invitation to Bid items on page 1, detail pattern /en/Tenders/{id}, deadline only inside PDF Tender Document (not extracted). Adapter precision unproven.",
+  "status": "blocked",
+  "reason": "Still unreachable from this network: listing and homepage both dropped by proxy/remote disconnect (16.3s each, no HTTP response, not a TLS/certificate issue). Site itself is alive per crawler copy, so retry from another network/egress; do not enable or promote until direct fetch + tuned config proven.",
+  "egypt_filter_note": "Egyptian ministry, all tenders Egypt-local (Type: Local); no Egypt filter needed.",
+  "auto_policy": {
+   "mode": "held"
+  },
+  "enabled_recommended": false,
+  "priority_recommended": 3,
+  "retier_reason": "unchanged P3 disabled: still blocked direct x2 (listing+homepage); no promotion to P2 without clean live proof",
+  "attempts": [
+   {
+    "n": 1,
+    "method": "direct_adapter_fetch",
+    "url": "https://mcit.gov.eg/en/Tenders",
+    "ok": false,
+    "seconds": 16.3,
+    "http_status": null,
+    "error": "FetchError: Could not fetch https://mcit.gov.eg/en/Tenders: HTTPSConnectionPool(host='mcit.gov.eg', port=443): Max retries exceeded with url: /en/Tenders (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+   },
+   {
+    "n": 2,
+    "method": "direct_adapter_fetch_alternate_homepage",
+    "url": "https://mcit.gov.eg/en",
+    "ok": false,
+    "seconds": 16.3,
+    "http_status": null,
+    "error": "FetchError: Could not fetch https://mcit.gov.eg/en: HTTPSConnectionPool(host='mcit.gov.eg', port=443): Max retries exceeded with url: /en (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+   },
+   {
+    "method": "browser_crawler_copy_diagnostic_only",
+    "url": "https://mcit.gov.eg/en/Tenders",
+    "ok": true,
+    "note": "Crawler copy crawled 2026-12-17 13:32 UTC shows live listing; this does not prove the VM adapter can fetch it."
+   }
+  ]
+ },
+ {
+  "category": "grants",
+  "id": "SRC-144",
+  "name": "British Council Egypt funding calls",
+  "url_checked": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+  "adapter_recommended": "html_listing",
+  "url_correction": null,
+  "config_tuned": {
+   "_tested": false,
+   "_note": "Proposed only; could not test live because direct fetch still times out. Table-first generic parse would title records 'Find out more'; item_selector forces row parsing with first-cell title. Must also filter rows by status/deadline at decision stage: listing 'Call is open' is stale vs detail deadlines.",
+   "item_selector": "table tr",
+   "title_selector": "td",
+   "link_selector": "a[href]",
+   "detail_fetch": true
+  },
+  "live_http_status": null,
+  "records_found": 0,
+  "samples_verified": [
+   {
+    "title": "Researcher Challenges Grants 2026",
+    "published": "2026-07-22",
+    "deadline": "2026-09-17",
+    "org": "British Council Egypt",
+    "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities/researcher-challenges-grants-2026",
+    "match": false
+   },
+   {
+    "title": "Egypt Trans-National Education (TNE) Grant / TNE Exploratory Grants 2026",
+    "published": "",
+    "deadline": "2026-07-06",
+    "org": "British Council Egypt",
+    "url": "https://www.britishcouncil.org.eg/en/egypt-trans-national-education-tne-grant",
+    "match": false
+   },
+   {
+    "title": "Scholarships for Women in STEM",
+    "published": "",
+    "deadline": "",
+    "org": "British Council Egypt",
+    "url": "https://www.britishcouncil.org.eg/en/programmes/education/science/british-council-scholarships-women-stem",
+    "match": false
+   },
+   {
+    "title": "Gender Equality Partnership Grants (2024–25 round)",
+    "published": "",
+    "deadline": "16 September (year not stated on detail page; 2024-25 round)",
+    "org": "British Council Egypt",
+    "url": "https://www.britishcouncil.org.eg/en/gender-equality-partnerships",
+    "match": false
+   },
+   {
+    "title": "Researcher Connect Online",
+    "published": "",
+    "deadline": "",
+    "org": "British Council Egypt",
+    "url": "https://www.britishcouncil.org.eg/en/en/programmes/education/researcher-connect",
+    "match": false
+   }
+  ],
+  "precision_note": "Direct adapter fetch extracted 0 records (blocked). Samples content-verified only via fresh crawler copy 2026-12-17 (match=false = NOT adapter-extracted): listing table has 5 rows (2 marked 'Call is open', 3 'No calls open'), but both open calls' detail deadlines already passed (2026-09-17, 2026-07-06) so listing status is stale; Researcher Connect detail link is broken (/en/en/... HTTP 404). Adapter precision unproven; even when reachable, deadline/status gating must auto-hold expired/closed rows.",
+  "status": "blocked",
+  "reason": "Still unreachable from this network: read timeout at 90s on both listing and homepage alternate (no HTTP response). Site alive per crawler copy; retry later/other egress. Do not enable until direct fetch + tuned table config proven.",
+  "egypt_filter_note": "Egypt-specific site; verified calls explicitly include Egypt (Researcher Challenges: Egypt partner country; TNE: Egypt among 15; Women in STEM/Gender Equality include Egypt). No extra Egypt filter needed, but UK-lead eligibility must be preserved in fields.",
+  "auto_policy": {
+   "mode": "held"
+  },
+  "enabled_recommended": false,
+  "priority_recommended": 2,
+  "retier_reason": "unchanged P2 disabled: still blocked live timeout x2 (listing+homepage); Egypt-relevant so keep P2 for retry, never enable unverified",
+  "attempts": [
+   {
+    "n": 1,
+    "method": "direct_adapter_fetch",
+    "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+    "ok": false,
+    "seconds": 90.8,
+    "http_status": null,
+    "error": "FetchError: Could not fetch https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities: HTTPSConnectionPool(host='www.britishcouncil.org.eg', port=443): Read timed out. (read timeout=90)"
+   },
+   {
+    "n": 2,
+    "method": "direct_adapter_fetch_alternate_homepage",
+    "url": "https://www.britishcouncil.org.eg/en",
+    "ok": false,
+    "seconds": 90.9,
+    "http_status": null,
+    "error": "FetchError: Could not fetch https://www.britishcouncil.org.eg/en: HTTPSConnectionPool(host='www.britishcouncil.org.eg', port=443): Read timed out. (read timeout=90)"
+   },
+   {
+    "method": "browser_crawler_copy_diagnostic_only",
+    "url": "https://www.britishcouncil.org.eg/en/funding-calls-and-opportunities",
+    "ok": true,
+    "note": "Crawler copy crawled 2026-12-17 13:32 UTC shows live listing; does not prove VM adapter reachability."
+   }
+  ]
+ },
+ {
+  "category": "grants",
+  "id": "SRC-162",
+  "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+  "url_checked": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link",
+  "adapter_recommended": "wordpress_api",
+  "url_correction": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
+  "config_tuned": {
+   "_tested": true,
+   "_note": "CRITICAL: discover() fetches source.url verbatim for wordpress_api without wordpress_categories and ignores config.endpoint, so the content-bearing endpoint must be the source url (url_correction), otherwise records have no deadline/Egypt text and auto-hold. Do NOT follow_detail: detail HTML served a Robot Challenge Screen; API content is sufficient, no bypass attempted.",
+   "endpoint": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
+   "egypt_filter_at_import": true,
+   "detail_fetch": false,
+   "ocr_detail": false
+  },
+  "live_http_status": 200,
+  "records_found": 4,
+  "samples_verified": [
+   {
+    "title": "ICGEB-COMSTECH Research Grants 2026 CRP – Collaborative Research Programme",
+    "published": "2026-02-16",
+    "deadline": "2026-04-30",
+    "org": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "url": "https://www.icgeb.org/grants/icgeb-comstech-research-grants-2026-crp-collaborative-research-programme/",
+    "match": true
+   },
+   {
+    "title": "ICGEB BiotechNet Grants 2026 CRP – Collaborative Research Programme",
+    "published": "2026-01-22",
+    "deadline": "2026-04-30",
+    "org": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "url": "https://www.icgeb.org/grants/icgeb-biotechnet-grants-2026-crp-collaborative-research-programme/",
+    "match": true
+   },
+   {
+    "title": "ICGEB Grants for Strengthening Biosecurity in Healthcare and Research Laboratories",
+    "published": "2026-01-21",
+    "deadline": "2026-04-30",
+    "org": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "url": "https://www.icgeb.org/grants/icgeb-grants-for-strengthening-biosecurity-in-healthcare-and-research-laboratories/",
+    "match": true
+   },
+   {
+    "title": "ICGEB Research Grants 2026 CRP – Collaborative Research Programme",
+    "published": "2026-01-09",
+    "deadline": "2026-04-30",
+    "org": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "url": "https://www.icgeb.org/grants/icgeb-research-grants-2023crp-collaborative-research-programme/",
+    "match": true
+   }
+  ],
+  "precision_note": "Recovered: direct API fetch 200 in 1.0s (1528 bytes as-registered) and 2.1s with content (45092 bytes); parse_wordpress_posts returned exactly 4/4 records, titles/dates/links exact vs API, deadline '30 APRIL 2026' present in content text 4/4, no nav/noise records. All 4 current deadlines expired 2026-04-30, so 0 exportable now; enabling is for the next (2027) call and expired records must auto-hold. Enable ONLY together with url_correction.",
+  "status": "verified",
+  "reason": "Cloudflare 520 gone; public WP REST custom post type grants reachable and cleanly parsed live with content. Proven extraction; recommend enable at P2 with url_correction + egypt_filter_at_import, no detail fetch (robot challenge on HTML detail, not bypassed).",
+  "egypt_filter_note": "Egypt explicitly in eligibility text for 3/4 (COMSTECH common member states, Biosecurity African member states, Research Grants member states); BiotechNet content contained no 'Egypt' string, so egypt_filter_at_import correctly auto-holds that record unless eligibility is confirmed from its text. Keep filter on.",
+  "auto_policy": {
+   "mode": "verified"
+  },
+  "enabled_recommended": true,
+  "priority_recommended": 2,
+  "retier_reason": "stay P2, enable: verified live 4/4 clean via WP API; low volume/annual cycle and all current deadlines expired, so no promotion",
+  "attempts": [
+   {
+    "n": 1,
+    "method": "direct_adapter_fetch_as_registered",
+    "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link",
+    "ok": true,
+    "seconds": 1.0,
+    "http_status": 200,
+    "bytes": 1528,
+    "content_type": "application/json",
+    "records": 4
+   },
+   {
+    "n": 2,
+    "method": "direct_adapter_fetch_tuned_endpoint_with_content",
+    "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
+    "ok": true,
+    "seconds": 2.1,
+    "http_status": 200,
+    "bytes": 45092,
+    "content_type": "application/json",
+    "records": 4
+   }
+  ]
+ }
+]

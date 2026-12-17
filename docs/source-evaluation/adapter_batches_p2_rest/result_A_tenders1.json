@@ -1,0 +1,417 @@
+[
+  {
+    "category": "tenders",
+    "id": "SRC-015",
+    "name": "Cairo Metro",
+    "url_checked": "https://cairometro.gov.eg/ar/tenders",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "item_selector": "div.p",
+      "title_selector": ".col-md-8 > p:first-of-type",
+      "deadline_selector": ".col-md-8 > p:nth-of-type(2)",
+      "link_include": "/tenders/\\d+",
+      "verification_status": "verified"
+    },
+    "live_http_status": 200,
+    "records_found": 2,
+    "samples_verified": [
+      {
+        "title": "توريد قطع غيار جنازير وتروس لزوم إعادة تأهيل ورفع كفاءة السلالم المتحركة للخطين الأول والثانى بالمترو",
+        "published": "",
+        "deadline": "11/01/2027",
+        "org": "الشركة المصرية لإدارة وتشغيل المترو",
+        "url": "https://cairometro.gov.eg/tenders/176",
+        "match": "exact listing+detail; deadline labelled تاريخ فتح المظاريف; detail also shows رقم العملية 18/2026, نوع العملية مناقصة عامة, تاريخ التقديم 12/12/2026 (not labelled publication, left blank)"
+      },
+      {
+        "title": "توريد قطع غيار ميكانيكية لزوم إعادة تأهيل ورفع كفاءة السلالم المتحركة والمصاعد الكهربائية للخطين الأول والثاني بالمترو",
+        "published": "",
+        "deadline": "18/01/2027",
+        "org": "الشركة المصرية لإدارة وتشغيل المترو",
+        "url": "https://cairometro.gov.eg/tenders/175",
+        "match": "exact listing+detail; deadline labelled تاريخ فتح المظاريف; detail رقم العملية 19/2026, مناقصة عامة, تاريخ التقديم 12/12/2026 (not publication)"
+      }
+    ],
+    "precision_note": "Generic adapter found 0 (المزيد anchors are generic titles); tuned selectors tested via parse_html_listing = 2/2 clean, both future-dated Jan-2027, subject in title. Do NOT detail_fetch: parse_html_detail title falls back to site title مترو القاهرة | المناقصات and would overwrite listing title in discover merge. No publication date shown on listing.",
+    "status": "verified",
+    "reason": "Clean dated qualifying subset extractable with tuned selectors; both records verified record-by-record on detail pages. Low volume (2) so not exceptional/promote-worthy.",
+    "egypt_filter_note": "Egyptian official publisher (Cairo Metro); no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "verified"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Verified clean but only 2 current tenders; stay P2."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-025",
+    "name": "Egyptian Electricity Holding Company",
+    "url_checked": "https://eehc.gov.eg/CMSEehc/المناقصات/",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "item_selector": "a.list-group-item",
+      "title_selector": "h5.mb-1",
+      "date_selector": "div.d-flex > small",
+      "deadline_selector": "br + small",
+      "title_include": "مناقص",
+      "verification_status": "needs-review"
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "لمناقصة العامة رقم (13/2025/2026) جلسة 4/ 2/2026 بنظام المظروفين( فنى،مالى) بخصوص توريد عدد 280294 عداد ذكى أحادى لشركات التوزيع التابعة للشركة القابضة لكهرباء مصر",
+        "published": "28/01/2026",
+        "deadline": "04/02/2026",
+        "org": "الشركة القابضة لكهرباء مصر",
+        "url": "https://eehc.gov.eg/CMSEehc/المناقصات/لمناقصة-العامة-رقم-13-2025-2026-جلسة-4-2-2026-بنظام-المظروفين-فنى-مالى-بخصوص-توريد-عدد-280294-عداد-ذكى-أحادى-لشركات-التوزيع-التابعة-للشركة-القابضة-لكهرباء-مصر/",
+        "match": "exact listing h5 + detail (تاريخ النشر/تاريخ الجلسة); title typo لمناقصة as shown; session/deadline already past at check date"
+      },
+      {
+        "title": "المناقصة العامة رقم(7/2025/20260) جلسة 10/12/2025 بنظام المظروفين(فنى،مالى)",
+        "published": "22/11/2025",
+        "deadline": "10/12/2025",
+        "org": "الشركة القابضة لكهرباء مصر",
+        "url": "https://eehc.gov.eg/CMSEehc/المناقصات/المناقصة-العامة-رقم-7-2025-20260-جلسة-10-12-2025-بنظام-المظروفين-فنى-مالى/",
+        "match": "listing title exact (20260 typo as shown; detail title reads 7/2025/2026 and subject توريد وتركيب 410 ألف عداد ذكى); dates exact listing+detail; expired"
+      },
+      {
+        "title": "وزارة الكهرباء والطاقة الجديدة والمتجددة - الشركة القابضة لكهرباء مصر - الإدارة العامة للمشتريات والمخازن",
+        "published": "06/07/2024",
+        "deadline": "04/08/2024",
+        "org": "الشركة القابضة لكهرباء مصر",
+        "url": "https://eehc.gov.eg/CMSEehc/المناقصات/وزارة-الكهرباء-والطاقة-الجديدة-والمتجددة-الشركة-القابضة-لكهرباء-مصر-الإدارة-العامة-للمشتريات-والمخازن/",
+        "match": "listing title is org-name only; detail real title المناقصة العامة رقم (2/2024/2025) جلسة 4/8/2024; dates exact; excluded by tuned title_include"
+      },
+      {
+        "title": "وزارة الكهرباء والطاقة المتجددة - الشركة القابضة لكهرباء مصر - الإدارة العامة للمشتريات والمخازن (4)",
+        "published": "21/04/2024",
+        "deadline": "12/05/2024",
+        "org": "الشركة القابضة لكهرباء مصر",
+        "url": "https://eehc.gov.eg/CMSEehc/المناقصات/وزارة-الكهرباء-والطاقة-المتجددة-الشركة-القابضة-لكهرباء-مصر-الإدارة-العامة-للمشتريات-والمخازن-4/",
+        "match": "org-only listing title; detail مناقصات عامة أرقام (20،21،22،23)/2023/2024 (multi-tender post); dates exact; excluded by tuned title_include"
+      },
+      {
+        "title": "وزارة الكهرباء والطاقة المتجددة - الشركة القابضة لكهرباء مصر - الإدارة العامة للمشتريات والمخازن (3)",
+        "published": "22/04/2024",
+        "deadline": "03/06/2024",
+        "org": "الشركة القابضة لكهرباء مصر",
+        "url": "https://eehc.gov.eg/CMSEehc/المناقصات/وزارة-الكهرباء-والطاقة-المتجددة-الشركة-القابضة-لكهرباء-مصر-الإدارة-العامة-للمشتريات-والمخازن-3/",
+        "match": "org-only listing title; detail طلب إبداء إهتمام رقم (2/2023/2024); dates exact; excluded by tuned title_include"
+      }
+    ],
+    "precision_note": "Raw listing 28 items (2021-2026 archive, no pagination seen); generic adapter 28 with polluted titles (whole card). Tuned selectors = 28 clean h5/date, title_include مناقص keeps clean subset 3 (2 recent + 1 from 2021) and drops 25 org-name-only titles that would collide on title+organization. Latest published 28/01/2026, latest session 04/02/2026: nothing current. Engine Deadline value carries label 'تاريخ الجلسة : DD/MM/YYYY' which fails quality.parse_date_strict, so records auto-hold until engine strips labels - do not detail_fetch (same labels).",
+    "status": "needs-review",
+    "reason": "Extractable and dated, but stale (no tender since Jan-2026), archive org-only titles, and deadline-label strict-parse failure. Subset auto-classification only; uncertain/expired auto-held, no manual review.",
+    "egypt_filter_note": "Egyptian official publisher; no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Official holding-company section with clean recent title style; keep P2 monthly monitor despite current staleness."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-032",
+    "name": "Fayoum University",
+    "url_checked": "https://fymweb.fayoum.edu.eg/mpsfu/AdsArch.aspx",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "item_selector": "table.NewGridView tr",
+      "title_selector": "a",
+      "date_selector": "td:last-child",
+      "link_include": "newAdDetails",
+      "verification_status": "needs-review"
+    },
+    "live_http_status": 200,
+    "records_found": 5,
+    "samples_verified": [
+      {
+        "title": "إعادة طرح المناقصـة العامــه لأستكمال مشروع كلــية رياض الاطفـال",
+        "published": "16/6/2021",
+        "deadline": "4/7/2021",
+        "org": "جامعة الفيوم",
+        "url": "https://fymweb.fayoum.edu.eg/mpsfu/newAdDetails.aspx?adsId=16137",
+        "match": "exact listing+detail; detail تاريخ البدء 16يونيو2021, تاريخ الانتهاء 4يوليو2021, جلسة فتح المظاريف 4/7/2021"
+      },
+      {
+        "title": "مناقصة بنظام المظروفين الفنى والمالي لتشطيبات المعامل البحثيـــه المـركـزيــه",
+        "published": "16/11/2020",
+        "deadline": "2/12/2020",
+        "org": "جامعة الفيوم",
+        "url": "https://fymweb.fayoum.edu.eg/mpsfu/newAdDetails.aspx?adsId=12726",
+        "match": "exact listing+detail; detail تاريخ الانتهاء 23نوفمبر2020 is enquiry session, opening 2/12/2020 used as deadline"
+      },
+      {
+        "title": "مناقصة بنظام المظروفين الفنى والمالي لشراء وتركيب مصعد افراد لكلية التربية",
+        "published": "16/11/2020",
+        "deadline": "30/11/2020",
+        "org": "جامعة الفيوم",
+        "url": "https://fymweb.fayoum.edu.eg/mpsfu/newAdDetails.aspx?adsId=12725",
+        "match": "exact listing+detail; opening 30/11/2020"
+      },
+      {
+        "title": "مناقصة بنظام المظروفين الفنى والمالى لشراء أدوات كتابية",
+        "published": "12/11/2020",
+        "deadline": "25/11/2020",
+        "org": "جامعة الفيوم",
+        "url": "https://fymweb.fayoum.edu.eg/mpsfu/newAdDetails.aspx?adsId=12721",
+        "match": "exact listing+detail; session 25/11/2020"
+      },
+      {
+        "title": "مناقصة بنظام المظروفين الفنى والمالى لشراء أدوات نظافة",
+        "published": "12/11/2020",
+        "deadline": "26/11/2020",
+        "org": "جامعة الفيوم",
+        "url": "https://fymweb.fayoum.edu.eg/mpsfu/newAdDetails.aspx?adsId=12720",
+        "match": "exact listing+detail; session 26/11/2020"
+      }
+    ],
+    "precision_note": "Generic adapter 0 (table inside ASP.NET form = chrome-excluded); tuned item_selector tested = 5/5 clean title+date. But AdsArch is a dead archive: newest 16/6/2021, all expired, no newer ads page found in site nav (الاعلانات points here) or web search. Listing date = تاريخ البدء; deadline only on detail.",
+    "status": "needs-review",
+    "reason": "Extractable cleanly but no qualifying current section: archive ends 2021. Auto-held and disabled; re-enable only if page shows a post-2021 tender.",
+    "egypt_filter_note": "Egyptian official publisher; no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Dead archive (latest 2021); demote to P3 monitor-disabled."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-037",
+    "name": "Giza Water and Wastewater Company",
+    "url_checked": "https://www.gcww.com.eg/Tenders.aspx",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "ocr_detail": true,
+      "title_include": "مناقصة|ممارسة",
+      "title_exclude": "مزايدة|تأجيل",
+      "verification_status": "blocked"
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "2026/12/07 مناقصة عامة رقم (46) 2027/2026",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالجيزة",
+        "url": "https://www.gcww.com.eg/Tenders.aspx",
+        "match": "crawl-cache text only (engine Fetcher unreachable); date in title not labelled on page, subject only in notice image (OCR); NOT record-verified live"
+      },
+      {
+        "title": "2026/12/06 مناقصة عامة رقم (45) 2027/2026",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالجيزة",
+        "url": "https://www.gcww.com.eg/Tenders.aspx",
+        "match": "crawl-cache only; same caveats"
+      },
+      {
+        "title": "2026/11/01 مناقصة عامة رقم (43) 2027/2026",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مياه الشرب والصرف الصحي بالجيزة",
+        "url": "https://www.gcww.com.eg/Tenders.aspx",
+        "match": "crawl-cache only; same caveats"
+      }
+    ],
+    "precision_note": "Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage (http non-www 404); tls_warning_verified=true already set but failure is connection, not TLS, so no unverified retry applies. Independent crawl cache (2026-12-17) shows a very high-volume image-notice listing (tenders 1-46 in 2026/2027 alone, weekly+), titles = date+tender number only, subject/deadline inside images = OCR-dependent and generic-title duplicate risk. Selectors cannot be tuned without live HTML.",
+    "status": "blocked",
+    "reason": "Unreachable via engine fetcher in this session despite correct official URL and proven active section in crawl cache. Auto-held, disabled until fetcher can reach host; then tune selectors + OCR.",
+    "egypt_filter_note": "Egyptian official publisher; no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "stay2",
+    "retier_reason": "Proven high yield (weekly tenders through Dec-2026) but engine-blocked today; keep P2 for retest, do not promote (unverified extraction, OCR titles) and do not demote on one session's connectivity failure."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-041",
+    "name": "Hydro Power Plants Generation Company",
+    "url_checked": "https://www.hpgc.com.eg/",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "link_include": "gallery/.*\\.(pdf|jpg)$",
+      "title_include": "مناقصة",
+      "title_exclude": "سجل الموردين",
+      "ocr_detail": true,
+      "verification_status": "needs-review"
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "اعلان تأجيل المناقصة العامة رقم (2) للعام المالي 2027/2026",
+        "published": "",
+        "deadline": "",
+        "org": "شركة المحطات المائية لإنتاج الكهرباء",
+        "url": "https://www.hpgc.com.eg/gallery/مناقصة عامة.pdf",
+        "match": "exact homepage link; PDF is scanned (no text layer, pdftotext 1 char) so new date/subject unverified without OCR; postponement/amendment, not a fresh tender"
+      },
+      {
+        "title": "إعادة طرح المناقصة العامة رقم (1) للعام المالي 2025/2026",
+        "published": "",
+        "deadline": "2026/04/05",
+        "org": "شركة المحطات المائية لإنتاج الكهرباء",
+        "url": "https://www.hpgc.com.eg/gallery/إعادة طرح المناقصة العامة رقم 1.pdf",
+        "match": "exact link; text-layer PDF verified: subject إحلال وتجديد دوائر التحكم والأجزاء الميكانيكية والمغمورة لعدد (8) بوابات قطاعية للري بمحطة توليد كهرباء السد العالي, opening الأحد 2026/04/05 (expired)"
+      },
+      {
+        "title": "اعلان طرح المناقصة العامة رقم (3) للعام المالي 2025/2026",
+        "published": "",
+        "deadline": "2026/04/15",
+        "org": "شركة المحطات المائية لإنتاج الكهرباء",
+        "url": "https://www.hpgc.com.eg/gallery/الإعلان 1.pdf",
+        "match": "exact link; text-layer PDF verified: subject إحلال وتجديد عدد (4) وحدات ترطيب وتهوية محطة توليد كهرباء خزان أسوان الثانية, opening الأربعاء 2026/04/15 (expired)"
+      }
+    ],
+    "precision_note": "Homepage المناقصات والمزايدات block: generic adapter 4 (incl. supplier-registration JPG); tuned config tested = 3 tender PDFs, supplier registration excluded. No listing dates, titles carry no subject (subject+deadline only inside PDF). Do NOT detail_fetch as-is: parse_pdf title = first PDF line (الشركة القابضة لكهرباء مصر) would overwrite listing title, and deadline stays unstructured text; PyMuPDF also missing in this env so repo PDF path untestable here (text layer confirmed via pdftotext). Records therefore auto-hold on missing deadline until engine extracts PDF deadline/subject.",
+    "status": "needs-review",
+    "reason": "Extractable subset (3 tender docs) but undated listing, expired samples, scanned postponement, deadline/subject only in PDF. Subset policy; uncertain auto-held.",
+    "egypt_filter_note": "Egyptian official publisher; no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": "stay2",
+    "retier_reason": "Real official tender block with current-cycle (2026/2027) activity; stay P2, not promote (low volume, PDF-only fields)."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-057",
+    "name": "Ministry of Military Production and affiliates",
+    "url_checked": "https://www.momp.gov.eg/Tenders/index",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "verification_status": "blocked"
+    },
+    "live_http_status": null,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage. Crawl cache (2026-12-13) shows المناقصات page with قائمة المناقصات (0) and جاري تحميل المناقصات... i.e. JS/API-loaded list, columns المناقصة/النوع/الحالة/آخر موعد/التأمين; API endpoint could not be discovered without live HTML/JS. No sample could be verified; none invented.",
+    "status": "blocked",
+    "reason": "Unreachable via engine fetcher and list is JS/API-loaded with unknown endpoint. Auto-held, disabled until host reachable and endpoint identified from live page source.",
+    "egypt_filter_note": "Egyptian official publisher; no Egypt filter needed. Note supplier-registration/security-approval gate for participation does not affect public listing extraction.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "stay2",
+    "retier_reason": "Official ministry tender list exists but unverifiable today; keep P2 for retest rather than demote on one session's connectivity failure."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-060",
+    "name": "Misr Petroleum Company",
+    "url_checked": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html",
+    "adapter_recommended": "html_listing",
+    "config_tuned": {
+      "link_include": "pdf/tenders/.*\\.pdf$",
+      "ocr_detail": true,
+      "verification_status": "needs-review"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "المناقصة العامة الخاصة بتوريد تكييفات ٣ حصان",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مصر للبترول",
+        "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/air-con.pdf",
+        "match": "exact listing title+PDF link; PDF scanned (no text layer) so dates unverified without OCR"
+      },
+      {
+        "title": "المناقصة العامة الخاصة بتوريد فوط وجه و فوط صفراء ٢٨٠٩",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مصر للبترول",
+        "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/towels.pdf",
+        "match": "exact listing title+link; scanned PDF, dates unverified"
+      },
+      {
+        "title": "المناقصة رقم م خ-٥-٤٤-٨-٢٠٢٦",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مصر للبترول",
+        "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/5-44-8-2026.pdf",
+        "match": "exact listing title+link; scanned PDF, dates unverified"
+      },
+      {
+        "title": "مناقصة توريد قطع غيار كمبيوتر",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مصر للبترول",
+        "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/computer-supplies.pdf",
+        "match": "exact listing title+link; scanned PDF; near-duplicate titles exist (قطع غيار كمبيوتر x3 with different PDFs) = title+organization duplicate risk"
+      },
+      {
+        "title": "المناقصة العامة الخاصة بتوريد لوازم كهرباء",
+        "published": "",
+        "deadline": "",
+        "org": "شركة مصر للبترول",
+        "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/pdf/tenders/international/elec.pdf",
+        "match": "exact listing title+link; scanned PDF, dates unverified"
+      }
+    ],
+    "precision_note": "Listing has 16 tender titles under مناقصات خارجية, each followed by الملف PDF link, all inside ONE <p> separated by <br>; anchor text الملف is generic so tuned html_listing tested = 0 records, and current image_ocr adapter returns 1 bogus whole-page record. Engine has no br-split item mode, so titles are not extractable by config alone. Sampled PDFs (7) all scanned/no text layer; one (supply.pdf) is a 2011/2012 postponement, so list mixes stale items; duplicate computer-parts titles. Adapter should be html_listing (not image_ocr) once br-split + OCR detail exist.",
+    "status": "needs-review",
+    "reason": "Real high-volume tender list but unextractable with current engine (br-separated titles, generic anchors, scanned PDFs, no dates). Auto-held and disabled until br-split listing + OCR; no manual review.",
+    "egypt_filter_note": "Egyptian official publisher; مناقصات خارجية still issued by Egyptian company, no Egypt filter needed.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "stay2",
+    "retier_reason": "16 listed tenders prove yield; stay P2 (disabled/held) pending engine br-split+OCR, not demoted."
+  },
+  {
+    "category": "tenders",
+    "id": "SRC-068",
+    "name": "Operational Unit for Development Assistance (OUDA)",
+    "url_checked": "https://ouda.org.eg/wp-json/wp/v2/job-listings",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://ouda.org.eg/procurement/tenders/",
+    "config_tuned": {
+      "title_include": "tender|مناقص|procurement",
+      "verification_status": "blocked"
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [
+      {
+        "title": "Field Coordinator",
+        "published": "2026-12-16T13:38:06",
+        "deadline": "",
+        "org": "",
+        "url": "https://ouda.org.eg/job/field-coordinator-3/",
+        "match": "exact WP API record but it is a JOB (UNFPA-MoYS project), not a tender - non-qualifying"
+      },
+      {
+        "title": "Administrative Assistant",
+        "published": "2026-12-10T13:27:08",
+        "deadline": "",
+        "org": "",
+        "url": "https://ouda.org.eg/job/administrative-assistant-5/",
+        "match": "exact WP API record but JOB, not a tender - non-qualifying"
+      }
+    ],
+    "precision_note": "Configured wordpress_api job-listings endpoint returns 2 current jobs, 0 tenders. Real tenders page /procurement/tenders/ exists (200) but body is 'No Content Available' (WP page 7825, modified 2025-06-10); generic html_listing there = 0. WP search tender/procurement finds only that empty page + jobs; مناقصة search = []. No qualifying tender section content.",
+    "status": "blocked",
+    "reason": "No qualifying section: endpoint is jobs, official tenders page empty. Auto-held, disabled; url_correction to tenders page so a future posting is detectable on retest.",
+    "egypt_filter_note": "Egypt-based unit, but no tender content to filter.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": "demote3",
+    "retier_reason": "Jobs-only endpoint + empty tenders page; demote to P3 monitor-disabled."
+  }
+]

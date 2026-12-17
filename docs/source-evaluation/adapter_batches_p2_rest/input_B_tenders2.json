@@ -1,0 +1,118 @@
+[
+  {
+    "id": "SRC-076",
+    "name": "Sharqia Governorate",
+    "category": "tenders",
+    "url": "http://sharkia.gov.eg/portal_services/monqsa/Archive/archive.aspx",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "monthly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true
+    },
+    "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-29 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-093",
+    "name": "Hutchison Ports Alexandria (AICT)",
+    "category": "tenders",
+    "url": "https://www.aict.com.eg/wp-json/wp/v2/posts?per_page=100&search=tender",
+    "adapter": "wordpress_api",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {},
+    "notes": "tier=P2 score=53.2 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-094",
+    "name": "INNODEV",
+    "category": "tenders",
+    "url": "https://www.innodevgroup.org/media-center/news/call-for-tenders",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "api_available_needs_endpoint_config": true
+    },
+    "notes": "tier=P2 score=47.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-096",
+    "name": "American Chamber of Commerce in Egypt tender search",
+    "category": "tenders",
+    "url": "https://www.amcham.org.eg/tas/search?status=Active&typeID=888&sortType=desc&sortBy=3",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true
+    },
+    "notes": "tier=P2 score=53.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-102",
+    "name": "Save the Children International tenders",
+    "category": "tenders",
+    "url": "https://www.savethechildren.net/tenders",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "egypt_filter_at_import": true
+    },
+    "notes": "tier=P2 score=50.3 freq=Unknown count_month=Unknown latest=2026-12-08 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-187",
+    "name": "DevelopmentAid",
+    "category": "tenders",
+    "url": "https://www.developmentaid.org/tenders/search?hiddenAdvancedFilters=0&locations=10,24,25,38,42,45,60,64,139,149,150,153,155,158,166,168,170,171,175,181,184,283,1,57",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Aggregator",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {
+      "egypt_filter_at_import": true,
+      "api_available_needs_endpoint_config": true
+    },
+    "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=2026-11-22 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  },
+  {
+    "id": "SRC-278",
+    "name": "Italian Chamber of Commerce in Egypt tenders",
+    "category": "tenders",
+    "url": "https://cci-egypt.org/en/services",
+    "adapter": "html_listing",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "weekly",
+    "enabled": true,
+    "tls_warning_verified": false,
+    "config": {},
+    "notes": "tier=P2 score=49.3 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
+  }
+]

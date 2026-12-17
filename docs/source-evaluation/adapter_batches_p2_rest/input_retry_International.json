@@ -1,0 +1,35 @@
+[
+  {
+    "id": "SRC-162",
+    "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+    "category": "grants",
+    "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link",
+    "adapter": "wordpress_api",
+    "access": "Public",
+    "publisher_type": "Official",
+    "priority": 2,
+    "schedule": "monthly",
+    "enabled": false,
+    "tls_warning_verified": false,
+    "config": {
+      "ocr_detail": true,
+      "egypt_filter_at_import": true,
+      "endpoint": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
+      "adapter_note": "wordpress_api custom post type grants (as registered) - UNVERIFIED live this batch",
+      "verification_status": "blocked",
+      "verified_records_found": 0,
+      "verified_samples": 0,
+      "precision_note": "Cloudflare 520 origin error on both attempts; zero records extracted live.",
+      "promotion_recommendation": "stay",
+      "promotion_reason": "Stay P2, retry when origin recovers; blocked sources never promote.",
+      "retier_reason": "blocked Cloudflare 520 x2, retry later",
+      "verification_notes": {
+        "evidence_baseline": "4 grant calls in collection (X-WP-Total=4): Research Grants 2026-01-09, Biosecurity 2026-01-21, BiotechNet 2026-01-22, COMSTECH 2026-02-16; deadlines 30 Apr 2026; next call beginning 2027 deadline 30 Apr 2027"
+      },
+      "auto_policy": {
+        "mode": "held"
+      }
+    },
+    "notes": "tier=P2 score=61.5 freq=Quarterly count_month=0 latest=2026-02-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
+  }
+]

@@ -42,12 +42,27 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "h3.fs-30",
+        "verification_notes": {
+          "note": "Page is /2027/compete but content is Techne Summit 2026 competitions (past). 5 competition h3 cards + duplicated modal detail text; Learn More links are '#', no per-competition URL, no publish date, no application deadline (only 'Applications are now closed' + competition day Oct 4). Generic listing extracted only Privacy Policy.",
+          "egypt_filter": "Alexandria, Egypt (Bibliotheca Alexandrina); Egypt/MENA startups."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 5,
+        "verified_samples": 5,
+        "precision_note": "All 5 competitions past (Oct 3-5 2026 summit, Bibliotheca Alexandrina), applications closed, recap framing ('Missed the action'). No deadlines/publish dates/per-item URLs; duplicated card+modal text risks duplicates. Future gate feasible only when 2027 content replaces 2026 with explicit application deadline > today.",
+        "promotion_reason": "No open competition, stale past edition despite 2027 URL; monitor for 2027 relaunch.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold all until page shows competition with application deadline > today and applications open; dedupe card vs modal."
       },
       "notes": "tier=P2 score=50.0 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -222,15 +237,29 @@
       "name": "AUC Open Day",
       "category": "events",
       "url": "https://www.aucegypt.edu/openday",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "note": "No config testable: live fetch 403 Access Denied (no bypass attempted). Single annual evergreen detail page, not a listing.",
+          "egypt_filter": "Egypt (New Cairo) by definition; no filter needed."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "Blocked to fetcher; indexed copy shows the 2026 edition already held 2026-12-01 (past at check 2026-12-17), no 2027 date. Future-date gate feasible only if access restored and event date parsed from page.",
+        "promotion_reason": "Blocked + stale/evergreen annual page with no upcoming date.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold all until fetch succeeds AND parsed event date > today; uncertain=held, no manual review."
       },
       "notes": "tier=P2 score=48.0 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -238,7 +267,7 @@
       "id": "SRC-208",
       "name": "Bibliotheca Alexandrina — Events Calendar",
       "category": "events",
-      "url": "https://www.bibalex.org/en//News//Index",
+      "url": "https://www.bibalex.org/en/Events/ShowEvents.aspx",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
@@ -247,7 +276,28 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "article.relation-event",
+        "deadline_selector": "time[datetime]",
+        "verification_notes": {
+          "news_fallback": {
+            "url": "https://www.bibalex.org/en/News/Index",
+            "item_selector": "div.news",
+            "title_selector": "h3"
+          },
+          "note": "Tuned live: events page yields 1 article.relation-event with machine datetime 20261217000000-20261222000000; news page yields 5 div.news with Posted-on publish dates. WARNING: generic _extract_dates also copies time[datetime] into published_at on events page - pipeline must remap that to event date and set published=unknown, never publish=event date.",
+          "egypt_filter": "Alexandria, Egypt by definition."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 6,
+        "verified_samples": 5,
+        "precision_note": "Registry URL is News, not Events Calendar (corrected). Events listing precision high but only 1 current event shown; News is frequent (5 in 2 days) but mostly recaps (Opens/Celebrates/inaugurated). Upcoming gate very feasible: events page time[datetime] >= today; news only with explicit future event date in text and no recap verbs.",
+        "promotion_reason": "Verified and current, but events page volume low (1) and news precision needs subset gate; not P1.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve ONLY article.relation-event with event datetime >= today (published=unknown) or news items with explicit future event date != publish date; auto-hold recaps/undated."
       },
       "notes": "tier=P2 score=59.5 freq=Unknown count_month=Unknown latest=2026-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -293,15 +343,35 @@
       "id": "SRC-285",
       "name": "Cairo University — Faculty of Medicine (Kasr Al Ainy) Events",
       "category": "events",
-      "url": "https://medicine.cu.edu.eg/faculty-events/",
-      "adapter": "html_listing",
+      "url": "https://medicine.cu.edu.eg/wp-json/wp/v2/posts?categories=240",
+      "adapter": "wordpress_api",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "wordpress_categories": [
+          240
+        ],
+        "discovery_endpoint": "https://medicine.cu.edu.eg/wp-json/wp/v2/posts",
+        "per_page": 20,
+        "verification_notes": {
+          "note": "WP categories live: Upcoming=240 (count 1), Conferences=239 (count 28), Dean News=238 (454). Generic html_listing found 0; WP API gives exact publish dates. Category 239 is recap/news, exclude.",
+          "egypt_filter": "Cairo, Egypt by definition."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 21,
+        "verified_samples": 3,
+        "precision_note": "Latest Conferences post 2026-02-18 (~10 months stale at 2026-12-17) and all sampled are recaps/celebrations/graduations; sole Upcoming post is 2025-05-10 with no event date in excerpt. Future gate feasible via WP publish date + explicit future event date in body, but nothing currently passes.",
+        "promotion_reason": "Stale (latest Feb 2026), no upcoming, recap precision low.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold all; re-enable only if category 240 gains a post with explicit event date > today."
+      },
       "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -309,15 +379,29 @@
       "name": "Ain Shams University — Annual International Conference",
       "category": "events",
       "url": "https://conferences.asu.edu.eg/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "note": "Single-conference detail site, not a listing (generic listing=0). Event date/venue in header text: Sun 19th - Mon 20th April 2026, Triumph Katameya Hotel, Cairo. No publish date.",
+          "egypt_filter": "Cairo, Egypt."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "One past annual conference (Apr 2026); Previous Conferences/Recordings links confirm archive. Future gate feasible by parsing header date, currently fails.",
+        "promotion_reason": "Stale annual single-event site, no upcoming.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold until header event date > today (new edition)."
       },
       "notes": "tier=P2 score=56.0 freq=Occasional count_month=0 latest=2026-03-29 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -367,12 +451,28 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "div.col-lg-4",
+        "link_include": "bu\\.edu\\.eg|conferences\\.ekb\\.eg",
+        "verification_notes": {
+          "note": "Tuned live: 17 cards (generic=1, cross-subdomain links filtered). Each card: title link + الميعاد (event date, Arabic) + المكان (venue); NO publish date. Duplicate yearly titles with same subdomain URL (pghsc/pgasc) risk title+org duplicate rejection - year must be in title.",
+          "egypt_filter": "Benha/Egypt venues."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 17,
+        "verified_samples": 4,
+        "precision_note": "Clean structured cards, Arabic event-date gate feasible (parse الميعاد), but all 17 past (latest Oct 2026), no publish dates, recurring identical titles/URLs across years.",
+        "promotion_reason": "No upcoming conference; archive listing.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold all; approve only card with الميعاد start > today and year-disambiguated title."
       },
       "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-06-17 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -389,7 +489,25 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": ".mediaItem",
+        "title_selector": ".itemTitle",
+        "date_selector": ".itemDate",
+        "follow_detail": true,
+        "verification_notes": {
+          "note": "Tuned live: 10 items (generic=0) with explicit 'post date:' publish dates distinct from event dates in .itemSummary/detail. Detail 382 fetched 200.",
+          "egypt_filter": "New Cairo, Egypt; hybrid ICCAUA2027 still GUC-hosted."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 10,
+        "verified_samples": 5,
+        "precision_note": "Publish vs event date cleanly separated. Only 1/10 upcoming; rest past events + scholarship news. Low frequency (~1 qualifying/yr) but the one future record is exact. Future gate feasible: parse event date from summary/detail, require > today and conference/event keywords, exclude scholarship/honors news.",
+        "promotion_reason": "Verified future record but very low volume; stay P2 monthly.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve only items with explicit event date > today in summary/detail; auto-hold past/news/undated."
       },
       "notes": "tier=P2 score=46.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -442,16 +560,30 @@
       "id": "SRC-301",
       "name": "National Radio Science Conference (NRSC / ASRT)",
       "category": "events",
-      "url": "https://nrsc2026.horus.edu.eg/wp-json/wp/v2/pages?per_page=100",
-      "adapter": "wordpress_api",
+      "url": "https://nrsc2026.horus.edu.eg/conference-information/",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": true,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "note": "Registry WP pages endpoint HTTP 500 (BunkerWeb); wp/v2/posts returns [] (0 posts). Homepage/information/dates pages 200. Single-conference detail site; no listing/publish dates. Submission deadlines on /important-dates/ all closed Apr 2026.",
+          "egypt_filter": "New Damietta, Egypt."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Configured endpoint broken (500) though site up; conference held May 2026 in New Damietta, all deadlines closed, no NRSC2027. Future gate feasible via information-page date parse once new edition site appears.",
+        "promotion_reason": "Broken WP endpoint, stale annual single event.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold; re-check only for a new-edition domain/page with event date > today."
       },
       "notes": "tier=P2 score=45.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -463,12 +595,26 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "verification_notes": {
+          "note": "React SPA shell only (1868 bytes, empty #root); content embedded in JS bundle /assets/index-DMCwZln-.js, no /api endpoint found in bundle. html_listing extracts 0. Needs JS rendering or bundle parsing - not viable as configured.",
+          "egypt_filter": "Egypt national forum."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "Single past forum (Oct 2026); bundle news items are Aug/Sep 2026 recaps. No publish date, conflicting venue strings. Future gate not feasible without renderer/API.",
+        "promotion_reason": "Stale single-event SPA, no upcoming, not extractable.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-hold all; no auto-approval path as configured."
       },
       "notes": "tier=P2 score=56.5 freq=Unknown count_month=Unknown latest=2026-10-01 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1505,16 +1651,36 @@
       "name": "Doria Feminist Fund",
       "category": "grants",
       "url": "https://www.doriafeministfund.org/en/grantmaking",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "title_include": "call for proposals|open call",
+        "title_exclude": "grantee|cohort|annual report",
+        "verification_notes": {
+          "monitor_urls": [
+            "https://www.doriafeministfund.org/en/news",
+            "https://www.doriafeministfund.org/en/grantmaking"
+          ],
+          "require_dated_call": true,
+          "egypt_filter": "MENA explicit: 'feminist groups across the Middle East and North Africa' and 'any feminist organization or collective in the MENA region is welcome to apply'; programmes: 'Based in a MENA country'. Egypt within MENA, but no dated call to export."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Generic html_listing returned 1 nav record (Our Programmes); grantmaking/programmes pages are evergreen scheme descriptions with no open-call dates. News latest items are grantee/cohort/anniversary posts, excluded.",
+        "promotion_reason": "Demote 2->3: evergreen-only/no dated call live.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-09-07 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1523,7 +1689,7 @@
       "name": "Arab Fund for Arts and Culture (AFAC)",
       "category": "grants",
       "url": "https://arabculturefund.org/page/5/Programs",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
@@ -1532,7 +1698,29 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": false,
+        "verification_notes": {
+          "seed_url_pattern": "https://www.arabculturefund.org/program/\\d+",
+          "detail_title_selector": "h1",
+          "date_patterns": [
+            "Opens 15 Jan",
+            "Closes 19 Mar",
+            "Next open call"
+          ],
+          "require_dated_call": true,
+          "egypt_filter": "Arab region explicit: 'AFAC welcomes proposals from individuals from all Arab countries (22 member states of the Arab League)' — Egypt is an Arab League member.",
+          "url_correction_note": "Seed program detail URLs https://www.arabculturefund.org/program/{id} (listing static HTML contains no program links); e.g. /program/4, /program/9, /program/10"
+        },
+        "verification_status": "verified",
+        "verified_records_found": 3,
+        "verified_samples": 3,
+        "precision_note": "Listing generic=1 (View All Special Programs) and no /program/ links in static HTML, so listing adapter fails; detail pages verified record-by-record: header 'Opens 15 Jan / Closes 19 Mar' + Key Dates '15 January 2027 Next open call' => deadline 2027-03-19 (year from next-open-call). Published field = next open-call date, not deadline.",
+        "promotion_reason": "Stay 2: strong Egypt/Arab relevance and dated calls, but listing extraction broken; seeded-detail subset only.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=59.5 freq=Quarterly count_month=0 latest=2026-04-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1541,7 +1729,7 @@
       "name": "Culture Resource (Mawred) Production Awards",
       "category": "grants",
       "url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
@@ -1550,7 +1738,26 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": false,
+        "verification_notes": {
+          "detail_title": "Production Grants",
+          "date_patterns": [
+            "Open Call: 17 August, 2026",
+            "Deadline to Apply: 19 October 2026"
+          ],
+          "require_dated_call": true,
+          "egypt_filter": "Arab region explicit: 'supports young artists and writers below the age of 35 ... from the Arab region' and 'Applicants who originate from an Arab country regardless of ethnicity and citizenship status'."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Generic html_listing=0; html_detail title='Production Grants', text contains exact open-call and deadline dates (deadline != publish/open). Single annual call.",
+        "promotion_reason": "Stay 2: one dated call/year, Egypt/Arab eligible; export only when dated call present.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-08-17 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1568,7 +1775,26 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": false,
+        "item_selector": ".col-md-9",
+        "link_selector": "a[href*='call-for-applications']",
+        "title_exclude": "^Learn More$|^More Details$",
+        "verification_notes": {
+          "detail_title_required": true,
+          "exclude_closed": true,
+          "require_dated_call": true,
+          "egypt_filter": "Arab explicit per call: 'Citizens of an Arab country (defined as a country belonging to the League of Arab States)'; NewGen also names Egypt partner universities. Egypt eligible."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 9,
+        "verified_samples": 4,
+        "precision_note": "Tuned item_selector .col-md-9 yields 9 call cards with title+deadline in item text, but anchor text is 'Learn More' so detail-title enrichment is mandatory; generic returned Learn More/More Details + nav. Listing vs detail discrepancies auto-hold that record: NewGen Cycle 7 listing deadline 2026-07-20 vs detail header 2026-08-20; SGP9 listing 2026-02-12 vs detail extended 2026-03-12 (detail used). Export open/future-deadline subset only.",
+        "promotion_reason": "Stay 2: dated Arab-region calls incl. one open to 2027-01-25; detail enrichment required.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-08-07 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1611,16 +1837,31 @@
       "name": "Darwin Initiative",
       "category": "grants",
       "url": "https://www.darwininitiative.org.uk/how-to-apply/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "verification_notes": {
+          "require_dated_call": true,
+          "eligible_country_check_required": true,
+          "egypt_filter": "EGYPT INELIGIBLE: Round 32 Guidance Annex A lists 36 eligible countries (Bolivia...Zimbabwe); Egypt is not listed. Page: 'All project activities must take place within an eligible country' and 'significant changes to the geographic eligibility this year'."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 3,
+        "verified_samples": 3,
+        "precision_note": "Generic returned guidance PDFs/privacy only. Scheme detail pages verified: round opened 22 May 2026, Stage-1 deadlines as sampled (Stage-2 invite-only excluded). All Round 32 closed.",
+        "promotion_reason": "Demote 2->3: Egypt not in Round 32 eligible-country list.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=55.5 freq=Occasional count_month=0 latest=2026-05-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1629,17 +1870,37 @@
       "name": "Mama Cash",
       "category": "grants",
       "url": "https://www.mamacash.org/apply-for-a-grant/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
         "egypt_filter_at_import": true,
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "link_exclude": "spark-fund|radical-love-fund|revolution-fund",
+        "verification_notes": {
+          "seed_urls": [
+            "https://www.mamacash.org/funds/resilience-fund/",
+            "https://www.mamacash.org/funds/solidarity-fund/"
+          ],
+          "require_open_and_close_dates": true,
+          "egypt_filter": "UNCONFIRMED for Egypt: Resilience says groups 'around the world' / 'in every corner of the world' and excludes 'Groups based in the Global North', but no Egypt/MENA/Africa eligible-country evidence quoted on pages checked. Spark explicitly Netherlands/ABCSSS only. egypt_filter_at_import required.",
+          "url_correction_note": "Use fund detail pages, e.g. https://www.mamacash.org/funds/resilience-fund/ (listing comparison table mixes Egypt-ineligible funds)"
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 2,
+        "verified_samples": 2,
+        "precision_note": "Generic listing=0. Resilience: 'Grantmaking Window will Open on 17 February 2027' but no close date found => incomplete, auto-held. Spark Fund 2026-08-20/2026-09-20 excluded: Netherlands/ABCSSS islands only. Solidarity women's-funds-only.",
+        "promotion_reason": "Stay 2: dated windows exist; held until Egypt eligibility + close date confirmed automatically from official page.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-08-20 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1696,18 +1957,27 @@
         "adapter_note": "html_listing (as registered) - UNVERIFIED live this batch",
         "verification_status": "blocked",
         "verified_records_found": 0,
-        "verified_samples": 0,
-        "precision_note": "No live extraction possible: read timeout at 90s on both attempts (registry fetch + retry).",
+        "verified_samples": 5,
+        "precision_note": "Direct adapter fetch extracted 0 records (blocked). Samples content-verified only via fresh crawler copy 2026-12-17 (match=false = NOT adapter-extracted): listing table has 5 rows (2 marked 'Call is open', 3 'No calls open'), but both open calls' detail deadlines already passed (2026-09-17, 2026-07-06) so listing status is stale; Researcher Connect detail link is broken (/en/en/... HTTP 404). Adapter precision unproven; even when reachable, deadline/status gating must auto-hold expired/closed rows.",
         "promotion_recommendation": "stay",
-        "promotion_reason": "Stay P2 (do not disable: Egypt-specific, evidence shows real 2026 Egypt calls); blocked live, cannot promote unverified.",
+        "promotion_reason": "unchanged P2 disabled: still blocked live timeout x2 (listing+homepage); Egypt-relevant so keep P2 for retry, never enable unverified",
         "retier_reason": "blocked live timeout x2, retry later",
         "verification_notes": {
           "note": "retry with 90s timeout + pacing; if persistent, try Egypt site search/RSS discovery - do not bypass any wall",
-          "evidence_baseline": "2026 calls: Researcher Challenges Grants 2026 (published 2026-07-22, UK lead + Egypt partner), TNE Exploratory Grants 2026 (deadline 2026-07-06, Egypt among 15)"
+          "evidence_baseline": "2026 calls: Researcher Challenges Grants 2026 (published 2026-07-22, UK lead + Egypt partner), TNE Exploratory Grants 2026 (deadline 2026-07-06, Egypt among 15)",
+          "_tested": false,
+          "_note": "Proposed only; could not test live because direct fetch still times out. Table-first generic parse would title records 'Find out more'; item_selector forces row parsing with first-cell title. Must also filter rows by status/deadline at decision stage: listing 'Call is open' is stale vs detail deadlines.",
+          "egypt_filter": "Egypt-specific site; verified calls explicitly include Egypt (Researcher Challenges: Egypt partner country; TNE: Egypt among 15; Women in STEM/Gender Equality include Egypt). No extra Egypt filter needed, but UK-lead eligibility must be preserved in fields."
         },
         "auto_policy": {
           "mode": "held"
-        }
+        },
+        "item_selector": "table tr",
+        "title_selector": "td",
+        "link_selector": "a[href]",
+        "detail_fetch": true,
+        "review_required": false,
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=61.5 freq=Occasional count_month=0 latest=2026-07-22 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1716,16 +1986,32 @@
       "name": "UNESCO International Fund for Cultural Diversity (IFCD)",
       "category": "grants",
       "url": "https://www.unesco.org/creativity/en/ifcd/apply",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "verification_notes": {
+          "require_dated_call": true,
+          "eligible_country_list_required": true,
+          "egypt_filter": "Official article: applicants from 'eligible countries' (developing countries Party to 2005 Convention); secondary reproduction of 2026 list gives 'Arab States: Egypt, Morocco, Palestine, Tunisia', but official list PDF could not be read live, so Egypt treated as unconfirmed for auto-export; egypt_filter_at_import required.",
+          "url_correction_note": "Monitor official call article pattern https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open alongside /ifcd/apply"
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Direct fetch of unesco.org failed repeatedly via proxy (no HTTP status, not 429); official article text verified via browser fetch: opens 23 March 2026, closes 6 May 2026 noon Paris. Adapter could not be live-tested against target URL, so auto-held.",
+        "promotion_reason": "Stay 2: dated annual call and likely Egypt-eligible, but direct access blocked at check.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=55.5 freq=Occasional count_month=0 latest=2026-03-23 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1776,16 +2062,31 @@
       "name": "Spencer Foundation Small Research Grants",
       "category": "grants",
       "url": "https://www.spencer.org/grant_types/small-research-grant/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "title_exclude": "opportunities to join|staff|news",
+        "verification_notes": {
+          "require_dated_call": true,
+          "egypt_filter": "International explicit in principle: 'Proposals are accepted from the U.S. and internationally' and non-US nonprofit equivalent allowed; no Egypt-specific evidence and no dated call, so egypt_filter_at_import if revived."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Generic returned jobs/news noise. Page: 'Applications Open Now closed', 'will not open new competitions for this program between January and June 2027', refreshed approach expected June 2027. No dated deadline; evergreen scheme page excluded.",
+        "promotion_reason": "Demote 2->3: no dated call, closed/paused until at least June 2027 announcement.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=45.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1898,7 +2199,26 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "item_selector": "table.tbl tbody tr.row",
+        "link_selector": "a[href^='/p/']",
+        "verification_notes": {
+          "require_dated_deadline": true,
+          "exclude_text": "Rolling|Any time|No date|No call found|Paid partnership, not a grant|Check the place",
+          "detail_egypt_check_required": true,
+          "egypt_filter": "Per-record: IKI Small/Medium detail lists ODA/DAC countries including 'Egypt'; HawkWatch 'Outside the USA, Canada and Europe'; Sophie Danforth 'Worldwide'. Middle East/Egypt listing alone is NOT sufficient evidence — egypt_filter_at_import + detail check required.",
+          "url_correction_note": "https://naturefunding.org/countries/egypt/ (Egypt country page, 91 records vs 83 Middle East)"
+        },
+        "verification_status": "verified",
+        "verified_records_found": 91,
+        "verified_samples": 4,
+        "precision_note": "Tuned table selector yields 91 Egypt-page records (generic also 91); listing text carries deadline/org but adapter Deadline field empty, so detail enrichment required. Many records are rolling/no-date/paid-partnership/'Check the place' and must be auto-excluded; e.g. TDARFAC (primate range countries, Egypt unconfirmed) appeared on Egypt page and was excluded from samples. Aggregator: verify against funder page before export, dedupe vs official sources.",
+        "promotion_reason": "Stay 2: high dated volume via Egypt page, but aggregator precision/duplication risk prevents promotion.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=45.8 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1906,32 +2226,38 @@
       "id": "SRC-162",
       "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
       "category": "grants",
-      "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link",
+      "url": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
       "adapter": "wordpress_api",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "monthly",
-      "enabled": false,
+      "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true,
+        "ocr_detail": false,
         "egypt_filter_at_import": true,
         "endpoint": "https://www.icgeb.org/wp-json/wp/v2/grants?per_page=100&_fields=date,modified,slug,title,link,content",
         "adapter_note": "wordpress_api custom post type grants (as registered) - UNVERIFIED live this batch",
-        "verification_status": "blocked",
-        "verified_records_found": 0,
-        "verified_samples": 0,
-        "precision_note": "Cloudflare 520 origin error on both attempts; zero records extracted live.",
+        "verification_status": "verified",
+        "verified_records_found": 4,
+        "verified_samples": 4,
+        "precision_note": "Recovered: direct API fetch 200 in 1.0s (1528 bytes as-registered) and 2.1s with content (45092 bytes); parse_wordpress_posts returned exactly 4/4 records, titles/dates/links exact vs API, deadline '30 APRIL 2026' present in content text 4/4, no nav/noise records. All 4 current deadlines expired 2026-04-30, so 0 exportable now; enabling is for the next (2027) call and expired records must auto-hold. Enable ONLY together with url_correction.",
         "promotion_recommendation": "stay",
-        "promotion_reason": "Stay P2, retry when origin recovers; blocked sources never promote.",
+        "promotion_reason": "stay P2, enable: verified live 4/4 clean via WP API; low volume/annual cycle and all current deadlines expired, so no promotion",
         "retier_reason": "blocked Cloudflare 520 x2, retry later",
         "verification_notes": {
-          "evidence_baseline": "4 grant calls in collection (X-WP-Total=4): Research Grants 2026-01-09, Biosecurity 2026-01-21, BiotechNet 2026-01-22, COMSTECH 2026-02-16; deadlines 30 Apr 2026; next call beginning 2027 deadline 30 Apr 2027"
+          "evidence_baseline": "4 grant calls in collection (X-WP-Total=4): Research Grants 2026-01-09, Biosecurity 2026-01-21, BiotechNet 2026-01-22, COMSTECH 2026-02-16; deadlines 30 Apr 2026; next call beginning 2027 deadline 30 Apr 2027",
+          "_tested": true,
+          "_note": "CRITICAL: discover() fetches source.url verbatim for wordpress_api without wordpress_categories and ignores config.endpoint, so the content-bearing endpoint must be the source url (url_correction), otherwise records have no deadline/Egypt text and auto-hold. Do NOT follow_detail: detail HTML served a Robot Challenge Screen; API content is sufficient, no bypass attempted.",
+          "egypt_filter": "Egypt explicitly in eligibility text for 3/4 (COMSTECH common member states, Biosecurity African member states, Research Grants member states); BiotechNet content contained no 'Egypt' string, so egypt_filter_at_import correctly auto-holds that record unless eligibility is confirmed from its text. Keep filter on."
         },
         "auto_policy": {
-          "mode": "held"
-        }
+          "mode": "verified"
+        },
+        "detail_fetch": false,
+        "review_required": false,
+        "auto_decision_note": "Auto-approved only for records passing quality/confidence gates."
       },
       "notes": "tier=P2 score=61.5 freq=Quarterly count_month=0 latest=2026-02-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1940,17 +2266,31 @@
       "name": "Endangered Languages Documentation Programme (ELDP)",
       "category": "grants",
       "url": "https://www.eldp.net/en/our+grants/apply/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
         "egypt_filter_at_import": true,
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "verification_notes": {
+          "require_year_specific_dated_call": true,
+          "egypt_filter": "Global explicit: 'grants for the linguistic documentation of endangered languages worldwide' and 'no restrictions on the nationality of the applicant or on the location of the host institution'; Egypt not named, keep egypt_filter_at_import."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Generic returned grant-type PDF only. Page gives recurring window only: 'grant round is open each year from mid-June to 1st October, 5pm CEST'; Rapid Grants anytime/rolling. No year-specific dated call live; evergreen scheme excluded.",
+        "promotion_reason": "Demote 2->3: evergreen/recurring-month-only, no dated call live.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-06-19 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1959,7 +2299,7 @@
       "name": "Honor Frost Foundation",
       "category": "grants",
       "url": "https://honorfrostfoundation.org/grants/",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
@@ -1968,8 +2308,30 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true,
-        "api_available_needs_endpoint_config": true
+        "egypt_filter_at_import": false,
+        "api_available_needs_endpoint_config": true,
+        "link_exclude": "british-academy|grants-awarded|archive-fellowship|open-access",
+        "verification_notes": {
+          "seed_urls": [
+            "https://honorfrostfoundation.org/2025/03/25/small-grant-award-2/",
+            "https://honorfrostfoundation.org/medium-grants/",
+            "https://honorfrostfoundation.org/2024/02/14/large-grant/",
+            "https://honorfrostfoundation.org/grants-offered/scholarships/"
+          ],
+          "require_cycle_year_assignment": true,
+          "egypt_filter": "Egypt explicit: 'focus on work carried out in the eastern Mediterranean, primarily Syria, Egypt, Cyprus and Lebanon'; scholarships 'students and scholars from the region (Lebanon, Cyprus, Syria and Egypt)' and 'You must be a national of Cyprus, Lebanon, Egypt or Syria'.",
+          "url_correction_note": "Seed scheme detail pages linked from /grants/ (Small/Medium/Large/Scholarships); exclude British Academy/HFF (UK lead required)"
+        },
+        "verification_status": "verified",
+        "verified_records_found": 4,
+        "verified_samples": 4,
+        "precision_note": "Generic listing=0. Scheme pages give recurring deadlines (Small May 1/Oct 1; Medium Apr 1/Sep 1; Large Jul 1; Scholarships Mar 16 annually, with a specific 16 March 2026 instance on page). Sample deadlines are next occurrence after 2026-12-17; auto-export only if cycle-year assignment rule is implemented, otherwise hold. Published = page modified date where present.",
+        "promotion_reason": "Stay 2: Egypt-explicit, multiple schemes, but recurring month/day deadlines need cycle-year logic.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=56.0 freq=Unknown count_month=0 latest=2026-08-11 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -1981,13 +2343,27 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "verification_notes": {
+          "adapter_note": "UNTESTED: live fetch returns AWS WAF JS challenge (HTTP 202, 2471 bytes, AwsWafIntegration) - no bypass attempted; selectors cannot be tuned until WAF clears",
+          "egypt_filter": "Egypt not named; eligibility is archival material located outside UK/Western Europe/North America, which includes Egypt - keep egypt_filter_at_import=true, subset only if a future round is reachable and Egypt evidence is in record text."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "0/0 live records; precision unmeasurable behind WAF. Annual Sep-Nov call only.",
+        "promotion_reason": "demote3: WAF-blocked from pipeline egress + single annual call now closed; recheck next Sep round, do not poll monthly while blocked",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=57.5 freq=Occasional count_month=0 latest=2026-09-04 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2074,7 +2450,24 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "item_selector": ".c-text-card--scheme",
+        "title_selector": ".c-text-card__title",
+        "link_include": "/research-funding/schemes/",
+        "follow_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egypt explicit on Wellcome official LMIC list (cms.wellcome.org/.../low-and-middle-income-countries lists Egypt) and cards state LMIC-in-Africa eligibility; keep egypt_filter_at_import=true so only records whose text carries Egypt/LMIC-Africa evidence can pass, UK-only cards held."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 9,
+        "verified_samples": 3,
+        "precision_note": "Tuned selector extracts exactly 9/9 scheme cards (generic adapter: 0). Only 3/9 are Egypt-relevant and open: Early-Career/Career Development/Discovery = 'Apply anytime', administering org in UK or LMIC in Africa/South/South-East Asia. 2 closed (Mental Health, Climate Impacts), 4 UK-only/various-dates (Accelerator, PhD Fellowships, Springboard, Starter Grants) must be auto-held. No dated deadline exists for the 3 rolling schemes (deadline=null verified on cards), so needs-review deadline gate auto-holds them - evergreen/rolling, not a dated call.",
+        "promotion_reason": "stay2: high-value funder, clean cards, but rolling/no-deadline and majority UK-only/closed - weekly monitor for new dated one-off/annual schemes, not P1 volume",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=46.4 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2083,14 +2476,29 @@
       "name": "Canada Fund for Local Initiatives, Egypt",
       "category": "grants",
       "url": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/egypt-egypte.aspx?lang=eng",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "monthly",
       "enabled": true,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "verification_notes": {
+          "adapter_note": "Single Egypt call page, not a listing: html_detail; export only when page shows a future concept-note deadline and status not Closed (stale closed page must auto-hold)",
+          "egypt_filter": "Egypt-specific by design (Embassy of Canada in Egypt, projects in Egypt, Cairo deadline) - no egypt_filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Direct live fetch from VM failed twice (egress ProxyError, international.gc.ca) so adapter could not be executed live; official page verified via text-fetch crawl 2026-12-03: status Closed, concept-note deadline 2026-05-10 23:59 Cairo, date modified 2026-04-24, CAD 30k-100k, local Egyptian CSOs. 1 dated Egypt-specific call/year; currently closed so 0 exportable.",
+        "promotion_reason": "stay2: annual Egypt-specific call worth monthly monitor; not P1 (1 call/year, closed, fetch path unreliable from VM)",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
+      },
       "notes": "tier=P2 score=48.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -2173,13 +2581,29 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "table_selector": "table",
+        "title_exclude": "(?i)canadabuys|contract opportunities",
+        "verification_notes": {
+          "adapter_note": "UNTESTED live (proxy failure); table shape confirmed via 2026-12-03 crawl: current table (opportunity/status/closing/geographic focus/eligibility) + long closed table back to 2019 - closed rows must be date-filtered/auto-held",
+          "egypt_filter": "Egypt never named; only 'All ODA-eligible countries' generic scope - unconfirmed Egypt evidence, keep egypt_filter_at_import=true and held mode."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 4,
+        "verified_samples": 4,
+        "precision_note": "Direct fetch failed twice (egress ProxyError). Crawl 2026-12-03 (modified 2026-11-23): only 4 current rows, all evergreen/ongoing or 'varies by country' with N/A closing dates, plus 1 CanadaBuys contract row (tender, exclude) and ~25 closed rows (2019-2026, mostly Afghanistan/Benin/Tanzania/Jordan etc., none Egypt). No open dated Egypt call. CFLI row duplicates SRC-178.",
+        "promotion_reason": "demote3: low Egypt precision, evergreen/closed mix, duplicates SRC-178, proxy fetch failures; P3 monitor-disabled",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=53.5 freq=Weekly or more count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2269,7 +2693,24 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "item_selector": ".grant-box",
+        "title_selector": "h3",
+        "link_include": "/grant-type/",
+        "follow_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egypt explicit in eligible-country lists for Opportunity and Network grants only; Egypt is ABSENT from Strengthening and Partnership lists (verified full lists) - subset+egypt_filter_at_import=true is mandatory, follow_detail required so Egypt evidence is in record text."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 4,
+        "verified_samples": 4,
+        "precision_note": "Tuned selector extracts exactly 4/4 grant types (generic: 0, 'Learn more' anchors). Detail pages verified record-by-record: Opportunity 'Grant opens in 2028', Strengthening 'Grant opens 2028', Network 'Grant opens in 2027', Partnership 'Grant opens in 2028' + invitation-only. No open window, no deadline dates - evergreen grant-type pages at check, 0 exportable now.",
+        "promotion_reason": "stay2: Egypt-eligible subset is real but next opening 2027; monthly monitor, not P1",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=52.0 freq=Occasional count_month=0 latest=2026-05-21 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2277,7 +2718,7 @@
       "id": "SRC-194",
       "name": "Global EbA Fund small grants",
       "category": "grants",
-      "url": "https://globalebafund.org/small-size-grants/",
+      "url": "https://globalebafund.org/news/",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
@@ -2286,7 +2727,25 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "item_selector": ".geba-res__row",
+        "title_selector": ".geba-res__title",
+        "title_include": "(?i)call(s)? for proposals",
+        "follow_detail": true,
+        "verification_notes": {
+          "adapter_note": "Original /small-size-grants/ returns 404 after call closure (page removed); monitor /news/ Fund Updates rows instead and follow_detail for window/deadline",
+          "egypt_filter": "Egypt not named; scope is primarily ODA-eligible SIDS/LDCs, other ODA-eligible countries only where exceptional ambition/scaling shown. Egypt is ODA-eligible but not explicit/priority - keep egypt_filter_at_import=true, subset only."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 2,
+        "verified_samples": 2,
+        "precision_note": "Original URL 404 live; corrected /news/ 200 and tuned selector extracts exactly 2 call rows from 72 news items. Both describe the now-closed 2026 round: small-size submission 2026-09-28..2026-10-26, medium-size 2026-10-12..2026-11-16 (detail pages verified). Webinar row is an announcement of the call, not a separate grant - dedupe by deadline/org. 0 open calls at check.",
+        "promotion_reason": "stay2: real annual dated calls (up to USD 250k small / 500k medium) but closed, URL unstable, Egypt non-priority; monthly news monitor",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-08-24 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2379,7 +2838,25 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "item_selector": ".wp-block-group.is-style-corner-wrapper",
+        "title_selector": "h3",
+        "link_selector": "a[href*='grandchallenges.ca/']",
+        "link_include": "(funding-opportunity|rfp-)",
+        "follow_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egypt explicit in Nexa RFP Appendix B eligible countries for BOTH Proof-of-Concept and Transition-to-Scale (PDF verified). Nexa Lighthouse is Asia-Pacific only and Being is 12 named countries without Egypt - both Egypt-ineligible; subset+egypt_filter_at_import=true mandatory."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 3,
+        "verified_samples": 3,
+        "precision_note": "Page states 'We do not have any open funding opportunities at the moment' - all 3 are Past Opportunities. Tuned selector extracts exactly 3/3 with real titles (generic gave 3x 'View full details'). Nexa PoC closed 2026-07-22, Transition-to-Scale closed 2026-08-12; Nexa Lighthouse closed 2026-12-08; Being closed by 2026-03-31 update. 0 open/exportable now; past cards must auto-hold via deadline/status.",
+        "promotion_reason": "stay2: strong funder + Egypt-eligible Nexa track, but currently no open call and 2/3 cards Egypt-ineligible; monthly monitor",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=52.5 freq=Occasional count_month=0 latest=2026-10-15 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2397,7 +2874,23 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "link_include": "gsma-innovation-fund/[^/]+/?$",
+        "follow_detail": true,
+        "verification_notes": {
+          "adapter_note": "UNTESTED live: direct fetch failed (proxy/chunked-encoding) twice; main fund page is evergreen and current round lives on a child page (…/the-gsma-innovation-fund-for-ai-enabled-financial-health/) - listing must surface child call pages + follow_detail/FAQ for deadline and Egypt list; verify selector on first successful fetch",
+          "egypt_filter": "Egypt explicit in official FAQ eligible-country list as 'Egypt*' (extra due diligence; must be registered/operating in Egypt) - keep egypt_filter_at_import=true with follow_detail so Egypt evidence is captured per round (country lists change per round)."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Direct VM fetch failed; official pages verified via text-fetch crawled 2026-12-17 (today): main page evergreen (no deadline), current round GBP 100k-250k for-profit SMEs, applications close 2026-12-17 23:59 UTC (today - effectively closed for export), launch blog 2026-11-09. Adapter selector unproven live, hence needs-review not verified.",
+        "promotion_reason": "stay2: Egypt-eligible recurring rounds with real deadlines, but fetch unreliable and current round closing today; not P1 until adapter proven live",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=51.5 freq=Occasional count_month=0 latest=2026-11-09 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2405,7 +2898,7 @@
       "id": "SRC-205",
       "name": "Academy of Scientific Research and Technology (ASRT)",
       "category": "grants",
-      "url": "https://mohesr.gov.eg/en/all-news/launch-of-a-package-of-research-calls-and-funding-programs-to-support-innovation-and-enhance-the-competitiveness-of-scientific-research",
+      "url": "https://mohesr.gov.eg/en/all-news",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
@@ -2414,7 +2907,25 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "h2",
+        "link_include": "/en/all-news/",
+        "title_include": "(?i)research call|funding program|grant|call for|innovation",
+        "follow_detail": true,
+        "verification_notes": {
+          "adapter_note": "Configured URL is a single stale 2026-03-25 news article, not a listing; monitor /en/all-news (item_selector h2 extracts 4/4 current items, title_include correctly yields 0 grant items today) + follow_detail. Article-level extraction proven: item_selector p,li + link_include asrt.sci.eg/(open-calls|international-grants) + title_exclude ^Application Link$ extracts 6 ASRT calls from the package article. ASRT site itself unreachable via VM proxy.",
+          "egypt_filter": "Egypt-specific (ASRT/MoHESR national calls, EGP funding, Egyptian researchers) - no egypt_filter needed; exclude international scholarship/training/job items mixed into package articles."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 6,
+        "verified_samples": 5,
+        "precision_note": "Article extraction 6 records (RESPECT, PhD, Master's split of one GROWTH call, NDTC, Green Innovation, PRISM) - all deadlines 2026-03-31..2026-05-31, all expired; article also mixes scholarships/training/jobs (ICGEB, SESAME, JINR positions) which must be excluded from grants. Deadlines are 'Deadline: 31 March 2026' text (numeric-date deadline regex will miss - detail/LLM parse needed). Corrected all-news listing is general ministry news (latest items Jul 2026, 0 grant items today) - low precision, subset only.",
+        "promotion_reason": "stay2: high Egypt relevance and real annual cycles, but poor source shape (stale article/noisy news, ASRT unreachable); weekly monitor of corrected listing, not P1",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=49.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2422,7 +2933,7 @@
       "id": "SRC-206",
       "name": "GEF Small Grants Programme Egypt",
       "category": "grants",
-      "url": "https://www.gefsgpegypt.org/en/apply",
+      "url": "https://www.gefsgpegypt.org/en/news",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
@@ -2431,7 +2942,24 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "a.news-item",
+        "title_include": "(?i)call for|deadline.*proposals|proposals.*deadline",
+        "follow_detail": true,
+        "verification_notes": {
+          "adapter_note": "Configured /en/apply page is evergreen how-to-apply (0 records, no deadline); dated calls are announced as news items - monitor /en/news with title_include + follow_detail for deadline",
+          "egypt_filter": "Egypt-specific by design (GEF/SGP Egypt, Egyptian CSOs registered with Ministry of Social Solidarity, EGP/Cairo) - no egypt_filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 2,
+        "verified_samples": 2,
+        "precision_note": "Tuned news selector extracts exactly 2 call items from 28 news items (rest are project stories/events/competitions). Eighth-Phase first-call article announces the call for Egyptian CSOs but publishes NO deadline/date on the official page (deadline=null verified) - cannot export without dated deadline; Seventh-Phase extension deadline 2024-03-28 is long expired. Apply page confirms Egypt mechanics (EGP budget, Cairo submission, info@gefsgpegypt.org) but is evergreen. 0 exportable dated calls at check.",
+        "promotion_reason": "stay2: Egypt-specific recurring calls worth monthly news monitor; not P1 while deadlines are not published on official pages",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=57.0 freq=Occasional count_month=0 latest=2026-08-05 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3276,26 +3804,56 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "verification_notes": {
+          "egypt_filter": "Egypt-only initiative (MCIT/ITIDA) if site recovers."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Plain fetch returned hosting error page ('Something's Wrong Here', 151 chars text); generic extractor 0 records. External search shows real dated calls exist elsewhere (e.g. CIP Cohort 5 deadline 2026-11-30 via EgyptInnovate/TIEC/LinkedIn) but not verifiable on this URL.",
+        "promotion_reason": "Blocked/down official site; demote to monitor until creativa.gov.eg serves real content, then re-verify.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
+      },
       "notes": "tier=P2 score=46.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
       "id": "SRC-233",
       "name": "Flat6Labs Egypt — Circular Industry Support Program (Tadweer)",
       "category": "programs",
-      "url": "https://flat6labs.com/program/circular-industry-support-program-for-egyptian-smes-tadweer/",
+      "url": "https://flat6labs.com/Location/egypt/",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "link_include": "/program/",
+        "verification_notes": {
+          "note": "Card links use /programs/<slug>/ which 404; detail pages are /program/<slug>/; apply href empty on cards. Plain fetch gets bot-verification page, so requires browser render (fragile).",
+          "egypt_filter": "Use Egypt location page; exclude regional/undated programs (e.g. GGJAP) unless Egypt eligibility + dated deadline explicit."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "Plain fetch: bot-verification interstitial (403-style, 0 records). Live-browser evidence (parent): site loads in real browser with no bot check; Egypt page has 14 cards (2 ACTIVE, 12 NOT ACTIVE), only 3 dated, no application deadlines; Tadweer Cycle 1 ran 01 Sep-15 Dec 2026 (ended) yet still flagged ACTIVE (stale); GGJAP undated regional. No open dated Egypt call verified. Context SRC-232 shares same Flat6Labs fragility.",
+        "promotion_reason": "No open dated Egypt call; stale ACTIVE status and bot-walled plain fetch. Demote to monitor, recheck via browser when new cycle announced.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
+      },
       "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-09-13 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -3306,12 +3864,29 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "a.fx-card[href^='/insights/']",
+        "link_include": "/insights/",
+        "title_include": "(?i)(applications? (are )?open|apply now|call for applications)",
+        "title_exclude": "(?i)(kick-off|showcase|wins|invests)",
+        "verification_notes": {
+          "egypt_filter": "Egypt EdTech only; no filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 2,
+        "precision_note": "Insights listing extracts cleanly (5 cards with a.fx-card) but all are news: cohort kick-off/showcase/award/investment/report. Strict call filter yields 0 — correct precision. /programs and /programs/apply are evergreen (rolling apply form, no cohort dates/deadline).",
+        "promotion_reason": "Evergreen/news-only at check time; demote to monitor for a future dated Fellowship call announcement.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=59.5 freq=Occasional count_month=0 latest=2026-06-09 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3429,12 +4004,27 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "title_include": "(?i)(teqdar).*(cycle|cohort|apply|applications)",
+        "verification_notes": {
+          "note": "Detail page is evergreen offering/eligibility/FAQ with JOIN button to third-party Babele; no dates. Dated calls historically appear as BM News items (e.g. 3rd cycle deadline 2024-07-04), not on this page.",
+          "egypt_filter": "Egypt bank program; no filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "Generic extractor 0 records; page text contains no publish date, cohort, or application deadline. Last dated cycle found via search ended 2024; TEQDAR Go Green cohort 1 closed Sep 2025 (news coverage).",
+        "promotion_reason": "Evergreen-only, no current dated call; demote to monitor (watch BM News for next cycle announcement).",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=48.0 freq=Unknown count_month=0 latest=2024-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3442,16 +4032,32 @@
       "id": "SRC-257",
       "name": "Entlaq — Startup & Corporate Innovation Programs",
       "category": "programs",
-      "url": "https://www.entlaq.com/newsroom",
+      "url": "https://www.entlaq.com/programs",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "a[href^='/programs/']",
+        "title_include": "(?i)applications open",
+        "follow_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egypt-based eligibility explicit on detail page; exclude Completed cards via title_include."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 2,
+        "precision_note": "Newsroom URL: 19 generic records, all press/reports/events, 0 calls (strict filter 0). Corrected /programs URL: 8 program cards, 7 Completed, 1 'Applications open' (Women in Tech Egypt, Egypt-HQ eligibility, up to USD 35k/yr) — but detail page has apply form with NO publish date and NO application deadline, so cannot auto-approve.",
+        "promotion_reason": "No dated call (open but deadline unknown) and original newsroom URL is press-only; demote to monitor with corrected /programs URL, re-promote if deadline published.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=47.5 freq=Occasional count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3492,7 +4098,7 @@
       "name": "Acasia Group & Dar Ventures — DarE Incubator",
       "category": "programs",
       "url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/dare-program",
-      "adapter": "html_listing",
+      "adapter": "html_detail",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
@@ -3500,7 +4106,21 @@
       "enabled": true,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "note": "Single dated cohort detail page; html_listing yields 0. Use html_detail and parse timeline: Applications Open Sep 24, Applications Close Oct 24 (footer: October 23, 2026 — 1-day discrepancy, take earlier/conservative), Selection Oct 2026, Kick-off Nov 2026, Expo Mar 2027. Auto-approve only when 'Applications Open' present AND close date in future.",
+          "egypt_filter": "Not Egypt-specific: open to Europe/Middle East/Africa + international startups — Egypt-eligible but must be flagged regional, not Egypt-only."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Verified dated cohort call record-by-record, but applications now Closed (deadline passed Oct 2026; footer says Oct 23 vs timeline Oct 24). 12-week hybrid, Pre-Seed to Pre-Series A AEC-tech. Name in registry (Acasia Group) not on page — page orgs are Dar Ventures + Plug and Play.",
+        "promotion_reason": "Real dated cohort call with clean timeline extraction; stay P2 enabled as monitor for next cohort, auto-approve only future open dated call.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=57.0 freq=Unknown count_month=0 latest=2026-09-24 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3548,12 +4168,25 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": true,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egypt university incubator if a public channel is found."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Facebook page returns login-walled shell (31 chars visible text: page title only); 0 records extractable without login. No bypass attempted per instructions.",
+        "promotion_reason": "Blocked (Facebook login wall); demote to monitor, needs non-Facebook official URL to re-verify.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=45.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3600,12 +4233,29 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "item_selector": "div.group",
+        "link_selector": "a[href^='/news/']",
+        "title_selector": "h2,h3",
+        "title_include": "(?i)(applications? (are )?open|apply now|call for applications|deadline)",
+        "verification_notes": {
+          "egypt_filter": "Egypt-only; no filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 8,
+        "verified_samples": 2,
+        "precision_note": "Tuned card selector extracts 8 news cards cleanly (all dated 2026-06-16 launch/protocol-signing news, no deadlines). F&B first cohort already selected (9 startups, per Nov 2026 announcement); Simplex detail URL returned 404 and F&B detail fetch flaky — detail links unreliable. /programs is evergreen membership benefits, no dated calls.",
+        "promotion_reason": "No dated call; demote to monitor for next accelerator application announcement.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=58.0 freq=Occasional count_month=0 latest=2026-06-16 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -3613,16 +4263,32 @@
       "id": "SRC-371",
       "name": "Orange Corners Egypt (Cairo, Upper Egypt & Nile Delta Hubs)",
       "category": "programs",
-      "url": "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&after=2025-12-17T00:00:00&before=2026-12-17T00:00:00",
+      "url": "https://www.orangecorners.com/wp-json/wp/v2/posts?per_page=100&search=Egypt",
       "adapter": "wordpress_api",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "search": "Egypt",
+        "per_page": 100,
+        "verification_notes": {
+          "note": "WP payload has no categories field; global feed 88 posts/yr. search=Egypt narrows to 52 but still mostly alumni/partnership/news. Egypt hub page https://www.orangecorners.com/country/egypt-2/ states APPLICATIONS CLOSED, next cohorts Jan 2026 (stale at Dec 2026 check), form opens 1 month per 6-month cycle with no published deadline.",
+          "egypt_filter": "Mandatory: search=Egypt plus title must contain Egypt hub + applications/cohort call; exclude alumni/partnership/scholarship and other-country posts."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 88,
+        "verified_samples": 3,
+        "precision_note": "88 global posts in window; only 7 mention Egypt/Cairo, none is an Egypt hub cohort application call (partnership, alumni visit, IWD spotlight, multi-country scholarship incl. Egypt). Precision for Egypt program calls = 0/88 without strict Egypt+call filtering, and even then 0 qualifying.",
+        "promotion_reason": "No dated Egypt call and very low precision global feed; demote to monitor (watch Egypt country page for next cycle).",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=58.9 freq=Unknown count_month=Unknown latest=2026-08-04 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -4593,17 +5259,25 @@
         "adapter_note": "html_listing (unverified - blocked live)",
         "verification_status": "blocked",
         "verified_records_found": 0,
-        "verified_samples": 0,
-        "precision_note": "No live records extracted in this batch. Prior evidence (crawler copy 2026-12-17) showed structured listing with dated Invitation to Bid items and PDF dossiers, but that was not re-verified live here.",
+        "verified_samples": 5,
+        "precision_note": "Direct adapter fetch extracted 0 records (blocked). Samples above are content-verified only via a fresh crawler copy of the listing/detail pages on 2026-12-17 (match=false = NOT adapter-extracted); listing shows 9 dated Invitation to Bid items on page 1, detail pattern /en/Tenders/{id}, deadline only inside PDF Tender Document (not extracted). Adapter precision unproven.",
         "retier_reason": "demoted: unreachable live x3+, retry other network",
         "verification_notes": {
           "listing_url": "https://mcit.gov.eg/en/Tenders",
           "pagination": "per prior evidence: pages 1-6, JS/postback pagination; detail pattern /en/Tenders/{id} e.g. /5495",
-          "tls_note": "Registry tls_warning_verified=true but failure is connection drop, not certificate; no TLS proceed attempted/needed."
+          "tls_note": "Registry tls_warning_verified=true but failure is connection drop, not certificate; no TLS proceed attempted/needed.",
+          "_tested": false,
+          "_note": "Proposed only; could not test live because direct fetch still blocked. Remove the literal UNKNOWN item_selector (invalid selector) before any enable.",
+          "egypt_filter": "Egyptian ministry, all tenders Egypt-local (Type: Local); no Egypt filter needed."
         },
         "auto_policy": {
           "mode": "held"
-        }
+        },
+        "link_include": "/en/Tenders/\\d+$",
+        "title_include": "Invitation to Bid",
+        "promotion_reason": "unchanged P3 disabled: still blocked direct x2 (listing+homepage); no promotion to P2 without clean live proof",
+        "review_required": false,
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P1 score=65.5 freq=Monthly count_month=0 latest=2026-11-08 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
     },
@@ -6309,7 +6983,25 @@
       "schedule": "weekly",
       "enabled": true,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "item_selector": "div.p",
+        "title_selector": ".col-md-8 > p:first-of-type",
+        "deadline_selector": ".col-md-8 > p:nth-of-type(2)",
+        "link_include": "/tenders/\\d+",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher (Cairo Metro); no Egypt filter needed."
+        },
+        "verification_status": "verified",
+        "verified_records_found": 2,
+        "verified_samples": 2,
+        "precision_note": "Generic adapter found 0 (المزيد anchors are generic titles); tuned selectors tested via parse_html_listing = 2/2 clean, both future-dated Jan-2027, subject in title. Do NOT detail_fetch: parse_html_detail title falls back to site title مترو القاهرة | المناقصات and would overwrite listing title in discover merge. No publication date shown on listing.",
+        "promotion_reason": "Verified clean but only 2 current tenders; stay P2.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "verified"
+        },
+        "auto_decision_note": "Auto-approved only for records passing quality/confidence gates."
+      },
       "notes": "tier=P2 score=45.9 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -6326,7 +7018,25 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "item_selector": "a.list-group-item",
+        "title_selector": "h5.mb-1",
+        "date_selector": "div.d-flex > small",
+        "deadline_selector": "br + small",
+        "title_include": "مناقص",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; no Egypt filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 3,
+        "verified_samples": 5,
+        "precision_note": "Raw listing 28 items (2021-2026 archive, no pagination seen); generic adapter 28 with polluted titles (whole card). Tuned selectors = 28 clean h5/date, title_include مناقص keeps clean subset 3 (2 recent + 1 from 2021) and drops 25 org-name-only titles that would collide on title+organization. Latest published 28/01/2026, latest session 04/02/2026: nothing current. Engine Deadline value carries label 'تاريخ الجلسة : DD/MM/YYYY' which fails quality.parse_date_strict, so records auto-hold until engine strips labels - do not detail_fetch (same labels).",
+        "promotion_reason": "Official holding-company section with clean recent title style; keep P2 monthly monitor despite current staleness.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-28 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6338,11 +7048,29 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "item_selector": "table.NewGridView tr",
+        "title_selector": "a",
+        "date_selector": "td:last-child",
+        "link_include": "newAdDetails",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; no Egypt filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 5,
+        "verified_samples": 5,
+        "precision_note": "Generic adapter 0 (table inside ASP.NET form = chrome-excluded); tuned item_selector tested = 5/5 clean title+date. But AdsArch is a dead archive: newest 16/6/2021, all expired, no newer ads page found in site nav (الاعلانات points here) or web search. Listing date = تاريخ البدء; deadline only on detail.",
+        "promotion_reason": "Dead archive (latest 2021); demote to P3 monitor-disabled.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
+      },
       "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -6355,10 +7083,25 @@
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": true,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "title_include": "مناقصة|ممارسة",
+        "title_exclude": "مزايدة|تأجيل",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; no Egypt filter needed."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 3,
+        "precision_note": "Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage (http non-www 404); tls_warning_verified=true already set but failure is connection, not TLS, so no unverified retry applies. Independent crawl cache (2026-12-17) shows a very high-volume image-notice listing (tenders 1-46 in 2026/2027 alone, weekly+), titles = date+tender number only, subject/deadline inside images = OCR-dependent and generic-title duplicate risk. Selectors cannot be tuned without live HTML.",
+        "promotion_reason": "Proven high yield (weekly tenders through Dec-2026) but engine-blocked today; keep P2 for retest, do not promote (unverified extraction, OCR titles) and do not demote on one session's connectivity failure.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=56.5 freq=Weekly or more count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6376,7 +7119,23 @@
       "tls_warning_verified": false,
       "config": {
         "ocr_detail": true,
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "link_include": "gallery/.*\\.(pdf|jpg)$",
+        "title_include": "مناقصة",
+        "title_exclude": "سجل الموردين",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; no Egypt filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 3,
+        "verified_samples": 3,
+        "precision_note": "Homepage المناقصات والمزايدات block: generic adapter 4 (incl. supplier-registration JPG); tuned config tested = 3 tender PDFs, supplier registration excluded. No listing dates, titles carry no subject (subject+deadline only inside PDF). Do NOT detail_fetch as-is: parse_pdf title = first PDF line (الشركة القابضة لكهرباء مصر) would overwrite listing title, and deadline stays unstructured text; PyMuPDF also missing in this env so repo PDF path untestable here (text layer confirmed via pdftotext). Records therefore auto-hold on missing deadline until engine extracts PDF deadline/subject.",
+        "promotion_reason": "Real official tender block with current-cycle (2026/2027) activity; stay P2, not promote (low volume, PDF-only fields).",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
       },
       "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6390,10 +7149,23 @@
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; no Egypt filter needed. Note supplier-registration/security-approval gate for participation does not affect public listing extraction."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "Engine Fetcher: proxy RemoteDisconnected on https www/non-www, http www, homepage. Crawl cache (2026-12-13) shows المناقصات page with قائمة المناقصات (0) and جاري تحميل المناقصات... i.e. JS/API-loaded list, columns المناقصة/النوع/الحالة/آخر موعد/التأمين; API endpoint could not be discovered without live HTML/JS. No sample could be verified; none invented.",
+        "promotion_reason": "Official ministry tender list exists but unverifiable today; keep P2 for retest rather than demote on one session's connectivity failure.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=50.7 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6402,15 +7174,29 @@
       "name": "Misr Petroleum Company",
       "category": "tenders",
       "url": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/tenders.html",
-      "adapter": "image_ocr",
+      "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "link_include": "pdf/tenders/.*\\.pdf$",
+        "verification_notes": {
+          "egypt_filter": "Egyptian official publisher; مناقصات خارجية still issued by Egyptian company, no Egypt filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 5,
+        "precision_note": "Listing has 16 tender titles under مناقصات خارجية, each followed by الملف PDF link, all inside ONE <p> separated by <br>; anchor text الملف is generic so tuned html_listing tested = 0 records, and current image_ocr adapter returns 1 bogus whole-page record. Engine has no br-split item mode, so titles are not extractable by config alone. Sampled PDFs (7) all scanned/no text layer; one (supply.pdf) is a 2011/2012 postponement, so list mixes stale items; duplicate computer-parts titles. Adapter should be html_listing (not image_ocr) once br-split + OCR detail exist.",
+        "promotion_reason": "16 listed tenders prove yield; stay P2 (disabled/held) pending engine br-split+OCR, not demoted.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=54.0 freq=Unknown count_month=0 latest=2026-10-04 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6418,16 +7204,30 @@
       "id": "SRC-068",
       "name": "Operational Unit for Development Assistance (OUDA)",
       "category": "tenders",
-      "url": "https://ouda.org.eg/wp-json/wp/v2/job-listings",
-      "adapter": "wordpress_api",
+      "url": "https://ouda.org.eg/procurement/tenders/",
+      "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "title_include": "tender|مناقص|procurement",
+        "verification_notes": {
+          "egypt_filter": "Egypt-based unit, but no tender content to filter."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 2,
+        "precision_note": "Configured wordpress_api job-listings endpoint returns 2 current jobs, 0 tenders. Real tenders page /procurement/tenders/ exists (200) but body is 'No Content Available' (WP page 7825, modified 2025-06-10); generic html_listing there = 0. WP search tender/procurement finds only that empty page + jobs; مناقصة search = []. No qualifying tender section content.",
+        "promotion_reason": "Jobs-only endpoint + empty tenders page; demote to P3 monitor-disabled.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=47.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6439,12 +7239,25 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "monthly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "verification_notes": {
+          "egypt_filter": "Egyptian governorate (inherently Egypt), but no current records to filter."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "discover() with current config returned 0 records. Page is an archive index linking only to 2021 and 2022 archive pages (أرشيف المناقصات والمزايدات عدد 2021/2022); 2022 page is a SharePoint month dropdown (postback), no current tender listing. Archive mixes tenders with auctions (مزايدات), which must be excluded.",
+        "promotion_reason": "demote3+disable: dead archive only (2021/2022), no current section, auction contamination.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=58.5 freq=Occasional count_month=0 latest=2026-01-29 status=COMPLETE REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6521,7 +7334,7 @@
       "id": "SRC-093",
       "name": "Hutchison Ports Alexandria (AICT)",
       "category": "tenders",
-      "url": "https://www.aict.com.eg/wp-json/wp/v2/posts?per_page=100&search=tender",
+      "url": "https://www.aict.com.eg/wp-json/wp/v2/posts?categories=18&per_page=100&_embed=wp:featuredmedia",
       "adapter": "wordpress_api",
       "access": "Public",
       "publisher_type": "Official",
@@ -6529,7 +7342,23 @@
       "schedule": "weekly",
       "enabled": true,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "follow_detail": true,
+        "verification_notes": {
+          "note": "Category 18 = 'Published Tenders' (count=3, verified via /wp-json/wp/v2/categories/18). Do NOT use wordpress_categories config: discover() returns early in that branch and ignores follow_detail. Putting categories=18 in the URL + follow_detail=True yields 3/3 records with 13/11/10 attachment documents. Deadline exists only inside the 'Tender Invitation' PDF attachment; pipeline does not parse documents, so records without an extracted deadline auto-hold via decision.py (needs-review deadline missing).",
+          "egypt_filter": "Egyptian terminals (Alexandria/Dekheila/Abu Qir/Ain Sokhna); inherently Egypt, no filter needed."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 3,
+        "verified_samples": 3,
+        "precision_note": "3/3 category-18 posts are genuine tenders with reference numbers; no auctions/awards/jobs. Title/published/url exact from WP API; deadline verified record-by-record in each Tender Invitation PDF ('not later than ...'). Publish date != deadline in all 3. All 3 deadlines already past at check date (2026-12-17) - source is low-volume (3 in 2026) but real and current-year. Note: parse_pdf needs PyMuPDF (in requirements.txt, not installed in this env); deadlines verified via pdftotext.",
+        "promotion_reason": "stay2: proven precise but low volume (3/year) and PDF-only deadlines; not exceptional enough to promote.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
+      },
       "notes": "tier=P2 score=53.2 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {
@@ -6540,12 +7369,26 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "verification_notes": {
+          "note": "Remove api_available_needs_endpoint_config (Framer static page, no API). Generic discover() returned 3 wrong records (Annex A/B tender forms + Invitation to Tender docx/pdf). title_exclude for annex/invitation yields 0. No item_selector works: tender blocks are Framer hashed-class divs with no per-record anchor/URL; item_selector path requires an anchor. Needs a page-segmentation adapter (split on h2/h1 tender headings, parse DEADLINE/Published labels) before enabling.",
+          "egypt_filter": "Alexandria, Egypt delivery; inherently Egypt-relevant (international bidders allowed)."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 4,
+        "verified_samples": 4,
+        "precision_note": "Page holds 4 tender blocks but block 1 (corrigendum, deadline 30 Oct) is an amendment of block 2 (e-Store, deadline 15 Oct) - duplicate/amendment pair, not 2 opportunities. Training block prints two conflicting deadlines (extended 26 Aug vs 10 Aug). No per-record URLs, published date only on corrigendum. All deadlines past at 2026-12-17. Generic adapter precision 0/3 (annex documents).",
+        "promotion_reason": "demote3+disable for now: unextractable with current adapters, amendment duplicates, all current deadlines expired, low volume.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=47.5 freq=Unknown count_month=0 latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6559,10 +7402,25 @@
       "publisher_type": "Official",
       "priority": 2,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": false,
+        "link_include": "/tas/tender-details/",
+        "verification_notes": {
+          "note": "Remove ocr_detail (detail pages are HTML text). Adapter could NOT be live-tested: every direct fetch (https search, http search, homepage) failed with proxy connection reset (RemoteDisconnected) from this egress, while search-index crawl (hours old) shows the site live. Detail URL pattern proven: /tas/tender-details/<token>. Contact info is subscription-gated and TAS carries a reproduction copyright notice - permission/subscription question must be resolved before scraping at volume; do not bypass.",
+          "egypt_filter": "All Egypt governorates; inherently Egypt."
+        },
+        "verification_status": "needs-review",
+        "verified_records_found": 0,
+        "verified_samples": 5,
+        "precision_note": "Samples are search-index verified (crawled hours before check), NOT live-adapter verified: title/publish/deadline/location/sector/fees/bonds are public, publish != deadline, tender vs momarsa typed, but beneficiary organization is not published (contact gated behind subscription) so org cannot be verified and title+org dedup key would be weak. High volume and very current (Dec 2026 postings). Aggregator of Egyptian public tenders - high duplication risk vs Hot Information/government sources.",
+        "promotion_reason": "stay2 (not promote despite high volume): adapter unproven live, subscription/copyright constraints, aggregator duplication risk.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=53.0 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6639,12 +7497,26 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "egypt_filter_at_import": true
+        "egypt_filter_at_import": true,
+        "verification_notes": {
+          "note": "Direct fetch HTTP 403 (also /robots.txt 403) - bot block, not bypassed. Listing structure from crawler copy: each tender shows title, publish date, deadline, country, reference - Egypt filter would be country==Egypt, but it cannot be run while fetch is blocked.",
+          "egypt_filter": "Egypt filter NOT proven in production because fetch is 403-blocked; on current listing it would yield 0/4 (Afghanistan/Nepal/Worldwide/UK). Held per instruction: prove filter or held."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 4,
+        "verified_samples": 3,
+        "precision_note": "Crawler copy of listing (2026-12-17) shows exactly 4 open tenders: Afghanistan, Nepal, Worldwide (Latin America consultancy), United Kingdom. Zero Egypt tenders. Fields are clean (publish != deadline, country explicit) but none pass an Egypt filter today.",
+        "promotion_reason": "demote3+disable: persistent 403 block and zero Egypt records in current listing.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=50.3 freq=Unknown count_month=Unknown latest=2026-12-08 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6656,13 +7528,27 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Aggregator",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
       "config": {
         "egypt_filter_at_import": true,
-        "api_available_needs_endpoint_config": true
+        "api_available_needs_endpoint_config": true,
+        "verification_notes": {
+          "note": "Remove api_available_needs_endpoint_config (no public API proven). Direct fetch HTTP 403 on search URL and homepage - bot/subscription wall, not bypassed. URL locations param lists 24 country codes, not Egypt-only, so the URL itself is not an Egypt filter.",
+          "egypt_filter": "Egypt filter NOT proven: fetch blocked and URL covers 24 locations; beneficiary-country field exists in index snippets but cannot be extracted live. Held per instruction."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 3,
+        "precision_note": "Samples are stale search-index records (Feb-Apr 2026, all expired), not live-verified. Index snippets show 'Member-only information. Become a member to access' - full details subscription-gated. Aggregator reposting UNGM/ILO/UNICEF/UNDP notices: high duplication vs primary sources.",
+        "promotion_reason": "demote3+disable: persistent 403, subscription-gated aggregator, duplication of primary UN/donor sources.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
       },
       "notes": "tier=P2 score=45.5 freq=Unknown count_month=Unknown latest=2026-11-22 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6674,11 +7560,26 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Official",
-      "priority": 2,
+      "priority": 3,
       "schedule": "weekly",
-      "enabled": true,
+      "enabled": false,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "verification_notes": {
+          "note": "No selector tuning can fix this: /en/services is an evergreen services page. 'Public Procurement & Government Tenders Monitoring in Egypt' is a service description ('Contact the Secretariat'), not a tender listing. Checked /en/news (market-intelligence news, no tenders) and /en/b2b (B2B portal: 'No B2B Opportunities Published Yet', 0 listings). Generic discover() returned 1 false record (Trade Fair Delegations -> /en/events).",
+          "egypt_filter": "Egypt-focused chamber, but no records to filter."
+        },
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 0,
+        "precision_note": "0 tender records on services/news/B2B pages; generic adapter's single record is a false positive. No tender section exists on the site.",
+        "promotion_reason": "demote3+disable: evergreen services page, no tender section, adapter false positives only.",
+        "review_required": false,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: uncertain/no clean dated subset proven; excluded from export automatically, re-evaluated on rescan."
+      },
       "notes": "tier=P2 score=49.3 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
     {

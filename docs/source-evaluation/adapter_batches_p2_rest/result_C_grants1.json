@@ -1,0 +1,503 @@
+[
+  {
+    "category": "grants",
+    "id": "SRC-124",
+    "name": "Doria Feminist Fund",
+    "url_checked": "https://www.doriafeministfund.org/en/grantmaking",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "monitor_urls": [
+        "https://www.doriafeministfund.org/en/news",
+        "https://www.doriafeministfund.org/en/grantmaking"
+      ],
+      "title_include": "call for proposals|open call",
+      "title_exclude": "grantee|cohort|annual report",
+      "require_dated_call": true,
+      "egypt_filter_at_import": true
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Generic html_listing returned 1 nav record (Our Programmes); grantmaking/programmes pages are evergreen scheme descriptions with no open-call dates. News latest items are grantee/cohort/anniversary posts, excluded.",
+    "status": "needs-review",
+    "reason": "No dated call live at check; evergreen-only. Auto-held, no manual review.",
+    "egypt_filter_note": "MENA explicit: 'feminist groups across the Middle East and North Africa' and 'any feminist organization or collective in the MENA region is welcome to apply'; programmes: 'Based in a MENA country'. Egypt within MENA, but no dated call to export.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "Demote 2->3: evergreen-only/no dated call live."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-127",
+    "name": "Arab Fund for Arts and Culture (AFAC)",
+    "url_checked": "https://arabculturefund.org/page/5/Programs",
+    "adapter_recommended": "html_detail",
+    "url_correction": "Seed program detail URLs https://www.arabculturefund.org/program/{id} (listing static HTML contains no program links); e.g. /program/4, /program/9, /program/10",
+    "config_tuned": {
+      "seed_url_pattern": "https://www.arabculturefund.org/program/\\d+",
+      "detail_title_selector": "h1",
+      "date_patterns": [
+        "Opens 15 Jan",
+        "Closes 19 Mar",
+        "Next open call"
+      ],
+      "require_dated_call": true,
+      "egypt_filter_at_import": false
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "Creative and Critical Writings",
+        "published": "2027-01-15",
+        "deadline": "2027-03-19",
+        "org": "Arab Fund for Arts and Culture (AFAC)",
+        "url": "https://www.arabculturefund.org/program/4",
+        "match": true
+      },
+      {
+        "title": "Visual Arts",
+        "published": "2027-01-15",
+        "deadline": "2027-03-19",
+        "org": "Arab Fund for Arts and Culture (AFAC)",
+        "url": "https://www.arabculturefund.org/program/9",
+        "match": true
+      },
+      {
+        "title": "Performing Arts",
+        "published": "2027-01-15",
+        "deadline": "2027-03-19",
+        "org": "Arab Fund for Arts and Culture (AFAC)",
+        "url": "https://www.arabculturefund.org/program/10",
+        "match": true
+      }
+    ],
+    "precision_note": "Listing generic=1 (View All Special Programs) and no /program/ links in static HTML, so listing adapter fails; detail pages verified record-by-record: header 'Opens 15 Jan / Closes 19 Mar' + Key Dates '15 January 2027 Next open call' => deadline 2027-03-19 (year from next-open-call). Published field = next open-call date, not deadline.",
+    "status": "verified",
+    "reason": "Dated next calls verified on official detail pages; requires seeded detail adapter, not listing.",
+    "egypt_filter_note": "Arab region explicit: 'AFAC welcomes proposals from individuals from all Arab countries (22 member states of the Arab League)' — Egypt is an Arab League member.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: strong Egypt/Arab relevance and dated calls, but listing extraction broken; seeded-detail subset only."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-128",
+    "name": "Culture Resource (Mawred) Production Awards",
+    "url_checked": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "detail_title": "Production Grants",
+      "date_patterns": [
+        "Open Call: 17 August, 2026",
+        "Deadline to Apply: 19 October 2026"
+      ],
+      "require_dated_call": true,
+      "egypt_filter_at_import": false
+    },
+    "live_http_status": 200,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "Production Grants",
+        "published": "2026-08-17",
+        "deadline": "2026-10-19",
+        "org": "Culture Resource (Mawred)",
+        "url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+        "match": true
+      }
+    ],
+    "precision_note": "Generic html_listing=0; html_detail title='Production Grants', text contains exact open-call and deadline dates (deadline != publish/open). Single annual call.",
+    "status": "verified",
+    "reason": "Dated annual call verified on official page.",
+    "egypt_filter_note": "Arab region explicit: 'supports young artists and writers below the age of 35 ... from the Arab region' and 'Applicants who originate from an Arab country regardless of ethnicity and citizenship status'.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: one dated call/year, Egypt/Arab eligible; export only when dated call present."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-129",
+    "name": "Arab Council for the Social Sciences (ACSS)",
+    "url_checked": "https://theacss.org/current-opportunities/",
+    "adapter_recommended": "html_listing",
+    "url_correction": null,
+    "config_tuned": {
+      "item_selector": ".col-md-9",
+      "link_selector": "a[href*='call-for-applications']",
+      "detail_title_required": true,
+      "title_exclude": "^Learn More$|^More Details$",
+      "exclude_closed": true,
+      "require_dated_call": true,
+      "egypt_filter_at_import": false
+    },
+    "live_http_status": 200,
+    "records_found": 9,
+    "samples_verified": [
+      {
+        "title": "Scholars Collaborative Grants Program (SCG) Cycle 3",
+        "published": "2026-11-25",
+        "deadline": "2027-01-25",
+        "org": "Arab Council for the Social Sciences (ACSS)",
+        "url": "https://theacss.org/about-grants-fellowships/scg-cycle-3-call-for-applications-2/",
+        "match": true
+      },
+      {
+        "title": "Small Grants Program (SGP) - Cycle 11",
+        "published": "2026-08-07",
+        "deadline": "2026-11-01",
+        "org": "Arab Council for the Social Sciences (ACSS)",
+        "url": "https://theacss.org/sgp-cycle-11-call-for-applications-2/",
+        "match": true
+      },
+      {
+        "title": "Small Grants Program (SGP) Cycle 10",
+        "published": "2026-04-14",
+        "deadline": "2026-07-14",
+        "org": "Arab Council for the Social Sciences (ACSS)",
+        "url": "https://theacss.org/about-grants-fellowships/sgp-cycle-10-call-for-applications/",
+        "match": true
+      },
+      {
+        "title": "Small Grants Program (SGP) Cycle 9",
+        "published": "2025-11-13",
+        "deadline": "2026-03-12",
+        "org": "Arab Council for the Social Sciences (ACSS)",
+        "url": "https://theacss.org/sgp-cycle-9-call-for-applications/",
+        "match": true
+      }
+    ],
+    "precision_note": "Tuned item_selector .col-md-9 yields 9 call cards with title+deadline in item text, but anchor text is 'Learn More' so detail-title enrichment is mandatory; generic returned Learn More/More Details + nav. Listing vs detail discrepancies auto-hold that record: NewGen Cycle 7 listing deadline 2026-07-20 vs detail header 2026-08-20; SGP9 listing 2026-02-12 vs detail extended 2026-03-12 (detail used). Export open/future-deadline subset only.",
+    "status": "verified",
+    "reason": "Multiple dated calls verified listing->detail; subset = open calls with detail-confirmed dates.",
+    "egypt_filter_note": "Arab explicit per call: 'Citizens of an Arab country (defined as a country belonging to the League of Arab States)'; NewGen also names Egypt partner universities. Egypt eligible.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: dated Arab-region calls incl. one open to 2027-01-25; detail enrichment required."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-136",
+    "name": "Darwin Initiative",
+    "url_checked": "https://www.darwininitiative.org.uk/how-to-apply/",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "require_dated_call": true,
+      "egypt_filter_at_import": true,
+      "eligible_country_check_required": true
+    },
+    "live_http_status": 200,
+    "records_found": 3,
+    "samples_verified": [
+      {
+        "title": "Darwin Initiative Main (Round 32)",
+        "published": "2026-05-22",
+        "deadline": "2026-07-20",
+        "org": "Darwin Initiative",
+        "url": "https://www.darwininitiative.org.uk/how-to-apply/main-applications/",
+        "match": true
+      },
+      {
+        "title": "Darwin Initiative Extra (Round 32)",
+        "published": "2026-05-22",
+        "deadline": "2026-07-01",
+        "org": "Darwin Initiative",
+        "url": "https://www.darwininitiative.org.uk/how-to-apply/extra-applications/",
+        "match": true
+      },
+      {
+        "title": "Darwin Initiative Capability & Capacity (Round 32)",
+        "published": "2026-05-22",
+        "deadline": "2026-08-31",
+        "org": "Darwin Initiative",
+        "url": "https://www.darwininitiative.org.uk/how-to-apply/capability-capacity-applications/",
+        "match": true
+      }
+    ],
+    "precision_note": "Generic returned guidance PDFs/privacy only. Scheme detail pages verified: round opened 22 May 2026, Stage-1 deadlines as sampled (Stage-2 invite-only excluded). All Round 32 closed.",
+    "status": "needs-review",
+    "reason": "Egypt ineligible in Round 32; auto-held/disabled. Re-check only if a future round's Annex A adds Egypt.",
+    "egypt_filter_note": "EGYPT INELIGIBLE: Round 32 Guidance Annex A lists 36 eligible countries (Bolivia...Zimbabwe); Egypt is not listed. Page: 'All project activities must take place within an eligible country' and 'significant changes to the geographic eligibility this year'.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "Demote 2->3: Egypt not in Round 32 eligible-country list."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-141",
+    "name": "Mama Cash",
+    "url_checked": "https://www.mamacash.org/apply-for-a-grant/",
+    "adapter_recommended": "html_detail",
+    "url_correction": "Use fund detail pages, e.g. https://www.mamacash.org/funds/resilience-fund/ (listing comparison table mixes Egypt-ineligible funds)",
+    "config_tuned": {
+      "seed_urls": [
+        "https://www.mamacash.org/funds/resilience-fund/",
+        "https://www.mamacash.org/funds/solidarity-fund/"
+      ],
+      "link_exclude": "spark-fund|radical-love-fund|revolution-fund",
+      "require_open_and_close_dates": true,
+      "egypt_filter_at_import": true
+    },
+    "live_http_status": 200,
+    "records_found": 2,
+    "samples_verified": [
+      {
+        "title": "Resilience Fund",
+        "published": "2027-02-17",
+        "deadline": "",
+        "org": "Mama Cash",
+        "url": "https://www.mamacash.org/funds/resilience-fund/",
+        "match": true
+      },
+      {
+        "title": "Solidarity Fund",
+        "published": "2026-04-01",
+        "deadline": "2026-04-30",
+        "org": "Mama Cash",
+        "url": "https://www.mamacash.org/funds/solidarity-fund/",
+        "match": true
+      }
+    ],
+    "precision_note": "Generic listing=0. Resilience: 'Grantmaking Window will Open on 17 February 2027' but no close date found => incomplete, auto-held. Spark Fund 2026-08-20/2026-09-20 excluded: Netherlands/ABCSSS islands only. Solidarity women's-funds-only.",
+    "status": "needs-review",
+    "reason": "Egypt eligibility unconfirmed explicitly and next eligible-ish window lacks deadline; auto-held.",
+    "egypt_filter_note": "UNCONFIRMED for Egypt: Resilience says groups 'around the world' / 'in every corner of the world' and excludes 'Groups based in the Global North', but no Egypt/MENA/Africa eligible-country evidence quoted on pages checked. Spark explicitly Netherlands/ABCSSS only. egypt_filter_at_import required.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: dated windows exist; held until Egypt eligibility + close date confirmed automatically from official page."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-145",
+    "name": "UNESCO International Fund for Cultural Diversity (IFCD)",
+    "url_checked": "https://www.unesco.org/creativity/en/ifcd/apply",
+    "adapter_recommended": "html_detail",
+    "url_correction": "Monitor official call article pattern https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open alongside /ifcd/apply",
+    "config_tuned": {
+      "require_dated_call": true,
+      "egypt_filter_at_import": true,
+      "eligible_country_list_required": true
+    },
+    "live_http_status": 0,
+    "records_found": 1,
+    "samples_verified": [
+      {
+        "title": "The 2026 Call for Funding Requests to the International Fund for Cultural Diversity is now open!",
+        "published": "2026-03-23",
+        "deadline": "2026-05-06",
+        "org": "UNESCO",
+        "url": "https://www.unesco.org/creativity/en/articles/2026-call-funding-requests-international-fund-cultural-diversity-now-open",
+        "match": true
+      }
+    ],
+    "precision_note": "Direct fetch of unesco.org failed repeatedly via proxy (no HTTP status, not 429); official article text verified via browser fetch: opens 23 March 2026, closes 6 May 2026 noon Paris. Adapter could not be live-tested against target URL, so auto-held.",
+    "status": "needs-review",
+    "reason": "Blocked direct fetch + eligible-country list PDF not readable; uncertain = auto-held.",
+    "egypt_filter_note": "Official article: applicants from 'eligible countries' (developing countries Party to 2005 Convention); secondary reproduction of 2026 list gives 'Arab States: Egypt, Morocco, Palestine, Tunisia', but official list PDF could not be read live, so Egypt treated as unconfirmed for auto-export; egypt_filter_at_import required.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: dated annual call and likely Egypt-eligible, but direct access blocked at check."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-147",
+    "name": "Spencer Foundation Small Research Grants",
+    "url_checked": "https://www.spencer.org/grant_types/small-research-grant/",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "require_dated_call": true,
+      "title_exclude": "opportunities to join|staff|news",
+      "egypt_filter_at_import": true
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Generic returned jobs/news noise. Page: 'Applications Open Now closed', 'will not open new competitions for this program between January and June 2027', refreshed approach expected June 2027. No dated deadline; evergreen scheme page excluded.",
+    "status": "needs-review",
+    "reason": "No dated call; programme paused for strategic refresh. Auto-held.",
+    "egypt_filter_note": "International explicit in principle: 'Proposals are accepted from the U.S. and internationally' and non-US nonprofit equivalent allowed; no Egypt-specific evidence and no dated call, so egypt_filter_at_import if revived.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "Demote 2->3: no dated call, closed/paused until at least June 2027 announcement."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-157",
+    "name": "naturefunding.org, Middle East",
+    "url_checked": "https://naturefunding.org/regions/middle-east/",
+    "adapter_recommended": "html_listing",
+    "url_correction": "https://naturefunding.org/countries/egypt/ (Egypt country page, 91 records vs 83 Middle East)",
+    "config_tuned": {
+      "item_selector": "table.tbl tbody tr.row",
+      "link_selector": "a[href^='/p/']",
+      "require_dated_deadline": true,
+      "exclude_text": "Rolling|Any time|No date|No call found|Paid partnership, not a grant|Check the place",
+      "egypt_filter_at_import": true,
+      "detail_egypt_check_required": true
+    },
+    "live_http_status": 200,
+    "records_found": 91,
+    "samples_verified": [
+      {
+        "title": "Global Raptor Research and Conservation Grant",
+        "published": "",
+        "deadline": "2026-12-31",
+        "org": "HawkWatch International",
+        "url": "https://naturefunding.org/p/hawkwatch-raptor-grant/",
+        "match": true
+      },
+      {
+        "title": "Sophie Danforth Conservation Biology Fund",
+        "published": "",
+        "deadline": "2027-01-01",
+        "org": "Roger Williams Park Zoo and Rhode Island Zoological Society",
+        "url": "https://naturefunding.org/p/sophie-danforth-conservation-biology-fund/",
+        "match": true
+      },
+      {
+        "title": "IKI Small Grants",
+        "published": "",
+        "deadline": "2027-01-08",
+        "org": "German Federal Ministry for the Environment, Climate Action, Nature Conservation and Nuclear Safety (BMUKN) / GIZ",
+        "url": "https://naturefunding.org/p/iki-small-grants/",
+        "match": true
+      },
+      {
+        "title": "IKI Medium Grants",
+        "published": "",
+        "deadline": "2027-01-12",
+        "org": "German Federal Ministry for the Environment, Climate Action, Nature Conservation and Nuclear Safety (BMUKN)",
+        "url": "https://naturefunding.org/p/iki-medium-grants/",
+        "match": true
+      }
+    ],
+    "precision_note": "Tuned table selector yields 91 Egypt-page records (generic also 91); listing text carries deadline/org but adapter Deadline field empty, so detail enrichment required. Many records are rolling/no-date/paid-partnership/'Check the place' and must be auto-excluded; e.g. TDARFAC (primate range countries, Egypt unconfirmed) appeared on Egypt page and was excluded from samples. Aggregator: verify against funder page before export, dedupe vs official sources.",
+    "status": "verified",
+    "reason": "Dated subset verified detail-by-detail; only dated + Egypt-confirmed records auto-export.",
+    "egypt_filter_note": "Per-record: IKI Small/Medium detail lists ODA/DAC countries including 'Egypt'; HawkWatch 'Outside the USA, Canada and Europe'; Sophie Danforth 'Worldwide'. Middle East/Egypt listing alone is NOT sufficient evidence — egypt_filter_at_import + detail check required.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: high dated volume via Egypt page, but aggregator precision/duplication risk prevents promotion."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-167",
+    "name": "Endangered Languages Documentation Programme (ELDP)",
+    "url_checked": "https://www.eldp.net/en/our+grants/apply/",
+    "adapter_recommended": "html_detail",
+    "url_correction": null,
+    "config_tuned": {
+      "require_year_specific_dated_call": true,
+      "egypt_filter_at_import": true
+    },
+    "live_http_status": 200,
+    "records_found": 0,
+    "samples_verified": [],
+    "precision_note": "Generic returned grant-type PDF only. Page gives recurring window only: 'grant round is open each year from mid-June to 1st October, 5pm CEST'; Rapid Grants anytime/rolling. No year-specific dated call live; evergreen scheme excluded.",
+    "status": "needs-review",
+    "reason": "No dated (year-specific) call; auto-held until cycle page carries year.",
+    "egypt_filter_note": "Global explicit: 'grants for the linguistic documentation of endangered languages worldwide' and 'no restrictions on the nationality of the applicant or on the location of the host institution'; Egypt not named, keep egypt_filter_at_import.",
+    "auto_policy": {
+      "mode": "held"
+    },
+    "enabled_recommended": false,
+    "priority_recommended": 3,
+    "retier_reason": "Demote 2->3: evergreen/recurring-month-only, no dated call live."
+  },
+  {
+    "category": "grants",
+    "id": "SRC-168",
+    "name": "Honor Frost Foundation",
+    "url_checked": "https://honorfrostfoundation.org/grants/",
+    "adapter_recommended": "html_detail",
+    "url_correction": "Seed scheme detail pages linked from /grants/ (Small/Medium/Large/Scholarships); exclude British Academy/HFF (UK lead required)",
+    "config_tuned": {
+      "seed_urls": [
+        "https://honorfrostfoundation.org/2025/03/25/small-grant-award-2/",
+        "https://honorfrostfoundation.org/medium-grants/",
+        "https://honorfrostfoundation.org/2024/02/14/large-grant/",
+        "https://honorfrostfoundation.org/grants-offered/scholarships/"
+      ],
+      "link_exclude": "british-academy|grants-awarded|archive-fellowship|open-access",
+      "require_cycle_year_assignment": true,
+      "egypt_filter_at_import": false
+    },
+    "live_http_status": 200,
+    "records_found": 4,
+    "samples_verified": [
+      {
+        "title": "Small Grants",
+        "published": "",
+        "deadline": "2027-05-01",
+        "org": "Honor Frost Foundation",
+        "url": "https://honorfrostfoundation.org/2025/03/25/small-grant-award-2/",
+        "match": true
+      },
+      {
+        "title": "Medium Grants",
+        "published": "2026-10-01",
+        "deadline": "2027-04-01",
+        "org": "Honor Frost Foundation",
+        "url": "https://honorfrostfoundation.org/medium-grants/",
+        "match": true
+      },
+      {
+        "title": "Large Grants",
+        "published": "",
+        "deadline": "2027-07-01",
+        "org": "Honor Frost Foundation",
+        "url": "https://honorfrostfoundation.org/2024/02/14/large-grant/",
+        "match": true
+      },
+      {
+        "title": "Scholarships",
+        "published": "2026-11-03",
+        "deadline": "2027-03-16",
+        "org": "Honor Frost Foundation",
+        "url": "https://honorfrostfoundation.org/grants-offered/scholarships/",
+        "match": true
+      }
+    ],
+    "precision_note": "Generic listing=0. Scheme pages give recurring deadlines (Small May 1/Oct 1; Medium Apr 1/Sep 1; Large Jul 1; Scholarships Mar 16 annually, with a specific 16 March 2026 instance on page). Sample deadlines are next occurrence after 2026-12-17; auto-export only if cycle-year assignment rule is implemented, otherwise hold. Published = page modified date where present.",
+    "status": "verified",
+    "reason": "Egypt-explicit schemes with recurring deadlines verified; subset excludes UK-lead BA scheme and awarded/grantee pages.",
+    "egypt_filter_note": "Egypt explicit: 'focus on work carried out in the eastern Mediterranean, primarily Syria, Egypt, Cyprus and Lebanon'; scholarships 'students and scholars from the region (Lebanon, Cyprus, Syria and Egypt)' and 'You must be a national of Cyprus, Lebanon, Egypt or Syria'.",
+    "auto_policy": {
+      "mode": "subset"
+    },
+    "enabled_recommended": true,
+    "priority_recommended": 2,
+    "retier_reason": "Stay 2: Egypt-explicit, multiple schemes, but recurring month/day deadlines need cycle-year logic."
+  }
+]
