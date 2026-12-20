@@ -8538,6 +8538,248 @@
         "ocr_detail": true
       },
       "notes": "tier=P3 score=54.0 freq=None observed count_month=0 latest=2025-10-06 status=COMPLETE REVIEW; no qualifying activity observed in annual window; monitor only"
+    },
+    {
+      "id": "SRC-372",
+      "name": "TIEC — Tech Gateway: Japan 2027 (dated call page)",
+      "category": "programs",
+      "url": "https://tiec.gov.eg/English/Programs/IGIM-Hello-Tomorrow/Pages/default.aspx",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "Technology Innovation and Entrepreneurship Center (TIEC)",
+        "record_title": "Tech Gateway: Japan 2027",
+        "verification_status": "blocked",
+        "verified_records_found": 0,
+        "verified_samples": 1,
+        "precision_note": "Official TIEC page states 'Application Deadline: December 22, 2026' for Egyptian deep-tech startups (5-startup Tokyo delegation, Feb 15-16 2027), corroborated by MCIT news 121713; but live fetch from this network failed twice on 2026-12-20 (proxy disconnect, same MCIT/TIEC network block as before), so extraction is unproven here and the record auto-holds until a fetch succeeds. No deadline is seeded in config.",
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held: source blocked from this network; re-evaluated automatically on rescan, no manual review."
+      },
+      "notes": "Added 2026-12-20 dated-call fix; supersedes evergreen TIEC programs page SRC-084 (P3 disabled) for this call."
+    },
+    {
+      "id": "SRC-373",
+      "name": "AUC Venture Lab — Cycle 28 announcement (official LinkedIn)",
+      "category": "programs",
+      "url": "https://www.linkedin.com/posts/auc-venture-lab_cycle-28-applications-are-now-open-for-activity-7532541291222462464-4u_P",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "AUC Venture Lab",
+        "record_title": "Startup Accelerator and Fintech Accelerator Open for Cycle 28",
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official AUC Venture Lab post fetched live 2026-12-20: 'Deadline to apply: December 29, 2026', four-month Startup + Fintech accelerators early 2027. The evergreen AUC program pages (SRC-230/SRC-231) carry no deadline, so this dated announcement is the monitor source. Held by policy: LinkedIn detail text appends unrelated related-posts after the announcement, so the description is contaminated for export until a clean official dated page exists.",
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: deadline proven from official announcement, description contaminated by related-posts text; excluded from export automatically."
+      },
+      "notes": "Added 2026-12-20 dated-call fix; AUC evergreen pages SRC-230/SRC-231 stay P3 disabled."
+    },
+    {
+      "id": "SRC-374",
+      "name": "GIZ Venture Ready Program — Cohort 2 (Plug and Play)",
+      "category": "programs",
+      "url": "https://www.plugandplaytechcenter.com/innovation-services/challenge-offerings/giz-venture-ready-program",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "Plug and Play",
+        "record_title": "Venture Ready Program — Cohort 2",
+        "deadline_year": 2026,
+        "deadline_year_evidence": "Page timeline: applications open Nov 16, close Dec 31, selection Jan 2027, kick-off Feb 2027; official Plug and Play Africa announcement states 'Applications close December 31, 2026'.",
+        "verification_status": "verified",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official page fetched live 2026-12-20: 'Cohort 2: Applications Close Dec. 31st!', Menoufia and neighboring governorates, GIZ Egypt + MCIT/ITIDA + Creativa, 4-month equity-free accelerator Feb-May 2027. Labelled-deadline extraction yields 2026-12-31 with the evidence-backed deadline_year.",
+        "auto_policy": {
+          "mode": "verified"
+        }
+      },
+      "notes": "Added 2026-12-20 dated-call fix; was not registered in the 312-source registry."
+    },
+    {
+      "id": "SRC-375",
+      "name": "Dash AI — Startup Factory x Orange Digital Center",
+      "category": "programs",
+      "url": "https://startup-factory.co/ai-startups/",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "Startup Factory",
+        "record_title": "Dash AI",
+        "verification_status": "verified",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official page fetched live 2026-12-20: 'Applications open 9 December 2026, close 5 January 2027', Egypt, AI scale-up accelerator delivered by Startup Factory and powered by Orange Digital Center, 0% equity. Labelled-deadline extraction yields 2027-01-05.",
+        "auto_policy": {
+          "mode": "verified"
+        }
+      },
+      "notes": "Added 2026-12-20 dated-call fix; was not registered in the 312-source registry."
+    },
+    {
+      "id": "SRC-376",
+      "name": "UNDP Egypt — Green Transition Incubation announcement (official LinkedIn)",
+      "category": "programs",
+      "url": "https://www.linkedin.com/posts/undp-egypt_ideationtoenterprise-activity-7538554383987458048-x4VN",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "UNDP Egypt",
+        "record_title": "Empowering Youth for Green Transition in Egypt: From Ideation to Green Enterprise",
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official UNDP Egypt post fetched live 2026-12-20: 'Apply by 9 January 2027', young Egyptians, 4-month incubation, Ministry of Youth and Sports + Government of Japan. UNDP official press page returned HTTP 403 from this network and carries no application deadline, so the dated official announcement is the monitor source; extraction text is short and clean.",
+        "auto_policy": {
+          "mode": "subset"
+        }
+      },
+      "notes": "Added 2026-12-20 dated-call fix; UNDP was registered for tenders only (SRC-118)."
+    },
+    {
+      "id": "SRC-377",
+      "name": "Rally Egypt Competition — Season 2027 (AAST Entrepreneurship Center)",
+      "category": "competitions",
+      "url": "https://www.linkedin.com/posts/aastec_got-a-startup-idea-its-time-to-turn-it-activity-7528168794758828032-PbhP",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "AAST Entrepreneurship Center",
+        "record_title": "Rally Egypt Competition – Season 2027",
+        "deadline_year": 2027,
+        "deadline_year_evidence": "Official Rally/AAST announcements state application period 15 November 2026 until 15 January 2027; the fetched post itself says 'Application Deadline: January 15' without a year.",
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official AAST EC announcement fetched live 2026-12-20: prizes up to 150,000 EGP, deadline January 15 (2027 per period evidence). Prize figures conflict across official posts (150k max vs 500k total elsewhere), so no Prize Amount is seeded; the record auto-holds on the missing required prize field until one official page states it consistently. A partner-university page also showed a conflicting Jan 10 internal date.",
+        "auto_policy": {
+          "mode": "subset"
+        }
+      },
+      "notes": "Added 2026-12-20 dated-call fix; AAST was registered for programs only (SRC-262)."
+    },
+    {
+      "id": "SRC-378",
+      "name": "NQUBATOR — FMCG Growth Accelerator Egypt 2027 (official LinkedIn)",
+      "category": "programs",
+      "url": "https://www.linkedin.com/posts/nqubator_fmcg-accelerator-growth-2027-activity-7534951216888463360-tG8v",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "NQUBATOR",
+        "record_title": "FMCG Growth Accelerator – Egypt 2027 | Healthy Products Edition",
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official NQUBATOR post fetched live 2026-12-20: 'Applications close: 24 December 2026', Egypt-based healthy-products businesses, investment up to USD 10,000, free, no equity for core programme. Held by policy: LinkedIn detail text appends unrelated related-posts, contaminating the description for export until a clean official dated page exists.",
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: deadline proven from official announcement, description contaminated by related-posts text; excluded from export automatically."
+      },
+      "notes": "Added 2026-12-20 dated-call fix (deadline radar); was not registered."
+    },
+    {
+      "id": "SRC-379",
+      "name": "develoPPP Ventures — Egypt call (with Flat6Labs)",
+      "category": "grants",
+      "url": "https://www.developpp.de/en/application/ventures",
+      "adapter": "html_detail",
+      "access": "Public",
+      "publisher_type": "Official",
+      "priority": 2,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "ocr_detail": false,
+        "egypt_filter_at_import": true,
+        "adapter_note": "html_detail (single dated call page)",
+        "last_verified": "2026-12-20",
+        "organization": "develoPPP Ventures",
+        "record_title": "develoPPP Ventures — Egypt call for applications",
+        "deadline_year": 2026,
+        "deadline_year_evidence": "Official page states the current call runs November 15 to December 31, 2026 in Egypt, Kenya, Nigeria, Rwanda, South Africa and Tanzania.",
+        "verification_status": "needs-review",
+        "verified_records_found": 1,
+        "verified_samples": 1,
+        "precision_note": "Official develoPPP page fetched live 2026-12-20: 'Before December 31, start-ups in Egypt can now apply for the first time for 100,000 euros in catalytic funding', matching-funds model, implemented in Egypt by GIZ with Flat6Labs as local partner. Classified grants/funding (non-dilutive matching grant), not programs. Held by policy: grant schema requires sector + organization official link + eligible countries, which the generic detail extraction does not structure yet; no values are seeded to force a pass.",
+        "auto_policy": {
+          "mode": "held"
+        },
+        "auto_decision_note": "Auto-held by policy: dated Egypt grant call proven, structured grant fields incomplete; excluded from export automatically."
+      },
+      "notes": "Added 2026-12-20 dated-call fix (deadline radar); Flat6Labs Egypt SRC-232 stays P3 disabled/auto-held."
     }
   ]
 }

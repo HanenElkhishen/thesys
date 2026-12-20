@@ -228,6 +228,115 @@ _DEADLINE_LABEL_RE = re.compile(
     r"(deadline|closing date|submission date|آخر موعد|الموعد النهائي|تاريخ الإغلاق|موعد التقديم)"
     r"[^0-9]{0,30}(20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]20\d{2})", re.I)
 
+_MONTHS = {name: index for index, name in enumerate(
+    ("january", "february", "march", "april", "may", "june", "july",
+     "august", "september", "october", "november", "december"), start=1)}
+_MONTHS.update({name[:3]: number for name, number in list(_MONTHS.items())})
+_MONTHS.update({"يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4,
+                "مايو": 5, "يونيو": 6, "يوليو": 7, "أغسطس": 8, "اغسطس": 8,
+                "سبتمبر": 9, "أكتوبر": 10, "اكتوبر": 10, "نوفمبر": 11,
+                "ديسمبر": 12})
+_MONTH_ALT = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_DATE_TEXT_RE = (
+    r"(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:" + _MONTH_ALT + r")\.?\s*,?\s*20\d{2}"
+    r"|(?:" + _MONTH_ALT + r")\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*,?\s*20\d{2}"
+    r"|20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]20\d{2})")
+_DEADLINE_TEXT_RE = re.compile(
+    r"(?:application deadline|deadline to apply|submission deadline|"
+    r"registration deadline|applications?\s+(?:close|closes|closing)|"
+    r"registration\s+(?:close|closes|closing)|apply\s+(?:by|before)|close[sd]?|closing|"
+    r"closing date|deadline|آخر موعد(?:\s+للتقديم)?|الموعد النهائي|"
+    r"تاريخ الإغلاق|ينتهي التقديم|موعد التقديم)"
+    r"[^0-9A-Za-z\u0600-\u06FF]{0,20}(" + _DATE_TEXT_RE + r")", re.I)
+# Yearless labelled dates ("Applications Close Dec. 31st") are only used
+# when the source config carries an evidence-backed ``deadline_year``;
+# the year is never guessed from the current date.
+_DEADLINE_YEARLESS_RE = re.compile(
+    r"(?:application deadline|deadline to apply|submission deadline|"
+    r"registration deadline|applications?\s+(?:close|closes|closing)|"
+    r"registration\s+(?:close|closes|closing)|apply\s+(?:by|before)|close[sd]?|closing|"
+    r"closing date|deadline|آخر موعد(?:\s+للتقديم)?|الموعد النهائي|"
+    r"تاريخ الإغلاق|ينتهي التقديم|موعد التقديم)"
+    r"[^0-9A-Za-z\u0600-\u06FF]{0,20}"
+    r"(\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:" + _MONTH_ALT + r")\.?"
+    r"|(?:" + _MONTH_ALT + r")\.?\s+\d{1,2}(?:st|nd|rd|th)?)(?!\s*,?\s*20\d{2})",
+    re.I)
+
+
+def _parse_date_text(value, default_year=None):
+    """Parse a published date phrase to ISO, or '' when unparseable."""
+    text = " ".join(str(value or "").split()).strip(" .,")
+    match = re.fullmatch(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", text)
+    if match:
+        year, month, day = (int(part) for part in match.groups())
+    else:
+        match = re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})", text)
+        if match:
+            day, month, year = (int(part) for part in match.groups())
+        else:
+            match = re.fullmatch(
+                r"(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([^\s,.]+)\.?"
+                r"(?:\s*,?\s*(20\d{2}))?", text, re.I)
+            if match and match.group(2).lower() in _MONTHS:
+                day = int(match.group(1))
+                month = _MONTHS[match.group(2).lower()]
+                year = int(match.group(3)) if match.group(3) else default_year
+            else:
+                match = re.fullmatch(
+                    r"([^\s,.]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?"
+                    r"(?:\s*,?\s*(20\d{2}))?", text, re.I)
+                if not match or match.group(1).lower() not in _MONTHS:
+                    return ""
+                month = _MONTHS[match.group(1).lower()]
+                day = int(match.group(2))
+                year = int(match.group(3)) if match.group(3) else default_year
+    if not year:
+        return ""
+    try:
+        from datetime import date
+        return date(int(year), int(month), int(day)).isoformat()
+    except (TypeError, ValueError):
+        return ""
+
+
+def extract_deadline_from_text(text, config=None):
+    """First explicitly labelled deadline in published text, as ISO.
+
+    Only dates attached to a deadline/closing label count; event dates,
+    publication dates and other bare dates are never substituted. A
+    per-source ``deadline_regex`` (group 1 = date phrase) may narrow the
+    match for a known page shape, and ``deadline_year`` may supply the
+    year for a yearless labelled date when that year is evidence-backed
+    in the registry config. Returns '' when no labelled date is proven.
+    """
+    config = config or {}
+    text = " ".join(str(text or "").split())
+    if not text:
+        return ""
+    pattern = config.get("deadline_regex")
+    if pattern:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return _parse_date_text(match.group(1),
+                                    default_year=config.get("deadline_year"))
+        return ""
+    # Earliest labelled deadline wins: a yearless deadline in the main
+    # announcement must not be overridden by a full date in later
+    # related-posts/sidebar text on the same page.
+    candidates = []
+    match = _DEADLINE_TEXT_RE.search(text)
+    if match:
+        candidates.append((match.start(), match.group(1), None))
+    if config.get("deadline_year"):
+        match = _DEADLINE_YEARLESS_RE.search(text)
+        if match:
+            candidates.append((match.start(), match.group(1),
+                               config["deadline_year"]))
+    if not candidates:
+        return ""
+    _, phrase, default_year = min(candidates)
+    return _parse_date_text(phrase, default_year=default_year)
+
 
 def _in_chrome(node):
     """True if node sits inside nav/header/footer/aside/form or chrome-classed ancestor."""
@@ -290,9 +399,7 @@ def _extract_dates(item, config):
             published = node.get("datetime") or _clean_text(node)
     text = _clean_text(item)
     if not deadline:
-        match = _DEADLINE_LABEL_RE.search(text)
-        if match:
-            deadline = match.group(2)
+        deadline = extract_deadline_from_text(text, config)
     return published, deadline
 
 
@@ -406,9 +513,13 @@ def parse_html_listing(html, base_url, config=None):
 
 
 def parse_html_detail(html, url, config=None):
+    config = config or {}
     soup = BeautifulSoup(html, "html.parser")
     root = soup.select_one("main, article, .entry-content, .content") or soup.body or soup
-    title = _clean_text(soup.select_one("h1")) or _clean_text(soup.title)
+    # A single-call page may carry a marketing H1; the registry may name
+    # the published opportunity title explicitly (evidence in config).
+    title = (str(config.get("record_title") or "").strip()
+             or _clean_text(soup.select_one("h1")) or _clean_text(soup.title))
     meta_date = soup.find("meta", attrs={"property": "article:published_time"})
     published = meta_date.get("content", "") if meta_date else ""
     if not published:
@@ -422,6 +533,19 @@ def parse_html_detail(html, url, config=None):
             key, value = _clean_text(cells[0]), _clean_text(cells[1])
             if key and value:
                 fields[key] = value
+    text = _clean_text(root)
+    if not any(key.strip().lower() in {"deadline", "application deadline"}
+               for key in fields):
+        deadline = extract_deadline_from_text(text, config)
+        if deadline:
+            fields["Deadline"] = deadline
+    # Evidence-backed adapter config for single-call pages whose layout
+    # does not label the organizer; never inferred from the domain.
+    if config.get("organization"):
+        fields.setdefault("organization", str(config["organization"]))
+    for key, value in (config.get("record_fields") or {}).items():
+        if value not in (None, ""):
+            fields.setdefault(key, value)
     return RawRecord(
         title=title, url=url, published_at=published, text=_clean_text(root),
         fields=fields, documents=documents,

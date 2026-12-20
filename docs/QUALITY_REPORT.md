@@ -1,22 +1,22 @@
 # Quality Report — The System
 
-Generated 2026-12-17 by `scripts/quality_report.py` from a real run over `sources.json`, `golden_dataset.json`, and the adapter-verification evidence. Numbers are measured, not estimated; unknowns stay unknown.
+Generated 2026-12-20 by `scripts/quality_report.py` from a real run over `sources.json`, `golden_dataset.json`, and the adapter-verification evidence. Numbers are measured, not estimated; unknowns stay unknown.
 
 ## Source registry: tested vs registered-only
 
-Total registered sources: **312** (enabled 94, tested 152, registered-only 160). A source counts as *tested* only when its registry config carries a verification status / verified sample counts from the adapter verification run; the rest are registered but unproven and must not be treated as publish-ready.
+Total registered sources: **320** (enabled 102, tested 160, registered-only 160). A source counts as *tested* only when its registry config carries a verification status / verified sample counts from the adapter verification run; the rest are registered but unproven and must not be treated as publish-ready.
 
 | Category | Total | Enabled | Tested | Registered-only | Verification | Authority |
 |---|---|---|---|---|---|---|
-| competitions | 5 | 1 | 2 | 3 | needs-review:2, unverified:3 | L1:1, L3:2, L4:2 |
+| competitions | 6 | 2 | 3 | 3 | needs-review:3, unverified:3 | L1:1, L3:2, L4:3 |
 | events | 57 | 9 | 15 | 42 | blocked:2, needs-review:8, unverified:42, verified:5 | L1:16, L3:28, L4:8, L5:5 |
-| grants | 82 | 33 | 44 | 38 | blocked:2, needs-review:24, unverified:38, verified:18 | L1:4, L2:2, L3:41, L4:22, L5:13 |
-| programs | 46 | 4 | 20 | 26 | blocked:6, needs-review:13, unverified:26, verified:1 | L1:9, L3:23, L4:13, L5:1 |
+| grants | 83 | 34 | 45 | 38 | blocked:2, needs-review:25, unverified:38, verified:18 | L1:4, L2:2, L3:41, L4:23, L5:13 |
+| programs | 52 | 10 | 26 | 26 | blocked:7, needs-review:16, unverified:26, verified:3 | L1:10, L3:23, L4:16, L5:3 |
 | tenders | 122 | 47 | 71 | 51 | blocked:9, needs-review:31, unverified:51, verified:31 | L1:11, L2:3, L3:51, L4:28, L5:29 |
 
 Authority: official+verified=5, official+needs-review=4, official unverified / aggregator verified=3, aggregator needs-review=2, aggregator unverified / blocked=1.
 
-Adapters: hot_information=1, html_detail=26, html_listing=247, json_api=12, rss=1, wordpress_api=25.
+Adapters: hot_information=1, html_detail=34, html_listing=247, json_api=12, rss=1, wordpress_api=25.
 
 ## Golden dataset metrics
 
