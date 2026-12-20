@@ -194,7 +194,10 @@
         "link_selector": null,
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 14
       },
       "notes": "tier=P1 score=96.5 freq=Weekly or more count_month=28 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
     },
@@ -788,7 +791,20 @@
       "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "item_selector": "div.messeninfoTile",
+        "link_selector": "a.title",
+        "title_selector": "a.title",
+        "min_title_length": 4,
+        "field_selectors": {
+          "Event Location (required)": ".messeTerminLocation",
+          "City (if exists)": "span.messeTerminOrt"
+        },
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "aggregator_test_2026_12_20": "24 Egypt trade fairs, location structured, Start Date unmapped; monitor-held"
       },
       "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
     },
@@ -796,7 +812,7 @@
       "id": "SRC-215",
       "name": "Entasher",
       "category": "events",
-      "url": "https://entasher.com/eg/events",
+      "url": "https://entasher.com/ar/eg/events",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Aggregator",
@@ -805,7 +821,14 @@
       "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "item_selector": "article.aes-card",
+        "title_selector": "h3.aes-card-name",
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "aggregator_test_2026_12_20": "9 clean Egypt events, dates/locations in Arabic card text unmapped; monitor-held"
       },
       "notes": "tier=P3 score=38.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
     },
@@ -822,7 +845,11 @@
       "enabled": false,
       "tls_warning_verified": false,
       "config": {
-        "ocr_detail": true
+        "ocr_detail": true,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "aggregator_test_2026_12_20": "reject as default: bloated titles, expired/uncertain dates; discovery only"
       },
       "notes": "tier=P3 score=39.5 freq=Unknown count_month=Unknown latest=unknown status=PUBLICATION DATES UNVERIFIABLE; monitor/manual; insufficient verified volume or dates for automation"
     },
@@ -1433,7 +1460,8 @@
         },
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true
       },
       "notes": "tier=P1 score=86.5 freq=Weekly or more count_month=11 latest=2026-12-15 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
     },
@@ -1466,7 +1494,8 @@
         },
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true
       },
       "notes": "tier=P1 score=91.5 freq=Weekly or more count_month=38 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
     },
@@ -1499,7 +1528,8 @@
         },
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true
       },
       "notes": "tier=P1 score=89.6 freq=Weekly or more count_month=21 latest=2026-12-16 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
     },
@@ -2218,7 +2248,16 @@
         "auto_policy": {
           "mode": "subset"
         },
-        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review."
+        "auto_decision_note": "Auto-approve clean dated subset only; uncertain records auto-held, no manual review.",
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 60,
+        "sector_default": "Energy, Environment & Sustainability",
+        "field_selectors": {
+          "organization": "span.sub",
+          "Deadline": ".@data-deadline",
+          "where": ".@data-where"
+        }
       },
       "notes": "tier=P2 score=45.8 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -2641,7 +2680,12 @@
         "auto_policy": {
           "mode": "subset"
         },
-        "auto_decision_note": "Clean subset may auto-approve only with category keywords, no exclusion markers, deadline, Egypt evidence where required, quality gates and completeness>=0.80; rest auto-held."
+        "auto_decision_note": "Clean subset may auto-approve only with category keywords, no exclusion markers, deadline, Egypt evidence where required, quality gates and completeness>=0.80; rest auto-held.",
+        "item_selector": "div.group",
+        "link_selector": "a[href*='/opportunity/']:not([href*='/category/'])",
+        "title_selector": "span.line-clamp-2",
+        "follow_detail": true,
+        "aggregator_test_2026_12_20": "15 records, 7 future deadlines, 0 auto-approved (org/sector/country not structured); monitor-held, not default preset"
       },
       "notes": "tier=P2 score=61.3 freq=Unknown count_month=Unknown latest=2026-12-16 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -6333,7 +6377,7 @@
       "id": "SRC-121",
       "name": "MangoFetch",
       "category": "tenders",
-      "url": "https://www.mangofetch.com/",
+      "url": "https://mangofetch.com/country/Egypt",
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Aggregator",
@@ -6368,7 +6412,15 @@
         "auto_policy": {
           "mode": "held"
         },
-        "auto_decision_note": "Auto-held by policy: no clean dated subset proven; records excluded from export automatically, re-evaluated on rescan."
+        "auto_decision_note": "Auto-held by policy: no clean dated subset proven; records excluded from export automatically, re-evaluated on rescan.",
+        "item_selector": "li",
+        "link_include": "/tenders/[0-9a-f-]{20,}",
+        "field_patterns": {
+          "organization": "—\\s*([^·]+?)\\s*·\\s*Egypt",
+          "country": "·\\s*(Egypt)\\s*·"
+        },
+        "aggregator_test_2026_12_20": "25 records, 15 future/10 expired, 12 titles duplicate FreeTender; monitor-held, not default",
+        "max_items": 25
       },
       "notes": "tier=P1 score=66.5 freq=Weekly or more count_month=Unknown latest=2026-12-16 status=PARTIAL REVIEW; verified recent volume, accessible, extractable"
     },
@@ -6404,7 +6456,11 @@
         },
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 50,
+        "country_default": "Egypt"
       },
       "notes": "tier=P1 score=79.3 freq=Monthly count_month=5 latest=2026-12-10 status=COMPLETE REVIEW; verified recent volume, accessible, extractable"
     },
@@ -6864,7 +6920,8 @@
         "auto_policy": {
           "mode": "subset"
         },
-        "auto_decision_note": "Clean subset may auto-approve only with category keywords, no exclusion markers, deadline, Egypt evidence where required, quality gates and completeness>=0.80; rest auto-held."
+        "auto_decision_note": "Clean subset may auto-approve only with category keywords, no exclusion markers, deadline, Egypt evidence where required, quality gates and completeness>=0.80; rest auto-held.",
+        "enrich": true
       },
       "notes": "tier=P1 score=90.0 freq=Weekly or more count_month=Unknown latest=unknown status=PROVEN (existing project); added: only practically proven source; WordPress categories 27,28,93 -> notice images -> OCR"
     },
@@ -7452,7 +7509,10 @@
         },
         "auto_policy": {
           "mode": "verified"
-        }
+        },
+        "enrich": true,
+        "inertia_tenders": true,
+        "country_default": "Egypt"
       },
       "notes": "tier=P2 score=65.7 freq=Unknown count_month=Unknown latest=2026-12-15 status=PARTIAL REVIEW; usable with adapter/review; verify fields before export"
     },
@@ -8152,11 +8212,34 @@
       "adapter": "html_listing",
       "access": "Public",
       "publisher_type": "Aggregator",
-      "priority": 3,
+      "priority": 2,
       "schedule": "monthly",
-      "enabled": false,
+      "enabled": true,
       "tls_warning_verified": false,
-      "config": {},
+      "config": {
+        "item_selector": "article",
+        "field_selectors": {
+          "organization": "p.truncate",
+          "sector": "span.chip"
+        },
+        "field_patterns": {
+          "country": "Location\\s+(\\w+)"
+        },
+        "pagination": {
+          "url_template": "https://freetender.net/tenders/egypt?page={page}",
+          "start_page": 2,
+          "max_pages": 2
+        },
+        "title_exclude": "Full notice, documents and submission details are on UNGM",
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "aggregator_test_2026_12_20": "19 records, 12 orgs, 17 future deadlines, 0 auto-approved (Eligible Applicant Category not published); proven-clean discovery default",
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 20,
+        "country_default": "Egypt",
+        "detail_root_selector": "article"
+      },
       "notes": "tier=P3 score=44.5 freq=Unknown count_month=Unknown latest=unknown status=PARTIAL REVIEW; monitor/manual; insufficient verified volume or dates for automation"
     },
     {
@@ -8780,6 +8863,140 @@
         "auto_decision_note": "Auto-held by policy: dated Egypt grant call proven, structured grant fields incomplete; excluded from export automatically."
       },
       "notes": "Added 2026-12-20 dated-call fix (deadline radar); Flat6Labs Egypt SRC-232 stays P3 disabled/auto-held."
+    },
+    {
+      "id": "SRC-380",
+      "name": "MENA Startup Digest — opportunities (aggregator)",
+      "category": "programs",
+      "url": "https://menastartupdigest.com/",
+      "adapter": "html_listing",
+      "access": "Public",
+      "publisher_type": "Aggregator",
+      "priority": 3,
+      "schedule": "weekly",
+      "enabled": false,
+      "tls_warning_verified": false,
+      "config": {
+        "item_selector": "article.story-card",
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "aggregator_test_2026_12_20": "10 records, Egypt 2/10, detail deadline contamination from related cards; needs detail_root_selector tuning; monitor-held"
+      },
+      "notes": "Aggregator candidate tested live 2026-12-20; not default preset until clean extraction proven."
+    },
+    {
+      "id": "SRC-381",
+      "name": "NextDars — programs & events (aggregator)",
+      "category": "competitions",
+      "url": "https://nextdars.com/programs-events",
+      "adapter": "html_listing",
+      "access": "Public",
+      "publisher_type": "Aggregator",
+      "priority": 3,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "item_selector": "article.opportunity-card",
+        "title_selector": "h3",
+        "field_selectors": {
+          "organization": "span.opportunity-organizer"
+        },
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "aggregator_test_2026_12_20": "enrichment live: 17 discovered, 1 auto-approved (E-JUST Design Arena), rest auto-held prize/deadline; default preset",
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 17
+      },
+      "notes": "Aggregator candidate tested live 2026-12-20; not default preset."
+    },
+    {
+      "id": "SRC-382",
+      "name": "For9a — Competitions and Awards (aggregator)",
+      "category": "competitions",
+      "url": "https://www.for9a.com/en/opportunity/category/Competitions-and-Awards",
+      "adapter": "html_listing",
+      "access": "Public",
+      "publisher_type": "Aggregator",
+      "priority": 3,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "item_selector": "div.group",
+        "link_selector": "a[href*='/opportunity/']:not([href*='/category/'])",
+        "title_selector": "span.line-clamp-2",
+        "follow_detail": true,
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "aggregator_test_2026_12_20": "enrichment live: 15 discovered, 1 auto-approved (XPRIZE), rest auto-held org/prize/Egypt; default preset",
+        "enrich": true,
+        "detail_limit": 15
+      },
+      "notes": "Aggregator candidate tested live 2026-12-20; Egypt filter returned 0 cards; not default preset."
+    },
+    {
+      "id": "SRC-383",
+      "name": "EgyptInnovate Challenge Center (aggregator)",
+      "category": "programs",
+      "url": "https://egyptinnovate.com/en/challenge-center",
+      "adapter": "html_listing",
+      "access": "Public",
+      "publisher_type": "Aggregator",
+      "priority": 3,
+      "schedule": "weekly",
+      "enabled": true,
+      "tls_warning_verified": false,
+      "config": {
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "subset"
+        },
+        "aggregator_test_2026_12_20": "enrichment live: 24 discovered, 3 auto-approved (develoPPP/Tech Gateway/ISF), rest auto-held expired/missing deadline; default preset",
+        "enrich": true,
+        "follow_detail": true,
+        "detail_limit": 15,
+        "item_selector": "a[href^='/en/challenges/'],a[href*='/challenge']"
+      },
+      "notes": "Aggregator candidate tested live 2026-12-20; not default preset until date gate proven."
+    },
+    {
+      "id": "SRC-384",
+      "name": "Gludo — Egypt events (aggregator)",
+      "category": "events",
+      "url": "https://gludo.org/en/events/country/egypt",
+      "adapter": "html_listing",
+      "access": "Public",
+      "publisher_type": "Aggregator",
+      "priority": 3,
+      "schedule": "weekly",
+      "enabled": false,
+      "tls_warning_verified": false,
+      "config": {
+        "item_selector": "article.events-list-item",
+        "title_selector": "h3.events-list-item__title",
+        "field_selectors": {
+          "Start Date (required)": "time[datetime]@datetime"
+        },
+        "verification_status": "needs-review",
+        "egypt_filter_at_import": true,
+        "auto_policy": {
+          "mode": "held"
+        },
+        "aggregator_test_2026_12_20": "12 clean Egypt events, ISO start dates in time[datetime], location unmapped, 1 intra-source duplicate; monitor-held"
+      },
+      "notes": "Aggregator candidate tested live 2026-12-20; not default preset until location mapping proven."
     }
   ]
 }

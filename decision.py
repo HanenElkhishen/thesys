@@ -114,6 +114,15 @@ def decide(category, row, *, source=None, needs_ocr=False, ocr_verified=False,
         if "EG" not in country.upper() and not any(e in _text(row) for e in EGYPT_EVIDENCE):
             reasons.append("egypt_eligibility_unconfirmed")
 
+    # Date gate at decision time (not only export): an already-expired
+    # deadline/start date can never auto-approve.
+    today = datetime.now(timezone.utc).date().isoformat()
+    for column in (schema["deadline"], "Start Date (required)"):
+        value = str(row.get(column) or "")[:10]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) and value < today:
+            reasons.append(f"expired:{column}={value}")
+            break
+
     if duplicate_reason:
         reasons.append(f"duplicate_risk:{duplicate_reason}")
 

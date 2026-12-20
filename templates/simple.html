@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>The System — فحص الفرص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='simple.css', v=1) }}">
+  <script>
+    window.SIMPLE = {
+      categories: {{ categories|tojson }},
+      presets: {{ presets|tojson }}
+    };
+  </script>
+  <script defer src="{{ url_for('static', filename='simple.js', v=1) }}"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> The System</div>
+    <nav class="advanced" aria-label="روابط متقدمة">
+      <a href="/dashboard">لوحة المتابعة</a>
+      <a href="/usage">AI KPI</a>
+      <a href="/hot">فاحص Hot Information</a>
+      <a href="/admin/users">المستخدمون</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>فحص <span class="accent">الفرص</span></h1>
+    <p class="sub">اختار القسم والمصدر المجمّع، ابدأ الفحص، ونزّل ملف Excel الجاهز.
+      الفرز والحجز التلقائي بيتموا من النظام — مفيش مراجعة يدوية.</p>
+
+    <div class="layout">
+      <!-- Settings -->
+      <section class="panel" aria-labelledby="settings-title">
+        <h2 id="settings-title">إعدادات الفحص</h2>
+        <form id="scan-form" novalidate>
+          <label for="category">القسم</label>
+          <select id="category" name="category">
+            {% for key, item in categories.items() %}
+            <option value="{{ key }}">{{ item.label_ar }} ({{ item.columns|length }} عمودًا)</option>
+            {% endfor %}
+          </select>
+
+          <label for="mode">طريقة الفحص</label>
+          <select id="mode" name="mode">
+            <option value="preset">مصدر مجمّع جاهز</option>
+            <option value="website">رابط موقع</option>
+            <option value="single">رابط إعلان واحد</option>
+            <option value="upload">رفع ملفات</option>
+          </select>
+
+          <div id="preset-row">
+            <label for="preset">المصدر المجمّع</label>
+            <select id="preset" name="preset"></select>
+            <p class="hint" id="preset-hint"></p>
+          </div>
+
+          <div id="url-row" hidden>
+            <label for="url">الرابط</label>
+            <input id="url" name="url" type="url" dir="ltr" placeholder="https://…">
+          </div>
+
+          <div id="files-row" hidden>
+            <label for="files">الملفات (صورة أو PDF أو Excel أو Word)</label>
+            <input id="files" name="files" type="file" multiple>
+          </div>
+
+          <label for="provider">مزوّد قراءة الصور / الذكاء الاصطناعي</label>
+          <select id="provider" name="provider">
+            <option value="">بدون AI (استخراج قاعدي فقط)</option>
+            <option value="gemini">Google AI Studio (Gemini)</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="google_cloud_vision">Google Cloud Vision</option>
+          </select>
+
+          <label for="model">الموديل (اختياري)</label>
+          <input id="model" name="model" type="text" dir="ltr" placeholder="الافتراضي الاقتصادي">
+
+          <label for="api-key">مفتاح المزوّد (للجلسة دي بس، مش بيتحفظ)</label>
+          <div class="key-row">
+            <input id="api-key" name="api_key" type="password" dir="ltr"
+                   autocomplete="off" placeholder="AIza…">
+            <button type="button" id="toggle-key" class="btn btn-ghost">إظهار</button>
+          </div>
+
+          <button type="submit" id="start" class="btn btn-start">ابدأ الفحص</button>
+          <p class="error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- Results -->
+      <section class="panel" aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title">نتائج الفحص</h2>
+          <div class="downloads">
+            <a id="download-excel" class="btn btn-ghost is-disabled" href="#" aria-disabled="true">تنزيل Excel ↓</a>
+            <a id="download-review" class="btn btn-ghost is-disabled" href="#" aria-disabled="true">تقرير المحجوز ↓</a>
+          </div>
+        </div>
+
+        <div class="counts">
+          <div class="count"><span class="num" id="c-total">—</span><span>إجمالي المكتشف</span></div>
+          <div class="count ok"><span class="num" id="c-ready">—</span><span>جاهز للتصدير</span></div>
+          <div class="count held"><span class="num" id="c-held">—</span><span>محجوز تلقائيًا</span></div>
+          <div class="count"><span class="num" id="c-dup">—</span><span>مكرر</span></div>
+          <div class="count bad"><span class="num" id="c-failed">—</span><span>فشل</span></div>
+        </div>
+
+        <div class="progress" hidden id="progress-wrap">
+          <div class="bar"><div id="progress-bar"></div></div>
+          <p id="progress-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="empty" id="empty">النتائج هتظهر هنا أثناء الفحص.</div>
+        <ul class="items" id="items"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

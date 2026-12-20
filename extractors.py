@@ -403,6 +403,31 @@ def _extract_dates(item, config):
     return published, deadline
 
 
+def _field_selectors(node, config):
+    """Per-source field extraction: config field_selectors {field: css}
+    and field_patterns {field: regex-with-one-group} over node text.
+    Only values actually present on the page; never inferred."""
+    fields = {}
+    for field, selector in (config.get("field_selectors") or {}).items():
+        # "time[datetime]@datetime" reads an attribute instead of text.
+        css, _, attr = selector.partition("@")
+        # ".@data-deadline" reads an attribute of the item node itself
+        # (naturefunding rows carry data-deadline/data-where).
+        found = node if css in ("", ".") else node.select_one(css)
+        value = (str(found.get(attr) or "").strip() if found and attr
+                 else _clean_text(found) if found else "")
+        if value:
+            fields[field] = value
+    text = _clean_text(node)
+    for field, pattern in (config.get("field_patterns") or {}).items():
+        if field in fields:
+            continue
+        match = re.search(pattern, text)
+        if match and match.groups() and match.group(1).strip():
+            fields[field] = " ".join(match.group(1).split())[:200]
+    return fields
+
+
 def parse_html_listing(html, base_url, config=None):
     """Listing page -> records with precision filtering.
 
@@ -442,8 +467,11 @@ def parse_html_listing(html, base_url, config=None):
             fields=merged, raw={"listing_html_text": text}))
 
     # 1) Tables with real data rows (skip 1-column layout tables).
+    # An explicit item_selector is authoritative: table rows would
+    # otherwise win dedup and lose the configured field_selectors
+    # (naturefunding org/deadline/where live on the row element).
     table_selector = config.get("table_selector") or "table"
-    for table in soup.select(table_selector):
+    for table in soup.select(table_selector) if not config.get("item_selector") else []:
         if not config.get("table_selector") and _in_chrome(table):
             continue
         headers = [_clean_text(th) for th in table.select("tr th")]
@@ -481,7 +509,9 @@ def parse_html_listing(html, base_url, config=None):
                 heading = _clean_text(item.select_one("h1,h2,h3,h4"))
                 title = heading or _clean_text(item).split(" Grant :")[0][:160]
             published, deadline = _extract_dates(item, config)
-            add(title, url, _clean_text(item), published=published, deadline=deadline)
+            fields = _field_selectors(item, config)
+            add(title, url, _clean_text(item), fields=fields,
+                published=published, deadline=deadline)
         return records[:max_items]
 
     # 3) Generic scored-link fallback.
@@ -515,7 +545,18 @@ def parse_html_listing(html, base_url, config=None):
 def parse_html_detail(html, url, config=None):
     config = config or {}
     soup = BeautifulSoup(html, "html.parser")
-    root = soup.select_one("main, article, .entry-content, .content") or soup.body or soup
+    # detail_root_selector scopes detail text so related-post cards inside
+    # <main> cannot contaminate deadline/fields (MENA Startup Digest).
+    root = (soup.select_one(config["detail_root_selector"])
+            if config.get("detail_root_selector") else None) \
+        or soup.select_one("main, article, .entry-content, .content") or soup.body or soup
+    # Related/similar cards contaminate deadline + classification
+    # (FreeTender "More from this buyer" carries award-notice text).
+    for heading in root.find_all(["h2", "h3", "h4"]):
+        if re.search(r"more from|similar|related|ذات صلة|منشورات مشابهة",
+                     _clean_text(heading), re.I):
+            container = heading.find_parent(["section", "div", "aside"]) or heading
+            container.decompose()
     # A single-call page may carry a marketing H1; the registry may name
     # the published opportunity title explicitly (evidence in config).
     title = (str(config.get("record_title") or "").strip()
@@ -546,11 +587,66 @@ def parse_html_detail(html, url, config=None):
     for key, value in (config.get("record_fields") or {}).items():
         if value not in (None, ""):
             fields.setdefault(key, value)
+    for key, value in _field_selectors(root, config).items():
+        fields.setdefault(key, value)
+    # Funder/official call link published on the detail page
+    # (naturefunding: "Go to the funder's call page").
+    for anchor in soup.select("a[href]"):
+        label = _clean_text(anchor).lower()
+        href = urljoin(url, anchor["href"])
+        if ("funder" in label and "call page" in label) or label == "call page":
+            if href.startswith("http") and urlsplit(href).netloc != urlsplit(url).netloc:
+                fields.setdefault("funder_url", href)
+                break
+    # EgyptInnovate embeds event data in page JS (event_info/author);
+    # the rendered detail text is empty without a browser.
+    raw_html = html if isinstance(html, str) else ""
+    match = re.search(r'event_info:\$R\[\d+\]=\{website_link:"([^"]*)"'
+                      r'.*?start_at:"(\d{4}-\d{2}-\d{2})[^"]*"'
+                      r'(?:,end_at:"(\d{4}-\d{2}-\d{2})[^"]*")?'
+                      r'(?:,event_format:"([^"]*)")?', raw_html, re.S)
+    if match:
+        if match.group(1):
+            fields.setdefault("application_url", match.group(1))
+        fields.setdefault("start_date", match.group(2))
+        if match.group(3):
+            fields.setdefault("end_date", match.group(3))
+        if match.group(4):
+            fields.setdefault("event_format", match.group(4))
+        address = re.search(r'address:"([^"]*)"', raw_html[match.start():match.start() + 4000])
+        if address and address.group(1).strip():
+            fields.setdefault("location", address.group(1).strip())
+        author = re.search(r'author:\$R\[\d+\]=\{id:"[^"]*",name:"([^"]+)"', raw_html)
+        if author:
+            fields.setdefault("organization", author.group(1))
+        body = re.search(r'body:"((?:[^"\\]|\\.)*)"', raw_html)
+        if body and len(_clean_text(root)) < 40:
+            body_text = _strip_html(body.group(1).replace("\\x3C", "<")
+                                    .replace('\\"', '"'))
+            if body_text:
+                fields.setdefault("_body_text", body_text)
+    # EgyptInnovate Challenge Center detail: first challenge_info block
+    # is the record itself (later ones are related challenges).
+    challenge = re.search(r'challenge_info:\$R\[\d+\]=\{.*?deadline:'
+                          r'"(\d{4}-\d{2}-\d{2})[^"]*"', raw_html, re.S)
+    if challenge:
+        fields.setdefault("Deadline", challenge.group(1))
+        author = re.search(r'author:\$R\[\d+\]=\{id:"[^"]*",name:"([^"]+)"',
+                           raw_html)
+        if author:
+            fields.setdefault("organization", author.group(1))
+        body = re.search(r'body:"((?:[^"\\]|\\.)*)"', raw_html)
+        if body and len(_clean_text(root)) < 40:
+            body_text = _strip_html(body.group(1).replace("\\x3C", "<")
+                                    .replace('\\"', '"'))
+            if body_text:
+                fields.setdefault("_body_text", body_text)
+    detail_text = fields.pop("_body_text", "") or _clean_text(root)
     return RawRecord(
-        title=title, url=url, published_at=published, text=_clean_text(root),
+        title=title, url=url, published_at=published, text=detail_text,
         fields=fields, documents=documents,
         raw={"images": images, "detail": True},
-        needs_ocr=bool(images) and len(_clean_text(root)) < 40,
+        needs_ocr=bool(images) and len(detail_text) < 40,
         ocr_pages=[],
     )
 
@@ -581,9 +677,26 @@ def parse_wordpress_posts(payload, base_url=""):
                 images.append(media["source_url"])
         images = list(dict.fromkeys(images))
         text = _strip_html(content) or _strip_html(excerpt)
+        # External official/apply link published in the post body; the
+        # aggregator link itself is never the organization's link.
+        fields = {}
+        if content:
+            own_host = urlsplit(post.get("link", "") or base_url).netloc
+            for anchor in BeautifulSoup(content, "html.parser").select("a[href]"):
+                href = anchor["href"].strip()
+                label = _clean_text(anchor).lower()
+                if not href.startswith("http") or urlsplit(href).netloc == own_host:
+                    continue
+                if urlsplit(href).path.lower().endswith(DOCUMENT_EXTENSIONS):
+                    continue
+                if any(k in label for k in ("apply", "official", "more info",
+                                            "click here", "visit", "website",
+                                            "register", "application")):
+                    fields["application_url"] = href
+                    break
         records.append(RawRecord(
             title=title, url=post.get("link", ""), published_at=post.get("date", ""),
-            text=text,
+            text=text, fields=fields,
             documents=documents,
             raw={"wp_id": post.get("id"), "images": images, "slug": post.get("slug"),
                  "categories": post.get("categories"),
@@ -773,6 +886,41 @@ def extract_document(content, url, content_type="", config=None, *, ocr=None):
     return [parse_html_detail(content.decode("utf-8", errors="replace"), url, config)]
 
 
+def parse_inertia_tenders(html, base_url):
+    """eProcure Portal (Inertia.js): tender rows live in data-page props,
+    not rendered HTML, so generic listing extraction found 0 records."""
+    soup = BeautifulSoup(html, "html.parser")
+    node = soup.find(attrs={"data-page": True})
+    if node is None:
+        return []
+    try:
+        data = json.loads(node["data-page"])
+    except (ValueError, TypeError):
+        return []
+    items = (((data.get("props") or {}).get("tenders") or {}).get("data")) or []
+    records = []
+    for item in items:
+        if not isinstance(item, dict) or not item.get("name"):
+            continue
+        org = (item.get("organization") or {}).get("name", "")
+        country = (item.get("country") or {}).get("name", "")
+        categories = [c.get("name", "") for c in item.get("categories") or []]
+        close = ((item.get("close_at") or {}).get("local_iso") or "")[:10]
+        slug = item.get("slug") or ""
+        url = urljoin(base_url, f"/en/tenders/{slug}") if slug else base_url
+        text = _strip_html(item.get("description") or "")
+        fields = {"organization": org, "country": country,
+                  "sector": categories[0] if categories else "",
+                  "Deadline": close}
+        records.append(RawRecord(
+            title=item["name"], url=url,
+            published_at=((item.get("advertisement_at") or {}).get("local_iso") or "")[:10],
+            text=text or item["name"],
+            fields={k: v for k, v in fields.items() if v},
+            raw={"inertia_id": item.get("id"), "categories": categories}))
+    return records
+
+
 ADAPTERS = (
     "html_listing", "html_detail", "wordpress_api", "json_api", "rss",
     "pdf", "spreadsheet", "docx", "image_ocr", "hot_information",
@@ -827,6 +975,8 @@ def discover(source, fetcher, *, ocr=None, detail_limit=50):
         records = extract_document(result.content, result.url, result.content_type, config, ocr=ocr)
     elif adapter == "html_detail":
         records = [parse_html_detail(result.text, result.url, config)]
+    elif config.get("inertia_tenders"):
+        records = parse_inertia_tenders(result.text, result.url)
     else:  # html_listing
         records = parse_html_listing(result.text, result.url, config)
         pagination = config.get("pagination") or {}
@@ -849,6 +999,7 @@ def discover(source, fetcher, *, ocr=None, detail_limit=50):
                 records.extend(fresh)
 
     if config.get("follow_detail") or config.get("detail_fetch"):
+        detail_limit = int(config.get("detail_limit", detail_limit))
         enriched = []
         for record in records[:detail_limit]:
             if not record.url:
@@ -862,9 +1013,16 @@ def discover(source, fetcher, *, ocr=None, detail_limit=50):
                 continue
             if parsed:
                 merged = parsed[0]
-                merged.title = merged.title or record.title
+                # Listing title is the published opportunity title; detail
+                # H1 may carry site suffixes. Listing fields (org/sector/
+                # deadline chips) win, detail fills the gaps, and the
+                # longer text is kept for enrichment evidence.
+                merged.title = record.title or merged.title
                 merged.published_at = merged.published_at or record.published_at
-                merged.fields = {**record.fields, **merged.fields}
+                merged.fields = {**merged.fields,
+                                 **{k: v for k, v in record.fields.items() if v}}
+                if len(record.text or "") > len(merged.text or ""):
+                    merged.text = record.text
                 merged.raw = {**record.raw, **merged.raw, "listing_url": source.url}
                 enriched.append(merged)
             else:

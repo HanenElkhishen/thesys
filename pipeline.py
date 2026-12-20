@@ -49,7 +49,12 @@ def structure_record(category, record, source):
     """Map one raw record onto exactly its category schema."""
     schema = category_schema(category)
     row = empty_row(category)
-    fields = record.fields or {}
+    fields = dict(record.fields or {})
+    # Rule-based aggregator enrichment (evidenced values only, no AI):
+    # fills mandatory schema fields generic extraction left unstructured.
+    from enrichment import enrich_fields
+    for key, value in enrich_fields(category, record, source).items():
+        fields.setdefault(key, value)
 
     # Direct schema fields published by the source pass through untouched.
     for column in schema["columns"]:

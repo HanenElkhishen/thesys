@@ -96,8 +96,8 @@ class DatedCallRegistryTests(unittest.TestCase):
             self.assertTrue(config.get("deadline_year_evidence"), source_id)
 
     def test_registry_counts_after_fix(self):
-        self.assertEqual(len(self.sources), 320)
-        self.assertEqual(sum(s.enabled for s in self.sources), 102)
+        self.assertEqual(len(self.sources), 325)  # +5 aggregator candidates 2026-12-20
+        self.assertEqual(sum(s.enabled for s in self.sources), 106)  # +EgyptInnovate Challenge/NextDars/For9a competitions enrichment-proven
         by_category = {}
         for source in self.sources:
             by_category.setdefault(source.category, []).append(source)
@@ -107,8 +107,8 @@ class DatedCallRegistryTests(unittest.TestCase):
              "programs": 0, "tenders": 35})
         self.assertEqual(
             {c: sum(s.enabled for s in v) for c, v in by_category.items()},
-            {"competitions": 2, "events": 9, "grants": 34,
-             "programs": 10, "tenders": 47})
+            {"competitions": 4, "events": 9, "grants": 34,
+             "programs": 11, "tenders": 48})
 
     def test_locked_schema_lengths_unchanged(self):
         self.assertEqual(

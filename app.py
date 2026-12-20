@@ -35,6 +35,7 @@ from registry import Source
 from registry import load_registry
 from schemas import CATEGORIES
 from store import Store
+import aggregators as aggregators_mod
 import workflow as workflow_engine
 import infra
 import quality_pipeline as qp
@@ -95,6 +96,24 @@ def require_api_token(view):
 
 @app.get("/")
 def home():
+    """Simple one-screen face (approved 2026-12-20): section + aggregator
+    preset / website / single / upload + one Start button. Advanced pages
+    stay reachable via small links."""
+    categories = {key: {"label_ar": item["label_ar"], "label_en": item["label_en"],
+                        "columns": list(item["columns"])}
+                  for key, item in CATEGORIES.items()}
+    return render_template("simple.html", categories=categories,
+                           presets=aggregators_mod.all_presets())
+
+
+@app.get("/api/aggregators")
+def aggregators_api():
+    return jsonify({"presets": aggregators_mod.all_presets(),
+                    "held_candidates": aggregators_mod.HELD_CANDIDATES})
+
+
+@app.get("/hot")
+def hot_scanner():
     return render_template(
         "index.html", category_url=CATEGORY_URL, max_pages=MAX_PAGES, max_start_page=MAX_START_PAGE,
         providers=PROVIDERS, default_provider=DEFAULT_PROVIDER, structured_model=GEMINI_STRUCTURED_MODEL,
